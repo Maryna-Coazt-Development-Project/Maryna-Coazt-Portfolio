@@ -85,3 +85,49 @@
 .home-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--home-reveal-delay,0ms)}
 .home-reveal.is-visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.home-reveal{opacity:1;transform:none;transition:none}}
+
+
+/* Phase 4 — homepage composition refinements across viewport sizes. */
+.home-page .member-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: clamp(12px, 1.8vw, 18px);
+}
+.home-page .member { min-width: 0; }
+.home-page .member-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.home-page .member h3, .home-page .member p { overflow-wrap: anywhere; }
+.home-page .home-divisions .division-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.home-page .governance-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.home-page .intro-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(20px, 4vw, 55px);
+}
+.home-page .home-contact { gap: clamp(20px, 4vw, 42px); }
+.home-page .contact-links { min-width: min(100%, 240px); }
+.home-page .contact-links a { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .home-page .intro-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-page .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .home-divisions .division-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .home-contact { align-items: flex-start; flex-direction: column; }
+  .home-page .contact-links { width: 100%; }
+}
+@media (max-width: 520px) {
+  .home-page .member-grid,
+  .home-page .home-divisions .division-grid,
+  .home-page .governance-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-page .member {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 13px;
+    text-align: left;
+  }
+  .home-page .member img { grid-row: span 2; width: 56px; height: 56px; margin: 0; }
+  .home-page .member-badges { grid-column: 2; margin-bottom: 3px; }
+  .home-page .member h3, .home-page .member p { text-align: left; }
+  .home-page .contact-links { min-width: 0; }
+}
