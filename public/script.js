@@ -228,8 +228,30 @@ function initializeSite() {
     "Senior Mod":"Moderator Kanan",
     "Junior Mod":"Moderator Junior",
     "Join our Discord ↗":"Sertai Discord kami ↗",
+    'Maryna Coazt is the support server for every project under Maryna Coazt Development Project (MCDP). MCDP operates as both a Discord community and a GitHub organization.':'Maryna Coazt ialah pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project (MCDP). MCDP beroperasi sebagai komuniti Discord dan organisasi GitHub.',
+    'Our community is a place to support our work, contribute ideas, participate in project events and giveaways, explore staff recruitment and collaboration opportunities, and take part in Council discussions.':'Komuniti kami ialah tempat untuk menyokong kerja kami, menyumbang idea, menyertai acara dan hadiah projek, meneroka peluang pengambilan kakitangan dan kerjasama, serta mengambil bahagian dalam perbincangan Majlis.',
+    'Develops and creates games for websites and Roblox Studio.':'Membangunkan dan menghasilkan permainan untuk laman web dan Roblox Studio.',
+    'Manages website operations, support and the ongoing improvement of our online platform.':'Mengurus operasi laman web, sokongan dan penambahbaikan berterusan platform dalam talian kami.',
+    'Develops and manages the bot systems that support our Discord server.':'Membangunkan dan mengurus sistem bot yang menyokong pelayan Discord kami.',
+    'An earlier friendship and interaction community, dissolved after its name became associated with unwanted activity.':'Komuniti persahabatan dan interaksi terdahulu yang dibubarkan selepas namanya dikaitkan dengan aktiviti yang tidak diingini.',
+    'Announced immediately after ChillHub Community dissolved as a temporary successor community.':'Diumumkan sejurus selepas ChillHub Community dibubarkan sebagai komuniti pengganti sementara.',
+    'The official replacement, supporting both community life and every project under MCDP.':'Pengganti rasmi yang menyokong aktiviti komuniti dan setiap projek di bawah MCDP.',
+    'The support server for every project under Maryna Coazt Development Project — a place for community interaction, gaming and development support.':'Pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project — ruang untuk interaksi komuniti, permainan dan sokongan pembangunan.',
+    'Join to support MCDP or take a more active role in the development of our projects.':'Sertai untuk menyokong MCDP atau mengambil peranan lebih aktif dalam pembangunan projek kami.',
+    'Contribute to community activities, project events and giveaways.':'Sertai aktiviti komuniti, acara projek dan pemberian hadiah.',
+    'Find information about staff recruitment and collaboration availability.':'Dapatkan maklumat tentang pengambilan kakitangan dan peluang kerjasama.',
+    'Participate in Council enrollment, discussions and decisions about future agendas and updates.':'Sertai pendaftaran Majlis, perbincangan dan keputusan tentang agenda serta kemas kini akan datang.',
+    'Share ideas and suggestions to help improve our projects.':'Kongsikan idea dan cadangan untuk menambah baik projek kami.',
+    'Disagree respectfully and discuss ideas rather than attacking people.':'Berselisih pendapat secara hormat dan bincangkan idea, bukan menyerang individu.',
+    'Harassment, hate speech and threats are not permitted in text, voice or direct messages.':'Gangguan, ucapan kebencian dan ugutan tidak dibenarkan dalam teks, suara atau mesej langsung.',
+    'Religious, belief-related and faith discussions or activities are not permitted in this server.':'Perbincangan atau aktiviti berkaitan agama, kepercayaan dan pegangan tidak dibenarkan dalam pelayan ini.',
+    'Political, protest-related and activist discussions or activities are not permitted in this server.':'Perbincangan atau aktiviti politik, protes dan aktivisme tidak dibenarkan dalam pelayan ini.',
+    'NSFW content sharing is not tolerated in any form.':'Perkongsian kandungan NSFW tidak akan ditoleransi dalam apa jua bentuk.',
+    'Report problems through a Report Centre support ticket instead of arguing publicly.':'Laporkan masalah melalui tiket sokongan Pusat Laporan dan bukannya bertengkar secara terbuka.',
+    'Follow moderator directions.':'Ikuti arahan moderator.',
+    'If you disagree with a moderation decision, submit a Staff Complaint through a support ticket privately.':'Jika anda tidak bersetuju dengan keputusan moderasi, hantar Aduan Kakitangan secara peribadi melalui tiket sokongan.',
   };
-  $$('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
+  $('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
   function applyLanguage(language) {
     const selected = language === 'ms' ? 'ms' : 'en';
     $('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
