@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+
 interface Props {
   title: string;
   description?: string;
@@ -31,9 +33,6 @@ const navItems = [
     <meta name="description" content={description} />
     <title>{title}</title>
     <meta name="view-transition" content="same-origin" />
-    <script>
-      import { ClientRouter } from 'astro:transitions';
-    </script>
     <ClientRouter />
     <link rel="stylesheet" href={`${basePath}style.css`} />
     <link rel="stylesheet" href={`${basePath}responsive.css`} />
