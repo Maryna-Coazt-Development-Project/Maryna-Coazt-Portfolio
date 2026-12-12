@@ -30,6 +30,11 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <meta name="view-transition" content="same-origin" />
+    <script>
+      import { ClientRouter } from 'astro:transitions';
+    </script>
+    <ClientRouter />
     <link rel="stylesheet" href={`${basePath}style.css`} />
     <link rel="stylesheet" href={`${basePath}responsive.css`} />
     <link rel="stylesheet" href={`${basePath}design-system.css`} />
