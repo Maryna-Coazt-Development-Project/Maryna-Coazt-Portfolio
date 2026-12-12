@@ -1,3 +1,16 @@
+/* Delegated language control survives page swaps and late-rendered settings markup. */
+if (!window.__mcdpLanguageControlBound) {
+  window.__mcdpLanguageControlBound = true;
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-lang-choice]');
+    if (!button) return;
+    event.preventDefault();
+    if (typeof window.mcdpApplyLanguage === 'function') {
+      window.mcdpApplyLanguage(button.dataset.langChoice);
+    }
+  });
+}
+
 /* Global theme controller: works on every page and after Astro client navigation. */
 (function(){
   const read=()=>{try{return localStorage.getItem('mcdp-theme')||'dark';}catch{return 'dark';}};
@@ -347,10 +360,11 @@ function initializeSite() {
         el.innerHTML=el.dataset.mcdpEnglishMarkup;
       }
     });
-    $$('[data-lang-choice]').forEach(b=>{
+    $('[data-lang-choice]').forEach(b=>{
       const active=b.dataset.langChoice===selected;
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
     });
+    window.mcdpApplyLanguage = applyLanguage;
     const navToggle=$('#navigation-toggle');
     if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
     const floatButton=$('#navigation-float');
@@ -379,10 +393,7 @@ function initializeSite() {
     if(b.dataset.settingsBound==='true')return;b.dataset.settingsBound='true';
     b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice));
   });
-  $$('[data-lang-choice]').forEach(b=>{
-    if(b.dataset.settingsBound==='true')return;b.dataset.settingsBound='true';
-    b.addEventListener('click',()=>applyLanguage(b.dataset.langChoice));
-  });
+  // Language selection is handled by the persistent delegated listener above.
 
   // One persistent back-to-top control; avoid duplicates during Astro client navigation.
   const navigationToggle=$('#navigation-toggle');
