@@ -6,6 +6,8 @@
     const theme=value==='light'?'light':'dark';
     document.documentElement.dataset.theme=theme;
     if(document.body) document.body.classList.toggle('light',theme==='light');
+    const themeSwitch=document.querySelector('#theme-switch');
+    if(themeSwitch){themeSwitch.checked=theme==='light';themeSwitch.setAttribute('aria-checked',String(theme==='light'));themeSwitch.setAttribute('aria-label',theme==='light'?'Switch to dark theme':'Switch to light theme');}
     document.querySelectorAll('[data-theme-choice]').forEach(button=>{
       const active=button.dataset.themeChoice===theme;
       button.classList.toggle('selected',active);
@@ -14,6 +16,10 @@
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta) meta.content=theme==='light'?'#f4f6f9':'#10151e';
   }
+  document.addEventListener('change',event=>{
+    if(event.target?.id!=='theme-switch')return;
+    const next=event.target.checked?'light':'dark';save(next);syncTheme(next);
+  });
   document.addEventListener('click',event=>{
     const button=event.target.closest('[data-theme-choice]');
     if(!button)return;
@@ -354,6 +360,7 @@ function initializeSite() {
   function applyTheme(theme) {
     const selected=theme==='light'?'light':'dark';
     document.body.classList.toggle('light',selected==='light');
+    const themeSwitch=$('#theme-switch');if(themeSwitch){themeSwitch.checked=selected==='light';themeSwitch.setAttribute('aria-checked',String(selected==='light'));}
     document.documentElement.dataset.theme=selected;
     writePreference('mcdp-theme',selected);
     $$('[data-theme-choice]').forEach(b=>{
