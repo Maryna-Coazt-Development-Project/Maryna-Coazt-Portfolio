@@ -26,8 +26,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <label class="org-tree-search"><span class="sr-only">Search the organizational chart and departments</span><input id="org-tree-search" type="search" placeholder="Search positions, departments or people..." autocomplete="off" aria-controls="org-tree-canvas org-department-explorer" aria-describedby="org-caption org-tree-results"></label>
 <div class="org-tree-actions"><button type="button" class="org-tree-action" data-org-expand>Expand all</button><button type="button" class="org-tree-action" data-org-collapse>Collapse all</button></div>
 </div>
-<p class="org-caption">Select any branch to explore its positions, teams and assigned personnel. Use the search field to find a role or department.</p>
-<div class="org-tree-canvas">
+<p class="org-caption" id="org-caption">Select any branch to explore its positions, teams and assigned personnel. Use the search field to find a role or department.</p><p class="org-tree-results" id="org-tree-results" role="status" aria-live="polite"></p>
+<div class="org-tree-canvas" id="org-tree-canvas">
 <details class="org-node org-node-root" data-org-node data-search="management leadership founder owner co-owner supervisor human resources hr development moderation entertainment">
 <summary class="org-node-summary">
 <span class="org-node-copy"><strong>MANAGEMENT</strong><small>Provides organizational leadership, direction and oversight.</small></span>
@@ -95,8 +95,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </div></section>
 <section class="section">
 <div class="section-heading"><span class="eyebrow">02 / SERVER STRUCTURE</span><h2>Department <span>overview.</span></h2><p>Explore each department, its purpose, responsibilities and the people serving within it.</p></div>
-<div class="discord-departments">
-<section class="discord-department">
+<div class="discord-departments" id="org-department-explorer">
+<section class="discord-department" data-org-department>
 <h2>MANAGEMENT</h2>
 <div class="discord-department-intro"><article class="discord-info-block"><h3>Overview</h3><p>Management provides leadership and direction for the organization and oversees its major operations.</p></article><article class="discord-info-block"><h3>Purpose</h3><p>Maintain organizational direction, coordination and accountability across departments.</p></article><article class="discord-info-block"><h3>Responsibilities</h3><ul><li>Set organizational priorities</li><li>Oversee department operations</li><li>Coordinate leadership decisions</li><li>Address major organizational matters</li></ul></article></div>
 <p class="discord-section-label">Leadership and management roles</p>
@@ -107,7 +107,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 <article class="discord-position"><h3>Supervisor</h3><p>Oversees server operations and reports relevant matters to the Owner or Co-Owner.</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/subaru.webp`} alt="Subaru"><div><strong>Subaru</strong><small>ng.whoknowsme</small></div></div></article>
 <article class="discord-position"><h3>HR Manager</h3><p>Manages staff promotions, qualifications and related personnel matters.</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/raygaming.webp`} alt="RayGaming"><div><strong>RayGaming</strong><small>raygaming0729</small></div></div></article>
 </div></section>
-<section class="discord-department">
+<section class="discord-department" data-org-department>
 <h2>DEVELOPMENT</h2>
 <div class="discord-department-intro"><article class="discord-info-block"><h3>Overview</h3><p>Development teams create, operate and improve MCIP projects, digital services and technical systems.</p></article><article class="discord-info-block"><h3>Purpose</h3><p>Turn organizational ideas into reliable digital products and experiences.</p></article><article class="discord-info-block"><h3>Responsibilities</h3><ul><li>Develop and maintain projects</li><li>Operate the official website</li><li>Build and maintain Discord automation</li><li>Improve technical systems and user experiences</li></ul></article></div>
 <p class="discord-section-label">Teams and assigned members</p>
