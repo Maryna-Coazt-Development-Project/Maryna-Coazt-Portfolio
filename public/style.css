@@ -130,3 +130,6 @@ body.light {
     linear-gradient(90deg, rgba(55, 78, 105, .035) 1px, transparent 1px);
   background-size: auto, auto, 52px 52px, 52px 52px;
 }
+
+/* Keep the visually hidden switch keyboard-accessible. */
+.switch input:focus-visible + span{outline:2px solid var(--gold);outline-offset:4px}
