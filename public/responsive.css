@@ -374,21 +374,7 @@ main { width: 100%; }
 }
 
 
-/* Phase 3 — consistent shared shell: header, accessible navigation and footer. */
-.skip-link {
-  position: fixed;
-  z-index: 200;
-  top: 10px;
-  left: 10px;
-  padding: 10px 15px;
-  border-radius: 8px;
-  color: #10151e;
-  background: var(--gold-light, #f0d48b);
-  font-weight: 800;
-  transform: translateY(-160%);
-  transition: transform 160ms ease;
-}
-.skip-link:focus-visible { transform: translateY(0); }
+/* Phase 3 — consistent shared shell: header, navigation and footer. */
 .site-header {
   min-height: 72px;
   height: auto;
@@ -467,10 +453,6 @@ main { width: 100%; }
   .brand small { letter-spacing: .08em; }
   .site-header { padding-inline: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .skip-link { transition: none; }
-}
-
 
 /* Phase 5 — resilient history, staff and department exploration. */
 .history-section,
