@@ -1,3 +1,31 @@
+/* Global theme controller: works on every page and after Astro client navigation. */
+(function(){
+  const read=()=>{try{return localStorage.getItem('mcdp-theme')||'dark';}catch{return 'dark';}};
+  const save=value=>{try{localStorage.setItem('mcdp-theme',value);}catch{}};
+  function syncTheme(value){
+    const theme=value==='light'?'light':'dark';
+    document.documentElement.dataset.theme=theme;
+    if(document.body) document.body.classList.toggle('light',theme==='light');
+    document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+      const active=button.dataset.themeChoice===theme;
+      button.classList.toggle('selected',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.content=theme==='light'?'#f4f6f9':'#10151e';
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-theme-choice]');
+    if(!button)return;
+    event.preventDefault();
+    const next=button.dataset.themeChoice==='light'?'light':'dark';
+    save(next);syncTheme(next);
+  });
+  document.addEventListener('astro:page-load',()=>syncTheme(read()));
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>syncTheme(read()),{once:true});
+  else syncTheme(read());
+})();
+
 function initializeSite() {
   const pageRoot = document.querySelector('main') || document.body;
   if (pageRoot.dataset.mcdpInitialized === 'true') return;
