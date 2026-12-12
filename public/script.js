@@ -70,7 +70,7 @@ function initializeSite() {
         entry.target.classList.add('is-visible');
         revealObserver.unobserve(entry.target);
       }
-    }), {threshold:.12});
+    }), {threshold:.01,rootMargin:'0px 0px -4% 0px'});
     $$('.section, .page-hero, .hero-content, .member, .destination-card, .division-card, .role-card, .game-panel, .setting-card, .contact-panel').forEach((el,i) => {
       el.classList.add('reveal');
       if (el.matches('.member, .destination-card, .division-card, .role-card')) el.style.setProperty('--reveal-delay', `${(i%4)*65}ms`);
