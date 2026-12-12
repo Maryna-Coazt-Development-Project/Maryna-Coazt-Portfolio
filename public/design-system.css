@@ -486,3 +486,26 @@ body.light .changelog-entry { background: linear-gradient(145deg,#fff,#eff5fa); 
   .governance-card,.milestone-preview,.announcement-state,.org-card,.department-card,
   .timeline-item,.discord-department,.archive-card,.future-panel) { transition:none; }
 }
+
+/* Clear, high-contrast theme selector controls. */
+.settings-list .theme-segmented {
+  display:grid; grid-template-columns:repeat(2,minmax(110px,1fr)); gap:8px;
+  min-width:min(100%,300px); padding:7px; border:1px solid var(--mcdp-border);
+  border-radius:13px; background:rgba(5,13,24,.42);
+}
+.settings-list .theme-option {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-height:50px; padding:10px 16px; border:1px solid transparent;
+  border-radius:9px; background:transparent; color:var(--text);
+  font-weight:700; cursor:pointer;
+}
+.settings-list .theme-option[aria-pressed="true"],
+.settings-list .theme-option.selected {
+  color:#10212a; background:linear-gradient(110deg,var(--mcdp-teal),#b3eee5);
+  border-color:rgba(115,221,212,.65); box-shadow:0 5px 18px rgba(80,190,180,.18);
+}
+.settings-list .theme-option:focus-visible { outline:3px solid var(--mcdp-gold); outline-offset:3px; }
+@media(max-width:620px) {
+  .settings-list .theme-segmented { width:100%; min-width:0; }
+  .settings-list .theme-option { min-height:52px; }
+}
