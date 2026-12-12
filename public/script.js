@@ -228,6 +228,7 @@ function initializeSite() {
   $$('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
   function applyLanguage(language) {
     const selected = language === 'ms' ? 'ms' : 'en';
+    $('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
     localStorage.setItem('mcdp-language',selected);
     document.documentElement.lang = selected;
     $$('[data-i18n]').forEach(el => {
