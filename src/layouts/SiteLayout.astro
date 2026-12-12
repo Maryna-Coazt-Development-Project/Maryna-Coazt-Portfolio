@@ -10,12 +10,36 @@ interface Props {
 }
 const {
   title,
-  description = 'The official Maryna Coazt Development Project website.',
+  description = 'The official website of Maryna Coazt Development Project (MCDP), featuring its projects, departments, history, development and community.',
   activePage = '',
   footerLabel = 'MARYNA COAZT DEVELOPMENT PROJECT',
   footerCopyright = '© Maryna Coazt Development Project',
 } = Astro.props;
 const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const canonicalPath = Astro.url.pathname.startsWith(basePath)
+  ? Astro.url.pathname
+  : `${basePath}${Astro.url.pathname.replace(/^\\/+/, '')}`;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
+const pageTitle = title.includes('MCDP') ? title : `${title} | MCDP — Maryna Coazt Development Project`;
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Maryna Coazt Development Project',
+  alternateName: 'MCDP',
+  url: 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/',
+  description: 'Maryna Coazt Development Project is an independent digital and Discord community project focused on digital development and community experiences.',
+  sameAs: [
+    'https://github.com/Maryna-Coazt-Development-Project',
+    'https://discord.gg/a9TedASTFz'
+  ]
+};
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Maryna Coazt Development Project',
+  alternateName: 'MCDP',
+  url: 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/'
+};
 const navItems = [
   { href: `${basePath}`, key: 'home', label: 'Home' },
   { href: `${basePath}settings.html`, key: 'settings', label: 'Setting' },
