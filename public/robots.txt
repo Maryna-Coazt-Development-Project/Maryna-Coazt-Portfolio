@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/sitemap.xml
