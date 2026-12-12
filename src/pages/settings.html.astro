@@ -13,9 +13,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <article class="setting-card">
       <div><h2 data-i18n="theme">Theme mode</h2><p data-i18n="themeDesc">Choose the appearance of the website.</p></div>
       <label class="theme-switch-control" for="theme-switch">
-          <span class="theme-switch-copy"><strong>Dark / Light</strong><small>Switch right for light mode</small></span>
-          <input type="checkbox" id="theme-switch" role="switch" aria-label="Enable light theme">
-          <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+          <input type="checkbox" id="theme-switch" role="switch" aria-label="Switch to light theme">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-dark">Dark</span>
+            <span class="theme-switch-divider">|</span>
+            <span class="theme-switch-light">Light</span>
+            <span class="theme-switch-thumb"></span>
+          </span>
         </label>
     </article>
     <article class="setting-card">
