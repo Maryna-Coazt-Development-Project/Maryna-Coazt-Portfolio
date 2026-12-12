@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+function initializeSite() {
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -278,4 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
     orgTree.querySelector('[data-org-collapse]')?.addEventListener('click',()=>nodes.forEach(node=>{node.open=false;}));
     applySearch();
   }
-});
+}
+
+document.addEventListener('astro:page-load', initializeSite);
