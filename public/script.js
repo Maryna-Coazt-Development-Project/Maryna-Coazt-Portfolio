@@ -586,3 +586,36 @@ function initializeSite() {
 document.addEventListener('astro:page-load', initializeSite);
 // Run on the initial document as well; ClientRouter page-load handles later navigations.
 initializeSite();
+
+
+// MCDP ambient background and pointer-aware interactive surfaces.
+function initializeMcdpAtmosphere() {
+  if (document.documentElement.dataset.mcdpAtmosphereBound === 'true') return;
+  document.documentElement.dataset.mcdpAtmosphereBound = 'true';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+  let frame = 0;
+  let latestX = window.innerWidth / 2;
+  let latestY = window.innerHeight / 3;
+  const paintBackground = () => {
+    frame = 0;
+    document.body.style.setProperty('--pointer-x', latestX + 'px');
+    document.body.style.setProperty('--pointer-y', latestY + 'px');
+  };
+  window.addEventListener('pointermove', event => {
+    latestX = event.clientX;
+    latestY = event.clientY;
+    if (!frame) frame = window.requestAnimationFrame(paintBackground);
+  }, { passive: true });
+
+  const interactiveCard = '.member,.destination-card,.division-card,.role-card,.game-panel,.setting-card,.governance-card,.milestone-preview,.announcement-state,.org-card,.department-card,.timeline-item,.discord-department,.archive-card,.future-panel';
+  document.addEventListener('pointermove', event => {
+    const card = event.target.closest?.(interactiveCard);
+    if (!card || event.pointerType === 'touch') return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', (event.clientX - bounds.left) + 'px');
+    card.style.setProperty('--spot-y', (event.clientY - bounds.top) + 'px');
+  }, { passive: true });
+}
+document.addEventListener('astro:page-load', initializeMcdpAtmosphere);
+initializeMcdpAtmosphere();
