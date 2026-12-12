@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Page Not Found | MCDP" description="The requested page could not be found on the official MCDP website.">
+  <main class="error-page">
+    <section class="error-panel">
+      <span class="eyebrow">MCDP / ERROR 404</span>
+      <p class="error-code">404</p>
+      <h1>Page not <span>found.</span></h1>
+      <p class="error-copy">The page may have moved, been renamed, or no longer exists. Check the address or return to the MCDP homepage.</p>
+      <div class="error-actions"><a class="button button-primary" href={import.meta.env.BASE_URL}>Return home</a><a class="button button-quiet" href={import.meta.env.BASE_URL + 'about.html'}>About MCDP</a></div>
+    </section>
+  </main>
+</SiteLayout>
+<style>
+.error-page{min-height:65vh;display:grid;place-items:center;padding:64px 20px}
+.error-panel{width:min(720px,100%);padding:clamp(28px,6vw,58px);text-align:center;border:1px solid var(--mcdp-border);border-radius:24px;background:linear-gradient(145deg,rgba(27,43,64,.92),rgba(11,21,35,.94));box-shadow:var(--mcdp-shadow)}
+.error-code{margin:8px 0 0;font:800 clamp(82px,19vw,150px)/.95 'Manrope',sans-serif;letter-spacing:-.09em;color:var(--mcdp-teal);text-shadow:0 12px 50px rgba(99,214,207,.14)}
+.error-panel h1{font:800 clamp(30px,5vw,48px)/1.1 'Manrope',sans-serif;letter-spacing:-.05em;margin:18px 0}
+.error-panel h1 span{color:var(--mcdp-gold)}
+.error-copy{max-width:500px;margin:0 auto;color:var(--muted);line-height:1.8}
+.error-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+body.light .error-panel{background:linear-gradient(145deg,#fff,#edf4f9)}
+@media(max-width:480px){.error-actions{display:grid}.error-actions .button{width:100%}}
+</style>
