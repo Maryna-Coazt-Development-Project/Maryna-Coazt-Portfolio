@@ -3,11 +3,31 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout title="Settings | MCDP" description="Configure your MCDP website experience, including display preferences and accessibility settings." activePage="settings" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
-<main><section class="page-hero"><span class="eyebrow">MCDP / PREFERENCES</span><h1 data-i18n="settingsTitle">Website <span>settings.</span></h1><p data-i18n="settingsIntro">Personalise the appearance and behaviour of this website. Your choices are saved on this device.</p></section>
-<section class="section settings-list">
-<article class="setting-card"><div><h2 data-i18n="theme">Theme mode</h2><p data-i18n="themeDesc">Choose the appearance of the website.</p></div><div class="segmented"><button data-theme-choice="dark">Dark</button><button data-theme-choice="light">White</button></div></article>
-<article class="setting-card"><div><h2 data-i18n="language">Language</h2><p data-i18n="languageDesc">Choose your preferred website language.</p></div><div class="segmented"><button data-lang-choice="en">English</button><button data-lang-choice="ms">Bahasa Melayu</button></div></article>
-<article class="setting-card"><div><h2 data-i18n="navigationButton">Navigation button</h2><p data-i18n="navigationDesc">Show a floating button after scrolling to return to the top.</p></div><label class="switch"><input type="checkbox" id="navigation-toggle" checked><span></span></label></article>
-</section></main>
+<main>
+  <section class="page-hero">
+    <span class="eyebrow">MCDP / PREFERENCES</span>
+    <h1 data-i18n="settingsTitle">Website <span>settings.</span></h1>
+    <p data-i18n="settingsIntro">Personalise the appearance and behaviour of this website. Your choices are saved on this device.</p>
+  </section>
+  <section class="section settings-list" aria-label="Website preferences">
+    <article class="setting-card">
+      <div><h2 data-i18n="theme">Theme mode</h2><p data-i18n="themeDesc">Choose the appearance of the website.</p></div>
+      <div class="segmented" role="group" aria-label="Theme mode">
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      </div>
+    </article>
+    <article class="setting-card">
+      <div><h2 data-i18n="language">Language</h2><p data-i18n="languageDesc">Choose your preferred website language.</p></div>
+      <div class="segmented" role="group" aria-label="Language">
+        <button type="button" data-lang-choice="en" aria-pressed="false">English</button>
+        <button type="button" data-lang-choice="ms" aria-pressed="false">Bahasa Melayu</button>
+      </div>
+    </article>
+    <article class="setting-card">
+      <div><h2 data-i18n="navigationButton">Back-to-top button</h2><p data-i18n="navigationDesc">Show a floating button after scrolling to return to the top.</p></div>
+      <label class="switch"><input type="checkbox" id="navigation-toggle" checked><span aria-hidden="true"></span><span class="sr-only">Enable back-to-top button</span></label>
+    </article>
+  </section>
+</main>
 </SiteLayout>
-
