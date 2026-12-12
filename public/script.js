@@ -1,4 +1,7 @@
 function initializeSite() {
+  const pageRoot = document.querySelector('main') || document.body;
+  if (pageRoot.dataset.mcdpInitialized === 'true') return;
+  pageRoot.dataset.mcdpInitialized = 'true';
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -517,3 +520,5 @@ function initializeSite() {
 }
 
 document.addEventListener('astro:page-load', initializeSite);
+// Run on the initial document as well; ClientRouter page-load handles later navigations.
+initializeSite();
