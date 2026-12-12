@@ -272,6 +272,19 @@ function initializeSite() {
       else if(selected==='en')node.nodeValue=source;
     });
     const headingTranslations = {
+      'A community. Three divisions.':'Satu komuniti. Tiga bahagian.',
+      'One project. Many possibilities.':'Satu projek. Pelbagai kemungkinan.',
+      'More than a community.':'Lebih daripada sebuah komuniti.',
+      'One organization. Connected projects.':'Satu organisasi. Projek yang saling berkaitan.',
+      'Three specialist divisions.':'Tiga bahagian khusus.',
+      'Ways to contribute.':'Cara untuk menyumbang.',
+      'A respectful place to participate.':'Ruang penyertaan yang saling menghormati.',
+      'Our community journey.':'Perjalanan komuniti kami.',
+      'How Maryna Coazt began.':'Bagaimana Maryna Coazt bermula.',
+      'The transition, in order.':'Peralihan mengikut urutan.',
+      'Beyond the Discord server.':'Lebih daripada pelayan Discord.',
+      'Server rules.':'Peraturan pelayan.',
+      'Our development teams.':'Pasukan pembangunan kami.',
       'Our journey.':'Perjalanan kami.',
       'Where the journey began.':'Di sinilah perjalanan bermula.',
       'The journey, step by step.':'Perjalanan ini, selangkah demi selangkah.',
