@@ -388,7 +388,7 @@ main { width: 100%; }
   transform: translateY(-160%);
   transition: transform 160ms ease;
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus-visible { transform: translateY(0); }
 .site-header {
   min-height: 72px;
   height: auto;
