@@ -303,7 +303,7 @@ function initializeSite() {
       'Website settings.':'Tetapan laman web.'
     };
     $$('h1,h2,h3').forEach(el=>{
-      if(el.dataset.mcdpEnglishHeading===undefined)el.dataset.mcdpEnglishHeading=el.textContent.replace(/\\s+/g,' ').trim();
+      if(el.dataset.mcdpEnglishHeading===undefined)el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();
       const original=el.dataset.mcdpEnglishHeading;
       const translated=headingTranslations[original];
       if(selected==='ms'&&translated){
@@ -546,7 +546,7 @@ function initializeSite() {
     const departments=$('#org-department-explorer [data-org-department]');
     const root=orgTree.querySelector('.org-node-root');
     const resultStatus=$('#org-tree-results');
-    const normalize=value=>(value||'').toLocaleLowerCase().replace(/\\s+/g,' ').trim();
+    const normalize=value=>(value||'').toLocaleLowerCase().replace(/\s+/g,' ').trim();
     const ownNodeText=node=>[
       node.querySelector(':scope > summary')?.textContent,
       node.querySelector(':scope > .org-node-panel')?.textContent
