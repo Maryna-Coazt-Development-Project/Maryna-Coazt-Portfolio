@@ -230,3 +230,83 @@ body.light .org-node-root>.org-node-summary { background: linear-gradient(110deg
 @media(prefers-reduced-motion:reduce) {
   .member,.destination-card,.division-card,.role-card,.governance-card,.milestone-preview,.org-tree-action { transition: none; }
 }
+
+
+/* MCDP global design tokens and resilient foundations (2026 refresh). */
+:root {
+  --mcdp-content-width: 1200px;
+  --mcdp-reading-width: 72ch;
+  --mcdp-gutter: clamp(16px, 4vw, 56px);
+  --mcdp-space-1: clamp(8px, .8vw, 12px);
+  --mcdp-space-2: clamp(14px, 1.5vw, 20px);
+  --mcdp-space-3: clamp(20px, 2.5vw, 32px);
+  --mcdp-space-4: clamp(28px, 4vw, 48px);
+  --mcdp-space-5: clamp(44px, 6vw, 76px);
+  --mcdp-radius-sm: 10px;
+  --mcdp-radius-md: 16px;
+  --mcdp-radius-lg: 22px;
+  --mcdp-focus-ring: 0 0 0 3px rgba(99, 214, 207, .28);
+  --mcdp-motion-fast: 160ms;
+  --mcdp-motion-base: 220ms;
+  --mcdp-breakpoint-mobile: 620px;
+  --mcdp-breakpoint-tablet: 980px;
+  --mcdp-breakpoint-desktop: 1200px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html {
+  scroll-padding-top: 96px;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+body {
+  min-width: 320px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+:where(main, .section, .page-hero, .hero, .site-footer) {
+  min-width: 0;
+}
+:where(.section, .page-hero) {
+  padding-inline: var(--mcdp-gutter);
+}
+:where(.section > *, .page-hero > *, .hero > *) {
+  min-width: 0;
+}
+:where(.section-heading h2, .hero h1, .page-hero h1) {
+  font-size: clamp(1.8rem, 4.2vw, 3.35rem);
+  line-height: 1.12;
+}
+:where(.section-heading p, .history-intro, .page-hero p) {
+  max-width: var(--mcdp-reading-width);
+}
+:where(img, svg, video, canvas) {
+  max-width: 100%;
+}
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+:where(button, .button, .org-tree-action, .segmented button) {
+  min-height: 44px;
+}
+:where(a, button, input, select, textarea, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--mcdp-teal);
+  outline-offset: 3px;
+  box-shadow: var(--mcdp-focus-ring);
+}
+@media (max-width: 620px) {
+  html { scroll-padding-top: 78px; }
+  body { background-attachment: scroll; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
