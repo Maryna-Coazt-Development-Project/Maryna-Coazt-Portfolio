@@ -43,6 +43,7 @@ function initializeSite() {
 
   const translations = {ms:{
     home:'Utama',games:'Permainan',discord:'Discord',development:'Pembangunan',settings:'Tetapan',
+    about:'Mengenai Kami',history:'Sejarah Kami',
     org:'ORGANISASI PEMBANGUNAN BEBAS',heroCopy:'Tempat idea berkembang melalui komuniti, kreativiti dan pembangunan.',
     explore:'Terokai Pembangunan ↗',visitDiscord:'Lawati Discord Kami',motto:'MEMBINA IDEA. MEMBANGUNKAN PELUANG.',
     scroll:'TATAL UNTUK TEROKAI ↓',introduction:'PENGENALAN',built:'Berteraskan <span>pembangunan.</span>',
@@ -65,47 +66,114 @@ function initializeSite() {
     devTeams:'Pasukan <span>pembangunan.</span>',underDev:'Ketiga-tiga bahagian kini dalam pembangunan.',
     settingsTitle:'Tetapan <span>laman web.</span>',settingsIntro:'Sesuaikan paparan dan fungsi laman web ini. Pilihan anda disimpan pada peranti ini.',
     theme:'Tema paparan',themeDesc:'Pilih penampilan laman web.',language:'Bahasa',languageDesc:'Pilih bahasa pilihan anda.',
-    navigationButton:'Butang Navigation',navigationDesc:'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.'
+    navigationButton:'Butang kembali ke atas',navigationDesc:'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.'
   }};
-  $$('[data-i18n]').forEach(el => { el.dataset.english = el.innerHTML; });
+  const textTranslations = {
+    'Home':'Utama','Setting':'Tetapan','Settings':'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami','Development':'Pembangunan','Discord Server':'Pelayan Discord',
+    'Who ':'Siapa ','we are.':'kami.','What we ':'Apa yang kami ','do.':'lakukan.','Our ':'Fokus ','focus.':'kami.','Our development ':'Pasukan ','teams.':'pembangunan.','Our development divisions.':'Bahagian pembangunan kami.',
+    'Ideas into':'Idea menjadi','projects.':'projek.','Ideas into projects.':'Idea menjadi projek.','Visit GitHub Organization ↗':'Lawati Organisasi GitHub ↗','Explore our divisions ↗':'Terokai bahagian kami ↗','About MCDP':'Mengenai MCDP',
+    'Maryna Coazt Development Project is an independent digital and Discord community project focused on entertainment, professionalism and moderation.':'Maryna Coazt Development Project ialah projek komuniti digital dan Discord bebas yang memfokuskan hiburan, profesionalisme dan moderasi.',
+    'Maryna Coazt Development Project is an independent digital and Discord community project.':'Maryna Coazt Development Project ialah projek komuniti digital dan Discord bebas.',
+    'We bring people and ideas together through digital projects, interactive experiences and community-focused platforms.':'Kami menghubungkan individu dan idea melalui projek digital, pengalaman interaktif dan platform berteraskan komuniti.',
+    'Our goal is to develop quality projects while encouraging creativity, teamwork and continuous improvement. Our work includes game development, website development and bot development.':'Matlamat kami adalah membangunkan projek berkualiti sambil menggalakkan kreativiti, kerja berpasukan dan penambahbaikan berterusan. Kerja kami merangkumi pembangunan permainan, laman web dan bot.',
+    'Creating projects and experiences that bring enjoyment to our community.':'Menghasilkan projek dan pengalaman yang membawa keseronokan kepada komuniti kami.',
+    'Working with responsibility, clear roles and a commitment to quality.':'Bekerja dengan penuh tanggungjawab, peranan yang jelas dan komitmen terhadap kualiti.',
+    'Supporting an organized and respectful community environment.':'Menyokong persekitaran komuniti yang teratur dan saling menghormati.',
+    'Encouraging teamwork across our development divisions and community.':'Menggalakkan kerja berpasukan merentasi bahagian pembangunan dan komuniti kami.',
+    'Our development work is organised into three divisions, each with its own focus and responsibilities.':'Kerja pembangunan kami dibahagikan kepada tiga bahagian, setiap satunya mempunyai fokus dan tanggungjawab tersendiri.',
+    'All three divisions are currently under development.':'Ketiga-tiga bahagian kini sedang dibangunkan.',
+    'Choose the appearance of the website.':'Pilih penampilan laman web.','Choose your preferred website language.':'Pilih bahasa laman web pilihan anda.',
+    'Show a floating button after scrolling to return to the top.':'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.',
+    'Dark':'Gelap','Light':'Cerah','English':'Bahasa Inggeris','Bahasa Melayu':'Bahasa Melayu',
+    'Explore the departments, leadership and teams supporting Maryna Coazt Interaction Production.':'Terokai jabatan, kepimpinan dan pasukan yang menyokong Maryna Coazt Development Project.',
+    'Explore the departments, leadership and teams supporting Maryna Coazt Development Project.':'Terokai jabatan, kepimpinan dan pasukan yang menyokong Maryna Coazt Development Project.',
+    'An overview of the departments and teams carrying out its operations.':'Gambaran keseluruhan jabatan dan pasukan yang menjalankan operasinya.',
+    'Join our Discord ↗':'Sertai Discord kami ↗'
+  };
+  $$('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
   function applyLanguage(language) {
-    localStorage.setItem('mcdp-language',language);
-    document.documentElement.lang = language === 'ms' ? 'ms':'en';
+    const selected = language === 'ms' ? 'ms' : 'en';
+    localStorage.setItem('mcdp-language',selected);
+    document.documentElement.lang = selected;
     $$('[data-i18n]').forEach(el => {
       const key=el.dataset.i18n;
-      el.innerHTML=language==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english;
+      el.innerHTML=selected==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english;
     });
-    $$('[data-lang-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.langChoice===language));
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const original=node.parentElement?.dataset?.mcdpEnglishText ?? node.nodeValue;
+      if(node.parentElement?.closest('script,style,noscript'))return;
+      if(node.parentElement && !node.parentElement.dataset.mcdpEnglishText) node.parentElement.dataset.mcdpEnglishText=original;
+      const source=node.parentElement?.dataset?.mcdpEnglishText ?? original;
+      const key=source.trim();
+      if(selected==='ms' && textTranslations[key]) node.nodeValue=source.replace(key,textTranslations[key]);
+      else if(selected==='en') node.nodeValue=source;
+    });
+    $$('[data-lang-choice]').forEach(b=>{
+      const active=b.dataset.langChoice===selected;
+      b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
+    });
+    document.title=selected==='ms' ? document.title.replace('Settings','Tetapan').replace('About Us','Mengenai Kami').replace('Our History','Sejarah Kami').replace('Development','Pembangunan') : document.title.replace('Tetapan','Settings').replace('Mengenai Kami','About Us').replace('Sejarah Kami','Our History').replace('Pembangunan','Development');
   }
   function applyTheme(theme) {
-    document.body.classList.toggle('light',theme==='light');
-    localStorage.setItem('mcdp-theme',theme);
-    $$('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme));
+    const selected=theme==='light'?'light':'dark';
+    document.body.classList.toggle('light',selected==='light');
+    document.documentElement.dataset.theme=selected;
+    localStorage.setItem('mcdp-theme',selected);
+    $$('[data-theme-choice]').forEach(b=>{
+      const active=b.dataset.themeChoice===selected;
+      b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
+    });
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=selected==='light'?'#f4f6f9':'#10151e';
   }
-  applyLanguage(localStorage.getItem('mcdp-language')||'en');
-  applyTheme(localStorage.getItem('mcdp-theme')||'dark');
-  $$('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
-  $$('[data-lang-choice]').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.langChoice)));
+  const savedLanguage=localStorage.getItem('mcdp-language')||'en';
+  const savedTheme=localStorage.getItem('mcdp-theme')||'dark';
+  applyLanguage(savedLanguage);applyTheme(savedTheme);
+  $$('[data-theme-choice]').forEach(b=>{
+    if(b.dataset.settingsBound==='true')return;b.dataset.settingsBound='true';
+    b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice));
+  });
+  $$('[data-lang-choice]').forEach(b=>{
+    if(b.dataset.settingsBound==='true')return;b.dataset.settingsBound='true';
+    b.addEventListener('click',()=>applyLanguage(b.dataset.langChoice));
+  });
 
-  // Floating return-to-top control.
+  // One persistent back-to-top control; avoid duplicates during Astro client navigation.
   const navigationToggle=$('#navigation-toggle');
   let navigationEnabled=localStorage.getItem('mcdp-navigation')!=='false';
   if(navigationToggle){
     navigationToggle.checked=navigationEnabled;
-    navigationToggle.addEventListener('change',()=>{
-      navigationEnabled=navigationToggle.checked;
-      localStorage.setItem('mcdp-navigation',String(navigationEnabled));
-      const button=$('.navigation-float');
-      if(button){button.hidden=!navigationEnabled;button.classList.toggle('visible',navigationEnabled&&scrollY>260);}
-    });
+    navigationToggle.setAttribute('aria-label','Show back-to-top button');
+    if(navigationToggle.dataset.settingsBound!=='true'){
+      navigationToggle.dataset.settingsBound='true';
+      navigationToggle.addEventListener('change',()=>{
+        navigationEnabled=navigationToggle.checked;
+        localStorage.setItem('mcdp-navigation',String(navigationEnabled));
+        const button=$('#navigation-float');
+        if(button){button.hidden=!navigationEnabled;button.classList.toggle('visible',navigationEnabled&&scrollY>260);}
+      });
+    }
   }
-  const topButton=document.createElement('button');
-  topButton.className='navigation-float';topButton.type='button';topButton.textContent='↑ Navigation';
-  topButton.setAttribute('aria-label','Return to top');topButton.hidden=!navigationEnabled;
-  document.body.appendChild(topButton);
-  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'}));
+  let topButton=$('#navigation-float');
+  if(!topButton){
+    topButton=document.createElement('button');
+    topButton.id='navigation-float';topButton.className='navigation-float';topButton.type='button';
+    topButton.textContent='↑';topButton.setAttribute('aria-label','Back to top');topButton.title='Back to top';
+    document.body.appendChild(topButton);
+  }
+  topButton.hidden=!navigationEnabled;
+  if(topButton.dataset.settingsBound!=='true'){
+    topButton.dataset.settingsBound='true';
+    topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'}));
+  }
   const updateTop=()=>topButton.classList.toggle('visible',navigationEnabled&&scrollY>260);
-  window.addEventListener('scroll',updateTop,{passive:true});updateTop();
+  if(!topButton.dataset.scrollBound){
+    topButton.dataset.scrollBound='true';
+    window.addEventListener('scroll',updateTop,{passive:true});
+  }
+  updateTop();
 
   // XO: two-player mode remains the default; Auto Match runs X versus O.
   const cells=$$('.xo-cell');
