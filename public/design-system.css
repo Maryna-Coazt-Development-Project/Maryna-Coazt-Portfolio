@@ -625,3 +625,40 @@ body.light .changelog-entry { background: linear-gradient(145deg,#fff,#eff5fa); 
   .setting-card .language-segmented { width:100%; }
   .setting-card .language-segmented button { min-height:54px; padding:10px 8px; }
 }
+
+
+/* Keep language controls pixel-consistent with the working theme segmented buttons. */
+.setting-card .theme-segmented,
+.setting-card .language-segmented {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px; padding:7px; border:1px solid var(--mcdp-border);
+  border-radius:15px; background:rgba(5,13,24,.38);
+}
+.setting-card .theme-segmented button,
+.setting-card .language-segmented button {
+  display:flex; align-items:center; justify-content:center;
+  min-width:0; min-height:58px; padding:12px 16px;
+  border:1px solid transparent; border-radius:9px;
+  background:transparent; color:var(--text);
+  font-size:clamp(14px,1.8vw,18px); font-weight:600;
+  cursor:pointer; transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.setting-card .theme-segmented button.selected,
+.setting-card .theme-segmented button[aria-pressed="true"],
+.setting-card .language-segmented button.selected,
+.setting-card .language-segmented button[aria-pressed="true"] {
+  background:linear-gradient(110deg,var(--mcdp-teal),#9ce4d9) !important;
+  color:#10212a !important; border-color:rgba(115,221,212,.65);
+  box-shadow:0 4px 14px rgba(80,190,180,.16);
+}
+.setting-card .theme-segmented button:focus-visible,
+.setting-card .language-segmented button:focus-visible {
+  outline:3px solid var(--mcdp-gold); outline-offset:3px;
+}
+@media(max-width:620px) {
+  .setting-card .theme-segmented,
+  .setting-card .language-segmented { width:100%; }
+  .setting-card .theme-segmented button,
+  .setting-card .language-segmented button { min-height:54px; padding:10px 8px; }
+}
