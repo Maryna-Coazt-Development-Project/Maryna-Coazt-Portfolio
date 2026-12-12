@@ -12,15 +12,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   <section class="section settings-list" aria-label="Website preferences">
     <article class="setting-card">
       <div><h2 data-i18n="theme">Theme mode</h2><p data-i18n="themeDesc">Choose the appearance of the website.</p></div>
-      <label class="theme-switch-control" for="theme-switch">
-          <input type="checkbox" id="theme-switch" role="switch" aria-label="Switch to light theme">
-          <span class="theme-switch-track" aria-hidden="true">
-            <span class="theme-switch-dark">Dark</span>
-            <span class="theme-switch-divider">|</span>
-            <span class="theme-switch-light">Light</span>
-            <span class="theme-switch-thumb"></span>
-          </span>
-        </label>
+      <div class="segmented theme-segmented" role="group" aria-label="Theme mode">
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      </div>
     </article>
     <article class="setting-card">
       <div><h2 data-i18n="language">Language</h2><p data-i18n="languageDesc">Choose your preferred website language.</p></div>
