@@ -19,7 +19,9 @@ const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_U
 const canonicalPath = Astro.url.pathname.startsWith(basePath)
   ? Astro.url.pathname
   : `${basePath}${Astro.url.pathname.substring(1)}`;
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
+const canonicalUrl = title.startsWith('Page Not Found')
+  ? 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/'
+  : new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
 const pageTitle = title.includes('MCDP') ? title : `${title} | MCDP — Maryna Coazt Development Project`;
 const siteUrl = 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/';
 const organizationSchema = {
