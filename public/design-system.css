@@ -586,3 +586,13 @@ body.light .changelog-entry { background: linear-gradient(145deg,#fff,#eff5fa); 
   .theme-switch-control { width:100%; max-width:100%; }
   .theme-switch-track { min-height:60px; }
 }
+
+
+/* Theme selector intentionally matches the Language segmented control. */
+.setting-card .theme-segmented { display:flex; align-items:stretch; }
+.setting-card .theme-segmented button { min-width:84px; border-radius:7px; }
+.setting-card .theme-segmented button.selected,
+.setting-card .theme-segmented button[aria-pressed="true"] {
+  background:linear-gradient(110deg,var(--mcdp-teal),#9ce4d9);
+  color:#10212a;
+}
