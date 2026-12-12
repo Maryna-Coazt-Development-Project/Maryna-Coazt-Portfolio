@@ -255,7 +255,7 @@ function initializeSite() {
   function applyLanguage(language) {
     const selected = language === 'ms' ? 'ms' : 'en';
     $('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
-    localStorage.setItem('mcdp-language',selected);
+    writePreference('mcdp-language',selected);
     document.documentElement.lang = selected;
     $$('[data-i18n]').forEach(el => {
       const key=el.dataset.i18n;
@@ -327,7 +327,7 @@ function initializeSite() {
     const selected=theme==='light'?'light':'dark';
     document.body.classList.toggle('light',selected==='light');
     document.documentElement.dataset.theme=selected;
-    localStorage.setItem('mcdp-theme',selected);
+    writePreference('mcdp-theme',selected);
     $$('[data-theme-choice]').forEach(b=>{
       const active=b.dataset.themeChoice===selected;
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
@@ -335,8 +335,10 @@ function initializeSite() {
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=selected==='light'?'#f4f6f9':'#10151e';
   }
-  const savedLanguage=localStorage.getItem('mcdp-language')||'en';
-  const savedTheme=localStorage.getItem('mcdp-theme')||'dark';
+  const readPreference=(key,fallback)=>{try{return window.localStorage.getItem(key)??fallback;}catch{return fallback;}};
+  const writePreference=(key,value)=>{try{window.localStorage.setItem(key,value);}catch{ /* Preferences remain usable for this page view. */ }};
+  const savedLanguage=readPreference('mcdp-language','en');
+  const savedTheme=readPreference('mcdp-theme','dark');
   applyLanguage(savedLanguage);applyTheme(savedTheme);
   $$('[data-theme-choice]').forEach(b=>{
     if(b.dataset.settingsBound==='true')return;b.dataset.settingsBound='true';
@@ -349,7 +351,7 @@ function initializeSite() {
 
   // One persistent back-to-top control; avoid duplicates during Astro client navigation.
   const navigationToggle=$('#navigation-toggle');
-  let navigationEnabled=localStorage.getItem('mcdp-navigation')!=='false';
+  let navigationEnabled=readPreference('mcdp-navigation','true')!=='false';
   if(navigationToggle){
     navigationToggle.checked=navigationEnabled;
     navigationToggle.setAttribute('aria-label',document.documentElement.lang==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
@@ -357,7 +359,7 @@ function initializeSite() {
       navigationToggle.dataset.settingsBound='true';
       navigationToggle.addEventListener('change',()=>{
         navigationEnabled=navigationToggle.checked;
-        localStorage.setItem('mcdp-navigation',String(navigationEnabled));
+        writePreference('mcdp-navigation',String(navigationEnabled));
         const button=$('#navigation-float');
         if(button){button.hidden=!navigationEnabled;button.classList.toggle('visible',navigationEnabled&&scrollY>260);}
       });
@@ -536,19 +538,45 @@ function initializeSite() {
     snake=[{x:7,y:8},{x:6,y:8},{x:5,y:8}];food={x:11,y:8};draw();
   }
 
-  // Discord page: accessible expandable organizational chart.
+  // Discord page: searchable, accessible organization and department explorer.
   const orgTree=$('#org-tree');
   if(orgTree){
     const searchInput=$('#org-tree-search');
-    const nodes=$$('#org-tree [data-org-node]');
+    const nodes=$('#org-tree [data-org-node]');
+    const departments=$('#org-department-explorer [data-org-department]');
     const root=orgTree.querySelector('.org-node-root');
+    const resultStatus=$('#org-tree-results');
+    const normalize=value=>(value||'').toLocaleLowerCase().replace(/\\s+/g,' ').trim();
+    const ownNodeText=node=>[
+      node.querySelector(':scope > summary')?.textContent,
+      node.querySelector(':scope > .org-node-panel')?.textContent
+    ].filter(Boolean).join(' ');
     const applySearch=()=>{
-      const term=(searchInput?.value||'').trim().toLocaleLowerCase();
-      nodes.forEach(node=>{node.hidden=Boolean(term)&&!node.textContent.toLocaleLowerCase().includes(term)&&!(node.dataset.search||'').toLocaleLowerCase().includes(term);});
-      if(term) nodes.filter(node=>!node.hidden).forEach(node=>{let parent=node.parentElement?.closest('details[data-org-node]');while(parent){parent.hidden=false;parent.open=true;parent=parent.parentElement?.closest('details[data-org-node]');}});
+      const term=normalize(searchInput?.value);
+      const matchingNodes=new Set(nodes.filter(node=>
+        !term||normalize(node.dataset.search).includes(term)||normalize(ownNodeText(node)).includes(term)
+      ));
+      const matchingDepartments=departments.filter(card=>!term||normalize(card.textContent).includes(term));
+      nodes.forEach(node=>{
+        const hasMatchingDescendant=[...node.querySelectorAll('details[data-org-node]')].some(child=>matchingNodes.has(child));
+        const visible=!term||matchingNodes.has(node)||hasMatchingDescendant;
+        node.hidden=!visible;
+        if(term&&visible)node.open=true;
+      });
+      departments.forEach(card=>{card.hidden=Boolean(term)&&!matchingDepartments.includes(card);});
       if(root&&!term)root.open=true;
+      if(resultStatus){
+        if(!term)resultStatus.textContent='';
+        else if(!matchingNodes.size&&!matchingDepartments.length)resultStatus.textContent=document.documentElement.lang==='ms'?'Tiada jawatan, individu atau jabatan yang sepadan.':'No matching roles, people or departments.';
+        else resultStatus.textContent=document.documentElement.lang==='ms'
+          ? (matchingNodes.size+matchingDepartments.length)+' hasil ditemui dalam carta dan jabatan.'
+          : (matchingNodes.size+matchingDepartments.length)+' results found across the chart and departments.';
+      }
     };
     searchInput?.addEventListener('input',applySearch);
+    searchInput?.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&searchInput.value){searchInput.value='';applySearch();}
+    });
     orgTree.querySelector('[data-org-expand]')?.addEventListener('click',()=>nodes.forEach(node=>{if(!node.hidden)node.open=true;}));
     orgTree.querySelector('[data-org-collapse]')?.addEventListener('click',()=>nodes.forEach(node=>{node.open=false;}));
     applySearch();
