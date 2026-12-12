@@ -470,3 +470,73 @@ main { width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }
 }
+
+
+/* Phase 5 — resilient history, staff and department exploration. */
+.history-section,
+.timeline,
+.timeline-item,
+.timeline-identity,
+.discord-departments,
+.discord-department,
+.discord-position,
+.org-structure,
+.org-tree-canvas,
+.org-node,
+.org-node-panel { min-width: 0; }
+.timeline-item,
+.timeline-item p,
+.timeline-identity h3,
+.discord-position,
+.discord-member strong,
+.discord-member small,
+.org-node-copy strong,
+.org-node-copy small,
+.org-subnode { overflow-wrap: anywhere; }
+.timeline-identity { align-items: center; }
+.timeline-identity > div { flex: 1 1 auto; }
+.timeline-identity h3 { line-height: 1.3; }
+.server-avatar { flex-shrink: 0; }
+.org-tree-results {
+  min-height: 1.2em;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.org-tree-results:empty { display: none; }
+.org-tree-search { min-width: 0; }
+.org-tree-search input { max-width: 100%; }
+.org-node > summary { min-height: 58px; }
+.org-node > summary:focus-visible { outline-offset: 3px; }
+.discord-department[hidden] { display: none !important; }
+#org-department-explorer { scroll-margin-top: 100px; }
+body.light .org-tree-results { color: var(--muted); }
+@media (max-width: 760px) {
+  .timeline { padding-left: 22px; }
+  .timeline-item { padding: 18px; }
+  .timeline-item:before { left: -20px; }
+  .org-tree-toolbar { align-items: stretch; }
+  .org-tree-search { flex-basis: 100%; }
+  .org-tree-actions { width: 100%; }
+  .org-tree-action { flex: 1 1 0; }
+  .org-tree-branch { grid-template-columns: minmax(0, 1fr); }
+  .org-node-children { margin-left: 10px; padding-left: 12px; }
+  .org-node-panel { margin-left: 8px; padding-inline: 12px; }
+}
+@media (max-width: 420px) {
+  .timeline { padding-left: 18px; }
+  .timeline-item { padding: 15px; }
+  .timeline-item:before { left: -17px; width: 8px; height: 8px; }
+  .timeline-identity { align-items: flex-start; gap: 10px; }
+  .server-avatar { width: 48px; height: 48px; flex-basis: 48px; }
+  .timeline-identity h3 { font-size: 16px; }
+  .timeline-kicker { font-size: 9px; letter-spacing: .08em; }
+  .org-node-summary { gap: 8px; padding: 12px; }
+  .org-node-copy strong { font-size: 12px; }
+  .org-node-copy small { font-size: 11px; }
+  .org-node-indicator { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .org-node > summary { scroll-behavior: auto; }
+}
