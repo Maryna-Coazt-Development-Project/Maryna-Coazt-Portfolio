@@ -570,11 +570,11 @@ body.light .changelog-entry { background: linear-gradient(145deg,#fff,#eff5fa); 
   width:25px; height:25px; margin-top:-12.5px; border-radius:50%;
   background:#f4f7fb; border:1px solid rgba(255,255,255,.75);
   box-shadow:0 2px 9px rgba(0,0,0,.38);
-  transform:translateX(0);
-  transition:transform .28s cubic-bezier(.2,.8,.25,1),background .2s ease;
+  transform:none;
+  transition:left .28s cubic-bezier(.2,.8,.25,1),background .2s ease;
 }
 .theme-switch-control:has(input:checked) .theme-switch-thumb {
-  transform:translateX(calc(100% + 300px)); left:calc(100% - 35px);
+  transform:none; left:calc(100% - 35px);
   background:#f4f7fb;
 }
 .theme-switch-control:has(input:focus-visible) .theme-switch-track {
