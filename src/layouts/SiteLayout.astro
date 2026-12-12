@@ -79,9 +79,37 @@ const navItems = [
       </nav>
     </header>
     <slot />
-    <footer class="site-footer">
-      <span><img class="footer-logo" src={`${basePath}assets/profiles/mcdp.webp`} alt="" />{footerLabel}</span>
-      <span>{footerCopyright}</span>
+    <footer class="site-footer" aria-label="Official MCDP footer">
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a class="footer-brand" href={basePath} aria-label="Maryna Coazt Development Project home">
+            <img class="footer-logo" src={`${basePath}assets/profiles/mcdp.webp`} alt="" width="42" height="42" loading="lazy" />
+            <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
+          </a>
+          <p>Maryna Coazt Development Project is an independent digital and Discord community project.</p>
+        </div>
+        <nav class="footer-column" aria-label="Explore MCDP">
+          <h2>Explore MCDP</h2>
+          <a href={basePath}>Home</a>
+          <a href={`${basePath}about.html`}>About Us</a>
+          <a href={`${basePath}history.html`}>Our History</a>
+        </nav>
+        <nav class="footer-column" aria-label="Organization">
+          <h2>Organization</h2>
+          <a href={`${basePath}discord.html`}>Discord Server</a>
+          <a href={`${basePath}github.html`}>Development</a>
+          <a href={`${basePath}settings.html`}>Settings</a>
+        </nav>
+        <div class="footer-column footer-platforms">
+          <h2>Official platforms</h2>
+          <a href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener noreferrer">Visit our Discord ↗</a>
+          <a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer">GitHub Organization ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>{footerCopyright} · <span data-year>2026</span></span>
+        <span>Official website of Maryna Coazt Development Project</span>
+      </div>
     </footer>
     <button id="navigation-float" class="navigation-float" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
   </body>
