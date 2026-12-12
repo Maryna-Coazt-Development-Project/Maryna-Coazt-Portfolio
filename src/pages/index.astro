@@ -3,7 +3,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import DepartmentOverview from '../components/home/DepartmentOverview.astro';
 import MilestonePreview from '../components/home/MilestonePreview.astro';
-import AnnouncementSection from '../components/home/AnnouncementSection.astro';
 import '../styles/home.css';
 ---
 <SiteLayout activePage="home" title="Maryna Coazt Development Project | Official Website" description="Official website of Maryna Coazt Development Project (MCDP), a GitHub organization and Discord support community for its three development divisions.">
@@ -12,13 +11,6 @@ import '../styles/home.css';
     <section class="section home-intro" id="home-overview">
       <div class="section-heading"><span class="eyebrow">01 / WHO WE ARE</span><h2>One project. <span>Many possibilities.</span></h2></div>
       <div class="intro-grid"><p class="lead">Maryna Coazt is the support server for every project under Maryna Coazt Development Project (MCDP). MCDP operates as both a Discord community and a GitHub organization.</p><p class="muted">Our community is a place to support our work, contribute ideas, participate in project events and giveaways, explore staff recruitment and collaboration opportunities, and take part in Council discussions.</p></div>
-    </section>
-    <DepartmentOverview />
-    <MilestonePreview />
-    <AnnouncementSection />
-    <section class="section home-principles">
-      <div class="section-heading"><span class="eyebrow">05 / OUR PRINCIPLES</span><h2>What guides <span>our work.</span></h2></div>
-      <div class="governance-grid"><article class="governance-card"><h3>Entertainment</h3><p>Building a welcoming community through interaction, events and shared experiences.</p></article><article class="governance-card"><h3>Professionalism</h3><p>Managing each project with responsibility, clear roles and a commitment to quality.</p></article><article class="governance-card"><h3>Moderation</h3><p>Maintaining a safe, organized and respectful community environment.</p></article><article class="governance-card"><h3>Collaboration</h3><p>Welcoming contributions, collaboration and ideas across all MCDP projects.</p></article></div>
     </section>
     <section class="section home-leadership">
       <div class="section-heading"><span class="eyebrow">06 / ORGANIZATION</span><h2>People behind <span>MCDP.</span></h2><p>Meet the leadership team supporting the organization.</p></div>
@@ -29,6 +21,12 @@ import '../styles/home.css';
         <article class="member"><img src={`${import.meta.env.BASE_URL}/assets/profiles/raygaming.webp`} alt="RayGaming" /><div class="member-badges"><span class="member-badge">HR MANAGER</span></div><h3>RayGaming</h3><p>raygaming0729</p></article>
       </div>
       <p class="home-more-link"><a class="card-link" href={`${import.meta.env.BASE_URL}/discord.html`}>Explore our organizational structure ↗</a></p>
+    </section>
+    <DepartmentOverview />
+    <MilestonePreview />
+    <section class="section home-principles">
+      <div class="section-heading"><span class="eyebrow">05 / OUR PRINCIPLES</span><h2>What guides <span>our work.</span></h2></div>
+      <div class="governance-grid"><article class="governance-card"><h3>Entertainment</h3><p>Building a welcoming community through interaction, events and shared experiences.</p></article><article class="governance-card"><h3>Professionalism</h3><p>Managing each project with responsibility, clear roles and a commitment to quality.</p></article><article class="governance-card"><h3>Moderation</h3><p>Maintaining a safe, organized and respectful community environment.</p></article><article class="governance-card"><h3>Collaboration</h3><p>Welcoming contributions, collaboration and ideas across all MCDP projects.</p></article></div>
     </section>
     <section class="section contact-panel home-contact">
       <div><span class="eyebrow">07 / STAY CONNECTED</span><h2>Connect with <span>MCDP.</span></h2><p>Join our support community or explore the GitHub organization behind our projects.</p></div>
