@@ -21,24 +21,34 @@ const canonicalPath = Astro.url.pathname.startsWith(basePath)
   : `${basePath}${Astro.url.pathname.substring(1)}`;
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
 const pageTitle = title.includes('MCDP') ? title : `${title} | MCDP — Maryna Coazt Development Project`;
+const siteUrl = 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/';
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Maryna Coazt Development Project',
   alternateName: 'MCDP',
-  url: 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/',
-  description: 'Maryna Coazt is the support community for every project under Maryna Coazt Development Project, a GitHub organization with three development divisions.',
+  url: siteUrl,
+  logo: `${siteUrl}assets/profiles/mcdp.webp`,
+  description: 'Maryna Coazt is the support community for projects under Maryna Coazt Development Project, a GitHub organization with three development divisions.',
   sameAs: [
     'https://github.com/Maryna-Coazt-Development-Project',
     'https://discord.gg/GTWtabuEwF'
+  ],
+  member: [
+    { '@type': 'Person', name: 'Alti', alternateName: '1ts_alticraft', roleName: 'Founder' },
+    { '@type': 'Person', name: 'Unbreakilo', alternateName: 'unbreakilo', roleName: 'Owner' },
+    { '@type': 'Person', name: 'Subaru', alternateName: 'ng.whoknowsme', roleName: 'Supervisor' },
+    { '@type': 'Person', name: 'RayGaming', alternateName: 'raygaming0729', roleName: 'HR Manager' }
   ]
 };
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Maryna Coazt Development Project',
-  alternateName: 'MCDP',
-  url: 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/'
+  alternateName: ['MCDP', 'Maryna Coazt'],
+  url: siteUrl,
+  inLanguage: ['en', 'ms'],
+  publisher: { '@type': 'Organization', name: 'Maryna Coazt Development Project', url: siteUrl }
 };
 const navItems = [
   { href: `${basePath}`, key: 'home', label: 'Home' },
@@ -56,16 +66,34 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="ryJ8CeQ95XbSjIJjaqqA4XjEH0tp_My5x0Sjrvlz-Pc" />
-    <title>{title}</title>
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="theme-color" content="#0b1422" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Maryna Coazt Development Project" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}assets/profiles/mcdp.webp`} />
+    <meta property="og:image:alt" content="Maryna Coazt Development Project logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}assets/profiles/mcdp.webp`} />
+    <title>{pageTitle}</title>
     <meta name="view-transition" content="same-origin" />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <ClientRouter />
     <link rel="stylesheet" href={`${basePath}style.css`} />
     <link rel="stylesheet" href={`${basePath}responsive.css`} />
     <link rel="stylesheet" href={`${basePath}design-system.css`} />
+    <link rel="preload" as="image" href={`${basePath}assets/profiles/mcdp.webp`} />
     <script>import '../scripts/navigation.ts';</script>
     <script src={`${basePath}script.js`} defer></script>
   </head>
   <body>
+    <div class="mcdp-loading-progress" role="progressbar" aria-label="Loading page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <header class="site-header">
       <a class="brand" href={`${basePath}`}>
         <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt="MCDP logo" width="34" height="34" /></span>
@@ -112,5 +140,42 @@ const navItems = [
       </div>
     </footer>
     <button id="navigation-float" class="navigation-float" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
+    <script is:inline>
+      (() => {
+        const bar = document.querySelector('.mcdp-loading-progress');
+        if (!bar || bar.dataset.ready) return;
+        bar.dataset.ready = 'true';
+        const fill = bar.querySelector('span');
+        let finishTimer;
+        const start = () => {
+          clearTimeout(finishTimer);
+          bar.classList.remove('is-complete');
+          bar.classList.add('is-loading');
+          bar.setAttribute('aria-valuenow', '18');
+          fill.style.width = '18%';
+          requestAnimationFrame(() => {
+            bar.classList.add('is-moving');
+            fill.style.width = '82%';
+          });
+        };
+        const finish = () => {
+          bar.classList.remove('is-moving');
+          fill.style.width = '100%';
+          bar.setAttribute('aria-valuenow', '100');
+          bar.classList.add('is-complete');
+          finishTimer = setTimeout(() => {
+            bar.classList.remove('is-loading', 'is-complete');
+            fill.style.width = '0%';
+            bar.setAttribute('aria-valuenow', '0');
+          }, 320);
+        };
+        document.addEventListener('astro:before-preparation', start);
+        document.addEventListener('astro:after-swap', () => {
+          bar.setAttribute('aria-valuenow', '88');
+          fill.style.width = '88%';
+        });
+        document.addEventListener('astro:page-load', finish);
+      })();
+    </script>
   </body>
 </html>
