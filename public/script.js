@@ -244,6 +244,35 @@ function initializeSite() {
       if(selected==='ms' && textTranslations[key])node.nodeValue=source.replace(key,textTranslations[key]);
       else if(selected==='en')node.nodeValue=source;
     });
+    const headingTranslations = {
+      'Our journey.':'Perjalanan kami.',
+      'Where the journey began.':'Di sinilah perjalanan bermula.',
+      'The journey, step by step.':'Perjalanan ini, selangkah demi selangkah.',
+      'How decisions are managed.':'Bagaimana keputusan diuruskan.',
+      'Preserving our records.':'Memelihara rekod kami.',
+      'The story continues.':'Kisah ini berterusan.',
+      'Our Discord community.':'Komuniti Discord kami.',
+      'Organizational structure.':'Struktur organisasi.',
+      'Department overview.':'Gambaran keseluruhan jabatan.',
+      'Who we are.':'Siapa kami.',
+      'What we do.':'Apa yang kami lakukan.',
+      'People behind MCDP.':'Individu di sebalik MCDP.',
+      'Our focus.':'Fokus kami.',
+      'Ideas into projects.':'Idea menjadi projek.',
+      'Our development teams.':'Pasukan pembangunan kami.',
+      'Website settings.':'Tetapan laman web.'
+    };
+    $$('h1,h2,h3').forEach(el=>{
+      if(el.dataset.mcdpEnglishHeading===undefined)el.dataset.mcdpEnglishHeading=el.textContent.replace(/\\s+/g,' ').trim();
+      const original=el.dataset.mcdpEnglishHeading;
+      const translated=headingTranslations[original];
+      if(selected==='ms'&&translated){
+        if(el.dataset.mcdpEnglishMarkup===undefined)el.dataset.mcdpEnglishMarkup=el.innerHTML;
+        el.textContent=translated;
+      }else if(selected==='en'&&el.dataset.mcdpEnglishMarkup!==undefined){
+        el.innerHTML=el.dataset.mcdpEnglishMarkup;
+      }
+    });
     $$('[data-lang-choice]').forEach(b=>{
       const active=b.dataset.langChoice===selected;
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
