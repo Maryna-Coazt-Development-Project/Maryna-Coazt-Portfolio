@@ -102,13 +102,12 @@ function initializeSite() {
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(node=>{
-      const original=node.parentElement?.dataset?.mcdpEnglishText ?? node.nodeValue;
       if(node.parentElement?.closest('script,style,noscript'))return;
-      if(node.parentElement && !node.parentElement.dataset.mcdpEnglishText) node.parentElement.dataset.mcdpEnglishText=original;
-      const source=node.parentElement?.dataset?.mcdpEnglishText ?? original;
+      if(node.__mcdpEnglishText===undefined)node.__mcdpEnglishText=node.nodeValue;
+      const source=node.__mcdpEnglishText||'';
       const key=source.trim();
-      if(selected==='ms' && textTranslations[key]) node.nodeValue=source.replace(key,textTranslations[key]);
-      else if(selected==='en') node.nodeValue=source;
+      if(selected==='ms' && textTranslations[key])node.nodeValue=source.replace(key,textTranslations[key]);
+      else if(selected==='en')node.nodeValue=source;
     });
     $$('[data-lang-choice]').forEach(b=>{
       const active=b.dataset.langChoice===selected;
