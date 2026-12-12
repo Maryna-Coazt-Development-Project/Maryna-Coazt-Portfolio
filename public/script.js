@@ -278,6 +278,10 @@ function initializeSite() {
       const active=b.dataset.langChoice===selected;
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
     });
+    const navToggle=$('#navigation-toggle');
+    if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
+    const floatButton=$('#navigation-float');
+    if(floatButton){floatButton.setAttribute('aria-label',selected==='ms'?'Kembali ke atas':'Back to top');floatButton.title=selected==='ms'?'Kembali ke atas':'Back to top';}
     document.title=selected==='ms' ? document.title.replace('Settings','Tetapan').replace('About Us','Mengenai Kami').replace('Our History','Sejarah Kami').replace('Development','Pembangunan') : document.title.replace('Tetapan','Settings').replace('Mengenai Kami','About Us').replace('Sejarah Kami','Our History').replace('Pembangunan','Development');
   }
   function applyTheme(theme) {
@@ -309,7 +313,7 @@ function initializeSite() {
   let navigationEnabled=localStorage.getItem('mcdp-navigation')!=='false';
   if(navigationToggle){
     navigationToggle.checked=navigationEnabled;
-    navigationToggle.setAttribute('aria-label','Show back-to-top button');
+    navigationToggle.setAttribute('aria-label',document.documentElement.lang==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
     if(navigationToggle.dataset.settingsBound!=='true'){
       navigationToggle.dataset.settingsBound='true';
       navigationToggle.addEventListener('change',()=>{
