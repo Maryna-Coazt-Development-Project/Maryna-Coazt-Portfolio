@@ -88,7 +88,7 @@ function initializeSite() {
     'Explore the departments, leadership and teams supporting Maryna Coazt Interaction Production.':'Terokai jabatan, kepimpinan dan pasukan yang menyokong Maryna Coazt Development Project.',
     'Explore the departments, leadership and teams supporting Maryna Coazt Development Project.':'Terokai jabatan, kepimpinan dan pasukan yang menyokong Maryna Coazt Development Project.',
     'An overview of the departments and teams carrying out its operations.':'Gambaran keseluruhan jabatan dan pasukan yang menjalankan operasinya.',
-    'Join our Discord ↗':'Sertai Discord kami ↗'
+    'Join our Discord ↗':'Sertai Discord kami ↗',
     "Where the journey":"Permulaan perjalanan",
     "began.":"bermula.",
     "The story of the communities, decisions and development that shaped Maryna Coazt Development Project.":"Kisah komuniti, keputusan dan pembangunan yang membentuk Maryna Coazt Development Project.",
