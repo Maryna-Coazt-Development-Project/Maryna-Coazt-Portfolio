@@ -69,7 +69,8 @@ function initializeSite() {
     devTeams:'Pasukan <span>pembangunan.</span>',underDev:'Ketiga-tiga bahagian kini dalam pembangunan.',
     settingsTitle:'Tetapan <span>laman web.</span>',settingsIntro:'Sesuaikan paparan dan fungsi laman web ini. Pilihan anda disimpan pada peranti ini.',
     theme:'Tema paparan',themeDesc:'Pilih penampilan laman web.',language:'Bahasa',languageDesc:'Pilih bahasa pilihan anda.',
-    navigationButton:'Butang kembali ke atas',navigationDesc:'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.'
+    navigationButton:'Butang kembali ke atas',navigationDesc:'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.',
+    footerExplore:'Terokai MCDP',footerOrganization:'Organisasi',footerPlatforms:'Platform rasmi'
   }};
   const textTranslations = {
     'Home':'Utama','Setting':'Tetapan','Settings':'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami','Development':'Pembangunan','Discord Server':'Pelayan Discord',
