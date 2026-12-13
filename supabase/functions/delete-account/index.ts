@@ -56,6 +56,15 @@ Deno.serve(async (req: Request) => {
       return respond({ error: 'Your session could not be verified. Sign in again and retry.' }, 401)
     }
 
+    // Verify the signed JWT claims server-side; never trust a client-supplied AAL value.
+    const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token)
+    if (claimsError || !claimsData?.claims || claimsData.claims.sub !== authData.user.id) {
+      return respond({ error: 'Your access token could not be securely verified. Sign in again and retry.' }, 401)
+    }
+    if (claimsData.claims.aal !== 'aal2') {
+      return respond({ error: 'Complete authenticator verification before deleting your account.' }, 403)
+    }
+
     const userId = authData.user.id
     const admin = createClient(supabaseUrl, secretKey, {
       auth: { autoRefreshToken: false, persistSession: false },
