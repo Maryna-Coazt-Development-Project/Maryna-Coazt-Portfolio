@@ -29,7 +29,10 @@ jobs:
       - name: Prepare GitHub Pages base path for local checks
         run: ln -s dist Maryna-Coazt-Portfolio
 
-      - name: Check generated website links
+      - name: Check internal website links against generated pages
+        run: node scripts/check-internal-links.mjs
+
+      - name: Check external website links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --root-dir . './dist/**/*.html'
+          args: --verbose --no-progress --root-dir . --exclude '^https://maryna-coazt-development-project\\.github\\.io/Maryna-Coazt-Portfolio/' './dist/**/*.html'
