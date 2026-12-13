@@ -960,7 +960,8 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   }
   document.querySelector('#auth-flow-signin').addEventListener('click', () => setAuthFlowMode('signin'));
   document.querySelector('#auth-flow-signup').addEventListener('click', () => setAuthFlowMode('signup'));
-  setAuthFlowMode('signin');
+  const requestedAuthMode = new URLSearchParams(window.location.search).get('mode');
+  setAuthFlowMode(requestedAuthMode === 'signup' ? 'signup' : 'signin');
 
   providerButtons.forEach(button => button.addEventListener('click', async () => {
     const provider = button.dataset.authProvider;
