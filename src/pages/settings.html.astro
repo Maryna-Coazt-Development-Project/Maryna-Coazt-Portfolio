@@ -2,13 +2,41 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout title="Settings | MCDP" description="Configure your MCDP website experience, including display preferences and accessibility settings." activePage="settings" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
+<SiteLayout title="Settings | MCDP" description="Configure your MCDP website experience, manage your account, and choose display preferences." activePage="settings" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
+<link rel="stylesheet" href="/Maryna-Coazt-Portfolio/auth.css" />
 <main>
   <section class="page-hero">
     <span class="eyebrow">MCDP / PREFERENCES</span>
     <h1 data-i18n="settingsTitle">Website <span>settings.</span></h1>
     <p data-i18n="settingsIntro">Personalise the appearance and behaviour of this website. Your choices are saved on this device.</p>
   </section>
+
+  <section class="section settings-list" aria-label="Account">
+    <article class="setting-card account-card">
+      <div class="account-heading">
+        <span class="eyebrow">MCDP / MEMBER ACCOUNT</span>
+        <h2>Sign up or log in.</h2>
+        <p>Create an MCDP account or access an existing one using Google or Discord. New accounts are created automatically on the first successful sign-in.</p>
+      </div>
+      <div id="account-signed-out" class="account-panel">
+        <p class="account-status" id="account-status" role="status" aria-live="polite">Choose a provider to continue.</p>
+        <div class="account-actions">
+          <button class="account-provider account-google" type="button" data-auth-provider="google"><span class="provider-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
+          <button class="account-provider account-discord" type="button" data-auth-provider="discord"><span class="provider-mark" aria-hidden="true">◈</span><span>Continue with Discord</span></button>
+        </div>
+        <p class="account-footnote">By continuing, you agree to use your Google or Discord identity to access MCDP account features.</p>
+      </div>
+      <div id="account-signed-in" class="account-panel" hidden>
+        <div class="account-user">
+          <img id="account-avatar" alt="" width="56" height="56" hidden />
+          <div><strong id="account-name">Signed in</strong><span id="account-email"></span><small id="account-provider"></small></div>
+        </div>
+        <p class="account-status" id="account-session-status" role="status" aria-live="polite">Your MCDP session is active.</p>
+        <button class="account-signout" id="account-signout" type="button">Sign out</button>
+      </div>
+    </article>
+  </section>
+
   <section class="section settings-list" aria-label="Website preferences">
     <article class="setting-card">
       <div><h2 data-i18n="theme">Theme mode</h2><p data-i18n="themeDesc">Choose the appearance of the website.</p></div>
@@ -64,4 +92,70 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     </div>
   </section>
 </main>
+
+<script is:inline type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://ulkxudwcxzrvmgjkusdu.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  const signedOut = document.querySelector('#account-signed-out');
+  const signedIn = document.querySelector('#account-signed-in');
+  const status = document.querySelector('#account-status');
+  const providerButtons = [...document.querySelectorAll('[data-auth-provider]')];
+  const siteReturnUrl = new URL('/Maryna-Coazt-Portfolio/settings.html', window.location.origin).toString();
+
+  function showSignedOut(message) {
+    signedOut.hidden = false;
+    signedIn.hidden = true;
+    if (message) status.textContent = message;
+    providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
+  }
+
+  function showSignedIn(user) {
+    signedOut.hidden = true;
+    signedIn.hidden = false;
+    const metadata = user.user_metadata || {};
+    const name = metadata.full_name || metadata.name || metadata.user_name || user.email || 'MCDP member';
+    document.querySelector('#account-name').textContent = name;
+    document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
+    const provider = user.app_metadata?.provider || 'OAuth';
+    document.querySelector('#account-provider').textContent = 'Connected with ' + (provider === 'google' ? 'Google' : provider === 'discord' ? 'Discord' : provider);
+    const avatar = document.querySelector('#account-avatar');
+    const avatarUrl = metadata.avatar_url || metadata.picture;
+    if (avatarUrl) { avatar.src = avatarUrl; avatar.hidden = false; }
+    else { avatar.removeAttribute('src'); avatar.hidden = true; }
+  }
+
+  providerButtons.forEach(button => button.addEventListener('click', async () => {
+    const provider = button.dataset.authProvider;
+    providerButtons.forEach(item => { item.disabled = true; item.setAttribute('aria-busy', 'true'); });
+    status.textContent = 'Redirecting to ' + (provider === 'google' ? 'Google' : 'Discord') + '…';
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: siteReturnUrl }
+    });
+    if (error) showSignedOut('Sign-in could not start: ' + error.message);
+  }));
+
+  document.querySelector('#account-signout').addEventListener('click', async () => {
+    const button = document.querySelector('#account-signout');
+    button.disabled = true;
+    const { error } = await supabase.auth.signOut();
+    button.disabled = false;
+    if (error) document.querySelector('#account-session-status').textContent = 'Sign-out failed: ' + error.message;
+    else showSignedOut('You have been signed out.');
+  });
+
+  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) showSignedOut('Unable to check your session: ' + sessionError.message);
+  else if (session?.user) showSignedIn(session.user);
+  supabase.auth.onAuthStateChange((_event, nextSession) => {
+    if (nextSession?.user) showSignedIn(nextSession.user);
+    else showSignedOut();
+  });
+</script>
 </SiteLayout>
