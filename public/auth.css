@@ -1,0 +1,25 @@
+/* MCDP OAuth account panel */
+.account-card{align-items:flex-start;flex-direction:column;gap:22px}
+.account-heading{max-width:720px}
+.account-heading h2{font:800 clamp(25px,3vw,34px)/1.2 'Manrope';margin:10px 0}
+.account-heading p,.account-footnote{color:var(--muted);font-size:13px;max-width:650px}
+.account-panel{width:100%;border-top:1px solid var(--line);padding-top:18px}
+.account-panel[hidden]{display:none}
+.account-status{color:var(--muted);font-size:13px;margin:0 0 14px}
+.account-actions{display:flex;gap:12px;flex-wrap:wrap}
+.account-provider{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;padding:10px 17px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--text);font:700 13px 'DM Sans';cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.account-provider:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan);background:var(--panel2)}
+.account-provider:disabled{opacity:.6;cursor:wait}
+.provider-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:6px;background:#fff;color:#4285f4;font:800 15px Arial}
+.account-discord .provider-mark{background:#5865f2;color:white;font-size:18px}
+.account-footnote{font-size:11px;margin:14px 0 0}
+.account-user{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.account-user img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.account-user strong,.account-user span,.account-user small{display:block}
+.account-user strong{font:700 17px 'Manrope'}
+.account-user span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.account-user small{color:var(--gold-light);font-size:10px;margin-top:3px}
+.account-signout{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);padding:9px 14px;font-weight:700;cursor:pointer}
+.account-signout:hover{border-color:var(--gold);color:var(--gold-light)}
+.account-signout:disabled{opacity:.6;cursor:wait}
+@media(max-width:620px){.account-actions{flex-direction:column}.account-provider{width:100%}}
