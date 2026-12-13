@@ -85,7 +85,29 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           </form>
           <p id="password-update-status" class="password-status" role="status" aria-live="polite">Use at least 12 characters. Supabase securely manages your password.</p>
         </section>
-        <button class="account-signout" id="account-signout" type="button">Sign out</button>
+        <section class="session-security" aria-labelledby="session-security-title">
+          <div class="session-security-heading"><span class="eyebrow">MCDP / SESSION SECURITY</span><h3 id="session-security-title">Your sessions.</h3><p id="account-session-details" role="status" aria-live="polite">Checking this browser's session…</p></div>
+          <div class="session-security-actions">
+            <button class="session-action-button" id="signout-other-sessions" type="button">Sign out other sessions</button>
+            <button class="account-signout" id="account-signout" type="button">Sign out this device</button>
+          </div>
+          <p class="session-security-note">Other sessions are revoked through Supabase Auth. Previously issued access tokens may remain valid until they expire.</p>
+          <p id="session-security-status" class="password-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="privacy-notice" aria-labelledby="privacy-notice-title">
+          <div class="eyebrow">MCDP / PRIVACY INFORMATION</div>
+          <h3 id="privacy-notice-title">Your profile data.</h3>
+          <p>Your display name and username are protected by account-level database access rules. Profile pictures are stored in a public image bucket, so anyone with an image URL may be able to view an uploaded picture. Remove your custom picture above if you do not want it hosted there.</p>
+        </section>
+        <section class="danger-zone" aria-labelledby="danger-zone-title">
+          <div class="eyebrow">MCDP / PERMANENT ACTION</div>
+          <h3 id="danger-zone-title">Delete your account.</h3>
+          <p>This permanently deletes your MCDP Auth account, profile record and uploaded profile pictures. You will lose access through Google, Discord and password sign-in. This action cannot be undone.</p>
+          <label for="delete-account-confirmation">Type <strong>DELETE MY ACCOUNT</strong> to confirm</label>
+          <input id="delete-account-confirmation" type="text" autocomplete="off" spellcheck="false" placeholder="DELETE MY ACCOUNT" />
+          <button id="delete-account-button" class="delete-account-button" type="button" disabled>Permanently delete account</button>
+          <p id="delete-account-status" class="password-status" role="status" aria-live="polite"></p>
+        </section>
       </div>
     </article>
   </section>
@@ -170,10 +192,25 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   let profileAvatarPath = null;
   let providerAvatarUrl = null;
 
+  const sessionDetails = document.querySelector('#account-session-details');
+  const sessionSecurityStatus = document.querySelector('#session-security-status');
+
+  function updateSessionDetails(session) {
+    if (!session) {
+      sessionDetails.textContent = 'No active session on this browser.';
+      return;
+    }
+    const expiry = session.expires_at
+      ? new Date(session.expires_at * 1000).toLocaleString()
+      : 'managed automatically by Supabase';
+    sessionDetails.textContent = 'This browser is signed in. Current access session expiry: ' + expiry + '.';
+  }
+
   function showSignedOut(message) {
     activeUser = null;
     signedOut.hidden = false;
     signedIn.hidden = true;
+    updateSessionDetails(null);
     if (message) status.textContent = message;
     providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
   }
@@ -244,9 +281,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     }
   }
 
-  function showSignedIn(user) {
+  function showSignedIn(user, session = null) {
     signedOut.hidden = true;
     signedIn.hidden = false;
+    updateSessionDetails(session);
     document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
     const provider = user.app_metadata?.provider || 'OAuth';
     document.querySelector('#account-provider').textContent = 'Connected with ' + (provider === 'google' ? 'Google' : provider === 'discord' ? 'Discord' : provider);
@@ -446,18 +484,56 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     }
   }
 
+  document.querySelector('#signout-other-sessions').addEventListener('click', async () => {
+    const button = document.querySelector('#signout-other-sessions');
+    if (!window.confirm('Sign out every other active session while keeping this browser signed in?')) return;
+    button.disabled = true;
+    sessionSecurityStatus.textContent = 'Revoking other sessions…';
+    const { error } = await supabase.auth.signOut({ scope: 'others' });
+    button.disabled = false;
+    sessionSecurityStatus.textContent = error
+      ? 'Could not revoke other sessions: ' + error.message
+      : 'Other sessions have been revoked. This browser remains signed in.';
+  });
+
   document.querySelector('#account-signout').addEventListener('click', async () => {
     const button = document.querySelector('#account-signout');
     button.disabled = true;
-    const { error } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut({ scope: 'local' });
     button.disabled = false;
     if (error) document.querySelector('#account-session-status').textContent = 'Sign-out failed: ' + error.message;
-    else showSignedOut('You have been signed out.');
+    else showSignedOut('You have been signed out of this device.');
+  });
+
+  const deleteConfirmation = document.querySelector('#delete-account-confirmation');
+  const deleteAccountButton = document.querySelector('#delete-account-button');
+  const deleteAccountStatus = document.querySelector('#delete-account-status');
+  deleteConfirmation.addEventListener('input', () => {
+    deleteAccountButton.disabled = deleteConfirmation.value.trim() !== 'DELETE MY ACCOUNT';
+  });
+
+  deleteAccountButton.addEventListener('click', async () => {
+    if (!activeUser || deleteConfirmation.value.trim() !== 'DELETE MY ACCOUNT') return;
+    if (!window.confirm('This permanently deletes your MCDP account and profile data. Continue?')) return;
+    deleteAccountButton.disabled = true;
+    deleteConfirmation.disabled = true;
+    deleteAccountStatus.textContent = 'Verifying your session and deleting account data…';
+    const { data, error } = await supabase.functions.invoke('delete-account', {
+      body: { confirmation: 'DELETE MY ACCOUNT' }
+    });
+    if (error || !data?.success) {
+      deleteAccountStatus.textContent = 'Account deletion failed: ' + (data?.error || error?.message || 'Unexpected response.');
+      deleteConfirmation.disabled = false;
+      deleteAccountButton.disabled = deleteConfirmation.value.trim() !== 'DELETE MY ACCOUNT';
+      return;
+    }
+    await supabase.auth.signOut({ scope: 'local' });
+    showSignedOut('Your MCDP account has been permanently deleted.');
   });
 
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError) showSignedOut('Unable to check your session: ' + sessionError.message);
-  else if (session?.user) showSignedIn(session.user);
+  else if (session?.user) showSignedIn(session.user, session);
   document.querySelector('#password-login-form').addEventListener('submit', async event => {
     event.preventDefault();
     const email = document.querySelector('#password-login-email').value.trim();
@@ -524,7 +600,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
   supabase.auth.onAuthStateChange((event, nextSession) => {
     if (nextSession?.user) {
-      showSignedIn(nextSession.user);
+      showSignedIn(nextSession.user, nextSession);
       if (event === 'PASSWORD_RECOVERY') {
         document.querySelector('#password-update-status').textContent = 'Recovery verified. Enter and confirm your new password below.';
         document.querySelector('#new-password').focus();
