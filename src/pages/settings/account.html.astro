@@ -349,7 +349,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   .login-human-check>strong{display:block;font-size:1rem}.login-human-check>p{margin:.45rem 0;color:var(--muted);font-size:.9rem;line-height:1.5}
   .account-provider:disabled,.password-action-button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45)}
   .auth-flow-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
-  .auth-flow-tab{padding:12px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+  .auth-flow-tab{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
   .auth-flow-tab.is-active{border-color:var(--line);background:var(--surface,var(--bg));color:var(--text)}
   .auth-flow-tab:focus-visible{outline:2px solid var(--accent,#B89A62);outline-offset:2px}
   #password-signup-form[hidden],#password-login-form[hidden]{display:none}
