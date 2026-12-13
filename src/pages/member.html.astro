@@ -17,6 +17,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <img id="member-public-avatar" class="member-public-avatar" alt="" width="104" height="104" hidden />
         <div id="member-public-avatar-placeholder" class="member-public-avatar-placeholder" aria-hidden="true">M</div>
         <h1 id="member-public-name"></h1>
+        <div id="member-presence" class="member-presence" data-presence-user="" hidden aria-live="polite"></div>
         <p id="member-public-username" class="member-public-username" hidden></p>
         <p id="member-public-bio" class="member-public-bio" hidden></p>
         <a id="member-public-website" class="member-public-website" target="_blank" rel="noopener noreferrer" hidden>Visit website</a>
@@ -42,6 +43,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 .member-public-bio{margin:18px 0 0;color:var(--text);line-height:1.8;white-space:pre-wrap}
 .member-public-website{margin-top:18px;color:var(--gold-light);font-weight:700}
 .member-public-footnote{text-align:center;margin:20px 0;color:var(--muted);font-size:11px}
+.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}
 @media(max-width:560px){.member-public-banner{height:140px}.member-public-content{padding:0 20px 24px}}
 </style>
 <script is:inline type="module">
@@ -73,6 +75,7 @@ async function loadPublicProfile(){
   const storage=supabase.storage.from('member-avatars');
   if(data.avatar_path){const avatar=document.querySelector('#member-public-avatar');avatar.src=storage.getPublicUrl(data.avatar_path).data.publicUrl;avatar.alt=name+' profile picture';if(frame!=='none')avatar.classList.add('frame-'+frame);avatar.hidden=false;document.querySelector('#member-public-avatar-placeholder').hidden=true;}
   if(data.banner_path){document.querySelector('#member-public-banner').style.backgroundImage='url("'+storage.getPublicUrl(data.banner_path).data.publicUrl+'")';}
+  document.querySelector('#member-presence').dataset.presenceUser=id;
   card.hidden=false;
 }
 loadPublicProfile().catch(()=>{loading.hidden=true;unavailable.hidden=false;});
