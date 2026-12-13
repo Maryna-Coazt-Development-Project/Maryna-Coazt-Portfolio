@@ -211,7 +211,16 @@ if (page) {
   }
 
   async function initSignup() {
-    if (localStorage.getItem('mcdp-signup-entry') !== '1') {
+    // Email/OAuth callbacks may open in a different browser or device where
+    // the Sign In page's localStorage marker does not exist. Allow only a
+    // genuine Supabase auth callback to resume the signup route in that case.
+    const callbackParams = new URLSearchParams(window.location.search);
+    const callbackHash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const isAuthCallback = callbackParams.has('code')
+      || callbackHash.has('access_token')
+      || callbackHash.has('error')
+      || callbackParams.has('error');
+    if (localStorage.getItem('mcdp-signup-entry') !== '1' && !isAuthCallback) {
       window.location.replace(signinUrl.toString());
       return;
     }
