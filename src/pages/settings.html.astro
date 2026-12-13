@@ -103,6 +103,37 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               </div>
             </article>
           </section>
+          <section class="profile-appearance-settings" aria-labelledby="profile-appearance-title">
+            <div class="profile-preview-heading"><span class="eyebrow">MCDP / PERSONALISATION</span><h4 id="profile-appearance-title">Appearance preferences.</h4><p>Adjust the look of your profile card. These settings do not change the website-wide theme or language controls.</p></div>
+            <div class="profile-appearance-grid">
+              <div class="profile-appearance-field">
+                <label for="profile-accent-color">Profile accent color</label>
+                <input id="profile-accent-color" type="color" value="#B89A62" />
+              </div>
+              <div class="profile-appearance-field">
+                <label for="profile-avatar-frame">Avatar frame</label>
+                <select id="profile-avatar-frame">
+                  <option value="none">None</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="gradient">Gradient</option>
+                </select>
+              </div>
+              <div class="profile-appearance-field">
+                <label for="profile-card-style">Profile card style</label>
+                <select id="profile-card-style">
+                  <option value="classic">Classic</option><option value="minimal">Minimal</option><option value="glass">Glass</option>
+                </select>
+              </div>
+              <div class="profile-appearance-field">
+                <label for="profile-interface-density">Preview spacing</label>
+                <select id="profile-interface-density">
+                  <option value="comfortable">Comfortable</option><option value="compact">Compact</option>
+                </select>
+              </div>
+              <label class="profile-motion-option" for="profile-reduced-motion">
+                <input id="profile-reduced-motion" type="checkbox" />
+                <span><strong>Reduce preview animations</strong><small>Minimise motion in the profile preview.</small></span>
+              </label>
+            </div>
+          </section>
           <p id="profile-status" class="profile-status" role="status" aria-live="polite">Your profile details are private to your account in this phase.</p>
         </div>
         <section class="login-methods" aria-labelledby="login-methods-title">
@@ -282,6 +313,22 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const username = document.querySelector('#profile-username').value.trim();
     const bio = document.querySelector('#profile-bio').value.trim();
     const website = document.querySelector('#profile-website').value.trim();
+    const previewCard = document.querySelector('.profile-preview-card');
+    const previewContent = document.querySelector('.profile-preview-content');
+    const previewAvatar = document.querySelector('#profile-preview-avatar');
+    const accent = document.querySelector('#profile-accent-color').value;
+    const frame = document.querySelector('#profile-avatar-frame').value;
+    const cardStyle = document.querySelector('#profile-card-style').value;
+    const density = document.querySelector('#profile-interface-density').value;
+    const reduceMotion = document.querySelector('#profile-reduced-motion').checked;
+    previewCard.style.setProperty('--profile-accent', accent);
+    previewCard.dataset.cardStyle = cardStyle;
+    previewCard.dataset.density = density;
+    previewCard.dataset.reducedMotion = String(reduceMotion);
+    previewAvatar.dataset.frame = frame;
+    document.querySelector('#profile-preview-avatar-placeholder').dataset.frame = frame;
+    document.querySelector('#profile-preview-name').style.color = accent;
+    document.querySelector('#profile-preview-website').style.color = accent;
     document.querySelector('#profile-preview-name').textContent = displayName;
     document.querySelector('#profile-preview-username').textContent = username ? '@' + username : 'MCDP member';
     document.querySelector('#profile-preview-bio').textContent = bio || 'Your introduction will appear here.';
@@ -306,6 +353,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     }
   }
 
+  ['#profile-accent-color', '#profile-avatar-frame', '#profile-card-style', '#profile-interface-density', '#profile-reduced-motion'].forEach(selector => {
+    document.querySelector(selector).addEventListener('input', updateProfilePreview);
+    document.querySelector(selector).addEventListener('change', updateProfilePreview);
+  });
+
   ['#profile-display-name', '#profile-username', '#profile-bio', '#profile-website'].forEach(selector => {
     document.querySelector(selector).addEventListener('input', () => {
       updateProfilePreview();
@@ -323,7 +375,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     try {
       let { data: profile, error } = await supabase
         .from('profiles')
-        .select('display_name, username, avatar_path, bio, website_url, banner_path')
+        .select('display_name, username, avatar_path, bio, website_url, banner_path, profile_accent_color, avatar_frame, profile_card_style, interface_density, reduced_motion')
         .eq('id', user.id)
         .maybeSingle();
       if (error) throw error;
@@ -345,6 +397,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       document.querySelector('#profile-username').value = profile.username || '';
       document.querySelector('#profile-bio').value = profile.bio || '';
       document.querySelector('#profile-website').value = profile.website_url || '';
+      document.querySelector('#profile-accent-color').value = profile.profile_accent_color || '#B89A62';
+      document.querySelector('#profile-avatar-frame').value = profile.avatar_frame || 'none';
+      document.querySelector('#profile-card-style').value = profile.profile_card_style || 'classic';
+      document.querySelector('#profile-interface-density').value = profile.interface_density || 'comfortable';
+      document.querySelector('#profile-reduced-motion').checked = Boolean(profile.reduced_motion);
       updateProfilePreview();
       const bioCount = document.querySelector('#profile-bio-count');
       bioCount.textContent = String((profile.bio || '').length);
@@ -439,6 +496,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         username,
         bio,
         website_url: websiteUrl,
+        profile_accent_color: document.querySelector('#profile-accent-color').value,
+        avatar_frame: document.querySelector('#profile-avatar-frame').value,
+        profile_card_style: document.querySelector('#profile-card-style').value,
+        interface_density: document.querySelector('#profile-interface-density').value,
+        reduced_motion: document.querySelector('#profile-reduced-motion').checked,
         updated_at: new Date().toISOString()
       }).eq('id', activeUser.id);
       if (error) {
