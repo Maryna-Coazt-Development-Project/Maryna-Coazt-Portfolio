@@ -4,7 +4,7 @@ interface Props { title: string; description: string; active: string; eyebrow?: 
 const { title, description, active, eyebrow = 'MCDP / SETTINGS' } = Astro.props;
 const base = '/Maryna-Coazt-Portfolio/';
 const items = [
-  { key: 'account', label: 'Account', href: base + 'settings/account.html', note: 'Profile, login methods and account security' },
+  { key: 'account', label: 'Account', href: base + 'settings/account.html/', note: 'Profile, login methods and account security' },
   { key: 'privacy', label: 'Data & Privacy', href: base + 'settings/privacy/', note: 'Profile visibility and personal data controls' },
   { key: 'devices', label: 'Devices', href: base + 'settings/devices/', note: 'Review and manage signed-in sessions' },
   { key: 'appearance', label: 'Appearance', href: base + 'settings/appearance/', note: 'Website theme and interface preferences' },
