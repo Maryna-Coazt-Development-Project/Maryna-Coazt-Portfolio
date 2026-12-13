@@ -626,31 +626,17 @@ const isLoginRoute = Astro.url.searchParams.has('next');
       showSignedOut('MCDP could not verify your account identity with Supabase. Sign in again when the service is available.');
       return false;
     }
-
-    const googleIdentities = (user.identities || []).filter(identity => identity.provider === 'google');
-    if (!googleIdentities.length) {
-      await supabase.auth.signOut({ scope: 'local' });
-      showSignedOut('Google sign-in is required for every MCDP account. Continue with Google using the same verified email address before accessing account settings.');
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+    const claims = claimsData?.claims;
+    if (claimsError || claims?.sub !== user.id) {
+      showSignedOut('MCDP could not validate your secure account token. Please sign in again.');
       return false;
     }
-    for (const identity of googleIdentities) {
-      const identityData = identity.identity_data || {};
-      const googleEmail = String(identityData.email || identity.email || '').trim().toLowerCase();
-      const accountEmail = String(user.email || '').trim().toLowerCase();
-      const emailVerified = identityData.email_verified === true || String(identityData.email_verified).toLowerCase() === 'true';
-      if (emailVerified && googleEmail && accountEmail && googleEmail === accountEmail) continue;
-
-      const { data: linkedData } = await supabase.auth.getUserIdentities();
-      const linkedIdentities = linkedData?.identities || [];
-      const linkedGoogle = linkedIdentities.find(item => item.provider === 'google');
-      if (linkedGoogle && linkedIdentities.length > 1) {
-        await supabase.auth.unlinkIdentity(linkedGoogle);
-      }
-      await supabase.auth.signOut({ scope: 'local' });
-      showSignedOut('Google verification failed. MCDP requires Google to confirm the email address and that address must match your MCDP account email. No member data was opened.');
+    if (claims.mcdp_identity_verified !== true) {
+      localStorage.setItem('mcdp-signup-entry', '1');
+      window.location.replace(SETTINGS_BASE + 'signup/');
       return false;
     }
-
     activeUser = user;
     return true;
   }
@@ -1335,15 +1321,21 @@ const isLoginRoute = Astro.url.searchParams.has('next');
       action.type = 'button';
       if (identity) {
         action.className = 'login-method-button login-method-disconnect';
-        if (provider === 'google') {
-          action.textContent = 'Required by MCDP';
-          action.disabled = true;
-          action.title = 'Google verification is mandatory and cannot be disconnected.';
-        } else {
-          action.textContent = identities.length > 1 ? 'Disconnect' : 'Add another method first';
-          action.disabled = identities.length <= 1;
+        const otherVerifiedProvider = identities.find(item => {
+          if (item.id === identity.id || !['google', 'discord'].includes(item.provider)) return false;
+          const data = item.identity_data || {};
+          const linkedEmail = String(data.email || item.email || '').trim().toLowerCase();
+          const accountEmail = String(user.email || '').trim().toLowerCase();
+          const verified = item.provider === 'google'
+            ? String(data.email_verified).toLowerCase() === 'true'
+            : String(data.verified).toLowerCase() === 'true' || String(data.email_verified).toLowerCase() === 'true';
+          return verified && linkedEmail && linkedEmail === accountEmail;
+        });
+        action.textContent = otherVerifiedProvider ? 'Disconnect' : 'Required sign-in method';
+        action.disabled = !otherVerifiedProvider;
+        action.title = otherVerifiedProvider ? '' : 'Keep at least one verified Google or Discord sign-in method connected.';
+        if (otherVerifiedProvider) {
           action.addEventListener('click', async () => {
-            if (identities.length <= 1) return;
             if (!window.confirm('Disconnect ' + providerLabels[provider] + ' from this MCDP account? You will no longer be able to sign in with it.')) return;
             action.disabled = true;
             loginMethodsStatus.textContent = 'Disconnecting ' + providerLabels[provider] + '…';
