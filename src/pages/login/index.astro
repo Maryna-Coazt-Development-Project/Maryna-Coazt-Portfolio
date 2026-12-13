@@ -1,13 +1,8 @@
 ---
 const base = '/Maryna-Coazt-Portfolio/';
 const requested = Astro.url.searchParams.get('next');
-const allowed = new Set([base+'settings/',base+'settings/privacy/',base+'settings/devices/',base+'settings/appearance/',base+'settings/language/',base+'settings/notifications/']);
+const allowed = new Set([base+'settings/',base+'settings/account.html/',base+'settings/privacy/',base+'settings/devices/',base+'settings/appearance/',base+'settings/language/',base+'settings/notifications/']);
 let nextPath = base + 'settings/';
-if (requested) {
-  try {
-    const parsed = new URL(requested, Astro.url);
-    if (parsed.origin === Astro.url.origin && allowed.has(parsed.pathname)) nextPath = parsed.pathname;
-  } catch { /* Ignore invalid return destinations. */ }
-}
-return Astro.redirect(base + 'settings/account.html/?next=' + encodeURIComponent(nextPath) + '#account-signed-out', 302);
+if (requested) { try { const parsed = new URL(requested, Astro.url); if (parsed.origin === Astro.url.origin && allowed.has(parsed.pathname)) nextPath = parsed.pathname; } catch {} }
+return Astro.redirect(base + 'signin/?next=' + encodeURIComponent(nextPath), 302);
 ---
