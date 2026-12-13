@@ -1316,6 +1316,52 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     loginStatus.textContent = 'Signed in successfully.';
   });
 
+  document.querySelector('#password-signup-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const email = document.querySelector('#password-signup-email').value.trim();
+    const password = document.querySelector('#password-signup-password').value;
+    const confirm = document.querySelector('#password-signup-confirm').value;
+    const button = event.submitter;
+    const signupStatus = document.querySelector('#password-signup-status');
+    if (password.length < 8 || password.length > 72) {
+      signupStatus.textContent = 'Use a password between 8 and 72 characters.';
+      return;
+    }
+    if (password !== confirm) {
+      signupStatus.textContent = 'The passwords do not match.';
+      document.querySelector('#password-signup-confirm').focus();
+      return;
+    }
+    if (hcaptchaError || !signupCaptchaToken) {
+      signupStatus.textContent = hcaptchaError ? 'Security verification is unavailable. Refresh the page and try again.' : 'Complete the security verification before creating your account.';
+      return;
+    }
+    button.disabled = true;
+    signupStatus.textContent = 'Creating your account and sending the verification email…';
+    const captchaToken = signupCaptchaToken;
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        captchaToken,
+        emailRedirectTo: siteReturnUrl
+      }
+    });
+    button.disabled = false;
+    resetCaptcha('signup');
+    if (error) {
+      signupStatus.textContent = 'Account creation failed: ' + error.message;
+      return;
+    }
+    document.querySelector('#password-signup-password').value = '';
+    document.querySelector('#password-signup-confirm').value = '';
+    if (data?.session) {
+      signupStatus.textContent = 'Account created. Complete the required authenticator setup to access MCDP.';
+    } else {
+      signupStatus.textContent = 'Account request received. Check your email for the verification link, then return here to sign in.';
+    }
+  });
+
   document.querySelector('#password-recovery-request').addEventListener('submit', async event => {
     event.preventDefault();
     const emailInput = document.querySelector('#recovery-email');
