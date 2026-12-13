@@ -67,8 +67,8 @@ const items = [
           const google = (identityData?.identities || []).filter(item => item.provider === "google");
           const email = String(session.user.email || "").toLowerCase();
           const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
-          if (claimsError || identityError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || !validGoogle) {
-            notice.textContent = "Verified member access is required. Redirecting you to sign in…";
+          if (claimsError || identityError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || !providerVerified) {
+            notice.textContent = "Verified Google or Discord identity and TOTP are required. Redirecting you to Sign In…";
             await supabase.auth.signOut({ scope: "local" });
             window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
             return;
