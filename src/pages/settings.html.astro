@@ -25,6 +25,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <button class="account-provider account-discord" type="button" data-auth-provider="discord"><span class="provider-mark" aria-hidden="true">◈</span><span>Continue with Discord</span></button>
         </div>
         <p class="account-footnote">By continuing, you agree to use your Google or Discord identity to access MCDP account features.</p>
+        <form id="password-login-form" class="password-login-form">
+          <label for="password-login-email">Or sign in with your MCDP email and password</label>
+          <input id="password-login-email" type="email" autocomplete="username" placeholder="Account email" required />
+          <input id="password-login-password" type="password" autocomplete="current-password" placeholder="Password" required />
+          <button type="submit" class="password-action-button">Sign in with password</button>
+          <p id="password-login-status" class="password-status" role="status" aria-live="polite"></p>
+        </form>
         <form id="password-recovery-request" class="password-recovery-request">
           <label for="recovery-email">Forgot your password?</label>
           <div class="password-recovery-row">
@@ -451,6 +458,24 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError) showSignedOut('Unable to check your session: ' + sessionError.message);
   else if (session?.user) showSignedIn(session.user);
+  document.querySelector('#password-login-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const email = document.querySelector('#password-login-email').value.trim();
+    const password = document.querySelector('#password-login-password').value;
+    const loginStatus = document.querySelector('#password-login-status');
+    const button = event.submitter;
+    button.disabled = true;
+    loginStatus.textContent = 'Signing in…';
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    button.disabled = false;
+    if (error) {
+      loginStatus.textContent = 'Sign-in failed: ' + error.message;
+      return;
+    }
+    document.querySelector('#password-login-password').value = '';
+    loginStatus.textContent = 'Signed in successfully.';
+  });
+
   document.querySelector('#password-recovery-request').addEventListener('submit', async event => {
     event.preventDefault();
     const emailInput = document.querySelector('#recovery-email');
