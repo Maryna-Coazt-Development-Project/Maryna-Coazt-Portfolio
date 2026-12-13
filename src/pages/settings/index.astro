@@ -42,12 +42,9 @@ const base = '/Maryna-Coazt-Portfolio/';
       const { data: sessionData } = await supabase.auth.getSession();
       const session = sessionData?.session;
       if (!session?.user) return;
-      const [{ data: claimsData, error: claimsError }, { data: identityData, error: identityError }] = await Promise.all([supabase.auth.getClaims(session.access_token), supabase.auth.getUserIdentities()]);
+      const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(session.access_token);
       const claims = claimsData?.claims;
-      const email = String(session.user.email || "").toLowerCase();
-      const google = (identityData?.identities || []).filter(item => item.provider === "google");
-      const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
-      if (!claimsError && !identityError && claims?.sub === session.user.id && claims?.aal === "aal2" && claims?.mcdp_identity_verified === true) {
+      if (!claimsError && claims?.sub === session.user.id && claims?.aal === "aal2" && claims?.mcdp_identity_verified === true) {
         login.hidden = true;
         member.hidden = false;
       }
