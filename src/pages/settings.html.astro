@@ -306,24 +306,34 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   }
 
   function setAvatarPreview(url, hasCustomAvatar) {
-    if (url) {
-      avatarPreview.src = url;
-      avatarPreview.hidden = false;
-      avatarPlaceholder.hidden = true;
-    } else {
-      avatarPreview.removeAttribute('src');
-      avatarPreview.hidden = true;
-      avatarPlaceholder.hidden = false;
-    }
+    const showImage = (image, source, fallbackUrl = null) => {
+      if (!source) {
+        image.removeAttribute('src');
+        image.hidden = true;
+        return;
+      }
+      image.onerror = () => {
+        image.onerror = null;
+        if (fallbackUrl && fallbackUrl !== source) showImage(image, fallbackUrl);
+        else {
+          image.removeAttribute('src');
+          image.hidden = true;
+        }
+        if (image === avatarPreview) {
+          avatarPlaceholder.hidden = !image.hidden;
+          updateProfilePreview();
+        }
+      };
+      image.src = source;
+      image.hidden = false;
+    };
+
+    showImage(avatarPreview, url, hasCustomAvatar ? providerAvatarUrl : null);
+    avatarPlaceholder.hidden = Boolean(url);
     avatarRemove.hidden = !hasCustomAvatar;
+
     const accountAvatar = document.querySelector('#account-avatar');
-    if (url) {
-      accountAvatar.src = url;
-      accountAvatar.hidden = false;
-    } else {
-      accountAvatar.removeAttribute('src');
-      accountAvatar.hidden = true;
-    }
+    showImage(accountAvatar, url, hasCustomAvatar ? providerAvatarUrl : null);
   }
 
   function updateProfilePreview() {
@@ -360,7 +370,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     }
     const previewImage = document.querySelector('#profile-preview-avatar');
     const previewPlaceholder = document.querySelector('#profile-preview-avatar-placeholder');
-    if (!avatarPreview.hidden && avatarPreview.src) {
+    if (!avatarPreview.hidden && avatarPreview.getAttribute('src')) {
+      previewImage.onerror = () => {
+        previewImage.onerror = null;
+        previewImage.removeAttribute('src');
+        previewImage.hidden = true;
+        previewPlaceholder.hidden = false;
+      };
       previewImage.src = avatarPreview.src;
       previewImage.hidden = false;
       previewPlaceholder.hidden = true;
@@ -386,7 +402,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   async function loadProfile(user) {
     activeUser = user;
     const metadata = user.user_metadata || {};
-    providerAvatarUrl = metadata.avatar_url || metadata.picture || null;
+    const identityData = (user.identities || [])
+      .filter(identity => ['discord', 'google'].includes(identity.provider))
+      .map(identity => identity.identity_data || {});
+    providerAvatarUrl = metadata.avatar_url || metadata.picture || metadata.avatar ||
+      identityData.map(data => data.avatar_url || data.picture || data.avatar).find(Boolean) || null;
     profileStatus.textContent = 'Loading your profile…';
     document.querySelector('#profile-save').disabled = true;
 
