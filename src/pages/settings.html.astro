@@ -163,8 +163,26 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         </section>
         <section class="privacy-notice" aria-labelledby="privacy-notice-title">
           <div class="eyebrow">MCDP / PRIVACY INFORMATION</div>
-          <h3 id="privacy-notice-title">Your profile data.</h3>
-          <p>Your display name and username are protected by account-level database access rules. Profile pictures and banners are stored in a public image bucket, so anyone with an image URL may be able to view them. Remove uploaded images if you do not want them hosted there.</p>
+          <h3 id="privacy-notice-title">Profile visibility.</h3>
+          <p>Your account starts private. Publishing creates a separate public profile containing only the fields you allow below. Email addresses, login providers, sessions and security settings are never copied into the public profile.</p>
+          <div class="profile-privacy-controls">
+            <label class="profile-privacy-toggle" for="profile-is-public">
+              <input id="profile-is-public" type="checkbox" />
+              <span><strong>Make my profile public</strong><small>Allow visitors to view your published profile.</small></span>
+            </label>
+            <div class="profile-privacy-fields">
+              <label><input id="privacy-show-display-name" type="checkbox" checked /><span>Display name</span></label>
+              <label><input id="privacy-show-username" type="checkbox" checked /><span>Username</span></label>
+              <label><input id="privacy-show-avatar" type="checkbox" checked /><span>Profile picture</span></label>
+              <label><input id="privacy-show-bio" type="checkbox" checked /><span>About me</span></label>
+              <label><input id="privacy-show-website" type="checkbox" checked /><span>Website / social link</span></label>
+              <label><input id="privacy-show-banner" type="checkbox" checked /><span>Profile banner</span></label>
+            </div>
+            <button id="privacy-save-button" class="profile-save-button" type="button">Save privacy settings</button>
+            <p id="privacy-status" class="profile-status" role="status" aria-live="polite">Your profile is private until you choose to publish it.</p>
+            <p class="profile-field-hint">Note: uploaded images remain in a public storage bucket. Hiding an image here removes it from your public profile, but does not make an already-known image URL private.</p>
+            <div id="public-profile-link-wrap" hidden><span class="profile-field-hint">Your public profile address</span><a id="public-profile-link" href="#" target="_blank" rel="noopener noreferrer">Open public profile</a></div>
+          </div>
         </section>
         <section class="danger-zone" aria-labelledby="danger-zone-title">
           <div class="eyebrow">MCDP / PERMANENT ACTION</div>
@@ -375,7 +393,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     try {
       let { data: profile, error } = await supabase
         .from('profiles')
-        .select('display_name, username, avatar_path, bio, website_url, banner_path, profile_accent_color, avatar_frame, profile_card_style, interface_density, reduced_motion')
+        .select('display_name, username, avatar_path, bio, website_url, banner_path, profile_accent_color, avatar_frame, profile_card_style, interface_density, reduced_motion, is_public, show_display_name, show_username, show_avatar, show_bio, show_website, show_banner')
         .eq('id', user.id)
         .maybeSingle();
       if (error) throw error;
@@ -385,7 +403,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         const created = await supabase.from('profiles').insert({
           id: user.id,
           display_name: initialName
-        }).select('display_name, username, avatar_path, bio, website_url, banner_path, profile_accent_color, avatar_frame, profile_card_style, interface_density, reduced_motion').single();
+        }).select('display_name, username, avatar_path, bio, website_url, banner_path, profile_accent_color, avatar_frame, profile_card_style, interface_density, reduced_motion, is_public, show_display_name, show_username, show_avatar, show_bio, show_website, show_banner').single();
         if (created.error) throw created.error;
         profile = created.data;
       }
@@ -402,6 +420,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       document.querySelector('#profile-card-style').value = profile.profile_card_style || 'classic';
       document.querySelector('#profile-interface-density').value = profile.interface_density || 'comfortable';
       document.querySelector('#profile-reduced-motion').checked = Boolean(profile.reduced_motion);
+      document.querySelector('#profile-is-public').checked = Boolean(profile.is_public);
+      document.querySelector('#privacy-show-display-name').checked = profile.show_display_name !== false;
+      document.querySelector('#privacy-show-username').checked = profile.show_username !== false;
+      document.querySelector('#privacy-show-avatar').checked = profile.show_avatar !== false;
+      document.querySelector('#privacy-show-bio').checked = profile.show_bio !== false;
+      document.querySelector('#privacy-show-website').checked = profile.show_website !== false;
+      document.querySelector('#privacy-show-banner').checked = profile.show_banner !== false;
+      updatePublicProfileLink(user.id, profile.is_public);
       updateProfilePreview();
       const bioCount = document.querySelector('#profile-bio-count');
       bioCount.textContent = String((profile.bio || '').length);
@@ -455,6 +481,52 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     });
     if (error) showSignedOut('Sign-in could not start: ' + error.message);
   }));
+
+  function updatePublicProfileLink(userId, isPublic) {
+    const wrap = document.querySelector('#public-profile-link-wrap');
+    const link = document.querySelector('#public-profile-link');
+    if (isPublic && userId) {
+      const url = new URL('/Maryna-Coazt-Portfolio/member.html', window.location.origin);
+      url.searchParams.set('id', userId);
+      link.href = url.toString();
+      wrap.hidden = false;
+    } else {
+      link.removeAttribute('href');
+      wrap.hidden = true;
+    }
+  }
+
+  document.querySelector('#privacy-save-button').addEventListener('click', async () => {
+    if (!activeUser) return;
+    const button = document.querySelector('#privacy-save-button');
+    const privacyStatus = document.querySelector('#privacy-status');
+    const isPublic = document.querySelector('#profile-is-public').checked;
+    if (isPublic && !document.querySelector('#profile-username').value.trim()) {
+      privacyStatus.textContent = 'Add and save a username in the Profile tab before publishing your profile.';
+      return;
+    }
+    button.disabled = true;
+    privacyStatus.textContent = 'Saving privacy settings…';
+    try {
+      const { error } = await supabase.from('profiles').update({
+        is_public: isPublic,
+        show_display_name: document.querySelector('#privacy-show-display-name').checked,
+        show_username: document.querySelector('#privacy-show-username').checked,
+        show_avatar: document.querySelector('#privacy-show-avatar').checked,
+        show_bio: document.querySelector('#privacy-show-bio').checked,
+        show_website: document.querySelector('#privacy-show-website').checked,
+        show_banner: document.querySelector('#privacy-show-banner').checked,
+        updated_at: new Date().toISOString()
+      }).eq('id', activeUser.id);
+      if (error) throw error;
+      updatePublicProfileLink(activeUser.id, isPublic);
+      privacyStatus.textContent = isPublic ? 'Your public profile settings have been saved.' : 'Your profile is private. Its public listing has been removed.';
+    } catch (error) {
+      privacyStatus.textContent = 'Could not save privacy settings: ' + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
 
   profileForm.addEventListener('submit', async event => {
     event.preventDefault();
