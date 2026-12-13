@@ -1424,7 +1424,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     document.querySelector('#password-signup-password').value = '';
     document.querySelector('#password-signup-confirm').value = '';
     if (data?.session) {
-      signupStatus.textContent = 'Account created. Verify this email, then continue with Google using the same address to satisfy MCDP's mandatory Google identity check before authenticator setup.';
+      signupStatus.textContent = "Account created. Verify this email, then continue with Google using the same address to satisfy MCDP's mandatory Google identity check before authenticator setup.";
     } else {
       signupStatus.textContent = 'Account request received. Verify your email, then return and continue with Google using the same address before authenticator setup.';
     }
