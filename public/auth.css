@@ -109,3 +109,21 @@
 .delete-account-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:12px;padding:10px 15px;border:1px solid #a94b4b;border-radius:8px;background:#8f3535;color:#fff;font:700 12px 'DM Sans';cursor:pointer}
 .delete-account-button:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:620px){.session-security,.privacy-notice,.danger-zone{padding:16px}.session-security-actions{flex-direction:column}.session-security-actions button{width:100%}.delete-account-button{width:100%}}
+
+
+/* MCDP Phase 5 — Account Center navigation and responsive layout */
+.account-center-heading{margin:22px 0 14px}
+.account-center-heading h3{font:800 clamp(22px,2.7vw,29px)/1.2 'Manrope';margin:7px 0}
+.account-center-heading p{font-size:12px;line-height:1.7;color:var(--muted);margin:0;max-width:620px}
+.account-center-nav{display:flex;align-items:center;gap:7px;width:100%;padding:6px;margin:0 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow-x:auto;scrollbar-width:thin}
+.account-center-tab{flex:1 0 auto;min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:700 12px 'DM Sans';white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.account-center-tab:hover{color:var(--text);background:var(--panel2)}
+.account-center-tab.is-active{background:var(--panel2);border-color:var(--line);color:var(--text);box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.account-center-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.account-panel [data-account-panel][hidden]{display:none!important}
+.account-center-nav+ .profile-editor{margin-top:0}
+@media(max-width:620px){
+  .account-center-nav{gap:4px;padding:5px;margin-bottom:15px}
+  .account-center-tab{min-height:40px;padding:9px 12px;font-size:11px}
+  .account-center-heading{margin-top:18px}
+}
