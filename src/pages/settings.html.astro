@@ -15,16 +15,20 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <article class="setting-card account-card">
       <div id="account-heading" class="account-heading">
         <span class="eyebrow">MCDP / MEMBER ACCOUNT</span>
-        <h2>Sign up or log in.</h2>
-        <p>Create an MCDP account or access an existing one using Google or Discord. New accounts are created automatically on the first successful sign-in.</p>
+        <h2>Access your MCDP account.</h2>
+        <p>Choose whether you are creating a new account or signing in to an existing one. Every account must verify its email and complete authenticator setup before accessing member features.</p>
       </div>
       <div id="account-signed-out" class="account-panel">
-        <p class="account-status" id="account-status" role="status" aria-live="polite">Choose a provider to continue.</p>
+        <div class="auth-flow-switch" role="tablist" aria-label="Choose account action">
+          <button type="button" class="auth-flow-tab is-active" id="auth-flow-signin" data-auth-flow="signin" role="tab" aria-selected="true">Sign in / Log in</button>
+          <button type="button" class="auth-flow-tab" id="auth-flow-signup" data-auth-flow="signup" role="tab" aria-selected="false">Create account / Sign up</button>
+        </div>
+        <p class="account-status" id="account-status" role="status" aria-live="polite">Sign in to an existing MCDP account, or create a new one.</p>
         <div class="account-actions">
           <button class="account-provider account-google" type="button" data-auth-provider="google"><span class="provider-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
           <button class="account-provider account-discord" type="button" data-auth-provider="discord"><span class="provider-mark" aria-hidden="true">◈</span><span>Continue with Discord</span></button>
         </div>
-        <p class="account-footnote">By continuing, you agree to use your Google or Discord identity to access MCDP account features.</p>
+        <p class="account-footnote" id="auth-provider-note">Use a provider already connected to your MCDP account. If this is your first successful provider sign-in, Supabase creates the account.</p>
         <form id="password-login-form" class="password-login-form">
           <label for="password-login-email">Or sign in with your MCDP email and password</label>
           <input id="password-login-email" type="email" autocomplete="username" placeholder="Account email" required />
@@ -32,6 +36,18 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <div id="login-hcaptcha" class="mcdp-hcaptcha" aria-label="Security verification"></div>
           <button type="submit" class="password-action-button">Sign in with password</button>
           <p id="password-login-status" class="password-status" role="status" aria-live="polite"></p>
+        </form>
+        <form id="password-signup-form" class="password-login-form" hidden>
+          <label for="password-signup-email">Email address</label>
+          <input id="password-signup-email" type="email" autocomplete="email" placeholder="Your email address" required />
+          <label for="password-signup-password">Create a password</label>
+          <input id="password-signup-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required />
+          <label for="password-signup-confirm">Confirm password</label>
+          <input id="password-signup-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Enter your password again" required />
+          <div id="signup-hcaptcha" class="mcdp-hcaptcha" aria-label="Security verification"></div>
+          <button type="submit" class="password-action-button">Create MCDP account</button>
+          <p id="password-signup-status" class="password-status" role="status" aria-live="polite"></p>
+          <small>Email verification is required. After confirming your email, return here to sign in and complete mandatory authenticator setup.</small>
         </form>
         <form id="password-recovery-request" class="password-recovery-request">
           <label for="recovery-email">Forgot your password?</label>
@@ -329,6 +345,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   .mfa-panel form,.mfa-settings form{display:grid;gap:.75rem;max-width:420px}
   .mfa-panel input,.mfa-settings input{width:100%;padding:.8rem;border:1px solid var(--border-color,rgba(127,127,127,.35));border-radius:8px;background:var(--surface,transparent);color:inherit}
 .mcdp-hcaptcha{min-height:78px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}.mcdp-hcaptcha iframe{max-width:100%}
+  .auth-flow-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+  .auth-flow-tab{padding:12px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+  .auth-flow-tab.is-active{border-color:var(--line);background:var(--surface,var(--bg));color:var(--text)}
+  .auth-flow-tab:focus-visible{outline:2px solid var(--accent,#B89A62);outline-offset:2px}
+  #password-signup-form[hidden],#password-login-form[hidden]{display:none}
+  @media(max-width:480px){.auth-flow-tab{padding:10px 8px;font-size:13px}}
   .activity-settings{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg2))}.activity-settings-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center;margin:20px 0}.activity-settings-grid label{font-weight:650;color:var(--text)}.activity-settings-grid input,.activity-settings-grid select{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.activity-settings .profile-save-button:disabled{opacity:.45;cursor:not-allowed}.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}@media(max-width:560px){.activity-settings-grid{grid-template-columns:1fr;gap:8px}}
 </style>
 <script is:inline type="module">
@@ -345,8 +367,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   const HCAPTCHA_SITE_KEY = '76e6cee4-57be-475a-92a4-229ca21eb5c4';
   let loginCaptchaToken = null;
   let recoveryCaptchaToken = null;
+  let signupCaptchaToken = null;
   let loginCaptchaWidget = null;
   let recoveryCaptchaWidget = null;
+  let signupCaptchaWidget = null;
   let hcaptcha = null;
 
   async function initializeHCaptcha() {
@@ -380,6 +404,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       'expired-callback': () => { recoveryCaptchaToken = null; },
       'error-callback': () => { recoveryCaptchaToken = null; }
     });
+    signupCaptchaWidget = hcaptcha.render('signup-hcaptcha', {
+      sitekey: HCAPTCHA_SITE_KEY,
+      theme: 'auto',
+      callback: token => { signupCaptchaToken = token; },
+      'expired-callback': () => { signupCaptchaToken = null; },
+      'error-callback': () => { signupCaptchaToken = null; }
+    });
   }
 
   let hcaptchaError = null;
@@ -395,6 +426,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     if (kind === 'login') {
       loginCaptchaToken = null;
       if (loginCaptchaWidget !== null) hcaptcha.reset(loginCaptchaWidget);
+    } else if (kind === 'signup') {
+      signupCaptchaToken = null;
+      if (signupCaptchaWidget !== null) hcaptcha.reset(signupCaptchaWidget);
     } else {
       recoveryCaptchaToken = null;
       if (recoveryCaptchaWidget !== null) hcaptcha.reset(recoveryCaptchaWidget);
@@ -844,10 +878,31 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     refreshLoginMethods(user);
   }
 
+  let authFlowMode = 'signin';
+  function setAuthFlowMode(mode) {
+    authFlowMode = mode === 'signup' ? 'signup' : 'signin';
+    const signingUp = authFlowMode === 'signup';
+    document.querySelector('#auth-flow-signin').classList.toggle('is-active', !signingUp);
+    document.querySelector('#auth-flow-signup').classList.toggle('is-active', signingUp);
+    document.querySelector('#auth-flow-signin').setAttribute('aria-selected', String(!signingUp));
+    document.querySelector('#auth-flow-signup').setAttribute('aria-selected', String(signingUp));
+    document.querySelector('#password-login-form').hidden = signingUp;
+    document.querySelector('#password-signup-form').hidden = !signingUp;
+    document.querySelector('#auth-provider-note').textContent = signingUp
+      ? 'Create a new account with Google or Discord. If you already have an MCDP account, switch to Sign in instead. Provider sign-up and sign-in use the same secure OAuth redirect.'
+      : 'Use a provider already connected to your MCDP account. If this is your first successful provider sign-in, Supabase creates the account.';
+    status.textContent = signingUp
+      ? 'Choose Google, Discord, or create an account with your email and password.'
+      : 'Choose a connected provider or sign in with your MCDP email and password.';
+  }
+  document.querySelector('#auth-flow-signin').addEventListener('click', () => setAuthFlowMode('signin'));
+  document.querySelector('#auth-flow-signup').addEventListener('click', () => setAuthFlowMode('signup'));
+  setAuthFlowMode('signin');
+
   providerButtons.forEach(button => button.addEventListener('click', async () => {
     const provider = button.dataset.authProvider;
     providerButtons.forEach(item => { item.disabled = true; item.setAttribute('aria-busy', 'true'); });
-    status.textContent = 'Redirecting to ' + (provider === 'google' ? 'Google' : 'Discord') + '…';
+    status.textContent = (authFlowMode === 'signup' ? 'Starting account creation with ' : 'Signing in with ') + (provider === 'google' ? 'Google' : 'Discord') + '…';
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: { redirectTo: siteReturnUrl }
