@@ -133,7 +133,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <section class="privacy-notice" aria-labelledby="privacy-notice-title">
           <div class="eyebrow">MCDP / PRIVACY INFORMATION</div>
           <h3 id="privacy-notice-title">Your profile data.</h3>
-          <p>Your display name and username are protected by account-level database access rules. Profile pictures are stored in a public image bucket, so anyone with an image URL may be able to view an uploaded picture. Remove your custom picture above if you do not want it hosted there.</p>
+          <p>Your display name and username are protected by account-level database access rules. Profile pictures and banners are stored in a public image bucket, so anyone with an image URL may be able to view them. Remove uploaded images if you do not want them hosted there.</p>
         </section>
         <section class="danger-zone" aria-labelledby="danger-zone-title">
           <div class="eyebrow">MCDP / PERMANENT ACTION</div>
@@ -352,6 +352,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         const bannerUrl = supabase.storage.from('member-avatars').getPublicUrl(profileBannerPath).data.publicUrl;
         bannerPreview.style.backgroundImage = 'url("' + bannerUrl + '")';
         bannerPreview.classList.add('has-image');
+        document.querySelector('#profile-preview-banner').style.backgroundImage = 'url("' + bannerUrl + '")';
         bannerRemove.hidden = false;
       } else {
         bannerPreview.style.backgroundImage = '';
