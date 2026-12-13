@@ -65,3 +65,20 @@
 .login-method-button:disabled{opacity:.55;cursor:not-allowed}
 .login-methods-status{min-height:14px;margin:12px 0 0}
 @media(max-width:620px){.login-methods{padding:16px}.login-method-row{align-items:flex-start;flex-direction:column}.login-method-button{width:100%}}
+
+
+/* MCDP Phase 3 password setup and recovery */
+.password-recovery-request{border-top:1px solid var(--line);margin-top:22px;padding-top:17px;max-width:560px;display:grid;gap:9px}
+.password-recovery-request>label,.password-form>label{font:700 12px 'DM Sans';color:var(--text)}
+.password-recovery-row{display:flex;gap:9px;align-items:center}
+.password-recovery-row input,.password-form input{min-width:0;flex:1;min-height:43px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:10px 12px;font:500 13px 'DM Sans';box-sizing:border-box}
+.password-settings{border:1px solid var(--line);border-radius:13px;padding:22px;background:var(--bg2);margin:20px 0}
+.password-settings-heading h3{font:800 clamp(21px,2.5vw,27px)/1.2 'Manrope';margin:8px 0}
+.password-settings-heading p{font-size:12px;color:var(--muted);margin:0 0 17px;max-width:620px}
+.password-form{display:grid;gap:9px;max-width:560px}
+.password-form input{width:100%;flex:auto}
+.password-action-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#101722;font:700 12px 'DM Sans';cursor:pointer;white-space:nowrap}
+.password-action-button:disabled{opacity:.55;cursor:wait}
+.password-form .password-action-button{width:max-content;margin-top:6px}
+.password-status{min-height:14px;margin:10px 0 0;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+@media(max-width:620px){.password-settings{padding:16px}.password-recovery-row{align-items:stretch;flex-direction:column}.password-recovery-row .password-action-button{width:100%}.password-form .password-action-button{width:100%}}
