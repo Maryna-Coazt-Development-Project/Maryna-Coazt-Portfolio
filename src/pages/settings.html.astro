@@ -315,6 +315,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
+  window.__MCDP_SUPABASE_CLIENT__ = supabase;
+  window.dispatchEvent(new Event('mcdp:supabase-ready'));
 
   const signedOut = document.querySelector('#account-signed-out');
   const signedIn = document.querySelector('#account-signed-in');
