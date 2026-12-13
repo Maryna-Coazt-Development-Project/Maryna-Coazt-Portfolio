@@ -43,16 +43,33 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <p id="recovery-request-status" class="password-status" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <section id="mfa-login-gate" class="mfa-panel" hidden aria-labelledby="mfa-login-title">
-        <span class="eyebrow">MCDP / SECOND-FACTOR VERIFICATION</span>
-        <h3 id="mfa-login-title">Verify your identity.</h3>
-        <p>Your account has authenticator two-factor authentication enabled. Enter the current six-digit code from your authenticator app to continue.</p>
-        <form id="mfa-login-form">
-          <label for="mfa-login-code">Authenticator code</label>
-          <input id="mfa-login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
-          <button class="password-action-button" type="submit">Verify and continue</button>
-        </form>
-        <p id="mfa-login-status" class="password-status" role="status" aria-live="polite"></p>
+      <section id="mfa-login-gate" class="mfa-panel" hidden aria-labelledby="mfa-gate-title">
+        <span class="eyebrow">MCDP / REQUIRED ACCOUNT SECURITY</span>
+        <h3 id="mfa-gate-title">Set up two-factor authentication.</h3>
+        <p id="mfa-gate-intro">MCDP requires every account to protect sign-ins with an authenticator app. Set it up before accessing your account.</p>
+        <div id="mfa-required-enrollment">
+          <button id="mfa-required-enroll-button" class="password-action-button" type="button">Set up authenticator</button>
+          <div id="mfa-required-enrollment-details" hidden>
+            <p>Scan this QR code with an authenticator app, then enter the six-digit code it generates.</p>
+            <img id="mfa-required-qr" alt="Authenticator setup QR code" width="220" height="220" />
+            <p><strong>Manual setup key</strong></p><code id="mfa-required-secret"></code>
+            <form id="mfa-required-enroll-form">
+              <label for="mfa-required-enroll-code">Six-digit verification code</label>
+              <input id="mfa-required-enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+              <button class="password-action-button" type="submit">Verify and secure account</button>
+            </form>
+          </div>
+          <p id="mfa-required-enroll-status" class="password-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="mfa-required-challenge" hidden>
+          <p>Your authenticator is enrolled. Enter its current six-digit code to continue.</p>
+          <form id="mfa-login-form">
+            <label for="mfa-login-code">Authenticator code</label>
+            <input id="mfa-login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+            <button class="password-action-button" type="submit">Verify and continue</button>
+          </form>
+          <p id="mfa-login-status" class="password-status" role="status" aria-live="polite"></p>
+        </div>
       </section>
       <div id="account-signed-in" class="account-panel" hidden>
         <div class="account-user">
@@ -184,20 +201,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <p id="password-update-status" class="password-status" role="status" aria-live="polite">Use at least 12 characters. Supabase securely manages your password.</p>
         </section>
         <section class="mfa-settings" aria-labelledby="mfa-settings-title">
-          <div class="password-settings-heading"><span class="eyebrow">MCDP / TWO-FACTOR AUTHENTICATION</span><h3 id="mfa-settings-title">Authenticator app.</h3><p>Add a second verification step using Google Authenticator, Authy, 1Password, or another TOTP-compatible app. This works with Google and Discord sign-in too.</p></div>
-          <p id="mfa-status" class="password-status" role="status" aria-live="polite">Checking authenticator status…</p>
-          <button id="mfa-enroll-button" class="password-action-button" type="button">Set up authenticator</button>
-          <div id="mfa-enrollment" hidden>
-            <p>Scan this QR code with your authenticator app, then enter the six-digit code it generates.</p>
-            <img id="mfa-qr-code" alt="Authenticator setup QR code" width="220" height="220" />
-            <p><strong>Manual setup key</strong></p><code id="mfa-secret"></code>
-            <form id="mfa-enroll-form">
-              <label for="mfa-enroll-code">Six-digit verification code</label>
-              <input id="mfa-enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
-              <button class="password-action-button" type="submit">Confirm and enable 2FA</button>
-            </form>
-          </div>
-          <button id="mfa-disable-button" class="session-action-button" type="button" hidden>Disable authenticator 2FA</button>
+          <div class="password-settings-heading"><span class="eyebrow">MCDP / REQUIRED TWO-FACTOR AUTHENTICATION</span><h3 id="mfa-settings-title">Authenticator protection.</h3><p>Authenticator-based MFA is mandatory for every MCDP account. It cannot be disabled from account settings. Keep your authenticator app available whenever you sign in.</p></div>
+          <p id="mfa-status" class="password-status" role="status" aria-live="polite">Your authenticator protection is active.</p>
         </section>
         <section class="session-security" aria-labelledby="session-security-title">
           <div class="session-security-heading"><span class="eyebrow">MCDP / SESSION SECURITY</span><h3 id="session-security-title">Your sessions.</h3><p id="account-session-details" role="status" aria-live="polite">Checking this browser's session…</p></div>
@@ -436,80 +441,104 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 
   const mfaStatus = document.querySelector('#mfa-status');
-  const mfaEnrollButton = document.querySelector('#mfa-enroll-button');
-  const mfaEnrollment = document.querySelector('#mfa-enrollment');
-  const mfaDisableButton = document.querySelector('#mfa-disable-button');
   const mfaLoginGate = document.querySelector('#mfa-login-gate');
+  const mfaRequiredEnrollment = document.querySelector('#mfa-required-enrollment');
+  const mfaRequiredChallenge = document.querySelector('#mfa-required-challenge');
   let pendingMfaFactorId = null;
   let verifiedMfaFactorId = null;
 
   async function refreshMfaStatus() {
     if (!activeUser) return;
     const { data, error } = await supabase.auth.mfa.listFactors();
-    if (error) { mfaStatus.textContent = 'Could not check 2FA: ' + error.message; return; }
-    const verified = (data?.totp || []).filter(factor => factor.status === 'verified');
-    verifiedMfaFactorId = verified[0]?.id || null;
-    mfaStatus.textContent = verified.length
-      ? 'Two-factor authentication is enabled on this account.'
-      : 'Two-factor authentication is not enabled.';
-    mfaEnrollButton.hidden = verified.length > 0;
-    mfaDisableButton.hidden = verified.length === 0;
-    mfaEnrollment.hidden = true;
+    if (error) { mfaStatus.textContent = 'Could not check mandatory MFA: ' + error.message; return; }
+    verifiedMfaFactorId = (data?.totp || []).find(factor => factor.status === 'verified')?.id || null;
+    mfaStatus.textContent = verifiedMfaFactorId
+      ? 'Mandatory authenticator protection is active.'
+      : 'Authenticator enrollment is required before account access.';
   }
 
-  mfaEnrollButton.addEventListener('click', async () => {
-    mfaEnrollButton.disabled = true;
-    mfaStatus.textContent = 'Preparing authenticator setup…';
+  async function startRequiredMfaEnrollment() {
+    const button = document.querySelector('#mfa-required-enroll-button');
+    const status = document.querySelector('#mfa-required-enroll-status');
+    button.disabled = true;
+    status.textContent = 'Preparing secure authenticator setup…';
     const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'MCDP authenticator' });
-    mfaEnrollButton.disabled = false;
-    if (error) { mfaStatus.textContent = 'Could not start setup: ' + error.message; return; }
+    button.disabled = false;
+    if (error) { status.textContent = 'Could not start setup: ' + error.message; return; }
     pendingMfaFactorId = data.id;
-    document.querySelector('#mfa-qr-code').src = data.totp.qr_code;
-    document.querySelector('#mfa-secret').textContent = data.totp.secret;
-    mfaEnrollment.hidden = false;
-    mfaStatus.textContent = 'Scan the QR code, then verify the generated code to finish setup.';
-  });
+    document.querySelector('#mfa-required-qr').src = data.totp.qr_code;
+    document.querySelector('#mfa-required-secret').textContent = data.totp.secret;
+    document.querySelector('#mfa-required-enrollment-details').hidden = false;
+    button.hidden = true;
+    status.textContent = 'Scan the QR code and verify a current code to activate mandatory MFA.';
+  }
 
-  document.querySelector('#mfa-enroll-form').addEventListener('submit', async event => {
+  document.querySelector('#mfa-required-enroll-button').addEventListener('click', startRequiredMfaEnrollment);
+
+  document.querySelector('#mfa-required-enroll-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (!pendingMfaFactorId) return;
     const button = event.submitter;
-    const code = document.querySelector('#mfa-enroll-code').value.trim();
+    const code = document.querySelector('#mfa-required-enroll-code').value.trim();
+    const status = document.querySelector('#mfa-required-enroll-status');
     button.disabled = true;
+    status.textContent = 'Verifying your authenticator…';
     const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: pendingMfaFactorId });
-    if (challengeError) { mfaStatus.textContent = 'Could not start verification: ' + challengeError.message; button.disabled = false; return; }
+    if (challengeError) { status.textContent = 'Could not start verification: ' + challengeError.message; button.disabled = false; return; }
     const { error } = await supabase.auth.mfa.verify({ factorId: pendingMfaFactorId, challengeId: challenge.id, code });
     button.disabled = false;
-    if (error) { mfaStatus.textContent = 'Verification failed: ' + error.message; return; }
-    document.querySelector('#mfa-enroll-code').value = '';
+    if (error) { status.textContent = 'Verification failed: ' + error.message; return; }
+    document.querySelector('#mfa-required-enroll-code').value = '';
     pendingMfaFactorId = null;
-    await supabase.auth.refreshSession();
-    await refreshMfaStatus();
-    mfaStatus.textContent = 'Two-factor authentication is now enabled. Keep access to your authenticator app.';
-  });
-
-  mfaDisableButton.addEventListener('click', async () => {
-    if (!verifiedMfaFactorId || !window.confirm('Disable authenticator two-factor authentication for this account?')) return;
-    mfaDisableButton.disabled = true;
-    const { error } = await supabase.auth.mfa.unenroll({ factorId: verifiedMfaFactorId });
-    mfaDisableButton.disabled = false;
-    if (error) { mfaStatus.textContent = 'Could not disable 2FA: ' + error.message; return; }
-    await supabase.auth.refreshSession();
-    await refreshMfaStatus();
-    mfaStatus.textContent = 'Authenticator two-factor authentication has been disabled.';
+    status.textContent = 'Authenticator verified. Establishing your protected session…';
+    const { error: refreshError } = await supabase.auth.refreshSession();
+    if (refreshError) { status.textContent = 'MFA was verified, but the session could not be refreshed. Sign in again: ' + refreshError.message; return; }
+    await enforceMfaChallenge();
   });
 
   async function enforceMfaChallenge() {
     if (!activeUser) return;
-    const { data: factors, error } = await supabase.auth.mfa.listFactors();
-    if (error) { document.querySelector('#account-session-status').textContent = 'Could not verify account security: ' + error.message; return; }
-    const factor = (factors?.totp || []).find(item => item.status === 'verified');
-    if (!factor) { mfaLoginGate.hidden = true; signedIn.hidden = false; await refreshMfaStatus(); return; }
-    const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assuranceError) { mfaLoginGate.hidden = false; signedIn.hidden = true; document.querySelector('#mfa-login-status').textContent = assuranceError.message; return; }
-    if (assurance.currentLevel === 'aal2') { mfaLoginGate.hidden = true; signedIn.hidden = false; await refreshMfaStatus(); return; }
     signedIn.hidden = true;
+    mfaLoginGate.hidden = true;
+    const { data: factors, error } = await supabase.auth.mfa.listFactors();
+    if (error) {
+      mfaLoginGate.hidden = false;
+      mfaRequiredEnrollment.hidden = false;
+      mfaRequiredChallenge.hidden = true;
+      document.querySelector('#mfa-gate-intro').textContent = 'MCDP cannot verify your authenticator status. Account access remains blocked. Reload and try again.';
+      document.querySelector('#mfa-required-enroll-status').textContent = error.message;
+      return;
+    }
+    const factor = (factors?.totp || []).find(item => item.status === 'verified');
+    if (!factor) {
+      mfaLoginGate.hidden = false;
+      mfaRequiredEnrollment.hidden = false;
+      mfaRequiredChallenge.hidden = true;
+      document.querySelector('#mfa-gate-title').textContent = 'Set up two-factor authentication.';
+      document.querySelector('#mfa-gate-intro').textContent = 'MCDP requires every account to protect sign-ins with an authenticator app. Set it up before accessing your account.';
+      await refreshMfaStatus();
+      return;
+    }
+    const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (assuranceError) {
+      mfaLoginGate.hidden = false;
+      mfaRequiredEnrollment.hidden = true;
+      mfaRequiredChallenge.hidden = false;
+      document.querySelector('#mfa-login-status').textContent = assuranceError.message;
+      return;
+    }
+    if (assurance.currentLevel === 'aal2') {
+      mfaLoginGate.hidden = true;
+      signedIn.hidden = false;
+      await loadProfile(activeUser);
+      await refreshMfaStatus();
+      return;
+    }
     mfaLoginGate.hidden = false;
+    mfaRequiredEnrollment.hidden = true;
+    mfaRequiredChallenge.hidden = false;
+    document.querySelector('#mfa-gate-title').textContent = 'Verify your identity.';
+    document.querySelector('#mfa-gate-intro').textContent = 'Your authenticator is enrolled. Enter its current six-digit code to continue.';
     mfaLoginGate.dataset.factorId = factor.id;
   }
 
@@ -518,6 +547,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const factorId = mfaLoginGate.dataset.factorId;
     const code = document.querySelector('#mfa-login-code').value.trim();
     const button = event.submitter;
+    if (!factorId || !code) return;
     button.disabled = true;
     document.querySelector('#mfa-login-status').textContent = 'Verifying code…';
     const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId });
@@ -526,10 +556,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     button.disabled = false;
     if (error) { document.querySelector('#mfa-login-status').textContent = 'Verification failed: ' + error.message; return; }
     document.querySelector('#mfa-login-code').value = '';
-    await supabase.auth.refreshSession();
-    mfaLoginGate.hidden = true;
-    signedIn.hidden = false;
-    await refreshMfaStatus();
+    const { error: refreshError } = await supabase.auth.refreshSession();
+    if (refreshError) { document.querySelector('#mfa-login-status').textContent = 'Verification succeeded, but session refresh failed: ' + refreshError.message; return; }
+    await enforceMfaChallenge();
   });
 
   const sessionDetails = document.querySelector('#account-session-details');
@@ -551,6 +580,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     signedOut.hidden = false;
     signedIn.hidden = true;
     mfaLoginGate.hidden = true;
+    pendingMfaFactorId = null;
     document.querySelector('#account-heading').hidden = false;
     updateSessionDetails(null);
     if (message) status.textContent = message;
@@ -735,13 +765,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
   function showSignedIn(user, session = null) {
     signedOut.hidden = true;
-    signedIn.hidden = false;
+    signedIn.hidden = true;
+    activeUser = user;
     document.querySelector('#account-heading').hidden = true;
     updateSessionDetails(session);
     document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
     const provider = user.app_metadata?.provider || 'OAuth';
     document.querySelector('#account-provider').textContent = 'Connected with ' + (provider === 'google' ? 'Google' : provider === 'discord' ? 'Discord' : provider);
-    if (activeUser?.id !== user.id) loadProfile(user);
     refreshLoginMethods(user);
   }
 
