@@ -90,6 +90,7 @@ if (page) {
     if (claimsError || claims?.sub !== refreshed.session.user.id || claims?.aal !== 'aal2' || claims?.mcdp_identity_verified !== true) {
       throw new Error('Your authenticator was verified, but MCDP could not confirm both security requirements. Please sign in again.');
     }
+    if (mode === 'signup') localStorage.removeItem('mcdp-signup-entry');
     setStatus('Account verified. Opening member settings…');
     window.location.replace(nextPath);
   }
