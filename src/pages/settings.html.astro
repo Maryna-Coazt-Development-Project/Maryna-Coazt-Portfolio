@@ -87,7 +87,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <label for="profile-website">Website or social link</label>
             <input id="profile-website" name="website_url" type="url" maxlength="2000" inputmode="url" placeholder="https://example.com" />
             <small class="profile-field-hint">Optional. Use a secure https:// link.</small>
-            <button id="profile-save" class="profile-save-button" type="submit">Save profile</button>
+            <button id="profile-save" class="profile-save-button" type="submit" hidden>Save profile</button>
           </form>
           <section class="profile-live-preview" aria-labelledby="profile-preview-title">
             <div class="profile-preview-heading"><span class="eyebrow">MCDP / LIVE PREVIEW</span><h4 id="profile-preview-title">Your profile card.</h4><p>Preview how your current profile details fit together. This preview is private to this settings page.</p></div>
@@ -178,7 +178,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               <label><input id="privacy-show-website" type="checkbox" checked /><span>Website / social link</span></label>
               <label><input id="privacy-show-banner" type="checkbox" checked /><span>Profile banner</span></label>
             </div>
-            <button id="privacy-save-button" class="profile-save-button" type="button">Save privacy settings</button>
+            <button id="privacy-save-button" class="profile-save-button" type="button" hidden>Save privacy settings</button>
             <p id="privacy-status" class="profile-status" role="status" aria-live="polite">Your profile is private until you choose to publish it.</p>
             <p class="profile-field-hint">Note: uploaded images remain in a public storage bucket. Hiding an image here removes it from your public profile, but does not make an already-known image URL private.</p>
             <div id="public-profile-link-wrap" hidden><span class="profile-field-hint">Your public profile address</span><a id="public-profile-link" href="#" target="_blank" rel="noopener noreferrer">Open public profile</a></div>
@@ -280,6 +280,41 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   const bannerFile = document.querySelector('#profile-banner-file');
   const bannerRemove = document.querySelector('#profile-banner-remove');
   const bannerPreview = document.querySelector('#profile-banner-preview');
+  const profileSaveButton = document.querySelector('#profile-save');
+  const privacySaveButton = document.querySelector('#privacy-save-button');
+  const profileTrackedFields = [
+    '#profile-display-name', '#profile-username', '#profile-bio', '#profile-website',
+    '#profile-accent-color', '#profile-avatar-frame', '#profile-card-style',
+    '#profile-interface-density', '#profile-reduced-motion'
+  ];
+  const privacyTrackedFields = [
+    '#profile-is-public', '#privacy-show-display-name', '#privacy-show-username',
+    '#privacy-show-avatar', '#privacy-show-bio', '#privacy-show-website', '#privacy-show-banner'
+  ];
+  let savedProfileState = null;
+  let savedPrivacyState = null;
+
+  function readTrackedState(selectors) {
+    return JSON.stringify(selectors.map(selector => {
+      const field = document.querySelector(selector);
+      return field.type === 'checkbox' ? field.checked : field.value;
+    }));
+  }
+  function refreshSaveButtons() {
+    profileSaveButton.hidden = !savedProfileState || readTrackedState(profileTrackedFields) === savedProfileState;
+    privacySaveButton.hidden = !savedPrivacyState || readTrackedState(privacyTrackedFields) === savedPrivacyState;
+  }
+  function rememberSavedSettings() {
+    savedProfileState = readTrackedState(profileTrackedFields);
+    savedPrivacyState = readTrackedState(privacyTrackedFields);
+    refreshSaveButtons();
+  }
+  [...profileTrackedFields, ...privacyTrackedFields].forEach(selector => {
+    const field = document.querySelector(selector);
+    field.addEventListener('input', refreshSaveButtons);
+    field.addEventListener('change', refreshSaveButtons);
+  });
+
 
 
   const sessionDetails = document.querySelector('#account-session-details');
@@ -472,6 +507,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         : providerAvatarUrl;
       setAvatarPreview(avatarUrl, Boolean(profileAvatarPath));
       updateProfilePreview();
+      rememberSavedSettings();
       profileStatus.textContent = 'Your profile is ready to edit.';
     } catch (error) {
       profileStatus.textContent = 'Could not load your profile: ' + error.message;
@@ -540,6 +576,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       }).eq('id', activeUser.id);
       if (error) throw error;
       updatePublicProfileLink(activeUser.id, isPublic);
+      savedPrivacyState = readTrackedState(privacyTrackedFields);
+      refreshSaveButtons();
       privacyStatus.textContent = isPublic ? 'Your public profile settings have been saved.' : 'Your profile is private. Its public listing has been removed.';
     } catch (error) {
       privacyStatus.textContent = 'Could not save privacy settings: ' + error.message;
@@ -600,6 +638,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         throw error;
       }
       document.querySelector('#account-name').textContent = displayName;
+      savedProfileState = readTrackedState(profileTrackedFields);
+      refreshSaveButtons();
       profileStatus.textContent = 'Profile saved successfully.';
     } catch (error) {
       profileStatus.textContent = 'Could not save profile: ' + error.message;
