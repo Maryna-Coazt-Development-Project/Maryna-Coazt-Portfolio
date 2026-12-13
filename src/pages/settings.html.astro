@@ -13,7 +13,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
   <section class="section settings-list" aria-label="Account">
     <article class="setting-card account-card">
-      <div class="account-heading">
+      <div id="account-heading" class="account-heading">
         <span class="eyebrow">MCDP / MEMBER ACCOUNT</span>
         <h2>Sign up or log in.</h2>
         <p>Create an MCDP account or access an existing one using Google or Discord. New accounts are created automatically on the first successful sign-in.</p>
@@ -335,6 +335,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     activeUser = null;
     signedOut.hidden = false;
     signedIn.hidden = true;
+    document.querySelector('#account-heading').hidden = false;
     updateSessionDetails(null);
     if (message) status.textContent = message;
     providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
@@ -519,6 +520,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   function showSignedIn(user, session = null) {
     signedOut.hidden = true;
     signedIn.hidden = false;
+    document.querySelector('#account-heading').hidden = true;
     updateSessionDetails(session);
     document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
     const provider = user.app_metadata?.provider || 'OAuth';
