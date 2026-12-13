@@ -274,6 +274,15 @@ const isLoginRoute = Astro.url.searchParams.has('next');
             <div id="public-profile-link-wrap" hidden><span class="profile-field-hint">Your public profile address</span><a id="public-profile-link" href="#" target="_blank" rel="noopener noreferrer">Open public profile</a></div>
           </div>
         </section>
+        <section class="account-information" aria-labelledby="account-information-title">
+          <div class="password-settings-heading"><span class="eyebrow">MCDP / ACCOUNT RECORD</span><h3 id="account-information-title">Account information.</h3><p>Review the primary details associated with your MCDP membership.</p></div>
+          <div class="account-information-grid">
+            <div><span>Account email</span><strong id="account-email-detail">Loading…</strong></div>
+            <div><span>Email verification</span><strong id="account-email-verification">Checking…</strong></div>
+            <div><span>Member since</span><strong id="account-created-date">Loading…</strong></div>
+            <div><span>Account ID</span><code id="account-id">Loading…</code></div>
+          </div>
+        </section>
         <section class="danger-zone" aria-labelledby="danger-zone-title">
           <div class="eyebrow">MCDP / PERMANENT ACTION</div>
           <h3 id="danger-zone-title">Delete your account.</h3>
@@ -344,6 +353,13 @@ const isLoginRoute = Astro.url.searchParams.has('next');
 </main>
 
 <style is:global>
+  .account-information{margin:1rem 0;padding:1.25rem;border:1px solid var(--line,rgba(184,154,98,.22));border-radius:16px;background:var(--surface,rgba(13,24,39,.45))}
+  .account-information-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .account-information-grid>div{min-width:0;padding:14px;border:1px solid var(--line,rgba(127,127,127,.2));border-radius:12px;background:rgba(127,127,127,.04)}
+  .account-information-grid span,.account-information-grid strong,.account-information-grid code{display:block}
+  .account-information-grid span{margin-bottom:6px;color:var(--muted);font-size:.82rem}
+  .account-information-grid strong,.account-information-grid code{overflow-wrap:anywhere;color:var(--text);font-size:.92rem}
+  @media(max-width:560px){.account-information-grid{grid-template-columns:1fr}}
   .mfa-panel,.mfa-settings{border:1px solid rgba(184,154,98,.28);border-radius:16px;padding:1.25rem;margin:1rem 0;background:rgba(184,154,98,.045)}
   .mfa-panel h3,.mfa-settings h3{margin:.35rem 0}
   .mfa-settings img{display:block;background:#fff;padding:10px;border-radius:12px;margin:1rem 0;max-width:100%;height:auto}
@@ -969,10 +985,33 @@ const isLoginRoute = Astro.url.searchParams.has('next');
     }
   }
 
+  function updateAccountInformation(user) {
+    const email = String(user.email || '').trim();
+    document.querySelector('#account-email-detail').textContent = email || 'No email address available';
+    const verifiedIdentity = (user.identities || []).some(identity => {
+      if (!['google', 'discord'].includes(identity.provider)) return false;
+      const data = identity.identity_data || {};
+      const identityEmail = String(data.email || identity.email || '').trim().toLowerCase();
+      if (!email || identityEmail !== email.toLowerCase()) return false;
+      return identity.provider === 'google'
+        ? String(data.email_verified).toLowerCase() === 'true'
+        : String(data.verified).toLowerCase() === 'true' || String(data.email_verified).toLowerCase() === 'true';
+    });
+    document.querySelector('#account-email-verification').textContent =
+      user.email_confirmed_at || verifiedIdentity ? 'Verified' : 'Verification pending';
+    const createdAt = user.created_at ? new Date(user.created_at) : null;
+    document.querySelector('#account-created-date').textContent =
+      createdAt && !Number.isNaN(createdAt.getTime())
+        ? new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(createdAt)
+        : 'Unavailable';
+    document.querySelector('#account-id').textContent = user.id || 'Unavailable';
+  }
+
   function showSignedIn(user, session = null) {
     signedOut.hidden = true;
     signedIn.hidden = true;
     activeUser = user;
+    updateAccountInformation(user);
     document.querySelector('#account-heading').hidden = true;
     updateSessionDetails(session);
     document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
@@ -1093,7 +1132,7 @@ const isLoginRoute = Astro.url.searchParams.has('next');
     const saveButton = document.querySelector('#profile-save');
     const displayName = document.querySelector('#profile-display-name').value.trim();
     const usernameInput = document.querySelector('#profile-username').value.trim();
-    const username = usernameInput || null;
+    const username = usernameInput ? usernameInput.toLowerCase() : null;
     const bio = document.querySelector('#profile-bio').value.trim();
     const websiteInput = document.querySelector('#profile-website').value.trim();
     let websiteUrl = null;
@@ -1139,6 +1178,7 @@ const isLoginRoute = Astro.url.searchParams.has('next');
         throw error;
       }
       document.querySelector('#account-name').textContent = displayName;
+      document.querySelector('#profile-username').value = username || '';
       savedProfileState = readTrackedState(profileTrackedFields);
       refreshSaveButtons();
       profileStatus.textContent = 'Profile saved successfully.';
@@ -1567,7 +1607,7 @@ const isLoginRoute = Astro.url.searchParams.has('next');
       security: [panel.querySelector('.login-methods'), panel.querySelector('.password-settings'), panel.querySelector('.mfa-settings'), panel.querySelector('.session-security')],
       activity: [panel.querySelector('.activity-settings')],
       privacy: [panel.querySelector('.privacy-notice')],
-      account: [panel.querySelector('.danger-zone')]
+      account: [panel.querySelector('.account-information'), panel.querySelector('.danger-zone')]
     };
     const tabs = [...panel.querySelectorAll('[data-account-tab]')];
     if (!tabs.length || Object.values(groups).some(items => items.some(item => !item))) return;
