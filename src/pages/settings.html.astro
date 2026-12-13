@@ -47,6 +47,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <div><strong id="account-name">MCDP member</strong><span id="account-email"></span><small id="account-provider"></small></div>
         </div>
         <p class="account-status" id="account-session-status" role="status" aria-live="polite">Your MCDP session is active.</p>
+        <div class="account-center-heading"><span class="eyebrow">MCDP / ACCOUNT CENTER</span><h3>Manage your account.</h3><p>Update your identity, access and account controls from one place.</p></div>
+        <nav class="account-center-nav" aria-label="Account settings sections" role="tablist">
+          <button type="button" class="account-center-tab is-active" role="tab" aria-selected="true" aria-controls="account-panel-profile" data-account-tab="profile">Profile</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security">Login &amp; Security</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-privacy" data-account-tab="privacy">Privacy</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-account" data-account-tab="account">Account</button>
+        </nav>
         <div class="profile-editor" aria-labelledby="profile-editor-title">
           <div class="profile-editor-heading"><span class="eyebrow">MCDP / YOUR IDENTITY</span><h3 id="profile-editor-title">Personalise your profile.</h3><p>Choose how your identity appears across MCDP.</p></div>
           <div class="profile-avatar-editor">
@@ -597,6 +604,49 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     confirmInput.value = '';
     passwordStatus.textContent = 'Password saved. You can continue using Google or Discord to sign in.';
   });
+
+  // Phase 5: organize existing account controls into accessible Account Center tabs.
+  function initializeAccountCenter() {
+    const panel = document.querySelector('#account-signed-in');
+    if (!panel || panel.dataset.accountCenterReady === 'true') return;
+    const groups = {
+      profile: [panel.querySelector('.profile-editor')],
+      security: [panel.querySelector('.login-methods'), panel.querySelector('.password-settings'), panel.querySelector('.session-security')],
+      privacy: [panel.querySelector('.privacy-notice')],
+      account: [panel.querySelector('.danger-zone')]
+    };
+    const tabs = [...panel.querySelectorAll('[data-account-tab]')];
+    if (!tabs.length || Object.values(groups).some(items => items.some(item => !item))) return;
+    Object.entries(groups).forEach(([key, items]) => items.forEach(item => {
+      item.dataset.accountPanel = key;
+      item.id = 'account-panel-' + key;
+    }));
+    const activate = key => {
+      if (!groups[key]) return;
+      Object.entries(groups).forEach(([name, items]) => items.forEach(item => { item.hidden = name !== key; }));
+      tabs.forEach(tab => {
+        const selected = tab.dataset.accountTab === key;
+        tab.classList.toggle('is-active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab.dataset.accountTab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+          : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].focus();
+        activate(tabs[next].dataset.accountTab);
+      });
+    });
+    panel.dataset.accountCenterReady = 'true';
+    activate('profile');
+  }
+  document.addEventListener('astro:page-load', initializeAccountCenter);
+  initializeAccountCenter();
 
   supabase.auth.onAuthStateChange((event, nextSession) => {
     if (nextSession?.user) {
