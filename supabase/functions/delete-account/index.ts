@@ -64,6 +64,9 @@ Deno.serve(async (req: Request) => {
     if (claimsData.claims.aal !== 'aal2') {
       return respond({ error: 'Complete authenticator verification before deleting your account.' }, 403)
     }
+    if (claimsData.claims.mcdp_identity_verified !== true) {
+      return respond({ error: 'A verified Google or Discord identity is required before deleting your account.' }, 403)
+    }
 
     const userId = authData.user.id
     const admin = createClient(supabaseUrl, secretKey, {
