@@ -1121,7 +1121,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     if (!panel || panel.dataset.accountCenterReady === 'true') return;
     const groups = {
       profile: [panel.querySelector('.profile-editor')],
-      security: [panel.querySelector('.login-methods'), panel.querySelector('.password-settings'), panel.querySelector('.session-security')],
+      security: [panel.querySelector('.login-methods'), panel.querySelector('.password-settings'), panel.querySelector('.mfa-settings'), panel.querySelector('.session-security')],
       privacy: [panel.querySelector('.privacy-notice')],
       account: [panel.querySelector('.danger-zone')]
     };
