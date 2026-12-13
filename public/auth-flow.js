@@ -112,7 +112,13 @@ if (page) {
   async function continueSecurity(session) {
     if (!session?.user) return;
     let verified = false;
-    try { verified = await getIdentityVerified(session); } catch (error) { setStatus('Could not verify your sign-in identity: ' + error.message); return; }
+    try {
+      verified = await getIdentityVerified(session);
+      if (!verified) {
+        const { data: refreshed } = await supabase.auth.refreshSession();
+        if (refreshed?.session) verified = await getIdentityVerified(refreshed.session);
+      }
+    } catch (error) { setStatus('Could not verify your sign-in identity: ' + error.message); return; }
     if (!verified) {
       if (mode === 'signup') {
         document.getElementById('signup-create').hidden = true;
@@ -184,7 +190,7 @@ if (page) {
     await renderCaptcha('auth-hcaptcha','captcha-status','button[data-provider]');
     document.getElementById('create-account-link').addEventListener('click', event => {
       event.preventDefault();
-      sessionStorage.setItem('mcdp-signup-entry', '1');
+      localStorage.setItem('mcdp-signup-entry', '1');
       window.location.href = signupUrl.toString();
     });
     document.querySelectorAll('[data-provider]').forEach(button => button.addEventListener('click', async () => {
@@ -204,7 +210,7 @@ if (page) {
   }
 
   async function initSignup() {
-    if (sessionStorage.getItem('mcdp-signup-entry') !== '1') {
+    if (localStorage.getItem('mcdp-signup-entry') !== '1') {
       window.location.replace(signinUrl.toString());
       return;
     }
