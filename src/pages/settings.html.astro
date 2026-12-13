@@ -385,7 +385,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         const created = await supabase.from('profiles').insert({
           id: user.id,
           display_name: initialName
-        }).select('display_name, username, avatar_path, bio, website_url, banner_path').single();
+        }).select('display_name, username, avatar_path, bio, website_url, banner_path, profile_accent_color, avatar_frame, profile_card_style, interface_density, reduced_motion').single();
         if (created.error) throw created.error;
         profile = created.data;
       }
