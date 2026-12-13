@@ -249,3 +249,33 @@
   .account-center-tab { font-size: 10px; padding-inline: 11px; }
   .profile-editor, .session-security, .privacy-notice, .danger-zone { padding: 14px; }
 }
+
+
+/* Avatar visibility: hidden must override component display rules. */
+.profile-avatar-editor > img[hidden],
+.profile-avatar-editor > .profile-avatar-placeholder[hidden],
+.profile-preview-content > img[hidden],
+.profile-preview-content > .profile-preview-avatar-placeholder[hidden],
+#account-avatar[hidden] {
+  display: none !important;
+}
+.profile-avatar-editor > img:not([hidden]),
+.profile-avatar-editor > .profile-avatar-placeholder:not([hidden]) {
+  display: grid;
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile-avatar-editor > img:not([hidden]) { display: block; }
+.profile-preview-content > img:not([hidden]) { display: block; }
+.profile-preview-content > .profile-preview-avatar-placeholder:not([hidden]) { display: grid; }
+@media (max-width: 620px) {
+  .profile-avatar-editor > img:not([hidden]),
+  .profile-avatar-editor > .profile-avatar-placeholder:not([hidden]) {
+    flex-basis: 76px;
+    width: 76px;
+    height: 76px;
+  }
+}
