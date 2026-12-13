@@ -567,7 +567,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
       const { data: linkedData } = await supabase.auth.getUserIdentities();
       const linkedIdentities = linkedData?.identities || [];
-      const linkedGoogle = linkedIdentities.find(item => item.provider === 'google' && item.identityId === identity.id);
+      const linkedGoogle = linkedIdentities.find(item => item.provider === 'google');
       if (linkedGoogle && linkedIdentities.length > 1) {
         await supabase.auth.unlinkIdentity(linkedGoogle);
       }
