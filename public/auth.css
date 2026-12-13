@@ -88,3 +88,24 @@
 .password-login-form>input{width:100%;min-height:43px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:10px 12px;font:500 13px 'DM Sans';box-sizing:border-box}
 .password-login-form .password-action-button{width:max-content}
 @media(max-width:620px){.password-login-form .password-action-button{width:100%}}
+
+
+/* MCDP Phase 4 privacy, session security and account lifecycle */
+.session-security,.privacy-notice{width:100%;border:1px solid var(--line);border-radius:13px;padding:22px;background:var(--bg2);margin:20px 0}
+.session-security-heading h3,.privacy-notice h3,.danger-zone h3{font:800 clamp(21px,2.5vw,27px)/1.2 'Manrope';margin:8px 0}
+.session-security-heading p,.privacy-notice p,.danger-zone p{font-size:12px;color:var(--muted);line-height:1.7;max-width:680px}
+.session-security-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.session-action-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:700 12px 'DM Sans';cursor:pointer}
+.session-action-button:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light)}
+.session-action-button:disabled{opacity:.55;cursor:wait}
+.session-security-note{font-size:10px!important;margin:12px 0 0;color:var(--muted)}
+.privacy-notice{border-color:var(--line)}
+.danger-zone{width:100%;border:1px solid rgba(205,75,75,.42);border-radius:13px;padding:22px;background:var(--bg2);margin:20px 0}
+.danger-zone>.eyebrow{color:#d77b7b}
+.danger-zone h3{color:#d77b7b}
+.danger-zone>label{display:block;margin:16px 0 8px;color:var(--text);font:600 11px 'DM Sans'}
+.danger-zone>label strong{letter-spacing:.04em}
+.danger-zone>input{display:block;width:100%;max-width:430px;min-height:43px;padding:10px 12px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:600 12px 'DM Sans'}
+.delete-account-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:12px;padding:10px 15px;border:1px solid #a94b4b;border-radius:8px;background:#8f3535;color:#fff;font:700 12px 'DM Sans';cursor:pointer}
+.delete-account-button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:620px){.session-security,.privacy-notice,.danger-zone{padding:16px}.session-security-actions{flex-direction:column}.session-security-actions button{width:100%}.delete-account-button{width:100%}}
