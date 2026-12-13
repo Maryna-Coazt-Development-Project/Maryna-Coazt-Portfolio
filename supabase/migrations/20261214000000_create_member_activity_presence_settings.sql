@@ -35,14 +35,14 @@ using (
     select 1 from auth.mfa_factors
     where user_id = (select auth.uid()) and status = 'verified'
   )
-  or (select auth.jwt() ->> 'aal') = 'aal2'
+  or ((select auth.jwt()) ->> 'aal') = 'aal2'
 )
 with check (
   not exists (
     select 1 from auth.mfa_factors
     where user_id = (select auth.uid()) and status = 'verified'
   )
-  or (select auth.jwt() ->> 'aal') = 'aal2'
+  or ((select auth.jwt()) ->> 'aal') = 'aal2'
 );
 
 create policy "MCDP members can receive presence"
