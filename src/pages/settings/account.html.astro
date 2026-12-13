@@ -1,17 +1,23 @@
 ---
 import SettingsCategory from '../../components/SettingsCategory.astro';
+const isLoginRoute = Astro.url.searchParams.has('next');
 ---
 
-<SettingsCategory title="Account" description="Manage your profile, login methods, password and required account security." active="account" authPage={true}>
+<SettingsCategory title={isLoginRoute ? "Log In" : "Account"} description={isLoginRoute ? "Sign in to your Maryna Coazt Development Project account." : "Manage your profile, login methods, password and required account security."} active="account" authPage={true}>
 <link rel="stylesheet" href="/Maryna-Coazt-Portfolio/auth.css" />
+<script is:inline>
+  if (new URLSearchParams(window.location.search).has('next')) {
+    document.documentElement.classList.add('mcdp-auth-route');
+  }
+</script>
 <main>
 
   <section class="section settings-list" aria-label="Account">
     <article class="setting-card account-card">
       <div id="account-heading" class="account-heading">
-        <span class="eyebrow">MCDP / MEMBER ACCOUNT</span>
-        <h2>Access your MCDP account.</h2>
-        <p>Every MCDP account must have a Google identity with a verified email matching the account email, verify its email where applicable, and complete authenticator setup before accessing member features.</p>
+        <span class="eyebrow">MARYNA COAZT / MEMBER ACCESS</span>
+        <h2>Welcome back.</h2>
+        <p>Sign in to continue to your MCDP account. New here? Create an account to get started.</p>
       </div>
       <div id="account-signed-out" class="account-panel">
         <div class="auth-flow-switch" role="tablist" aria-label="Choose account action">
@@ -355,6 +361,29 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   #password-signup-form[hidden],#password-login-form[hidden]{display:none}
   @media(max-width:480px){.auth-flow-tab{padding:10px 8px;font-size:13px}}
   .activity-settings{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg2))}.activity-settings-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center;margin:20px 0}.activity-settings-grid label{font-weight:650;color:var(--text)}.activity-settings-grid input,.activity-settings-grid select{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.activity-settings .profile-save-button:disabled{opacity:.45;cursor:not-allowed}.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}@media(max-width:560px){.activity-settings-grid{grid-template-columns:1fr;gap:8px}}
+
+  /* Dedicated authentication presentation: no website navigation, settings chrome or changelog. */
+  html.mcdp-auth-route, html.mcdp-auth-route body { min-height:100%; }
+  html.mcdp-auth-route .site-header,
+  html.mcdp-auth-route .site-footer,
+  html.mcdp-auth-route .mcdp-loading-progress,
+  html.mcdp-auth-route #navigation-float,
+  html.mcdp-auth-route .settings-heading,
+  html.mcdp-auth-route .settings-sidebar,
+  html.mcdp-auth-route .settings-list > :not(.account-card) { display:none !important; }
+  html.mcdp-auth-route .settings-workspace { width:min(560px,calc(100% - 32px)); min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:34px 0; }
+  html.mcdp-auth-route .settings-layout,
+  html.mcdp-auth-route .settings-content { display:block; width:100%; min-height:0; padding:0; border:0; background:transparent; box-shadow:none; }
+  html.mcdp-auth-route .settings-list { margin:0; padding:0; }
+  html.mcdp-auth-route .account-card { width:100%; margin:0; padding:clamp(22px,5vw,38px); border:1px solid rgba(184,154,98,.26); border-radius:20px; background:rgba(13,24,39,.94); box-shadow:0 24px 80px rgba(0,0,0,.28); }
+  html.mcdp-auth-route .account-heading { display:block !important; margin-bottom:22px; }
+  html.mcdp-auth-route .account-heading h2 { margin:9px 0; font-size:clamp(2rem,6vw,2.8rem); line-height:1.08; }
+  html.mcdp-auth-route .account-heading p { max-width:46ch; }
+  html.mcdp-auth-route .account-panel { border:0; padding:0; }
+  html.mcdp-auth-route #account-signed-in[hidden],
+  html.mcdp-auth-route #account-signed-out[hidden],
+  html.mcdp-auth-route #mfa-login-gate[hidden] { display:none !important; }
+  html.mcdp-auth-route #mfa-login-gate { padding:24px; border:1px solid rgba(184,154,98,.28); border-radius:16px; background:rgba(13,24,39,.94); }
 </style>
 <script is:inline type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.120.0';
@@ -661,6 +690,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     }
     if (assurance.currentLevel === 'aal2') {
       mfaLoginGate.hidden = true;
+      document.documentElement.classList.remove('mcdp-auth-route');
       signedIn.hidden = false;
       await loadProfile(activeUser);
       await refreshMfaStatus();
@@ -760,6 +790,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   }
 
   function showSignedOut(message) {
+    if (new URLSearchParams(window.location.search).has('next')) document.documentElement.classList.add('mcdp-auth-route');
     activeUser = null;
     signedOut.hidden = false;
     signedIn.hidden = true;
