@@ -1,15 +1,9 @@
 ---
 import SettingsCategory from '../../components/SettingsCategory.astro';
-const isLoginRoute = false;
 ---
 
 <SettingsCategory title="Account" description="Manage your profile, login methods, password and required account security." active="account">
 <link rel="stylesheet" href="/Maryna-Coazt-Portfolio/auth.css" />
-<script is:inline>
-  if (new URLSearchParams(window.location.search).has('next')) {
-    document.documentElement.classList.add('mcdp-auth-route');
-  }
-</script>
 <main>
 
   <section class="section settings-list" aria-label="Account">
