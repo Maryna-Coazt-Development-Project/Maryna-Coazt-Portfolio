@@ -626,7 +626,11 @@ const isLoginRoute = Astro.url.searchParams.has('next');
       showSignedOut('MCDP could not verify your account identity with Supabase. Sign in again when the service is available.');
       return false;
     }
-    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+    let { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+    if (!claimsError && claimsData?.claims?.mcdp_identity_verified !== true) {
+      const { error: refreshError } = await supabase.auth.refreshSession();
+      if (!refreshError) ({ data: claimsData, error: claimsError } = await supabase.auth.getClaims());
+    }
     const claims = claimsData?.claims;
     if (claimsError || claims?.sub !== user.id) {
       showSignedOut('MCDP could not validate your secure account token. Please sign in again.');
