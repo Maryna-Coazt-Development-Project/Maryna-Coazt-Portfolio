@@ -11,7 +11,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
       <div id="account-heading" class="account-heading">
         <span class="eyebrow">MCDP / MEMBER ACCOUNT</span>
         <h2>Access your MCDP account.</h2>
-        <p>Choose whether you are creating a new account or signing in to an existing one. Every account must verify its email and complete authenticator setup before accessing member features.</p>
+        <p>Every MCDP account must have a Google identity with a verified email matching the account email, verify its email where applicable, and complete authenticator setup before accessing member features.</p>
       </div>
       <div id="account-signed-out" class="account-panel">
         <div class="auth-flow-switch" role="tablist" aria-label="Choose account action">
@@ -434,6 +434,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   const signedIn = document.querySelector('#account-signed-in');
   const status = document.querySelector('#account-status');
   const providerButtons = [...document.querySelectorAll('[data-auth-provider]')];
+  let authFlowMode = 'signin';
   const SETTINGS_BASE = '/Maryna-Coazt-Portfolio/';
   const allowedSettingsDestinations = new Set([
     SETTINGS_BASE + 'settings/',
@@ -744,6 +745,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     updateSessionDetails(null);
     if (message) status.textContent = message;
     providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
+    setAuthFlowMode(authFlowMode);
   }
 
   function setAvatarPreview(url, hasCustomAvatar) {
@@ -934,7 +936,6 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     refreshLoginMethods(user);
   }
 
-  let authFlowMode = 'signin';
   function setAuthFlowMode(mode) {
     authFlowMode = mode === 'signup' ? 'signup' : 'signin';
     const signingUp = authFlowMode === 'signup';
