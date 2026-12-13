@@ -82,3 +82,9 @@
 .password-form .password-action-button{width:max-content;margin-top:6px}
 .password-status{min-height:14px;margin:10px 0 0;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
 @media(max-width:620px){.password-settings{padding:16px}.password-recovery-row{align-items:stretch;flex-direction:column}.password-recovery-row .password-action-button{width:100%}.password-form .password-action-button{width:100%}}
+
+.password-login-form{border-top:1px solid var(--line);margin-top:18px;padding-top:17px;max-width:560px;display:grid;gap:9px}
+.password-login-form>label{font:700 12px 'DM Sans';color:var(--text)}
+.password-login-form>input{width:100%;min-height:43px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:10px 12px;font:500 13px 'DM Sans';box-sizing:border-box}
+.password-login-form .password-action-button{width:max-content}
+@media(max-width:620px){.password-login-form .password-action-button{width:100%}}
