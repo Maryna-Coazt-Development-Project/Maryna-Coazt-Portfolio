@@ -28,10 +28,32 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       </div>
       <div id="account-signed-in" class="account-panel" hidden>
         <div class="account-user">
-          <img id="account-avatar" alt="" width="56" height="56" hidden />
-          <div><strong id="account-name">Signed in</strong><span id="account-email"></span><small id="account-provider"></small></div>
+          <img id="account-avatar" alt="Your profile picture" width="64" height="64" hidden />
+          <div><strong id="account-name">MCDP member</strong><span id="account-email"></span><small id="account-provider"></small></div>
         </div>
         <p class="account-status" id="account-session-status" role="status" aria-live="polite">Your MCDP session is active.</p>
+        <div class="profile-editor" aria-labelledby="profile-editor-title">
+          <div class="profile-editor-heading"><span class="eyebrow">MCDP / YOUR IDENTITY</span><h3 id="profile-editor-title">Personalise your profile.</h3><p>Choose how your identity appears across MCDP.</p></div>
+          <div class="profile-avatar-editor">
+            <img id="profile-avatar-preview" alt="Profile picture preview" width="88" height="88" hidden />
+            <div id="profile-avatar-placeholder" class="profile-avatar-placeholder" aria-hidden="true">M</div>
+            <div class="profile-avatar-actions">
+              <label class="profile-upload-button" for="profile-avatar-file">Upload picture</label>
+              <input id="profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" />
+              <button id="profile-avatar-remove" class="profile-text-button" type="button" hidden>Remove picture</button>
+              <small>PNG, JPG or WebP · Maximum 2 MB</small>
+            </div>
+          </div>
+          <form id="profile-form" class="profile-form">
+            <label for="profile-display-name">Display name</label>
+            <input id="profile-display-name" name="display_name" type="text" maxlength="60" autocomplete="name" placeholder="Your display name" required />
+            <label for="profile-username">Username</label>
+            <div class="profile-username-field"><span>@</span><input id="profile-username" name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" placeholder="your_username" /></div>
+            <small class="profile-field-hint">3–24 characters. Letters, numbers and underscores only. Usernames are unique.</small>
+            <button id="profile-save" class="profile-save-button" type="submit">Save profile</button>
+          </form>
+          <p id="profile-status" class="profile-status" role="status" aria-live="polite">Your profile details are private to your account in this phase.</p>
+        </div>
         <button class="account-signout" id="account-signout" type="button">Sign out</button>
       </div>
     </article>
@@ -107,27 +129,97 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   const status = document.querySelector('#account-status');
   const providerButtons = [...document.querySelectorAll('[data-auth-provider]')];
   const siteReturnUrl = new URL('/Maryna-Coazt-Portfolio/settings.html', window.location.origin).toString();
+  const profileForm = document.querySelector('#profile-form');
+  const profileStatus = document.querySelector('#profile-status');
+  const avatarFile = document.querySelector('#profile-avatar-file');
+  const avatarPreview = document.querySelector('#profile-avatar-preview');
+  const avatarPlaceholder = document.querySelector('#profile-avatar-placeholder');
+  const avatarRemove = document.querySelector('#profile-avatar-remove');
+  let activeUser = null;
+  let profileAvatarPath = null;
+  let providerAvatarUrl = null;
 
   function showSignedOut(message) {
+    activeUser = null;
     signedOut.hidden = false;
     signedIn.hidden = true;
     if (message) status.textContent = message;
     providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
   }
 
+  function setAvatarPreview(url, hasCustomAvatar) {
+    if (url) {
+      avatarPreview.src = url;
+      avatarPreview.hidden = false;
+      avatarPlaceholder.hidden = true;
+    } else {
+      avatarPreview.removeAttribute('src');
+      avatarPreview.hidden = true;
+      avatarPlaceholder.hidden = false;
+    }
+    avatarRemove.hidden = !hasCustomAvatar;
+    const accountAvatar = document.querySelector('#account-avatar');
+    if (url) {
+      accountAvatar.src = url;
+      accountAvatar.hidden = false;
+    } else {
+      accountAvatar.removeAttribute('src');
+      accountAvatar.hidden = true;
+    }
+  }
+
+  async function loadProfile(user) {
+    activeUser = user;
+    const metadata = user.user_metadata || {};
+    providerAvatarUrl = metadata.avatar_url || metadata.picture || null;
+    profileStatus.textContent = 'Loading your profile…';
+    document.querySelector('#profile-save').disabled = true;
+
+    try {
+      let { data: profile, error } = await supabase
+        .from('profiles')
+        .select('display_name, username, avatar_path')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (error) throw error;
+
+      if (!profile) {
+        const initialName = String(metadata.full_name || metadata.name || metadata.user_name || '').trim().slice(0, 60);
+        const created = await supabase.from('profiles').insert({
+          id: user.id,
+          display_name: initialName
+        }).select('display_name, username, avatar_path').single();
+        if (created.error) throw created.error;
+        profile = created.data;
+      }
+
+      if (activeUser?.id !== user.id) return;
+      profileAvatarPath = profile.avatar_path || null;
+      document.querySelector('#profile-display-name').value = profile.display_name || '';
+      document.querySelector('#profile-username').value = profile.username || '';
+      document.querySelector('#account-name').textContent = profile.display_name || 'MCDP member';
+      document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
+      const provider = user.app_metadata?.provider || 'OAuth';
+      document.querySelector('#account-provider').textContent = 'Connected with ' + (provider === 'google' ? 'Google' : provider === 'discord' ? 'Discord' : provider);
+      const avatarUrl = profileAvatarPath
+        ? supabase.storage.from('member-avatars').getPublicUrl(profileAvatarPath).data.publicUrl
+        : providerAvatarUrl;
+      setAvatarPreview(avatarUrl, Boolean(profileAvatarPath));
+      profileStatus.textContent = 'Your profile is ready to edit.';
+    } catch (error) {
+      profileStatus.textContent = 'Could not load your profile: ' + error.message;
+    } finally {
+      if (activeUser?.id === user.id) document.querySelector('#profile-save').disabled = false;
+    }
+  }
+
   function showSignedIn(user) {
     signedOut.hidden = true;
     signedIn.hidden = false;
-    const metadata = user.user_metadata || {};
-    const name = metadata.full_name || metadata.name || metadata.user_name || user.email || 'MCDP member';
-    document.querySelector('#account-name').textContent = name;
     document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
     const provider = user.app_metadata?.provider || 'OAuth';
     document.querySelector('#account-provider').textContent = 'Connected with ' + (provider === 'google' ? 'Google' : provider === 'discord' ? 'Discord' : provider);
-    const avatar = document.querySelector('#account-avatar');
-    const avatarUrl = metadata.avatar_url || metadata.picture;
-    if (avatarUrl) { avatar.src = avatarUrl; avatar.hidden = false; }
-    else { avatar.removeAttribute('src'); avatar.hidden = true; }
+    if (activeUser?.id !== user.id) loadProfile(user);
   }
 
   providerButtons.forEach(button => button.addEventListener('click', async () => {
@@ -140,6 +232,112 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     });
     if (error) showSignedOut('Sign-in could not start: ' + error.message);
   }));
+
+  profileForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!activeUser) return;
+    const saveButton = document.querySelector('#profile-save');
+    const displayName = document.querySelector('#profile-display-name').value.trim();
+    const usernameInput = document.querySelector('#profile-username').value.trim();
+    const username = usernameInput || null;
+    if (!displayName || displayName.length > 60) {
+      profileStatus.textContent = 'Enter a display name between 1 and 60 characters.';
+      return;
+    }
+    if (username && !/^[A-Za-z0-9_]{3,24}$/.test(username)) {
+      profileStatus.textContent = 'Username must be 3–24 characters and use only letters, numbers or underscores.';
+      return;
+    }
+    saveButton.disabled = true;
+    profileStatus.textContent = 'Saving your profile…';
+    try {
+      const { error } = await supabase.from('profiles').update({
+        display_name: displayName,
+        username,
+        updated_at: new Date().toISOString()
+      }).eq('id', activeUser.id);
+      if (error) {
+        if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
+        throw error;
+      }
+      document.querySelector('#account-name').textContent = displayName;
+      profileStatus.textContent = 'Profile saved successfully.';
+    } catch (error) {
+      profileStatus.textContent = 'Could not save profile: ' + error.message;
+    } finally {
+      saveButton.disabled = false;
+    }
+  });
+
+  avatarFile.addEventListener('change', async () => {
+    const file = avatarFile.files?.[0];
+    if (!file || !activeUser) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      profileStatus.textContent = 'Choose a PNG, JPG or WebP image.';
+      avatarFile.value = '';
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      profileStatus.textContent = 'Image must be 2 MB or smaller.';
+      avatarFile.value = '';
+      return;
+    }
+
+    const uploadButton = document.querySelector('.profile-upload-button');
+    uploadButton.setAttribute('aria-disabled', 'true');
+    profileStatus.textContent = 'Uploading your profile picture…';
+    const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
+    const newPath = activeUser.id + '/avatar-' + crypto.randomUUID() + '.' + extension;
+    try {
+      const { error: uploadError } = await supabase.storage.from('member-avatars').upload(newPath, file, {
+        cacheControl: '3600',
+        contentType: file.type,
+        upsert: false
+      });
+      if (uploadError) throw uploadError;
+      const previousPath = profileAvatarPath;
+      const { error: updateError } = await supabase.from('profiles').update({
+        avatar_path: newPath,
+        updated_at: new Date().toISOString()
+      }).eq('id', activeUser.id);
+      if (updateError) {
+        await supabase.storage.from('member-avatars').remove([newPath]);
+        throw updateError;
+      }
+      profileAvatarPath = newPath;
+      const publicUrl = supabase.storage.from('member-avatars').getPublicUrl(newPath).data.publicUrl;
+      setAvatarPreview(publicUrl, true);
+      if (previousPath) await supabase.storage.from('member-avatars').remove([previousPath]);
+      profileStatus.textContent = 'Profile picture updated.';
+    } catch (error) {
+      profileStatus.textContent = 'Could not upload picture: ' + error.message;
+    } finally {
+      uploadButton.removeAttribute('aria-disabled');
+      avatarFile.value = '';
+    }
+  });
+
+  avatarRemove.addEventListener('click', async () => {
+    if (!activeUser || !profileAvatarPath) return;
+    avatarRemove.disabled = true;
+    profileStatus.textContent = 'Removing your profile picture…';
+    const oldPath = profileAvatarPath;
+    try {
+      const { error } = await supabase.from('profiles').update({
+        avatar_path: null,
+        updated_at: new Date().toISOString()
+      }).eq('id', activeUser.id);
+      if (error) throw error;
+      profileAvatarPath = null;
+      setAvatarPreview(providerAvatarUrl, false);
+      await supabase.storage.from('member-avatars').remove([oldPath]);
+      profileStatus.textContent = 'Custom profile picture removed.';
+    } catch (error) {
+      profileStatus.textContent = 'Could not remove picture: ' + error.message;
+    } finally {
+      avatarRemove.disabled = false;
+    }
+  });
 
   document.querySelector('#account-signout').addEventListener('click', async () => {
     const button = document.querySelector('#account-signout');
