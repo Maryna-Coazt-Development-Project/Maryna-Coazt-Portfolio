@@ -60,16 +60,10 @@ const items = [
             window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
             return;
           }
-          const [{ data: claimsData, error: claimsError }, { data: identityData, error: identityError }] = await Promise.all([
-            supabase.auth.getClaims(session.access_token), supabase.auth.getUserIdentities()
-          ]);
+          const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(session.access_token);
           const claims = claimsData?.claims;
-          const google = (identityData?.identities || []).filter(item => item.provider === "google");
-          const email = String(session.user.email || "").toLowerCase();
-          const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
-          if (claimsError || identityError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || !providerVerified) {
-            notice.textContent = "Verified Google or Discord identity and TOTP are required. Redirecting you to Sign In…";
-            await supabase.auth.signOut({ scope: "local" });
+          if (claimsError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || claims?.mcdp_identity_verified !== true) {
+            notice.textContent = "A verified Google or Discord identity and TOTP are required. Redirecting you to Sign In…";
             window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
             return;
           }
