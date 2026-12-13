@@ -1,9 +1,9 @@
 ---
 import SettingsCategory from '../../components/SettingsCategory.astro';
-const isLoginRoute = Astro.url.searchParams.has('next');
+const isLoginRoute = false;
 ---
 
-<SettingsCategory title={isLoginRoute ? "Log In" : "Account"} description={isLoginRoute ? "Sign in to your Maryna Coazt Development Project account." : "Manage your profile, login methods, password and required account security."} active="account" authPage={true}>
+<SettingsCategory title="Account" description="Manage your profile, login methods, password and required account security." active="account">
 <link rel="stylesheet" href="/Maryna-Coazt-Portfolio/auth.css" />
 <script is:inline>
   if (new URLSearchParams(window.location.search).has('next')) {
@@ -14,12 +14,12 @@ const isLoginRoute = Astro.url.searchParams.has('next');
 
   <section class="section settings-list" aria-label="Account">
     <article class="setting-card account-card">
-      <div id="account-heading" class="account-heading">
+      <div id="account-heading" class="account-heading" hidden>
         <span class="eyebrow">MARYNA COAZT / MEMBER ACCESS</span>
         <h2>Welcome back.</h2>
         <p>Sign in to continue to your MCDP account. New here? Create an account to get started.</p>
       </div>
-      <div id="account-signed-out" class="account-panel">
+      <div id="account-signed-out" class="account-panel" hidden>
         <div class="auth-flow-switch" role="tablist" aria-label="Choose account action">
           <button type="button" class="auth-flow-tab is-active" id="auth-flow-signin" data-auth-flow="signin" role="tab" aria-selected="true">Sign in / Log in</button>
           <a href="/Maryna-Coazt-Portfolio/signup/" class="auth-flow-tab" id="auth-flow-signup" data-auth-flow="signup" role="tab" aria-selected="false">Create account</a>
@@ -278,7 +278,8 @@ const isLoginRoute = Astro.url.searchParams.has('next');
           <div class="password-settings-heading"><span class="eyebrow">MCDP / ACCOUNT RECORD</span><h3 id="account-information-title">Account information.</h3><p>Review the primary details associated with your MCDP membership.</p></div>
           <div class="account-information-grid">
             <div><span>Account email</span><strong id="account-email-detail">Loading…</strong></div>
-            <div><span>Email verification</span><strong id="account-email-verification">Checking…</strong></div>
+            <div><span>Email confirmation</span><strong id="account-email-verification">Checking…</strong></div>
+            <div><span>Provider identity</span><strong id="account-provider-verification">Checking…</strong></div>
             <div><span>Member since</span><strong id="account-created-date">Loading…</strong></div>
             <div><span>Account ID</span><code id="account-id">Loading…</code></div>
           </div>
@@ -796,17 +797,11 @@ const isLoginRoute = Astro.url.searchParams.has('next');
   }
 
   function showSignedOut(message) {
-    if (new URLSearchParams(window.location.search).has('next')) document.documentElement.classList.add('mcdp-auth-route');
     activeUser = null;
-    signedOut.hidden = false;
-    signedIn.hidden = true;
-    mfaLoginGate.hidden = true;
-    pendingMfaFactorId = null;
-    document.querySelector('#account-heading').hidden = false;
-    updateSessionDetails(null);
-    providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
-    setAuthFlowMode(authFlowMode);
-    if (message) status.textContent = message;
+    const destination = requestedNextPath || SETTINGS_BASE + 'settings/account.html/';
+    const signInUrl = new URL(SETTINGS_BASE + 'signin/', window.location.origin);
+    signInUrl.searchParams.set('next', destination);
+    window.location.replace(signInUrl.toString());
   }
 
   function setAvatarPreview(url, hasCustomAvatar) {
@@ -998,7 +993,9 @@ const isLoginRoute = Astro.url.searchParams.has('next');
         : String(data.verified).toLowerCase() === 'true' || String(data.email_verified).toLowerCase() === 'true';
     });
     document.querySelector('#account-email-verification').textContent =
-      user.email_confirmed_at || verifiedIdentity ? 'Verified' : 'Verification pending';
+      user.email_confirmed_at ? 'Confirmed' : 'Not confirmed';
+    document.querySelector('#account-provider-verification').textContent =
+      verifiedIdentity ? 'Verified' : 'Not verified';
     const createdAt = user.created_at ? new Date(user.created_at) : null;
     document.querySelector('#account-created-date').textContent =
       createdAt && !Number.isNaN(createdAt.getTime())
