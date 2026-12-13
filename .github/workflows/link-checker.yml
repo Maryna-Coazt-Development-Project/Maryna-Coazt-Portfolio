@@ -35,4 +35,4 @@ jobs:
       - name: Check external website links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --root-dir . --exclude '^https://maryna-coazt-development-project\\.github\\.io/Maryna-Coazt-Portfolio/' './dist/**/*.html'
+          args: --verbose --no-progress --root-dir . --exclude '^https://maryna-coazt-development-project\.github\.io/Maryna-Coazt-Portfolio/' './dist/**/*.html'
