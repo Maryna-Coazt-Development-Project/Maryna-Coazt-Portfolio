@@ -66,14 +66,43 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               <small>PNG, JPG or WebP · Maximum 2 MB</small>
             </div>
           </div>
+          <div class="profile-banner-editor">
+            <div class="profile-banner-preview" id="profile-banner-preview"><span>Profile banner preview</span></div>
+            <div class="profile-banner-actions">
+              <label class="profile-upload-button" for="profile-banner-file">Upload banner</label>
+              <input id="profile-banner-file" type="file" accept="image/png,image/jpeg,image/webp" />
+              <button id="profile-banner-remove" class="profile-text-button" type="button" hidden>Remove banner</button>
+              <small>Wide image recommended · PNG, JPG or WebP · Maximum 2 MB</small>
+            </div>
+          </div>
           <form id="profile-form" class="profile-form">
             <label for="profile-display-name">Display name</label>
             <input id="profile-display-name" name="display_name" type="text" maxlength="60" autocomplete="name" placeholder="Your display name" required />
             <label for="profile-username">Username</label>
             <div class="profile-username-field"><span>@</span><input id="profile-username" name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" placeholder="your_username" /></div>
             <small class="profile-field-hint">3–24 characters. Letters, numbers and underscores only. Usernames are unique.</small>
+            <label for="profile-bio">About me</label>
+            <textarea id="profile-bio" name="bio" maxlength="240" rows="4" placeholder="Write a short introduction (up to 240 characters)"></textarea>
+            <small class="profile-field-hint"><span id="profile-bio-count">0</span>/240 characters</small>
+            <label for="profile-website">Website or social link</label>
+            <input id="profile-website" name="website_url" type="url" maxlength="2000" inputmode="url" placeholder="https://example.com" />
+            <small class="profile-field-hint">Optional. Use a secure https:// link.</small>
             <button id="profile-save" class="profile-save-button" type="submit">Save profile</button>
           </form>
+          <section class="profile-live-preview" aria-labelledby="profile-preview-title">
+            <div class="profile-preview-heading"><span class="eyebrow">MCDP / LIVE PREVIEW</span><h4 id="profile-preview-title">Your profile card.</h4><p>Preview how your current profile details fit together. This preview is private to this settings page.</p></div>
+            <article class="profile-preview-card">
+              <div class="profile-preview-banner" id="profile-preview-banner"></div>
+              <div class="profile-preview-content">
+                <img id="profile-preview-avatar" alt="" width="64" height="64" hidden />
+                <div id="profile-preview-avatar-placeholder" class="profile-preview-avatar-placeholder">M</div>
+                <strong id="profile-preview-name">MCDP member</strong>
+                <span id="profile-preview-username">@username</span>
+                <p id="profile-preview-bio">Your introduction will appear here.</p>
+                <a id="profile-preview-website" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit website</a>
+              </div>
+            </article>
+          </section>
           <p id="profile-status" class="profile-status" role="status" aria-live="polite">Your profile details are private to your account in this phase.</p>
         </div>
         <section class="login-methods" aria-labelledby="login-methods-title">
@@ -198,6 +227,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   let activeUser = null;
   let profileAvatarPath = null;
   let providerAvatarUrl = null;
+  let profileBannerPath = null;
+  const bannerFile = document.querySelector('#profile-banner-file');
+  const bannerRemove = document.querySelector('#profile-banner-remove');
+  const bannerPreview = document.querySelector('#profile-banner-preview');
+
 
   const sessionDetails = document.querySelector('#account-session-details');
   const sessionSecurityStatus = document.querySelector('#session-security-status');
@@ -243,6 +277,42 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     }
   }
 
+  function updateProfilePreview() {
+    const displayName = document.querySelector('#profile-display-name').value.trim() || 'MCDP member';
+    const username = document.querySelector('#profile-username').value.trim();
+    const bio = document.querySelector('#profile-bio').value.trim();
+    const website = document.querySelector('#profile-website').value.trim();
+    document.querySelector('#profile-preview-name').textContent = displayName;
+    document.querySelector('#profile-preview-username').textContent = username ? '@' + username : 'MCDP member';
+    document.querySelector('#profile-preview-bio').textContent = bio || 'Your introduction will appear here.';
+    const websiteLink = document.querySelector('#profile-preview-website');
+    if (website && /^https:\/\//i.test(website)) {
+      websiteLink.href = website;
+      websiteLink.hidden = false;
+    } else {
+      websiteLink.removeAttribute('href');
+      websiteLink.hidden = true;
+    }
+    const previewImage = document.querySelector('#profile-preview-avatar');
+    const previewPlaceholder = document.querySelector('#profile-preview-avatar-placeholder');
+    if (!avatarPreview.hidden && avatarPreview.src) {
+      previewImage.src = avatarPreview.src;
+      previewImage.hidden = false;
+      previewPlaceholder.hidden = true;
+    } else {
+      previewImage.removeAttribute('src');
+      previewImage.hidden = true;
+      previewPlaceholder.hidden = false;
+    }
+  }
+
+  ['#profile-display-name', '#profile-username', '#profile-bio', '#profile-website'].forEach(selector => {
+    document.querySelector(selector).addEventListener('input', () => {
+      updateProfilePreview();
+      if (selector === '#profile-bio') document.querySelector('#profile-bio-count').textContent = String(document.querySelector('#profile-bio').value.length);
+    });
+  });
+
   async function loadProfile(user) {
     activeUser = user;
     const metadata = user.user_metadata || {};
@@ -253,7 +323,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     try {
       let { data: profile, error } = await supabase
         .from('profiles')
-        .select('display_name, username, avatar_path')
+        .select('display_name, username, avatar_path, bio, website_url, banner_path')
         .eq('id', user.id)
         .maybeSingle();
       if (error) throw error;
@@ -263,15 +333,31 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         const created = await supabase.from('profiles').insert({
           id: user.id,
           display_name: initialName
-        }).select('display_name, username, avatar_path').single();
+        }).select('display_name, username, avatar_path, bio, website_url, banner_path').single();
         if (created.error) throw created.error;
         profile = created.data;
       }
 
       if (activeUser?.id !== user.id) return;
       profileAvatarPath = profile.avatar_path || null;
+      profileBannerPath = profile.banner_path || null;
       document.querySelector('#profile-display-name').value = profile.display_name || '';
       document.querySelector('#profile-username').value = profile.username || '';
+      document.querySelector('#profile-bio').value = profile.bio || '';
+      document.querySelector('#profile-website').value = profile.website_url || '';
+      updateProfilePreview();
+      const bioCount = document.querySelector('#profile-bio-count');
+      bioCount.textContent = String((profile.bio || '').length);
+      if (profileBannerPath) {
+        const bannerUrl = supabase.storage.from('member-avatars').getPublicUrl(profileBannerPath).data.publicUrl;
+        bannerPreview.style.backgroundImage = 'url("' + bannerUrl + '")';
+        bannerPreview.classList.add('has-image');
+        bannerRemove.hidden = false;
+      } else {
+        bannerPreview.style.backgroundImage = '';
+        bannerPreview.classList.remove('has-image');
+        bannerRemove.hidden = true;
+      }
       document.querySelector('#account-name').textContent = profile.display_name || 'MCDP member';
       document.querySelector('#account-email').textContent = user.email || 'Email not provided by provider';
       const provider = user.app_metadata?.provider || 'OAuth';
@@ -280,6 +366,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         ? supabase.storage.from('member-avatars').getPublicUrl(profileAvatarPath).data.publicUrl
         : providerAvatarUrl;
       setAvatarPreview(avatarUrl, Boolean(profileAvatarPath));
+      updateProfilePreview();
       profileStatus.textContent = 'Your profile is ready to edit.';
     } catch (error) {
       profileStatus.textContent = 'Could not load your profile: ' + error.message;
@@ -317,6 +404,23 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const displayName = document.querySelector('#profile-display-name').value.trim();
     const usernameInput = document.querySelector('#profile-username').value.trim();
     const username = usernameInput || null;
+    const bio = document.querySelector('#profile-bio').value.trim();
+    const websiteInput = document.querySelector('#profile-website').value.trim();
+    let websiteUrl = null;
+    if (websiteInput) {
+      try {
+        const parsedUrl = new URL(websiteInput);
+        if (parsedUrl.protocol !== 'https:') throw new Error('Use an https:// address.');
+        websiteUrl = parsedUrl.toString();
+      } catch (error) {
+        profileStatus.textContent = error.message || 'Enter a valid https:// website address.';
+        return;
+      }
+    }
+    if (bio.length > 240) {
+      profileStatus.textContent = 'Your introduction must be 240 characters or fewer.';
+      return;
+    }
     if (!displayName || displayName.length > 60) {
       profileStatus.textContent = 'Enter a display name between 1 and 60 characters.';
       return;
@@ -331,6 +435,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       const { error } = await supabase.from('profiles').update({
         display_name: displayName,
         username,
+        bio,
+        website_url: websiteUrl,
         updated_at: new Date().toISOString()
       }).eq('id', activeUser.id);
       if (error) {
@@ -384,6 +490,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       profileAvatarPath = newPath;
       const publicUrl = supabase.storage.from('member-avatars').getPublicUrl(newPath).data.publicUrl;
       setAvatarPreview(publicUrl, true);
+      updateProfilePreview();
       if (previousPath) await supabase.storage.from('member-avatars').remove([previousPath]);
       profileStatus.textContent = 'Profile picture updated.';
     } catch (error) {
@@ -407,12 +514,84 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       if (error) throw error;
       profileAvatarPath = null;
       setAvatarPreview(providerAvatarUrl, false);
+      updateProfilePreview();
       await supabase.storage.from('member-avatars').remove([oldPath]);
       profileStatus.textContent = 'Custom profile picture removed.';
     } catch (error) {
       profileStatus.textContent = 'Could not remove picture: ' + error.message;
     } finally {
       avatarRemove.disabled = false;
+    }
+  });
+
+  bannerFile.addEventListener('change', async () => {
+    const file = bannerFile.files?.[0];
+    if (!file || !activeUser) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      profileStatus.textContent = 'Choose a PNG, JPG or WebP banner.';
+      bannerFile.value = '';
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      profileStatus.textContent = 'Banner image must be 2 MB or smaller.';
+      bannerFile.value = '';
+      return;
+    }
+    const uploadButton = document.querySelector('label[for="profile-banner-file"]');
+    uploadButton.setAttribute('aria-disabled', 'true');
+    profileStatus.textContent = 'Uploading your profile banner…';
+    const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
+    const newPath = activeUser.id + '/banner-' + crypto.randomUUID() + '.' + extension;
+    try {
+      const { error: uploadError } = await supabase.storage.from('member-avatars').upload(newPath, file, {
+        cacheControl: '3600', contentType: file.type, upsert: false
+      });
+      if (uploadError) throw uploadError;
+      const previousPath = profileBannerPath;
+      const { error: updateError } = await supabase.from('profiles').update({
+        banner_path: newPath, updated_at: new Date().toISOString()
+      }).eq('id', activeUser.id);
+      if (updateError) {
+        await supabase.storage.from('member-avatars').remove([newPath]);
+        throw updateError;
+      }
+      profileBannerPath = newPath;
+      const url = supabase.storage.from('member-avatars').getPublicUrl(newPath).data.publicUrl;
+      bannerPreview.style.backgroundImage = 'url("' + url + '")';
+      bannerPreview.classList.add('has-image');
+      document.querySelector('#profile-preview-banner').style.backgroundImage = 'url("' + url + '")';
+      bannerRemove.hidden = false;
+      if (previousPath) await supabase.storage.from('member-avatars').remove([previousPath]);
+      profileStatus.textContent = 'Profile banner updated.';
+    } catch (error) {
+      profileStatus.textContent = 'Could not upload banner: ' + error.message;
+    } finally {
+      uploadButton.removeAttribute('aria-disabled');
+      bannerFile.value = '';
+    }
+  });
+
+  bannerRemove.addEventListener('click', async () => {
+    if (!activeUser || !profileBannerPath) return;
+    bannerRemove.disabled = true;
+    const oldPath = profileBannerPath;
+    profileStatus.textContent = 'Removing your profile banner…';
+    try {
+      const { error } = await supabase.from('profiles').update({
+        banner_path: null, updated_at: new Date().toISOString()
+      }).eq('id', activeUser.id);
+      if (error) throw error;
+      profileBannerPath = null;
+      bannerPreview.style.backgroundImage = '';
+      bannerPreview.classList.remove('has-image');
+      document.querySelector('#profile-preview-banner').style.backgroundImage = '';
+      await supabase.storage.from('member-avatars').remove([oldPath]);
+      bannerRemove.hidden = true;
+      profileStatus.textContent = 'Profile banner removed.';
+    } catch (error) {
+      profileStatus.textContent = 'Could not remove banner: ' + error.message;
+    } finally {
+      bannerRemove.disabled = false;
     }
   });
 
