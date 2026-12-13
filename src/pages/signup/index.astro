@@ -1,13 +1,44 @@
 ---
-const base = '/Maryna-Coazt-Portfolio/';
-const requested = Astro.url.searchParams.get('next');
-const allowed = new Set([base+'settings/',base+'settings/privacy/',base+'settings/devices/',base+'settings/appearance/',base+'settings/language/',base+'settings/notifications/']);
-let nextPath = base + 'settings/';
-if (requested) {
-  try {
-    const parsed = new URL(requested, Astro.url);
-    if (parsed.origin === Astro.url.origin && allowed.has(parsed.pathname)) nextPath = parsed.pathname;
-  } catch { /* Ignore invalid return destinations. */ }
-}
-return Astro.redirect(base + 'settings/account.html/?mode=signup&next=' + encodeURIComponent(nextPath) + '#account-signed-out', 302);
+import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
+<SiteLayout title="Create Account" description="Create a secure MCDP member account using Gmail, a connected identity provider and TOTP authentication." activePage="settings">
+  <main class="auth-page" data-auth-page="signup">
+    <a class="auth-brand" href="/Maryna-Coazt-Portfolio/" aria-label="Maryna Coazt Development Project home"><img src="/Maryna-Coazt-Portfolio/assets/profiles/mcdp.webp" alt="" width="48" height="48" /><span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span></a>
+    <section class="auth-card">
+      <div class="auth-heading"><span class="eyebrow">MCDP / NEW MEMBER</span><h1>Create your account.</h1><p>Register with a Gmail address and password. Then connect Google or Discord and verify your authenticator before member access is enabled.</p></div>
+      <section id="signup-create">
+        <form id="signup-form">
+          <label for="signup-email">Gmail address</label><input id="signup-email" type="email" autocomplete="email" placeholder="you@gmail.com" required />
+          <label for="signup-password">Password</label><input id="signup-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required />
+          <label for="signup-confirm">Confirm password</label><input id="signup-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Enter your password again" required />
+          <div class="auth-captcha"><strong>Security verification</strong><p>Complete hCaptcha before submitting your registration.</p><div id="auth-hcaptcha" class="mcdp-hcaptcha" aria-label="Required human verification"></div><small id="captcha-status" role="status" aria-live="polite">Complete the challenge to continue.</small></div>
+          <button class="auth-primary-button" id="signup-submit" type="submit" disabled>Create account</button>
+        </form>
+        <button type="button" class="auth-text-button" id="show-resume">Already verified your email? Continue setup</button>
+        <form id="resume-form" hidden><label for="resume-email">Gmail address</label><input id="resume-email" type="email" autocomplete="email" placeholder="you@gmail.com" required /><label for="resume-password">Password</label><input id="resume-password" type="password" autocomplete="current-password" required /><button class="auth-primary-button" type="submit">Continue registration</button></form>
+      </section>
+      <section id="signup-provider-step" hidden><div class="auth-step-heading"><span class="eyebrow">STEP 2 / SIGN-IN METHOD</span><h2>Choose your sign-in method.</h2><p>Connect one verified provider to the Gmail address used for this account. You will use this provider for future sign-ins.</p></div>
+        <div class="auth-captcha"><strong>Security verification</strong><p>Complete hCaptcha before connecting your provider.</p><div id="provider-hcaptcha" class="mcdp-hcaptcha" aria-label="Required human verification"></div><small id="provider-captcha-status" role="status" aria-live="polite">Complete the challenge to continue.</small></div>
+        <div class="auth-providers"><button type="button" class="auth-provider" data-link-provider="google" disabled>Connect Google</button><button type="button" class="auth-provider" data-link-provider="discord" disabled>Connect Discord</button></div>
+      </section>
+      <section id="signup-security" hidden><div class="auth-step-heading"><span class="eyebrow">STEP 3 / TWO-FACTOR AUTHENTICATION</span><h2>Protect your account.</h2><p>Set up and verify a TOTP authenticator to activate your MCDP member access.</p></div>
+        <div id="totp-enroll" hidden><button type="button" class="auth-primary-button" id="totp-start">Set up authenticator</button><div id="totp-enroll-details" hidden><p>Scan this QR code with an authenticator app, then enter its six-digit code.</p><img id="totp-qr" alt="Authenticator setup QR code" width="220" height="220" /><p class="auth-secret-label">Manual setup key</p><code id="totp-secret"></code><form id="totp-enroll-form"><label for="totp-enroll-code">Six-digit code</label><input id="totp-enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /><button class="auth-primary-button" type="submit">Verify and create account</button></form></div></div>
+        <form id="totp-challenge" hidden><label for="totp-challenge-code">Authenticator code</label><input id="totp-challenge-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /><button class="auth-primary-button" type="submit">Verify and continue</button></form>
+      </section>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p><a class="auth-back-link" href="/Maryna-Coazt-Portfolio/signin/">Back to Sign In</a>
+    </section>
+    <p class="auth-legal">Your account remains restricted until the required sign-in identity and authenticator have both been verified.</p>
+  </main>
+  <style is:global>
+    html:has(.auth-page),html:has(.auth-page) body{min-height:100%;background:#0b1422}html:has(.auth-page) .site-header,html:has(.auth-page) .site-footer,html:has(.auth-page) #navigation-float,html:has(.auth-page) .mcdp-loading-progress{display:none!important}html:has(.auth-page) #site-content{min-height:100vh}
+    .auth-page{min-height:100vh;width:min(520px,calc(100% - 32px));margin:0 auto;padding:36px 0;display:flex;flex-direction:column;justify-content:center;color:#edf1f7}.auth-brand{display:flex;align-items:center;gap:12px;margin:0 auto 24px;color:#f4f5f7;text-decoration:none}.auth-brand img{border-radius:12px}.auth-brand strong,.auth-brand small{display:block;letter-spacing:.12em}.auth-brand strong{font-size:13px}.auth-brand small{font-size:9px;color:#a8b0bc;margin-top:4px}
+    .auth-card{padding:clamp(22px,5vw,38px);border:1px solid rgba(184,154,98,.27);border-radius:20px;background:linear-gradient(145deg,rgba(19,34,53,.98),rgba(12,23,38,.98));box-shadow:0 26px 80px rgba(0,0,0,.3)}.auth-heading h1,.auth-step-heading h2{font-size:clamp(2rem,7vw,2.8rem);line-height:1.08;margin:10px 0}.auth-heading p,.auth-step-heading p,.auth-captcha p{color:#aeb8c6;line-height:1.6;margin:8px 0 22px}
+    .auth-card label{display:block;color:#dce3ec;font-size:13px;font-weight:650;margin:14px 0 6px}.auth-card input{width:100%;min-height:46px;padding:11px 13px;border:1px solid rgba(183,194,209,.25);border-radius:9px;background:#0b1829;color:#fff;font:inherit}
+    .auth-captcha{padding:16px;border:1px solid rgba(184,154,98,.24);border-radius:14px;background:rgba(184,154,98,.055);margin:20px 0}.auth-captcha p{font-size:13px;margin:5px 0 12px}.auth-captcha small{display:block;color:#aeb8c6;margin-top:8px}.mcdp-hcaptcha{min-height:78px;display:flex;align-items:center;overflow:hidden}.mcdp-hcaptcha iframe{max-width:100%}
+    .auth-primary-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:10px;background:#b89a62;color:#101722;font:700 14px inherit;cursor:pointer;margin-top:14px}.auth-primary-button:disabled{opacity:.45;cursor:not-allowed}.auth-providers{display:grid;gap:10px}.auth-provider{width:100%;min-height:50px;border:1px solid rgba(183,194,209,.2);border-radius:11px;background:#17283d;color:#f3f5f8;font:600 14px inherit;cursor:pointer}.auth-provider:disabled{opacity:.45;cursor:not-allowed}
+    .auth-text-button{display:block;margin:16px auto 0;padding:8px;border:0;background:transparent;color:#d7c59f;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}.auth-status{min-height:22px;margin:18px 0 0;color:#d7c59f;font-size:13px;line-height:1.5}.auth-back-link{display:block;text-align:center;margin-top:12px;color:#aeb8c6;font-size:12px;text-decoration:none}.auth-legal{text-align:center;color:#7f8b9a;font-size:11px;line-height:1.6;margin:18px 10px 0}
+    #resume-form[hidden],#signup-provider-step[hidden],#signup-security[hidden],#totp-enroll[hidden],#totp-challenge[hidden],#totp-enroll-details[hidden]{display:none!important}#totp-qr{display:block;max-width:100%;height:auto;margin:14px 0;padding:10px;border-radius:12px;background:#fff}#totp-secret{display:block;overflow-wrap:anywhere;padding:12px;border-radius:8px;background:#0a1524;color:#e7d7b5}#totp-enroll-form,#totp-challenge{display:grid;gap:12px;margin-top:16px}.auth-step-heading{margin-bottom:18px}.auth-step-heading h2{font-size:1.7rem}@media(max-width:420px){.auth-card{padding:22px 18px}.auth-page{padding:24px 0}}
+  </style>
+  <script is:inline>document.documentElement.classList.add('mcdp-auth-route');</script>
+  <script is:inline type="module" src="/Maryna-Coazt-Portfolio/auth-flow.js"></script>
+</SiteLayout>
