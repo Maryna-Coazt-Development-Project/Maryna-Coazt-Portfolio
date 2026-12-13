@@ -54,6 +54,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           </form>
           <p id="profile-status" class="profile-status" role="status" aria-live="polite">Your profile details are private to your account in this phase.</p>
         </div>
+        <section class="login-methods" aria-labelledby="login-methods-title">
+          <div class="login-methods-heading"><span class="eyebrow">MCDP / ACCOUNT ACCESS</span><h3 id="login-methods-title">Login methods.</h3><p>Connect Google and Discord to this same MCDP account. Either connected provider can then be used to sign in.</p></div>
+          <div id="login-methods-list" class="login-methods-list" aria-live="polite"><p class="login-methods-status">Checking connected providers…</p></div>
+          <p id="login-methods-status" class="login-methods-status" role="status" aria-live="polite"></p>
+        </section>
         <button class="account-signout" id="account-signout" type="button">Sign out</button>
       </div>
     </article>
@@ -220,6 +225,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const provider = user.app_metadata?.provider || 'OAuth';
     document.querySelector('#account-provider').textContent = 'Connected with ' + (provider === 'google' ? 'Google' : provider === 'discord' ? 'Discord' : provider);
     if (activeUser?.id !== user.id) loadProfile(user);
+    refreshLoginMethods(user);
   }
 
   providerButtons.forEach(button => button.addEventListener('click', async () => {
@@ -338,6 +344,81 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       avatarRemove.disabled = false;
     }
   });
+
+  const loginMethodsList = document.querySelector('#login-methods-list');
+  const loginMethodsStatus = document.querySelector('#login-methods-status');
+  const providerLabels = { google: 'Google', discord: 'Discord' };
+
+  async function refreshLoginMethods(user = activeUser) {
+    if (!user) return;
+    loginMethodsList.innerHTML = '<p class="login-methods-status">Checking connected providers…</p>';
+    const { data, error } = await supabase.auth.getUserIdentities();
+    if (error) {
+      loginMethodsList.textContent = 'Unable to load connected providers: ' + error.message;
+      return;
+    }
+    if (activeUser?.id !== user.id) return;
+    const identities = data?.identities || [];
+    loginMethodsList.replaceChildren();
+
+    ['google', 'discord'].forEach(provider => {
+      const identity = identities.find(item => item.provider === provider);
+      const row = document.createElement('div');
+      row.className = 'login-method-row';
+      const info = document.createElement('div');
+      info.className = 'login-method-info';
+      const name = document.createElement('strong');
+      name.textContent = providerLabels[provider];
+      const detail = document.createElement('small');
+      detail.textContent = identity
+        ? 'Connected' + (identity.email ? ' · ' + identity.email : '')
+        : 'Not connected';
+      info.append(name, detail);
+      const action = document.createElement('button');
+      action.type = 'button';
+      if (identity) {
+        action.className = 'login-method-button login-method-disconnect';
+        action.textContent = identities.length > 1 ? 'Disconnect' : 'Add another method first';
+        action.disabled = identities.length <= 1;
+        action.addEventListener('click', async () => {
+          if (identities.length <= 1) return;
+          if (!window.confirm('Disconnect ' + providerLabels[provider] + ' from this MCDP account? You will no longer be able to sign in with it.')) return;
+          action.disabled = true;
+          loginMethodsStatus.textContent = 'Disconnecting ' + providerLabels[provider] + '…';
+          const { error: unlinkError } = await supabase.auth.unlinkIdentity(identity);
+          if (unlinkError) {
+            loginMethodsStatus.textContent = 'Could not disconnect ' + providerLabels[provider] + ': ' + unlinkError.message;
+            action.disabled = false;
+            return;
+          }
+          loginMethodsStatus.textContent = providerLabels[provider] + ' disconnected.';
+          await refreshLoginMethods(user);
+        });
+      } else {
+        action.className = 'login-method-button login-method-connect';
+        action.textContent = 'Connect ' + providerLabels[provider];
+        action.addEventListener('click', async () => {
+          action.disabled = true;
+          loginMethodsStatus.textContent = 'Redirecting to ' + providerLabels[provider] + ' to connect your account…';
+          const { error: linkError } = await supabase.auth.linkIdentity({
+            provider,
+            options: { redirectTo: siteReturnUrl }
+          });
+          if (linkError) {
+            loginMethodsStatus.textContent = 'Could not start linking: ' + linkError.message + '. Confirm that manual identity linking is enabled in Supabase Auth settings.';
+            action.disabled = false;
+          }
+        });
+      }
+      row.append(info, action);
+      loginMethodsList.append(row);
+    });
+    if (!identities.some(item => ['google', 'discord'].includes(item.provider))) {
+      loginMethodsStatus.textContent = 'No Google or Discord identity is currently connected.';
+    } else {
+      loginMethodsStatus.textContent = 'Changes to your login methods are saved by Supabase Auth.';
+    }
+  }
 
   document.querySelector('#account-signout').addEventListener('click', async () => {
     const button = document.querySelector('#account-signout');
