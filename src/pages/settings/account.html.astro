@@ -1,8 +1,8 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import SettingsCategory from '../../components/SettingsCategory.astro';
 ---
 
-<SiteLayout title="Account Settings | MCDP" description="Configure your MCDP website experience, manage your account, and choose display preferences." activePage="settings" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
+<SettingsCategory title="Account" description="Manage your profile, login methods, password and required account security." active="account">
 <link rel="stylesheet" href="/Maryna-Coazt-Portfolio/auth.css" />
 <main>
   <section class="page-hero">
@@ -1534,4 +1534,4 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     });
   });
 </script>
-</SiteLayout>
+</SettingsCategory>
