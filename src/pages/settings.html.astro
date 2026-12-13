@@ -25,6 +25,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <button class="account-provider account-discord" type="button" data-auth-provider="discord"><span class="provider-mark" aria-hidden="true">◈</span><span>Continue with Discord</span></button>
         </div>
         <p class="account-footnote">By continuing, you agree to use your Google or Discord identity to access MCDP account features.</p>
+        <form id="password-recovery-request" class="password-recovery-request">
+          <label for="recovery-email">Forgot your password?</label>
+          <div class="password-recovery-row">
+            <input id="recovery-email" type="email" autocomplete="email" placeholder="Your account email" required />
+            <button type="submit" class="password-action-button">Send recovery link</button>
+          </div>
+          <p id="recovery-request-status" class="password-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div id="account-signed-in" class="account-panel" hidden>
         <div class="account-user">
@@ -58,6 +66,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <div class="login-methods-heading"><span class="eyebrow">MCDP / ACCOUNT ACCESS</span><h3 id="login-methods-title">Login methods.</h3><p>Connect Google and Discord to this same MCDP account. Either connected provider can then be used to sign in.</p></div>
           <div id="login-methods-list" class="login-methods-list" aria-live="polite"><p class="login-methods-status">Checking connected providers…</p></div>
           <p id="login-methods-status" class="login-methods-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="password-settings" aria-labelledby="password-settings-title">
+          <div class="password-settings-heading"><span class="eyebrow">MCDP / ACCOUNT SECURITY</span><h3 id="password-settings-title">Password access.</h3><p>Set a password for this account or update it later. Your Google and Discord sign-in methods remain connected.</p></div>
+          <form id="password-update-form" class="password-form">
+            <label for="new-password">New password</label>
+            <input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required placeholder="At least 12 characters" />
+            <label for="confirm-password">Confirm new password</label>
+            <input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required placeholder="Enter the password again" />
+            <button id="password-update-button" class="password-action-button" type="submit">Set password</button>
+          </form>
+          <p id="password-update-status" class="password-status" role="status" aria-live="polite">Use at least 12 characters. Supabase securely manages your password.</p>
         </section>
         <button class="account-signout" id="account-signout" type="button">Sign out</button>
       </div>
@@ -432,9 +451,62 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError) showSignedOut('Unable to check your session: ' + sessionError.message);
   else if (session?.user) showSignedIn(session.user);
-  supabase.auth.onAuthStateChange((_event, nextSession) => {
-    if (nextSession?.user) showSignedIn(nextSession.user);
-    else showSignedOut();
+  document.querySelector('#password-recovery-request').addEventListener('submit', async event => {
+    event.preventDefault();
+    const emailInput = document.querySelector('#recovery-email');
+    const recoveryStatus = document.querySelector('#recovery-request-status');
+    const button = event.submitter;
+    const email = emailInput.value.trim();
+    if (!email) return;
+    button.disabled = true;
+    recoveryStatus.textContent = 'Sending a secure recovery link…';
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: siteReturnUrl });
+    button.disabled = false;
+    recoveryStatus.textContent = error
+      ? 'Could not send the recovery email: ' + error.message
+      : 'If an account exists for that email, a recovery link has been sent. Check your inbox and spam folder.';
+  });
+
+  document.querySelector('#password-update-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!activeUser) return;
+    const passwordInput = document.querySelector('#new-password');
+    const confirmInput = document.querySelector('#confirm-password');
+    const passwordStatus = document.querySelector('#password-update-status');
+    const button = document.querySelector('#password-update-button');
+    const password = passwordInput.value;
+    if (password.length < 12 || password.length > 72) {
+      passwordStatus.textContent = 'Use a password between 12 and 72 characters.';
+      return;
+    }
+    if (password !== confirmInput.value) {
+      passwordStatus.textContent = 'The passwords do not match.';
+      confirmInput.focus();
+      return;
+    }
+    button.disabled = true;
+    passwordStatus.textContent = 'Updating your password securely…';
+    const { error } = await supabase.auth.updateUser({ password });
+    button.disabled = false;
+    if (error) {
+      passwordStatus.textContent = 'Could not update password: ' + error.message;
+      return;
+    }
+    passwordInput.value = '';
+    confirmInput.value = '';
+    passwordStatus.textContent = 'Password saved. You can continue using Google or Discord to sign in.';
+  });
+
+  supabase.auth.onAuthStateChange((event, nextSession) => {
+    if (nextSession?.user) {
+      showSignedIn(nextSession.user);
+      if (event === 'PASSWORD_RECOVERY') {
+        document.querySelector('#password-update-status').textContent = 'Recovery verified. Enter and confirm your new password below.';
+        document.querySelector('#new-password').focus();
+      }
+    } else {
+      showSignedOut();
+    }
   });
 </script>
 </SiteLayout>
