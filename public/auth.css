@@ -48,3 +48,20 @@
 .profile-save-button:disabled,.profile-text-button:disabled{opacity:.55;cursor:wait}
 .profile-status{font-size:11px;color:var(--muted);margin:14px 0 0;min-height:16px}
 @media(max-width:620px){.profile-editor{padding:16px}.profile-avatar-editor{align-items:flex-start}.profile-avatar-editor>img,.profile-avatar-placeholder{width:76px;height:76px}}
+
+
+/* MCDP Phase 2 linked login methods */
+.login-methods{border:1px solid var(--line);border-radius:13px;padding:22px;background:var(--bg2);margin:20px 0}
+.login-methods-heading h3{font:800 clamp(21px,2.5vw,27px)/1.2 'Manrope';margin:8px 0}
+.login-methods-heading p{font-size:12px;color:var(--muted);margin:0 0 17px;max-width:620px}
+.login-methods-list{display:grid;gap:10px}
+.login-method-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.login-method-info{display:grid;gap:4px;min-width:0}
+.login-method-info strong{font:700 13px 'Manrope';color:var(--text)}
+.login-method-info small,.login-methods-status{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.login-method-button{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel2);color:var(--text);font:700 11px 'DM Sans';cursor:pointer}
+.login-method-connect{border-color:var(--gold);color:var(--gold-light)}
+.login-method-disconnect{color:var(--muted)}
+.login-method-button:disabled{opacity:.55;cursor:not-allowed}
+.login-methods-status{min-height:14px;margin:12px 0 0}
+@media(max-width:620px){.login-methods{padding:16px}.login-method-row{align-items:flex-start;flex-direction:column}.login-method-button{width:100%}}
