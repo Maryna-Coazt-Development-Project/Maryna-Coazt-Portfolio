@@ -49,10 +49,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <p class="account-status" id="account-session-status" role="status" aria-live="polite">Your MCDP session is active.</p>
         <div class="account-center-heading"><span class="eyebrow">MCDP / ACCOUNT CENTER</span><h3>Manage your account.</h3><p>Update your identity, access and account controls from one place.</p></div>
         <nav class="account-center-nav" aria-label="Account settings sections" role="tablist">
-          <button type="button" class="account-center-tab is-active" role="tab" aria-selected="true" aria-controls="account-panel-profile" data-account-tab="profile">Profile</button>
-          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security">Login &amp; Security</button>
-          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-privacy" data-account-tab="privacy">Privacy</button>
-          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-account" data-account-tab="account">Account</button>
+          <button type="button" class="account-center-tab is-active" role="tab" aria-selected="true" aria-controls="account-panel-profile" data-account-tab="profile" id="account-tab-profile">Profile</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security" id="account-tab-security">Login &amp; Security</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-privacy" data-account-tab="privacy" id="account-tab-privacy">Privacy</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-account" data-account-tab="account" id="account-tab-account">Account</button>
         </nav>
         <div class="profile-editor" aria-labelledby="profile-editor-title">
           <div class="profile-editor-heading"><span class="eyebrow">MCDP / YOUR IDENTITY</span><h3 id="profile-editor-title">Personalise your profile.</h3><p>Choose how your identity appears across MCDP.</p></div>
@@ -620,6 +620,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     Object.entries(groups).forEach(([key, items]) => items.forEach(item => {
       item.dataset.accountPanel = key;
       item.id = 'account-panel-' + key;
+      item.setAttribute('role', 'tabpanel');
+      item.setAttribute('aria-labelledby', 'account-tab-' + key);
     }));
     const activate = key => {
       if (!groups[key]) return;
