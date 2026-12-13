@@ -7,7 +7,7 @@ const base = '/Maryna-Coazt-Portfolio/';
     <span class="eyebrow">MCDP / SETTINGS</span>
     <h1>Settings</h1>
     <p>Sign in to access your MCDP account settings.</p>
-    <a class="settings-login-button" href={base + 'login/'}>Log In</a>
+    <a class="settings-login-button" href={base + 'login/'}>Sign In or Sign Up</a>
     <section id="member-settings" hidden aria-label="Member settings">
       <h2>Member settings</h2>
       <div class="settings-cards">
@@ -47,7 +47,7 @@ const base = '/Maryna-Coazt-Portfolio/';
       const email = String(session.user.email || "").toLowerCase();
       const google = (identityData?.identities || []).filter(item => item.provider === "google");
       const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
-      if (!claimsError && !identityError && claims?.sub === session.user.id && claims?.aal === "aal2" && validGoogle) {
+      if (!claimsError && !identityError && claims?.sub === session.user.id && claims?.aal === "aal2" && claims?.mcdp_identity_verified === true) {
         login.hidden = true;
         member.hidden = false;
       }
