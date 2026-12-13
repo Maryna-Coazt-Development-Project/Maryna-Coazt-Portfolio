@@ -743,9 +743,9 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     pendingMfaFactorId = null;
     document.querySelector('#account-heading').hidden = false;
     updateSessionDetails(null);
-    if (message) status.textContent = message;
     providerButtons.forEach(button => { button.disabled = false; button.removeAttribute('aria-busy'); });
     setAuthFlowMode(authFlowMode);
+    if (message) status.textContent = message;
   }
 
   function setAvatarPreview(url, hasCustomAvatar) {
