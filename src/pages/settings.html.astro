@@ -62,9 +62,27 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <nav class="account-center-nav" aria-label="Account settings sections" role="tablist">
           <button type="button" class="account-center-tab is-active" role="tab" aria-selected="true" aria-controls="account-panel-profile" data-account-tab="profile" id="account-tab-profile">Profile</button>
           <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security" id="account-tab-security">Login &amp; Security</button>
+          <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-activity" data-account-tab="activity" id="account-tab-activity">Activity &amp; Status</button>
           <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-privacy" data-account-tab="privacy" id="account-tab-privacy">Privacy</button>
           <button type="button" class="account-center-tab" role="tab" aria-selected="false" aria-controls="account-panel-account" data-account-tab="account" id="account-tab-account">Account</button>
         </nav>
+        <section class="activity-settings" aria-labelledby="activity-settings-title">
+          <div class="password-settings-heading"><span class="eyebrow">MCDP / PRESENCE</span><h3 id="activity-settings-title">Activity &amp; status.</h3><p>Choose how your availability appears to signed-in MCDP members. Invisible mode stops publishing your live presence.</p></div>
+          <div class="activity-settings-grid">
+            <label for="activity-presence-mode">Availability</label>
+            <select id="activity-presence-mode">
+              <option value="online">Online</option>
+              <option value="dnd">Do Not Disturb</option>
+              <option value="invisible">Invisible</option>
+            </select>
+            <label for="activity-custom-emoji">Status emoji</label>
+            <input id="activity-custom-emoji" type="text" maxlength="8" placeholder="Optional emoji" />
+            <label for="activity-custom-status">Custom status</label>
+            <input id="activity-custom-status" type="text" maxlength="80" placeholder="What are you up to?" />
+          </div>
+          <button id="activity-save-button" class="profile-save-button" type="button" disabled>Save activity status</button>
+          <p id="activity-save-status" class="profile-status" role="status" aria-live="polite">Your live presence is only shared with signed-in MCDP members.</p>
+        </section>
         <div class="profile-editor" aria-labelledby="profile-editor-title">
           <div class="profile-editor-heading"><span class="eyebrow">MCDP / YOUR IDENTITY</span><h3 id="profile-editor-title">Personalise your profile.</h3><p>Choose how your identity appears across MCDP.</p></div>
           <div class="profile-avatar-editor">
@@ -287,6 +305,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   .mfa-settings code{display:block;overflow-wrap:anywhere;padding:.75rem;background:rgba(127,127,127,.12);border-radius:8px}
   .mfa-panel form,.mfa-settings form{display:grid;gap:.75rem;max-width:420px}
   .mfa-panel input,.mfa-settings input{width:100%;padding:.8rem;border:1px solid var(--border-color,rgba(127,127,127,.35));border-radius:8px;background:var(--surface,transparent);color:inherit}
+.activity-settings{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg2))}.activity-settings-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center;margin:20px 0}.activity-settings-grid label{font-weight:650;color:var(--text)}.activity-settings-grid input,.activity-settings-grid select{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.activity-settings .profile-save-button:disabled{opacity:.45;cursor:not-allowed}.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}@media(max-width:560px){.activity-settings-grid{grid-template-columns:1fr;gap:8px}}
 </style>
 <script is:inline type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -1122,6 +1141,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const groups = {
       profile: [panel.querySelector('.profile-editor')],
       security: [panel.querySelector('.login-methods'), panel.querySelector('.password-settings'), panel.querySelector('.mfa-settings'), panel.querySelector('.session-security')],
+      activity: [panel.querySelector('.activity-settings')],
       privacy: [panel.querySelector('.privacy-notice')],
       account: [panel.querySelector('.danger-zone')]
     };
