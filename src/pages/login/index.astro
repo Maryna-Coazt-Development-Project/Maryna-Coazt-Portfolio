@@ -1,27 +1,24 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 const base = '/Maryna-Coazt-Portfolio/';
-const allowedDestinations = new Set([
-  base + 'settings/',
-  base + 'settings/privacy/',
-  base + 'settings/devices/',
-  base + 'settings/appearance/',
-  base + 'settings/language/',
-  base + 'settings/notifications/'
-]);
+const allowed = new Set([base+'settings/',base+'settings/privacy/',base+'settings/devices/',base+'settings/appearance/',base+'settings/language/',base+'settings/notifications/']);
 const requested = Astro.url.searchParams.get('next');
-const nextPath = requested && allowedDestinations.has(requested) ? requested : base + 'settings/';
-const accountSignInUrl = base + 'settings/account.html/?next=' + encodeURIComponent(nextPath) + '#account-signed-out';
+const nextPath = requested && allowed.has(requested) ? requested : base+'settings/';
+const authUrl = base+'settings/account.html/?next='+encodeURIComponent(nextPath)+'#account-signed-out';
 ---
-<SiteLayout title="Sign in | MCDP" description="Sign in or create your secure Maryna Coazt Development Project account." activePage="settings">
+<SiteLayout title="Log In | MCDP" description="Log in to your Maryna Coazt Development Project account." activePage="settings">
   <main class="login-entry">
-    <span class="eyebrow">MCDP / SECURE ACCESS</span>
-    <h1>Sign in to your account.</h1>
-    <p>Start with Google, or sign in with an existing account that already has Google connected. Discord and email/password remain available as additional methods after Google verification. Email verification and mandatory authenticator protection are required for member access.</p>
-    <a class="login-entry-action" href={accountSignInUrl}>Continue to sign in / sign up</a>
-    <p class="login-entry-note">If you create an email/password account, verify that email first, then continue with Google using the same address. MCDP requires Google verification and an authenticator before protected account settings are available.</p>
+    <span class="eyebrow">MCDP / ACCOUNT ACCESS</span>
+    <h1>Log in to MCDP.</h1>
+    <p>Sign in with Google or an existing connected login method. New here? Choose Create account on the sign-in screen.</p>
+    <a class="login-entry-action" href={authUrl}>Log In</a>
+    <p class="login-entry-note">MCDP requires a verified Google identity and authenticator-based two-factor authentication before member settings become available.</p>
   </main>
   <style>
-    .login-entry{width:min(720px,calc(100% - 36px));margin:0 auto;padding:clamp(70px,12vw,140px) 0 110px;min-height:55vh}.login-entry h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.05;margin:14px 0}.login-entry p{color:var(--muted,#a9b0bb);line-height:1.75}.login-entry-action{display:inline-flex;margin:20px 0;padding:13px 20px;border-radius:999px;background:#b89a62;color:#101722;text-decoration:none;font-weight:700}.login-entry-note{font-size:.9rem}
+    .login-entry{width:min(720px,calc(100% - 36px));margin:0 auto;padding:clamp(70px,12vw,140px) 0 110px;min-height:55vh}
+    .login-entry h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.05;margin:14px 0}
+    .login-entry p{color:var(--muted,#a9b0bb);line-height:1.75}
+    .login-entry-action{display:inline-flex;margin:20px 0;padding:13px 24px;border-radius:999px;background:#b89a62;color:#101722;text-decoration:none;font-weight:700}
+    .login-entry-note{font-size:.9rem}
   </style>
 </SiteLayout>
