@@ -57,22 +57,22 @@ const items = [
           const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
           const session = sessionData?.session;
           if (sessionError || !session?.user) {
-            window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
+            window.location.replace(base + "signin/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
             return;
           }
           const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(session.access_token);
           const claims = claimsData?.claims;
           if (claimsError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || claims?.mcdp_identity_verified !== true) {
             notice.textContent = "A verified Google or Discord identity and TOTP are required. Redirecting you to Sign In…";
-            window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
+            window.location.replace(base + "signin/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
             return;
           }
           notice.hidden = true;
           layout.hidden = false;
         };
-        verifyAccess().catch(() => window.location.replace(base + "login/"));
-        document.addEventListener("astro:page-load", () => verifyAccess().catch(() => window.location.replace(base + "login/")));
-      }).catch(() => window.location.replace("/Maryna-Coazt-Portfolio/login/"));
+        verifyAccess().catch(() => window.location.replace(base + "signin/"));
+        document.addEventListener("astro:page-load", () => verifyAccess().catch(() => window.location.replace(base + "signin/")));
+      }).catch(() => window.location.replace("/Maryna-Coazt-Portfolio/signin/"));
     }
   </script>
 </SiteLayout>
