@@ -439,7 +439,28 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   const signedIn = document.querySelector('#account-signed-in');
   const status = document.querySelector('#account-status');
   const providerButtons = [...document.querySelectorAll('[data-auth-provider]')];
-  const siteReturnUrl = new URL('/Maryna-Coazt-Portfolio/settings.html', window.location.origin).toString();
+  const SETTINGS_BASE = '/Maryna-Coazt-Portfolio/';
+  const allowedSettingsDestinations = new Set([
+    SETTINGS_BASE + 'settings/',
+    SETTINGS_BASE + 'settings/privacy/',
+    SETTINGS_BASE + 'settings/devices/',
+    SETTINGS_BASE + 'settings/appearance/',
+    SETTINGS_BASE + 'settings/language/',
+    SETTINGS_BASE + 'settings/notifications/'
+  ]);
+  const requestedNext = new URLSearchParams(window.location.search).get('next');
+  let requestedNextPath = null;
+  if (requestedNext) {
+    try {
+      const parsedNext = new URL(requestedNext, window.location.origin);
+      if (parsedNext.origin === window.location.origin && allowedSettingsDestinations.has(parsedNext.pathname)) {
+        requestedNextPath = parsedNext.pathname;
+      }
+    } catch { /* Invalid return paths are ignored. */ }
+  }
+  const authReturnUrl = new URL(SETTINGS_BASE + 'settings/account.html/', window.location.origin);
+  if (requestedNextPath) authReturnUrl.searchParams.set('next', requestedNextPath);
+  const siteReturnUrl = authReturnUrl.toString();
   const profileForm = document.querySelector('#profile-form');
   const profileStatus = document.querySelector('#profile-status');
   const avatarFile = document.querySelector('#profile-avatar-file');
@@ -618,6 +639,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       signedIn.hidden = false;
       await loadProfile(activeUser);
       await refreshMfaStatus();
+      if (requestedNextPath && requestedNextPath !== window.location.pathname) {
+        window.location.replace(requestedNextPath);
+      }
       return;
     }
     mfaLoginGate.hidden = false;
