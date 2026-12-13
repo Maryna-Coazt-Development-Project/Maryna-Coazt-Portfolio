@@ -127,3 +127,32 @@
   .account-center-tab{min-height:40px;padding:9px 12px;font-size:11px}
   .account-center-heading{margin-top:18px}
 }
+
+
+/* MCDP Phase 6 — advanced profile identity */
+.profile-banner-editor{display:grid;gap:12px;margin:0 0 22px}
+.profile-banner-preview{display:flex;align-items:center;justify-content:center;width:100%;min-height:125px;border:1px dashed var(--line);border-radius:11px;background:var(--panel2) center/cover no-repeat;color:var(--muted);font:600 11px 'DM Sans';overflow:hidden}
+.profile-banner-preview.has-image{border-style:solid}
+.profile-banner-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.profile-banner-actions input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.profile-banner-actions small{flex-basis:100%;font-size:10px;color:var(--muted)}
+.profile-form textarea{width:100%;min-height:100px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:11px 12px;font:500 13px/1.6 'DM Sans';box-sizing:border-box}
+.profile-form textarea:focus,.profile-form input:focus{outline:2px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:1px}
+.profile-live-preview{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.profile-preview-heading h4{font:800 18px 'Manrope';margin:7px 0}
+.profile-preview-heading p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 13px}
+.profile-preview-card{max-width:560px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.profile-preview-banner{height:112px;background:linear-gradient(120deg,var(--panel2),var(--bg2)) center/cover no-repeat}
+.profile-preview-content{position:relative;display:flex;align-items:flex-start;flex-direction:column;padding:0 18px 18px}
+.profile-preview-content>img,.profile-preview-avatar-placeholder{width:64px;height:64px;margin-top:-30px;border:3px solid var(--bg);border-radius:50%;object-fit:cover;background:var(--panel2)}
+.profile-preview-avatar-placeholder{display:grid;place-items:center;color:var(--gold-light);font:800 22px 'Manrope'}
+.profile-preview-content>strong{font:800 17px 'Manrope';margin-top:10px;color:var(--text);overflow-wrap:anywhere}
+.profile-preview-content>span{font-size:11px;color:var(--muted);margin-top:3px}
+.profile-preview-content>p{font-size:12px;line-height:1.6;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+.profile-preview-content>a{font-size:11px;color:var(--gold-light);margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:620px){
+  .profile-banner-preview{min-height:100px}
+  .profile-banner-actions{align-items:flex-start;flex-direction:column}
+  .profile-banner-actions .profile-upload-button{width:100%}
+  .profile-preview-content{padding-right:14px;padding-left:14px}
+}
