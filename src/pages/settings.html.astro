@@ -357,6 +357,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       } else {
         bannerPreview.style.backgroundImage = '';
         bannerPreview.classList.remove('has-image');
+        document.querySelector('#profile-preview-banner').style.backgroundImage = '';
         bannerRemove.hidden = true;
       }
       document.querySelector('#account-name').textContent = profile.display_name || 'MCDP member';
