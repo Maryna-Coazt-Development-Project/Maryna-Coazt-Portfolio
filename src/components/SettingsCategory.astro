@@ -13,7 +13,7 @@ const items = [
 ];
 ---
 <SiteLayout title={title + ' | Settings | MCDP'} description={description} activePage="settings">
-  <main class="settings-workspace">
+  <div class="settings-workspace">
     <header class="settings-heading">
       <span class="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
@@ -26,7 +26,7 @@ const items = [
       </nav>
       <section class="settings-content"><slot /></section>
     </div>
-  </main>
+  </div>
   <style>
     .settings-workspace{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:clamp(42px,7vw,88px) 0 90px;color:var(--text,#f5f1e8)}
     .settings-heading{max-width:760px;margin-bottom:32px}.settings-heading h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;margin:12px 0}.settings-heading p{color:var(--muted,#a9b0bb);line-height:1.7}
