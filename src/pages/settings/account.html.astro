@@ -19,17 +19,22 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
           <button type="button" class="auth-flow-tab" id="auth-flow-signup" data-auth-flow="signup" role="tab" aria-selected="false">Create account / Sign up</button>
         </div>
         <p class="account-status" id="account-status" role="status" aria-live="polite">Sign in to an existing MCDP account, or create a new one.</p>
+        <section class="login-human-check" aria-labelledby="login-human-check-title">
+          <strong id="login-human-check-title">Verify that you're human</strong>
+          <p>Complete hCaptcha to unlock the available sign-in methods.</p>
+          <div id="login-hcaptcha" class="mcdp-hcaptcha" aria-label="Required human verification"></div>
+          <p id="login-captcha-status" class="password-status" role="status" aria-live="polite">Complete the verification to continue.</p>
+        </section>
         <div class="account-actions">
-          <button class="account-provider account-google" type="button" data-auth-provider="google"><span class="provider-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
-          <button class="account-provider account-discord" type="button" data-auth-provider="discord"><span class="provider-mark" aria-hidden="true">◈</span><span>Continue with Discord</span></button>
+          <button class="account-provider account-google" type="button" data-auth-provider="google" disabled><span class="provider-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
+          <button class="account-provider account-discord" type="button" data-auth-provider="discord" disabled><span class="provider-mark" aria-hidden="true">◈</span><span>Continue with Discord</span></button>
         </div>
         <p class="account-footnote" id="auth-provider-note">Use a provider already connected to your MCDP account. If this is your first successful provider sign-in, Supabase creates the account.</p>
         <form id="password-login-form" class="password-login-form">
           <label for="password-login-email">Or sign in with your MCDP email and password</label>
           <input id="password-login-email" type="email" autocomplete="username" placeholder="Account email" required />
           <input id="password-login-password" type="password" autocomplete="current-password" placeholder="Password" required />
-          <div id="login-hcaptcha" class="mcdp-hcaptcha" aria-label="Security verification"></div>
-          <button type="submit" class="password-action-button">Sign in with password</button>
+          <button type="submit" class="password-action-button" disabled>Sign in with password</button>
           <p id="password-login-status" class="password-status" role="status" aria-live="polite"></p>
         </form>
         <form id="password-signup-form" class="password-login-form" hidden>
@@ -340,6 +345,9 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   .mfa-panel form,.mfa-settings form{display:grid;gap:.75rem;max-width:420px}
   .mfa-panel input,.mfa-settings input{width:100%;padding:.8rem;border:1px solid var(--border-color,rgba(127,127,127,.35));border-radius:8px;background:var(--surface,transparent);color:inherit}
 .mcdp-hcaptcha{min-height:78px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}.mcdp-hcaptcha iframe{max-width:100%}
+  .login-human-check{margin:18px 0;padding:18px;border:1px solid rgba(184,154,98,.32);border-radius:14px;background:rgba(184,154,98,.055)}
+  .login-human-check>strong{display:block;font-size:1rem}.login-human-check>p{margin:.45rem 0;color:var(--muted);font-size:.9rem;line-height:1.5}
+  .account-provider:disabled,.password-action-button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45)}
   .auth-flow-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
   .auth-flow-tab{padding:12px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
   .auth-flow-tab.is-active{border-color:var(--line);background:var(--surface,var(--bg));color:var(--text)}
@@ -368,6 +376,19 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   let signupCaptchaWidget = null;
   let hcaptcha = null;
 
+  function updateLoginCaptchaGate() {
+    const verified = Boolean(loginCaptchaToken) && !hcaptchaError;
+    document.querySelectorAll('[data-auth-provider]').forEach(button => {
+      button.disabled = !verified || (authFlowMode === 'signup' && button.dataset.authProvider === 'discord');
+    });
+    const passwordButton = document.querySelector('#password-login-form button[type="submit"]');
+    if (passwordButton) passwordButton.disabled = !verified;
+    const status = document.querySelector('#login-captcha-status');
+    if (status) status.textContent = verified
+      ? 'Human verification complete. You can continue.'
+      : (hcaptchaError ? 'Verification is unavailable. Refresh the page and try again.' : 'Complete the verification to continue.');
+  }
+
   async function initializeHCaptcha() {
     if (window.hcaptcha) {
       hcaptcha = window.hcaptcha;
@@ -387,21 +408,21 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
 
     loginCaptchaWidget = hcaptcha.render('login-hcaptcha', {
       sitekey: HCAPTCHA_SITE_KEY,
-      theme: 'auto',
-      callback: token => { loginCaptchaToken = token; },
-      'expired-callback': () => { loginCaptchaToken = null; },
-      'error-callback': () => { loginCaptchaToken = null; }
+      theme: 'dark',
+      callback: token => { loginCaptchaToken = token; updateLoginCaptchaGate(); },
+      'expired-callback': () => { loginCaptchaToken = null; updateLoginCaptchaGate(); },
+      'error-callback': () => { loginCaptchaToken = null; updateLoginCaptchaGate(); }
     });
     recoveryCaptchaWidget = hcaptcha.render('recovery-hcaptcha', {
       sitekey: HCAPTCHA_SITE_KEY,
-      theme: 'auto',
+      theme: 'dark',
       callback: token => { recoveryCaptchaToken = token; },
       'expired-callback': () => { recoveryCaptchaToken = null; },
       'error-callback': () => { recoveryCaptchaToken = null; }
     });
     signupCaptchaWidget = hcaptcha.render('signup-hcaptcha', {
       sitekey: HCAPTCHA_SITE_KEY,
-      theme: 'auto',
+      theme: 'dark',
       callback: token => { signupCaptchaToken = token; },
       'expired-callback': () => { signupCaptchaToken = null; },
       'error-callback': () => { signupCaptchaToken = null; }
@@ -415,12 +436,14 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     hcaptchaError = error;
     console.error('MCDP hCaptcha initialization failed:', error);
   }
+  updateLoginCaptchaGate();
 
   function resetCaptcha(kind) {
     if (!hcaptcha) return;
     if (kind === 'login') {
       loginCaptchaToken = null;
       if (loginCaptchaWidget !== null) hcaptcha.reset(loginCaptchaWidget);
+      updateLoginCaptchaGate();
     } else if (kind === 'signup') {
       signupCaptchaToken = null;
       if (signupCaptchaWidget !== null) hcaptcha.reset(signupCaptchaWidget);
@@ -953,7 +976,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
       : 'Google verification is mandatory. Existing Discord and email sign-in methods work only after Google is connected.';
     const discordButton = providerButtons.find(item => item.dataset.authProvider === 'discord');
     if (discordButton) {
-      discordButton.disabled = signingUp;
+      discordButton.disabled = signingUp || !loginCaptchaToken || Boolean(hcaptchaError);
       discordButton.title = signingUp ? 'Connect Discord after your Google-verified account is created.' : '';
       discordButton.setAttribute('aria-disabled', String(signingUp));
     }
@@ -965,13 +988,33 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
 
   providerButtons.forEach(button => button.addEventListener('click', async () => {
     const provider = button.dataset.authProvider;
+    if (!loginCaptchaToken || hcaptchaError) {
+      status.textContent = 'Complete hCaptcha verification before continuing.';
+      updateLoginCaptchaGate();
+      return;
+    }
     providerButtons.forEach(item => { item.disabled = true; item.setAttribute('aria-busy', 'true'); });
+    status.textContent = 'Verifying human challenge before connecting to ' + (provider === 'google' ? 'Google' : 'Discord') + '…';
+    const verificationToken = loginCaptchaToken;
+    const { data: captchaResult, error: captchaVerifyError } = await supabase.functions.invoke('verify-hcaptcha-oauth', {
+      body: { token: verificationToken }
+    });
+    resetCaptcha('login');
+    if (captchaVerifyError || !captchaResult?.success) {
+      providerButtons.forEach(item => { item.removeAttribute('aria-busy'); });
+      status.textContent = 'Human verification failed. Complete a new hCaptcha challenge and try again.';
+      updateLoginCaptchaGate();
+      return;
+    }
     status.textContent = (authFlowMode === 'signup' ? 'Starting account creation with ' : 'Signing in with ') + (provider === 'google' ? 'Google' : 'Discord') + '…';
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: { redirectTo: siteReturnUrl }
     });
-    if (error) showSignedOut('Sign-in could not start: ' + error.message);
+    if (error) {
+      providerButtons.forEach(item => { item.removeAttribute('aria-busy'); });
+      showSignedOut('Sign-in could not start: ' + error.message);
+    }
   }));
 
   function updatePublicProfileLink(userId, isPublic) {
