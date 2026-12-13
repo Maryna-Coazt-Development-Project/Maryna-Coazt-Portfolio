@@ -29,6 +29,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <label for="password-login-email">Or sign in with your MCDP email and password</label>
           <input id="password-login-email" type="email" autocomplete="username" placeholder="Account email" required />
           <input id="password-login-password" type="password" autocomplete="current-password" placeholder="Password" required />
+          <div id="login-turnstile" class="mcdp-turnstile" aria-label="Security verification"></div>
           <button type="submit" class="password-action-button">Sign in with password</button>
           <p id="password-login-status" class="password-status" role="status" aria-live="polite"></p>
         </form>
@@ -36,6 +37,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <label for="recovery-email">Forgot your password?</label>
           <div class="password-recovery-row">
             <input id="recovery-email" type="email" autocomplete="email" placeholder="Your account email" required />
+            <div id="recovery-turnstile" class="mcdp-turnstile" aria-label="Security verification"></div>
             <button type="submit" class="password-action-button">Send recovery link</button>
           </div>
           <p id="recovery-request-status" class="password-status" role="status" aria-live="polite"></p>
@@ -305,7 +307,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   .mfa-settings code{display:block;overflow-wrap:anywhere;padding:.75rem;background:rgba(127,127,127,.12);border-radius:8px}
   .mfa-panel form,.mfa-settings form{display:grid;gap:.75rem;max-width:420px}
   .mfa-panel input,.mfa-settings input{width:100%;padding:.8rem;border:1px solid var(--border-color,rgba(127,127,127,.35));border-radius:8px;background:var(--surface,transparent);color:inherit}
-.activity-settings{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg2))}.activity-settings-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center;margin:20px 0}.activity-settings-grid label{font-weight:650;color:var(--text)}.activity-settings-grid input,.activity-settings-grid select{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.activity-settings .profile-save-button:disabled{opacity:.45;cursor:not-allowed}.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}@media(max-width:560px){.activity-settings-grid{grid-template-columns:1fr;gap:8px}}
+.mcdp-turnstile{min-height:65px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}.mcdp-turnstile iframe{max-width:100%}
+  .activity-settings{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg2))}.activity-settings-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center;margin:20px 0}.activity-settings-grid label{font-weight:650;color:var(--text)}.activity-settings-grid input,.activity-settings-grid select{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.activity-settings .profile-save-button:disabled{opacity:.45;cursor:not-allowed}.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}@media(max-width:560px){.activity-settings-grid{grid-template-columns:1fr;gap:8px}}
 </style>
 <script is:inline type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -317,6 +320,64 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   });
   window.__MCDP_SUPABASE_CLIENT__ = supabase;
   window.dispatchEvent(new Event('mcdp:supabase-ready'));
+
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAGt3BHVuxraqMy8q';
+  let loginCaptchaToken = null;
+  let recoveryCaptchaToken = null;
+  let loginCaptchaWidget = null;
+  let recoveryCaptchaWidget = null;
+  let turnstile = null;
+
+  async function initializeTurnstile() {
+    if (window.turnstile) {
+      turnstile = window.turnstile;
+    } else {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Cloudflare Turnstile could not be loaded.'));
+        document.head.append(script);
+      });
+      turnstile = window.turnstile;
+    }
+
+    loginCaptchaWidget = turnstile.render('#login-turnstile', {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: 'auto',
+      callback: token => { loginCaptchaToken = token; },
+      'expired-callback': () => { loginCaptchaToken = null; },
+      'error-callback': () => { loginCaptchaToken = null; }
+    });
+    recoveryCaptchaWidget = turnstile.render('#recovery-turnstile', {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: 'auto',
+      callback: token => { recoveryCaptchaToken = token; },
+      'expired-callback': () => { recoveryCaptchaToken = null; },
+      'error-callback': () => { recoveryCaptchaToken = null; }
+    });
+  }
+
+  let turnstileError = null;
+  try {
+    await initializeTurnstile();
+  } catch (error) {
+    turnstileError = error;
+    console.error('MCDP Turnstile initialization failed:', error);
+  }
+
+  function resetCaptcha(kind) {
+    if (!turnstile) return;
+    if (kind === 'login') {
+      loginCaptchaToken = null;
+      if (loginCaptchaWidget !== null) turnstile.reset(loginCaptchaWidget);
+    } else {
+      recoveryCaptchaToken = null;
+      if (recoveryCaptchaWidget !== null) turnstile.reset(recoveryCaptchaWidget);
+    }
+  }
 
   const signedOut = document.querySelector('#account-signed-out');
   const signedIn = document.querySelector('#account-signed-in');
@@ -1078,10 +1139,20 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const password = document.querySelector('#password-login-password').value;
     const loginStatus = document.querySelector('#password-login-status');
     const button = event.submitter;
+    if (turnstileError || !loginCaptchaToken) {
+      loginStatus.textContent = turnstileError ? 'Security verification is unavailable. Refresh the page and try again.' : 'Complete the security verification before signing in.';
+      return;
+    }
     button.disabled = true;
     loginStatus.textContent = 'Signing in…';
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const captchaToken = loginCaptchaToken;
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+      options: { captchaToken }
+    });
     button.disabled = false;
+    resetCaptcha('login');
     if (error) {
       loginStatus.textContent = 'Sign-in failed: ' + error.message;
       return;
@@ -1097,10 +1168,19 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const button = event.submitter;
     const email = emailInput.value.trim();
     if (!email) return;
+    if (turnstileError || !recoveryCaptchaToken) {
+      recoveryStatus.textContent = turnstileError ? 'Security verification is unavailable. Refresh the page and try again.' : 'Complete the security verification before requesting a recovery link.';
+      return;
+    }
     button.disabled = true;
     recoveryStatus.textContent = 'Sending a secure recovery link…';
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: siteReturnUrl });
+    const captchaToken = recoveryCaptchaToken;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: siteReturnUrl,
+      captchaToken
+    });
     button.disabled = false;
+    resetCaptcha('recovery');
     recoveryStatus.textContent = error
       ? 'Could not send the recovery email: ' + error.message
       : 'If an account exists for that email, a recovery link has been sent. Check your inbox and spam folder.';
