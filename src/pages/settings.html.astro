@@ -549,9 +549,41 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     await enforceMfaChallenge();
   });
 
+  async function verifyGoogleIdentityPolicy() {
+    const { data: { user }, error } = await supabase.auth.getUser();
+    if (error || !user) {
+      await supabase.auth.signOut({ scope: 'local' });
+      showSignedOut('MCDP could not verify your account identity with Supabase. Sign in again when the service is available.');
+      return false;
+    }
+
+    const googleIdentities = (user.identities || []).filter(identity => identity.provider === 'google');
+    for (const identity of googleIdentities) {
+      const identityData = identity.identity_data || {};
+      const googleEmail = String(identityData.email || identity.email || '').trim().toLowerCase();
+      const accountEmail = String(user.email || '').trim().toLowerCase();
+      const emailVerified = identityData.email_verified === true || String(identityData.email_verified).toLowerCase() === 'true';
+      if (emailVerified && googleEmail && accountEmail && googleEmail === accountEmail) continue;
+
+      const { data: linkedData } = await supabase.auth.getUserIdentities();
+      const linkedIdentities = linkedData?.identities || [];
+      const linkedGoogle = linkedIdentities.find(item => item.provider === 'google' && item.identityId === identity.id);
+      if (linkedGoogle && linkedIdentities.length > 1) {
+        await supabase.auth.unlinkIdentity(linkedGoogle);
+      }
+      await supabase.auth.signOut({ scope: 'local' });
+      showSignedOut('Google verification failed. MCDP requires Google to confirm the email address and that address must match your MCDP account email. No member data was opened.');
+      return false;
+    }
+
+    activeUser = user;
+    return true;
+  }
+
   async function enforceMfaChallenge() {
     if (!activeUser) return;
     signedIn.hidden = true;
+    if (!(await verifyGoogleIdentityPolicy())) return;
     mfaLoginGate.hidden = true;
     const { data: factors, error } = await supabase.auth.mfa.listFactors();
     if (error) {
@@ -1464,16 +1496,18 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   initializeAccountCenter();
 
   supabase.auth.onAuthStateChange((event, nextSession) => {
-    if (nextSession?.user) {
-      showSignedIn(nextSession.user, nextSession);
-      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') enforceMfaChallenge();
-      if (event === 'PASSWORD_RECOVERY') {
-        document.querySelector('#password-update-status').textContent = 'Recovery verified. Enter and confirm your new password below.';
-        document.querySelector('#new-password').focus();
+    queueMicrotask(() => {
+      if (nextSession?.user) {
+        showSignedIn(nextSession.user, nextSession);
+        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') void enforceMfaChallenge();
+        if (event === 'PASSWORD_RECOVERY') {
+          document.querySelector('#password-update-status').textContent = 'Recovery verified. Enter and confirm your new password below.';
+          document.querySelector('#new-password').focus();
+        }
+      } else {
+        showSignedOut();
       }
-    } else {
-      showSignedOut();
-    }
+    });
   });
 </script>
 </SiteLayout>
