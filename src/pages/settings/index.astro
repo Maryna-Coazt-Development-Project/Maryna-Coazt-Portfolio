@@ -1,17 +1,58 @@
 ---
-import SettingsCategory from '../../components/SettingsCategory.astro';
-const base='/Maryna-Coazt-Portfolio/';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const base = '/Maryna-Coazt-Portfolio/';
 ---
-<SettingsCategory title="Website settings" description="Manage your MCDP account and website experience from one organised settings centre." active="overview">
-  <h2>Settings categories</h2>
-  <p>Choose a category to manage a specific part of your MCDP experience. Account access continues to require verified email and mandatory authenticator protection.</p>
-  <div class="settings-cards">
-    <a class="settings-card" href={base+'settings/account.html/'}><strong>Account</strong><span>Profile, connected login methods, password and mandatory authenticator security.</span></a>
-    <a class="settings-card" href={base+'settings/privacy/'}><strong>Data &amp; Privacy</strong><span>Profile visibility and personal information controls.</span></a>
-    <a class="settings-card" href={base+'settings/devices/'}><strong>Devices</strong><span>Review this browser session and revoke other sessions.</span></a>
-    <a class="settings-card" href={base+'settings/appearance/'}><strong>Appearance</strong><span>Website-wide theme and interface preferences.</span></a>
-    <a class="settings-card" href={base+'settings/language/'}><strong>Language</strong><span>Interface language and regional preferences.</span></a>
-    <a class="settings-card" href={base+'settings/notifications/'}><strong>Notifications</strong><span>Security and community notification preferences.</span></a>
-  </div>
-  <a class="settings-action" href={base+'login/'}>Sign in to MCDP</a>
-</SettingsCategory>
+<SiteLayout title="Website settings" description="Access your MCDP member settings." activePage="settings">
+  <main class="visitor-settings">
+    <span class="eyebrow">MCDP / SETTINGS</span>
+    <h1>Settings</h1>
+    <p>Sign in to access your MCDP account settings.</p>
+    <a class="settings-login-button" href={base + 'login/'}>Log In</a>
+    <section id="member-settings" hidden aria-label="Member settings">
+      <h2>Member settings</h2>
+      <div class="settings-cards">
+        <a href={base+'settings/account.html/'}><strong>Account</strong><span>Profile, login methods and account security.</span></a>
+        <a href={base+'settings/privacy/'}><strong>Data &amp; Privacy</strong><span>Profile visibility and personal data controls.</span></a>
+        <a href={base+'settings/devices/'}><strong>Devices</strong><span>Review and manage signed-in sessions.</span></a>
+        <a href={base+'settings/appearance/'}><strong>Appearance</strong><span>Website theme and interface preferences.</span></a>
+        <a href={base+'settings/language/'}><strong>Language</strong><span>Interface language and regional preferences.</span></a>
+        <a href={base+'settings/notifications/'}><strong>Notifications</strong><span>Security and community notification preferences.</span></a>
+      </div>
+    </section>
+  </main>
+  <style>
+    .visitor-settings{width:min(900px,calc(100% - 36px));margin:0 auto;padding:clamp(70px,10vw,120px) 0;min-height:55vh}
+    .visitor-settings h1{font-size:clamp(2.5rem,7vw,4.5rem);margin:14px 0}.visitor-settings p{color:var(--muted,#a9b0bb);line-height:1.7}
+    .settings-login-button{display:inline-flex;margin-top:18px;padding:13px 22px;border-radius:999px;background:#b89a62;color:#101722;text-decoration:none;font-weight:700}
+    #member-settings{margin-top:32px}#member-settings[hidden]{display:none}
+    .settings-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .settings-cards a{padding:18px;border:1px solid rgba(184,154,98,.2);border-radius:14px;color:inherit;text-decoration:none;background:rgba(13,24,39,.76)}
+    .settings-cards strong,.settings-cards span{display:block}.settings-cards span{margin-top:7px;color:var(--muted,#a9b0bb);font-size:.9rem}
+    @media(max-width:600px){.settings-cards{grid-template-columns:1fr}}
+  </style>
+  <script is:inline type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+    const base = "/Maryna-Coazt-Portfolio/";
+    const supabase = createClient("https://ulkxudwcxzrvmgjkusdu.supabase.co", "sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    const login = document.querySelector(".settings-login-button");
+    const member = document.querySelector("#member-settings");
+    const verify = async () => {
+      member.hidden = true;
+      login.hidden = false;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const session = sessionData?.session;
+      if (!session?.user) return;
+      const [{ data: claimsData, error: claimsError }, { data: identityData, error: identityError }] = await Promise.all([supabase.auth.getClaims(session.access_token), supabase.auth.getUserIdentities()]);
+      const claims = claimsData?.claims;
+      const email = String(session.user.email || "").toLowerCase();
+      const google = (identityData?.identities || []).filter(item => item.provider === "google");
+      const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
+      if (!claimsError && !identityError && claims?.sub === session.user.id && claims?.aal === "aal2" && validGoogle) {
+        login.hidden = true;
+        member.hidden = false;
+      }
+    };
+    verify().catch(() => {});
+    document.addEventListener("astro:page-load", () => verify().catch(() => {}));
+  </script>
+</SiteLayout>
