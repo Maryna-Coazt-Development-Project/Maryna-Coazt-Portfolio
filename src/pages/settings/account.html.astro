@@ -574,6 +574,11 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     }
 
     const googleIdentities = (user.identities || []).filter(identity => identity.provider === 'google');
+    if (!googleIdentities.length) {
+      await supabase.auth.signOut({ scope: 'local' });
+      showSignedOut('Google sign-in is required for every MCDP account. Continue with Google using the same verified email address before accessing account settings.');
+      return false;
+    }
     for (const identity of googleIdentities) {
       const identityData = identity.identity_data || {};
       const googleEmail = String(identityData.email || identity.email || '').trim().toLowerCase();
@@ -940,11 +945,17 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     document.querySelector('#password-login-form').hidden = signingUp;
     document.querySelector('#password-signup-form').hidden = !signingUp;
     document.querySelector('#auth-provider-note').textContent = signingUp
-      ? 'Create a new account with Google or Discord. If you already have an MCDP account, switch to Sign in instead. Provider sign-up and sign-in use the same secure OAuth redirect.'
-      : 'Use a provider already connected to your MCDP account. If this is your first successful provider sign-in, Supabase creates the account.';
+      ? 'Create your account with Google first. After Google verifies the same email address used for MCDP, you can connect Discord from Login & Security.'
+      : 'Google verification is required for every MCDP account. Use Google first; Discord is available after it has been connected to your account.';
     status.textContent = signingUp
-      ? 'Choose Google, Discord, or create an account with your email and password.'
-      : 'Choose a connected provider or sign in with your MCDP email and password.';
+      ? 'Start with Google, or create your email account and verify it before connecting Google with the same address.'
+      : 'Google verification is mandatory. Existing Discord and email sign-in methods work only after Google is connected.';
+    const discordButton = providerButtons.find(item => item.dataset.authProvider === 'discord');
+    if (discordButton) {
+      discordButton.disabled = signingUp;
+      discordButton.title = signingUp ? 'Connect Discord after your Google-verified account is created.' : '';
+      discordButton.setAttribute('aria-disabled', String(signingUp));
+    }
   }
   document.querySelector('#auth-flow-signin').addEventListener('click', () => setAuthFlowMode('signin'));
   document.querySelector('#auth-flow-signup').addEventListener('click', () => setAuthFlowMode('signup'));
@@ -1247,22 +1258,28 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
       action.type = 'button';
       if (identity) {
         action.className = 'login-method-button login-method-disconnect';
-        action.textContent = identities.length > 1 ? 'Disconnect' : 'Add another method first';
-        action.disabled = identities.length <= 1;
-        action.addEventListener('click', async () => {
-          if (identities.length <= 1) return;
-          if (!window.confirm('Disconnect ' + providerLabels[provider] + ' from this MCDP account? You will no longer be able to sign in with it.')) return;
+        if (provider === 'google') {
+          action.textContent = 'Required by MCDP';
           action.disabled = true;
-          loginMethodsStatus.textContent = 'Disconnecting ' + providerLabels[provider] + '…';
-          const { error: unlinkError } = await supabase.auth.unlinkIdentity(identity);
-          if (unlinkError) {
-            loginMethodsStatus.textContent = 'Could not disconnect ' + providerLabels[provider] + ': ' + unlinkError.message;
-            action.disabled = false;
-            return;
-          }
-          loginMethodsStatus.textContent = providerLabels[provider] + ' disconnected.';
-          await refreshLoginMethods(user);
-        });
+          action.title = 'Google verification is mandatory and cannot be disconnected.';
+        } else {
+          action.textContent = identities.length > 1 ? 'Disconnect' : 'Add another method first';
+          action.disabled = identities.length <= 1;
+          action.addEventListener('click', async () => {
+            if (identities.length <= 1) return;
+            if (!window.confirm('Disconnect ' + providerLabels[provider] + ' from this MCDP account? You will no longer be able to sign in with it.')) return;
+            action.disabled = true;
+            loginMethodsStatus.textContent = 'Disconnecting ' + providerLabels[provider] + '…';
+            const { error: unlinkError } = await supabase.auth.unlinkIdentity(identity);
+            if (unlinkError) {
+              loginMethodsStatus.textContent = 'Could not disconnect ' + providerLabels[provider] + ': ' + unlinkError.message;
+              action.disabled = false;
+              return;
+            }
+            loginMethodsStatus.textContent = providerLabels[provider] + ' disconnected.';
+            await refreshLoginMethods(user);
+          });
+        }
       } else {
         action.className = 'login-method-button login-method-connect';
         action.textContent = 'Connect ' + providerLabels[provider];
@@ -1407,9 +1424,9 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
     document.querySelector('#password-signup-password').value = '';
     document.querySelector('#password-signup-confirm').value = '';
     if (data?.session) {
-      signupStatus.textContent = 'Account created. Complete the required authenticator setup to access MCDP.';
+      signupStatus.textContent = 'Account created. Verify this email, then continue with Google using the same address to satisfy MCDP's mandatory Google identity check before authenticator setup.';
     } else {
-      signupStatus.textContent = 'Account request received. Check your email for the verification link, then return here to sign in.';
+      signupStatus.textContent = 'Account request received. Verify your email, then return and continue with Google using the same address before authenticator setup.';
     }
   });
 
