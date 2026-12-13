@@ -501,8 +501,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     const button = document.querySelector('#privacy-save-button');
     const privacyStatus = document.querySelector('#privacy-status');
     const isPublic = document.querySelector('#profile-is-public').checked;
-    if (isPublic && !document.querySelector('#profile-username').value.trim()) {
-      privacyStatus.textContent = 'Add and save a username in the Profile tab before publishing your profile.';
+    if (isPublic && document.querySelector('#privacy-show-username').checked && !document.querySelector('#profile-username').value.trim()) {
+      privacyStatus.textContent = 'Add and save a username in the Profile tab, or hide the username before publishing your profile.';
       return;
     }
     button.disabled = true;
