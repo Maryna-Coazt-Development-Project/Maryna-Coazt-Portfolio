@@ -69,7 +69,8 @@ async function loadPublicProfile(){
   if(data.bio){bio.textContent=data.bio;bio.hidden=false;}
   const website=document.querySelector('#member-public-website');
   if(data.website_url && /^https:\/\//i.test(data.website_url)){website.href=data.website_url;website.hidden=false;}
-  const placeholder=document.querySelector('#member-public-avatar-placeholder');if(frame!=='none')placeholder.classList.add('frame-'+frame);\n  const storage=supabase.storage.from('member-avatars');
+  const placeholder=document.querySelector('#member-public-avatar-placeholder');if(frame!=='none')placeholder.classList.add('frame-'+frame);
+  const storage=supabase.storage.from('member-avatars');
   if(data.avatar_path){const avatar=document.querySelector('#member-public-avatar');avatar.src=storage.getPublicUrl(data.avatar_path).data.publicUrl;avatar.alt=name+' profile picture';if(frame!=='none')avatar.classList.add('frame-'+frame);avatar.hidden=false;document.querySelector('#member-public-avatar-placeholder').hidden=true;}
   if(data.banner_path){document.querySelector('#member-public-banner').style.backgroundImage='url("'+storage.getPublicUrl(data.banner_path).data.publicUrl+'")';}
   card.hidden=false;
