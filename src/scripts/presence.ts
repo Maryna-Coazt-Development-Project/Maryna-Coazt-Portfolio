@@ -13,6 +13,7 @@ let activityState = 'active';
 let lastActivityAt = Date.now();
 let lastTrackedSignature = '';
 let initialized = false;
+let connectionVersion = 0;
 
 function currentPayload() {
   return {
@@ -30,8 +31,14 @@ async function publishPresence(force = false) {
   const payload = currentPayload();
   const signature = JSON.stringify({ ...payload, active_at: '' });
   if (!force && signature === lastTrackedSignature) return;
-  const result = await channel.track(payload);
-  if (result === 'ok') lastTrackedSignature = signature;
+  try {
+    const result = await channel.track(payload);
+    if (result === 'ok') lastTrackedSignature = signature;
+  } catch (error) {
+    const message = document.querySelector('#activity-save-status');
+    if (message) message.textContent = 'Presence could not be published. Check your connection and sign-in security level.';
+    console.error('MCDP presence publish failed:', error);
+  }
 }
 
 function renderMemberPresence() {
@@ -61,9 +68,14 @@ function renderMemberPresence() {
 
 async function loadSettings() {
   if (!currentUser) return;
-  const { data } = await supabase.from('member_activity_settings')
+  const { data, error } = await supabase.from('member_activity_settings')
     .select('presence_mode,custom_status,custom_emoji')
     .eq('id', currentUser.id).maybeSingle();
+  if (error) {
+    const message = document.querySelector('#activity-save-status');
+    if (message) message.textContent = 'Could not load activity settings: ' + error.message;
+    console.error('MCDP activity settings load failed:', error);
+  }
   settings = {
     presence_mode: data?.presence_mode || 'online',
     custom_status: data?.custom_status || '',
@@ -117,6 +129,7 @@ async function saveSettings() {
 }
 
 async function connectPresence(user) {
+  const version = ++connectionVersion;
   if (channel) {
     await supabase.removeChannel(channel);
     channel = null;
@@ -125,6 +138,7 @@ async function connectPresence(user) {
   lastTrackedSignature = '';
   if (!currentUser) return;
   await loadSettings();
+  if (version !== connectionVersion || !currentUser) return;
   const clientKey = currentUser.id + ':' + crypto.randomUUID();
   channel = supabase.channel('mcdp:presence', {
     config: { private: true, presence: { key: clientKey } }
@@ -135,9 +149,38 @@ async function connectPresence(user) {
   channel.subscribe(async status => {
     if (status === 'SUBSCRIBED') {
       if (settings.presence_mode !== 'invisible') await publishPresence(true);
+      await attachHomepagePresenceTargets();
       renderMemberPresence();
+    } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+      const message = document.querySelector('#activity-save-status');
+      if (message) message.textContent = 'Live presence is unavailable. Check Realtime authorization and your MFA verification.';
+      console.error('MCDP presence channel status:', status);
     }
   });
+}
+
+async function attachHomepagePresenceTargets() {
+  if (!channel) return;
+  const nodes = [...document.querySelectorAll('[data-presence-username]')];
+  if (!nodes.length) return;
+  const usernames = [...new Set(nodes.map(node => node.dataset.presenceUsername).filter(Boolean))];
+  if (!usernames.length) return;
+  const { data, error } = await supabase.from('member_public_profiles')
+    .select('id,username')
+    .in('username', usernames);
+  if (error) {
+    console.error('MCDP homepage presence lookup failed:', error);
+    return;
+  }
+  const ids = new Map((data || []).map(profile => [String(profile.username).toLowerCase(), profile.id]));
+  nodes.forEach(node => {
+    const id = ids.get(String(node.dataset.presenceUsername || '').toLowerCase());
+    if (id) {
+      node.dataset.presenceUser = id;
+      delete node.dataset.presenceUsername;
+    }
+  });
+  renderMemberPresence();
 }
 
 function markActive() {
@@ -191,6 +234,7 @@ async function initialize() {
   observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-presence-user'] });
   document.addEventListener('astro:page-load', () => {
     initializeActivityControls();
+    attachHomepagePresenceTargets();
     renderMemberPresence();
   });
 }
