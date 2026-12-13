@@ -349,7 +349,7 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   .activity-settings{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg2))}.activity-settings-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center;margin:20px 0}.activity-settings-grid label{font-weight:650;color:var(--text)}.activity-settings-grid input,.activity-settings-grid select{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.activity-settings .profile-save-button:disabled{opacity:.45;cursor:not-allowed}.member-presence{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}.member-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#8993a1}.member-presence.presence-online::before{background:#3dbb78}.member-presence.presence-idle::before{background:#d9a441}.member-presence.presence-dnd::before{background:#d85b63}@media(max-width:560px){.activity-settings-grid{grid-template-columns:1fr;gap:8px}}
 </style>
 <script is:inline type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.120.0';
 
   const SUPABASE_URL = 'https://ulkxudwcxzrvmgjkusdu.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-';
