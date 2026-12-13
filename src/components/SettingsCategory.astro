@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+interface Props { title: string; description: string; active: string; eyebrow?: string; }
+const { title, description, active, eyebrow = 'MCDP / SETTINGS' } = Astro.props;
+const base = '/Maryna-Coazt-Portfolio/';
+const items = [
+  { key: 'account', label: 'Account', href: base + 'settings/account.html', note: 'Profile, login methods and account security' },
+  { key: 'privacy', label: 'Data & Privacy', href: base + 'settings/privacy/', note: 'Profile visibility and personal data controls' },
+  { key: 'devices', label: 'Devices', href: base + 'settings/devices/', note: 'Review and manage signed-in sessions' },
+  { key: 'appearance', label: 'Appearance', href: base + 'settings/appearance/', note: 'Website theme and interface preferences' },
+  { key: 'language', label: 'Language', href: base + 'settings/language/', note: 'Interface language and regional formatting' },
+  { key: 'notifications', label: 'Notifications', href: base + 'settings/notifications/', note: 'Security and community notification preferences' },
+];
+---
+<SiteLayout title={title + ' | Settings | MCDP'} description={description} activePage="settings">
+  <main class="settings-workspace">
+    <header class="settings-heading">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="settings-layout">
+      <nav class="settings-sidebar" aria-label="Settings categories">
+        <a class:list={['settings-nav-link', { active: active === 'overview' }]} href={base + 'settings/'}>Settings overview</a>
+        {items.map(item => <a class:list={['settings-nav-link', { active: active === item.key }]} href={item.href} aria-current={active === item.key ? 'page' : undefined}><strong>{item.label}</strong><small>{item.note}</small></a>)}
+      </nav>
+      <section class="settings-content"><slot /></section>
+    </div>
+  </main>
+  <style>
+    .settings-workspace{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:clamp(42px,7vw,88px) 0 90px;color:var(--text,#f5f1e8)}
+    .settings-heading{max-width:760px;margin-bottom:32px}.settings-heading h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;margin:12px 0}.settings-heading p{color:var(--muted,#a9b0bb);line-height:1.7}
+    .settings-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+    .settings-sidebar,.settings-content{border:1px solid rgba(184,154,98,.2);border-radius:18px;background:rgba(13,24,39,.76);padding:16px}
+    .settings-sidebar{display:grid;gap:7px;position:sticky;top:100px}.settings-nav-link{display:grid;gap:4px;padding:13px 14px;border-radius:12px;color:inherit;text-decoration:none;border:1px solid transparent}.settings-nav-link:hover,.settings-nav-link.active{background:rgba(184,154,98,.1);border-color:rgba(184,154,98,.28)}.settings-nav-link strong{font-size:.94rem}.settings-nav-link small{color:var(--muted,#a9b0bb);line-height:1.4}
+    .settings-content{min-height:340px;padding:clamp(18px,3vw,30px)}.settings-content h2{margin-top:0}.settings-content p{line-height:1.7;color:var(--muted,#a9b0bb)}
+    .settings-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.settings-card{padding:18px;border:1px solid rgba(184,154,98,.18);border-radius:14px;color:inherit;text-decoration:none;background:rgba(255,255,255,.025)}.settings-card:hover{border-color:rgba(184,154,98,.55);transform:translateY(-1px)}.settings-card strong{display:block;margin-bottom:7px}.settings-card span{display:block;color:var(--muted,#a9b0bb);font-size:.88rem;line-height:1.5}
+    .settings-action{display:inline-flex;margin-top:14px;padding:11px 16px;border-radius:999px;background:#b89a62;color:#101722;text-decoration:none;font-weight:700}
+    @media(max-width:760px){.settings-layout{grid-template-columns:1fr}.settings-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.settings-nav-link:first-child{grid-column:1/-1}.settings-cards{grid-template-columns:1fr}}
+    @media(max-width:420px){.settings-workspace{width:calc(100% - 24px)}.settings-sidebar{grid-template-columns:1fr}}
+  </style>
+</SiteLayout>
