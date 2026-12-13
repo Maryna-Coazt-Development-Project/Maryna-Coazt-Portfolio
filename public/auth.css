@@ -198,3 +198,54 @@
 #public-profile-link-wrap{display:grid;gap:6px}
 #public-profile-link{color:var(--gold-light);font-size:12px;overflow-wrap:anywhere}
 @media(max-width:560px){.profile-privacy-fields{grid-template-columns:1fr}}
+
+
+/* Account Center — cross-device form and navigation refinements */
+.account-card, .account-panel, .profile-editor, .login-methods,
+.password-settings, .session-security, .privacy-notice, .danger-zone { min-width: 0; }
+.account-card { width: 100%; }
+.account-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.account-provider { min-width: 0; min-height: 48px; white-space: normal; overflow-wrap: anywhere; }
+.account-user, .profile-avatar-editor, .login-method-row,
+.password-recovery-row, .session-security-actions { min-width: 0; }
+.account-user > div, .login-method-info { min-width: 0; overflow-wrap: anywhere; }
+.account-center-nav {
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.account-center-tab { scroll-snap-align: start; }
+.profile-editor, .session-security, .privacy-notice, .danger-zone { padding: clamp(15px, 2.4vw, 24px); }
+.profile-form, .password-form, .password-login-form,
+.password-recovery-request { width: 100%; min-width: 0; }
+.profile-form input, .profile-form textarea, .password-form input,
+.password-login-form input, .password-recovery-row input,
+.danger-zone > input { min-width: 0; max-width: 100%; }
+.profile-save-button, .password-form .password-action-button,
+.password-login-form .password-action-button { min-height: 46px; }
+.profile-banner-preview, .profile-preview-card { max-width: 100%; }
+.profile-privacy-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+@media (min-width: 621px) and (max-width: 900px) {
+  .account-center-tab { padding-inline: 12px; }
+  .profile-editor { padding: 18px; }
+}
+@media (max-width: 620px) {
+  .account-actions { grid-template-columns: minmax(0, 1fr); }
+  .account-provider { width: 100%; }
+  .account-center-nav { margin-inline: -2px; }
+  .account-center-tab { flex: 0 0 auto; padding-inline: 13px; }
+  .profile-avatar-editor { flex-wrap: wrap; }
+  .profile-avatar-actions { min-width: 0; flex: 1 1 100%; }
+  .profile-banner-actions { width: 100%; }
+  .profile-banner-actions > * { max-width: 100%; }
+  .profile-save-button, .password-form .password-action-button,
+  .password-login-form .password-action-button,
+  .password-recovery-row .password-action-button { width: 100%; }
+  .login-method-row { align-items: stretch; }
+  .login-method-button { width: 100%; }
+  .account-user { align-items: flex-start; }
+}
+@media (max-width: 380px) {
+  .account-center-tab { font-size: 10px; padding-inline: 11px; }
+  .profile-editor, .session-security, .privacy-notice, .danger-zone { padding: 14px; }
+}
