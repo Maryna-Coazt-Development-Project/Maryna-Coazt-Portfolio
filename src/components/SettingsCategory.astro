@@ -43,40 +43,42 @@ const items = [
     @media(max-width:760px){.settings-layout{grid-template-columns:1fr}.settings-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.settings-nav-link:first-child{grid-column:1/-1}.settings-cards{grid-template-columns:1fr}}
     @media(max-width:420px){.settings-workspace{width:calc(100% - 24px)}.settings-sidebar{grid-template-columns:1fr}}
   </style>
-  {!authPage && <script is:inline type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
-    const base = "/Maryna-Coazt-Portfolio/";
-    const supabase = createClient("https://ulkxudwcxzrvmgjkusdu.supabase.co", "sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-    const layout = document.querySelector("#settings-member-layout");
-    const notice = document.querySelector("#settings-access-check");
-    const verifyAccess = async () => {
-      layout.hidden = true;
-      notice.hidden = false;
-      notice.textContent = "Checking your verified member access…";
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      const session = sessionData?.session;
-      if (sessionError || !session?.user) {
-        const next = window.location.pathname + window.location.search;
-        window.location.replace(base + "login/?next=" + encodeURIComponent(next));
-        return;
-      }
-      const [{ data: claimsData, error: claimsError }, { data: identityData, error: identityError }] = await Promise.all([
-        supabase.auth.getClaims(session.access_token), supabase.auth.getUserIdentities()
-      ]);
-      const claims = claimsData?.claims;
-      const google = (identityData?.identities || []).filter(item => item.provider === "google");
-      const email = String(session.user.email || "").toLowerCase();
-      const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
-      if (claimsError || identityError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || !validGoogle) {
-        notice.textContent = "Verified member access is required. Redirecting you to sign in…";
-        await supabase.auth.signOut({ scope: "local" });
-        window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
-        return;
-      }
-      notice.hidden = true;
-      layout.hidden = false;
-    };
-    verifyAccess().catch(() => { window.location.replace(base + "login/"); });
-    document.addEventListener("astro:page-load", () => { if (layout) verifyAccess().catch(() => window.location.replace(base + "login/")); });
-  </script>}
+  <script is:inline type="module">
+    if (!document.querySelector(".auth-page-layout")) {
+      import("https://esm.sh/@supabase/supabase-js@2.120.0").then(async ({ createClient }) => {
+        const base = "/Maryna-Coazt-Portfolio/";
+        const supabase = createClient("https://ulkxudwcxzrvmgjkusdu.supabase.co", "sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        const layout = document.querySelector("#settings-member-layout");
+        const notice = document.querySelector("#settings-access-check");
+        const verifyAccess = async () => {
+          layout.hidden = true;
+          notice.hidden = false;
+          notice.textContent = "Checking your verified member access…";
+          const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+          const session = sessionData?.session;
+          if (sessionError || !session?.user) {
+            window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
+            return;
+          }
+          const [{ data: claimsData, error: claimsError }, { data: identityData, error: identityError }] = await Promise.all([
+            supabase.auth.getClaims(session.access_token), supabase.auth.getUserIdentities()
+          ]);
+          const claims = claimsData?.claims;
+          const google = (identityData?.identities || []).filter(item => item.provider === "google");
+          const email = String(session.user.email || "").toLowerCase();
+          const validGoogle = google.length > 0 && google.every(item => item.identity_data?.email_verified === true && String(item.identity_data?.email || "").toLowerCase() === email);
+          if (claimsError || identityError || claims?.sub !== session.user.id || claims?.aal !== "aal2" || !validGoogle) {
+            notice.textContent = "Verified member access is required. Redirecting you to sign in…";
+            await supabase.auth.signOut({ scope: "local" });
+            window.location.replace(base + "login/?next=" + encodeURIComponent(window.location.pathname + window.location.search));
+            return;
+          }
+          notice.hidden = true;
+          layout.hidden = false;
+        };
+        verifyAccess().catch(() => window.location.replace(base + "login/"));
+        document.addEventListener("astro:page-load", () => verifyAccess().catch(() => window.location.replace(base + "login/")));
+      }).catch(() => window.location.replace("/Maryna-Coazt-Portfolio/login/"));
+    }
+  </script>
 </SiteLayout>
