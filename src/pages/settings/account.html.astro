@@ -376,6 +376,8 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   let signupCaptchaWidget = null;
   let hcaptcha = null;
 
+  let authFlowMode = 'signin';
+
   function updateLoginCaptchaGate() {
     const verified = Boolean(loginCaptchaToken) && !hcaptchaError;
     document.querySelectorAll('[data-auth-provider]').forEach(button => {
@@ -457,7 +459,6 @@ import SettingsCategory from '../../components/SettingsCategory.astro';
   const signedIn = document.querySelector('#account-signed-in');
   const status = document.querySelector('#account-status');
   const providerButtons = [...document.querySelectorAll('[data-auth-provider]')];
-  let authFlowMode = 'signin';
   const SETTINGS_BASE = '/Maryna-Coazt-Portfolio/';
   const allowedSettingsDestinations = new Set([
     SETTINGS_BASE + 'settings/',
