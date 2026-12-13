@@ -19,7 +19,7 @@ const items = [
       <h1>{title}</h1>
       <p>{description}</p>
     </header>
-    <div class:list={["settings-layout", { "auth-page-layout": authPage }]} id="settings-member-layout">
+    <div class:list={["settings-layout", { "auth-page-layout": authPage }]} id="settings-member-layout" hidden={!authPage}>
       <nav class="settings-sidebar" aria-label="Settings categories">
         <a class:list={['settings-nav-link', { active: active === 'overview' }]} href={base + 'settings/'}>Settings overview</a>
         {items.map(item => <a class:list={['settings-nav-link', { active: active === item.key }]} href={item.href} aria-current={active === item.key ? 'page' : undefined}><strong>{item.label}</strong><small>{item.note}</small></a>)}
