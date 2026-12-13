@@ -279,3 +279,9 @@
     height: 76px;
   }
 }
+
+/* Save actions are revealed only when their tracked settings differ from saved values. */
+#profile-save[hidden],
+#privacy-save-button[hidden] { display: none !important; }
+#profile-save:not([hidden]),
+#privacy-save-button:not([hidden]) { display: inline-flex; }
