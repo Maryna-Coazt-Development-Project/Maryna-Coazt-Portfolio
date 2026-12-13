@@ -2,9 +2,13 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://ulkxudwcxzrvmgjkusdu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-});
+let supabase = null;
+
+function createPresenceClient() {
+  return createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+}
 
 let channel = null;
 let currentUser = null;
@@ -238,4 +242,20 @@ async function initialize() {
     renderMemberPresence();
   });
 }
-initialize();
+
+function startPresenceWithClient(client) {
+  if (initialized || !client) return;
+  supabase = client;
+  initialize();
+}
+
+const sharedClient = window.__MCDP_SUPABASE_CLIENT__;
+if (sharedClient) {
+  startPresenceWithClient(sharedClient);
+} else if (document.querySelector('#account-signed-out')) {
+  window.addEventListener('mcdp:supabase-ready', () => {
+    startPresenceWithClient(window.__MCDP_SUPABASE_CLIENT__);
+  }, { once: true });
+} else {
+  startPresenceWithClient(createPresenceClient());
+}
