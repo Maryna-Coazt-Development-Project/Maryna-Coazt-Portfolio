@@ -62,7 +62,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <p id="mfa-required-enroll-status" class="password-status" role="status" aria-live="polite"></p>
         </div>
         <div id="mfa-required-challenge" hidden>
-          <p>Your authenticator is enrolled. Enter its current six-digit code to continue.</p>
+          <p>Your authenticator is enrolled. Choose an enrolled authenticator if you have more than one, then enter its current six-digit code.</p>
+          <label for="mfa-login-factor">Authenticator device</label>
+          <select id="mfa-login-factor"></select>
           <form id="mfa-login-form">
             <label for="mfa-login-code">Authenticator code</label>
             <input id="mfa-login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
@@ -203,6 +205,20 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <section class="mfa-settings" aria-labelledby="mfa-settings-title">
           <div class="password-settings-heading"><span class="eyebrow">MCDP / REQUIRED TWO-FACTOR AUTHENTICATION</span><h3 id="mfa-settings-title">Authenticator protection.</h3><p>Authenticator-based MFA is mandatory for every MCDP account. It cannot be disabled from account settings. Keep your authenticator app available whenever you sign in.</p></div>
           <p id="mfa-status" class="password-status" role="status" aria-live="polite">Your authenticator protection is active.</p>
+          <div id="mfa-factor-management" class="mfa-factor-management">
+            <button id="mfa-add-backup-button" class="password-action-button" type="button">Add backup authenticator</button>
+            <p id="mfa-backup-status" class="password-status" role="status" aria-live="polite">Add a second authenticator on a separate device so you can recover access if your primary device is lost. Supabase does not issue recovery codes.</p>
+            <div id="mfa-backup-enrollment" hidden>
+              <p>Scan this QR code using your backup device or a separate authenticator app.</p>
+              <img id="mfa-backup-qr" alt="Backup authenticator setup QR code" width="220" height="220" />
+              <p><strong>Backup setup key</strong></p><code id="mfa-backup-secret"></code>
+              <form id="mfa-backup-enroll-form">
+                <label for="mfa-backup-code">Six-digit verification code</label>
+                <input id="mfa-backup-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+                <button class="password-action-button" type="submit">Verify backup authenticator</button>
+              </form>
+            </div>
+          </div>
         </section>
         <section class="session-security" aria-labelledby="session-security-title">
           <div class="session-security-heading"><span class="eyebrow">MCDP / SESSION SECURITY</span><h3 id="session-security-title">Your sessions.</h3><p id="account-session-details" role="status" aria-live="polite">Checking this browser's session…</p></div>
@@ -451,10 +467,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     if (!activeUser) return;
     const { data, error } = await supabase.auth.mfa.listFactors();
     if (error) { mfaStatus.textContent = 'Could not check mandatory MFA: ' + error.message; return; }
-    verifiedMfaFactorId = (data?.totp || []).find(factor => factor.status === 'verified')?.id || null;
-    mfaStatus.textContent = verifiedMfaFactorId
-      ? 'Mandatory authenticator protection is active.'
+    const verifiedFactors = (data?.totp || []).filter(factor => factor.status === 'verified');
+    verifiedMfaFactorId = verifiedFactors[0]?.id || null;
+    mfaStatus.textContent = verifiedFactors.length
+      ? 'Mandatory authenticator protection is active. ' + verifiedFactors.length + ' verified authenticator(s) are enrolled.'
       : 'Authenticator enrollment is required before account access.';
+    const backupButton = document.querySelector('#mfa-add-backup-button');
+    if (backupButton) backupButton.hidden = verifiedFactors.length >= 10;
   }
 
   async function startRequiredMfaEnrollment() {
@@ -509,7 +528,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       document.querySelector('#mfa-required-enroll-status').textContent = error.message;
       return;
     }
-    const factor = (factors?.totp || []).find(item => item.status === 'verified');
+    const verifiedFactors = (factors?.totp || []).filter(item => item.status === 'verified');
+    const factor = verifiedFactors[0];
     if (!factor) {
       mfaLoginGate.hidden = false;
       mfaRequiredEnrollment.hidden = false;
@@ -539,12 +559,61 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     mfaRequiredChallenge.hidden = false;
     document.querySelector('#mfa-gate-title').textContent = 'Verify your identity.';
     document.querySelector('#mfa-gate-intro').textContent = 'Your authenticator is enrolled. Enter its current six-digit code to continue.';
+    const factorSelect = document.querySelector('#mfa-login-factor');
+    factorSelect.replaceChildren();
+    verifiedFactors.forEach((item, index) => {
+      const option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.friendly_name || 'Authenticator ' + (index + 1);
+      factorSelect.append(option);
+    });
+    factorSelect.hidden = verifiedFactors.length <= 1;
     mfaLoginGate.dataset.factorId = factor.id;
   }
 
+  let pendingBackupFactorId = null;
+
+  document.querySelector('#mfa-add-backup-button').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const status = document.querySelector('#mfa-backup-status');
+    button.disabled = true;
+    status.textContent = 'Preparing a separate backup authenticator…';
+    const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'MCDP backup authenticator' });
+    button.disabled = false;
+    if (error) { status.textContent = 'Could not start backup setup: ' + error.message; return; }
+    pendingBackupFactorId = data.id;
+    document.querySelector('#mfa-backup-qr').src = data.totp.qr_code;
+    document.querySelector('#mfa-backup-secret').textContent = data.totp.secret;
+    document.querySelector('#mfa-backup-enrollment').hidden = false;
+    status.textContent = 'Verify the backup device before relying on it for account recovery.';
+  });
+
+  document.querySelector('#mfa-backup-enroll-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!pendingBackupFactorId) return;
+    const button = event.submitter;
+    const code = document.querySelector('#mfa-backup-code').value.trim();
+    const status = document.querySelector('#mfa-backup-status');
+    button.disabled = true;
+    const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: pendingBackupFactorId });
+    if (challengeError) { status.textContent = 'Could not start backup verification: ' + challengeError.message; button.disabled = false; return; }
+    const { error } = await supabase.auth.mfa.verify({ factorId: pendingBackupFactorId, challengeId: challenge.id, code });
+    button.disabled = false;
+    if (error) { status.textContent = 'Backup verification failed: ' + error.message; return; }
+    pendingBackupFactorId = null;
+    document.querySelector('#mfa-backup-code').value = '';
+    document.querySelector('#mfa-backup-enrollment').hidden = true;
+    document.querySelector('#mfa-backup-qr').removeAttribute('src');
+    document.querySelector('#mfa-backup-secret').textContent = '';
+    const { error: refreshError } = await supabase.auth.refreshSession();
+    if (refreshError) { status.textContent = 'Backup factor verified, but session refresh failed: ' + refreshError.message; return; }
+    status.textContent = 'Backup authenticator verified and added. Store it separately from your primary device.';
+    await refreshMfaStatus();
+  });
+
   document.querySelector('#mfa-login-form').addEventListener('submit', async event => {
     event.preventDefault();
-    const factorId = mfaLoginGate.dataset.factorId;
+    const factorId = document.querySelector('#mfa-login-factor').value || mfaLoginGate.dataset.factorId;
     const code = document.querySelector('#mfa-login-code').value.trim();
     const button = event.submitter;
     if (!factorId || !code) return;
