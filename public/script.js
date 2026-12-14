@@ -71,7 +71,7 @@ function initializeSite() {
         revealObserver.unobserve(entry.target);
       }
     }), {threshold:.01,rootMargin:'0px 0px -4% 0px'});
-    $('.section, .page-hero, .hero-content, .member, .destination-card, .division-card, .role-card, .game-panel, .setting-card, .contact-panel')
+    $( '.section, .page-hero, .hero-content, .member, .destination-card, .division-card, .role-card, .game-panel, .setting-card, .contact-panel' )
       // A history section containing the full 30-entry timeline is too tall to
       // use as one reveal target. Keep that parent visible; its cards animate
       // independently through the timeline CSS instead.
