@@ -52,11 +52,11 @@ function initializeSite() {
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  $$$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
   // Mobile navigation is managed by the typed navigation module.
   const currentPage = location.pathname.split('/').pop() || 'index.html';
-  $$('.main-nav a').forEach(link => {
+  $$$('.main-nav a').forEach(link => {
     if (link.getAttribute('href') === currentPage) {
       link.classList.add('active');
       link.setAttribute('aria-current','page');
@@ -81,13 +81,13 @@ function initializeSite() {
       if (el.matches('.member, .destination-card, .division-card, .role-card')) el.style.setProperty('--reveal-delay', `${(i%4)*65}ms`);
       revealObserver.observe(el);
     });
-  } else $$('.reveal').forEach(el => el.classList.add('is-visible'));
+  } else $$$('.reveal').forEach(el => el.classList.add('is-visible'));
 
   // Short visual transition indicator without delaying navigation.
   const transition = document.createElement('div');
   transition.className = 'page-progress';
   document.body.appendChild(transition);
-  $$('a[href]').forEach(link => {
+  $$$('a[href]').forEach(link => {
     const href = link.getAttribute('href');
     if (href && !href.startsWith('#') && !href.startsWith('http') && !link.hasAttribute('target')) {
       link.addEventListener('click', () => {
@@ -303,13 +303,13 @@ function initializeSite() {
     'Follow moderator directions.':'Ikuti arahan moderator.',
     'If you disagree with a moderation decision, submit a Staff Complaint through a support ticket privately.':'Jika anda tidak bersetuju dengan keputusan moderasi, hantar Aduan Kakitangan secara peribadi melalui tiket sokongan.',
   };
-  $('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
+  $$('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
   function applyLanguage(language) {
     const selected = language === 'ms' ? 'ms' : 'en';
-    $('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
+    $$('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
     writePreference('mcdp-language',selected);
     document.documentElement.lang = selected;
-    $$('[data-i18n]').forEach(el => {
+    $$$('[data-i18n]').forEach(el => {
       const key=el.dataset.i18n;
       el.innerHTML=selected==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english;
     });
@@ -354,7 +354,7 @@ function initializeSite() {
       'Our development teams.':'Pasukan pembangunan kami.',
       'Website settings.':'Tetapan laman web.'
     };
-    $$('h1,h2,h3').forEach(el=>{
+    $$$('h1,h2,h3').forEach(el=>{
       if(el.dataset.mcdpEnglishHeading===undefined)el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();
       const original=el.dataset.mcdpEnglishHeading;
       const translated=headingTranslations[original];
@@ -365,7 +365,7 @@ function initializeSite() {
         el.innerHTML=el.dataset.mcdpEnglishMarkup;
       }
     });
-    $('[data-lang-choice]').forEach(b=>{
+    $$('[data-lang-choice]').forEach(b=>{
       const active=b.dataset.langChoice===selected;
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
     });
@@ -382,7 +382,7 @@ function initializeSite() {
     const themeSwitch=$('#theme-switch');if(themeSwitch){themeSwitch.checked=selected==='light';themeSwitch.setAttribute('aria-checked',String(selected==='light'));}
     document.documentElement.dataset.theme=selected;
     writePreference('mcdp-theme',selected);
-    $$('[data-theme-choice]').forEach(b=>{
+    $$$('[data-theme-choice]').forEach(b=>{
       const active=b.dataset.themeChoice===selected;
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
     });
@@ -394,7 +394,7 @@ function initializeSite() {
   const savedLanguage=readPreference('mcdp-language','en');
   const savedTheme=readPreference('mcdp-theme','dark');
   applyLanguage(savedLanguage);applyTheme(savedTheme);
-  $$('[data-theme-choice]').forEach(b=>{
+  $$$('[data-theme-choice]').forEach(b=>{
     if(b.dataset.settingsBound==='true')return;b.dataset.settingsBound='true';
     b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice));
   });
@@ -488,9 +488,9 @@ function initializeSite() {
     $('#xo-reset').addEventListener('click',startGame);
     $('#score-reset').addEventListener('click',()=>{scores={X:0,O:0,draw:0};renderScores();startGame();});
     const autoStop=$('#xo-auto-stop');
-    if(autoStop)autoStop.addEventListener('click',()=>{stopAuto();mode='manual';$$('[data-xo-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.xoMode==='manual'));startGame();});
-    $$('[data-xo-mode]').forEach(b=>b.addEventListener('click',()=>{
-      mode=b.dataset.xoMode;$$('[data-xo-mode]').forEach(x=>x.classList.toggle('selected',x===b));startGame();
+    if(autoStop)autoStop.addEventListener('click',()=>{stopAuto();mode='manual';$$$('[data-xo-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.xoMode==='manual'));startGame();});
+    $$$('[data-xo-mode]').forEach(b=>b.addEventListener('click',()=>{
+      mode=b.dataset.xoMode;$$$('[data-xo-mode]').forEach(x=>x.classList.toggle('selected',x===b));startGame();
     }));
     renderScores();startGame();
   }
@@ -562,7 +562,7 @@ function initializeSite() {
       else if(paused){running=true;paused=false;statusEl.textContent='Playing';$('#snake-pause').textContent='Pause';timer=setInterval(tick,speed());}
     });
     $('#snake-difficulty').addEventListener('change',()=>{if(running){clearInterval(timer);timer=setInterval(tick,speed());}});
-    $$('[data-dir]').forEach(b=>{
+    $$$('[data-dir]').forEach(b=>{
       b.addEventListener('click',()=>change(b.dataset.dir));
       b.addEventListener('pointerdown',e=>{e.preventDefault();change(b.dataset.dir);});
     });
