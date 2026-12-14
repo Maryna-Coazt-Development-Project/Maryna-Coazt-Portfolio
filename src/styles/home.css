@@ -181,3 +181,14 @@
  .home-page .leadership-member .member-badge{font-size:8px;padding:4px 7px}
  .home-page .leadership-member>p{grid-column:2;grid-row:2;margin-top:4px}
 }
+
+
+/* CommunityOne homepage feature hub */
+.home-community .community-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-community .community-feature{position:relative;min-width:0;padding:25px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel2) 60%,transparent));overflow:hidden}
+.home-community .community-feature:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--gold),var(--cyan))}
+.community-feature-kicker{display:block;color:var(--gold-light);font-size:9px;font-weight:800;letter-spacing:.16em}
+.community-feature h3{margin:13px 0 8px;font:750 20px 'Manrope',sans-serif;letter-spacing:-.025em}
+.community-feature p{max-width:55ch;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.community-feature-state{display:inline-flex;margin-top:18px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px;font-weight:700}
+@media(max-width:620px){.home-community .community-feature-grid{grid-template-columns:1fr}.home-community .community-feature{padding:21px}}
