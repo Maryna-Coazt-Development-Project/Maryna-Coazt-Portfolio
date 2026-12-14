@@ -1,6 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-
 interface Props {
   title: string;
   description?: string;
@@ -83,10 +81,8 @@ const navItems = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteUrl}assets/profiles/mcdp.webp`} />
     <title>{pageTitle}</title>
-    <meta name="view-transition" content="same-origin" />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    <ClientRouter />
     <link rel="stylesheet" href={`${basePath}style.css`} />
     <link rel="stylesheet" href={`${basePath}responsive.css`} />
     <link rel="stylesheet" href={`${basePath}design-system.css`} />
