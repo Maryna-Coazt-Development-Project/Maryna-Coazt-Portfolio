@@ -1,20 +1,22 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getLocaleFromPath } from '../i18n';
-const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === 'ms';
+const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
+const ms = locale === 'ms';
+const hi = locale === 'hi';
 ---
 
-<SiteLayout title={ms ? "Pelayan Discord | MCDP" : "Discord Server | MCDP"} description={ms ? "Sertai Maryna Coazt, komuniti sokongan rasmi bagi setiap projek di bawah Maryna Coazt Development Project (MCDP). Baca piawaian komuniti dan terokai bahagian kami." : "Join Maryna Coazt, the official support community for every project under Maryna Coazt Development Project (MCDP). Read our community standards and explore our divisions."} activePage="discord" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
+<SiteLayout title={ms ? "Pelayan Discord | MCDP" : hi ? "Discord सर्वर | MCDP" : "Discord Server | MCDP"} description={ms ? "Sertai Maryna Coazt, komuniti sokongan rasmi bagi setiap projek di bawah Maryna Coazt Development Project (MCDP). Baca piawaian komuniti dan terokai bahagian kami." : hi ? "Maryna Coazt से जुड़ें, जो Maryna Coazt Development Project (MCDP) की सभी परियोजनाओं का आधिकारिक सहायता समुदाय है। सामुदायिक नियम पढ़ें और विभागों को जानें।" : "Join Maryna Coazt, the official support community for every project under Maryna Coazt Development Project (MCDP). Read our community standards and explore our divisions."} activePage="discord" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
 <main>
 <section class="page-hero">
-<span class="eyebrow">{ms ? "MCDP / KOMUNITI" : "MCDP / COMMUNITY"}</span>
-<h1>Maryna Coazt <span>{ms ? "komuniti." : "community."}</span></h1>
-<p>{ms ? "Pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project — tempat untuk interaksi komuniti, permainan dan sokongan pembangunan." : "The support server for every project under Maryna Coazt Development Project — a place for community interaction, gaming and development support."}</p>
-<a class="button button-primary" href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">{ms ? "Sertai Discord kami ↗" : "Join our Discord ↗"}</a>
+<span class="eyebrow">{ms ? "MCDP / KOMUNITI" : hi ? "MCDP / समुदाय" : "MCDP / COMMUNITY"}</span>
+<h1>Maryna Coazt <span>{ms ? "komuniti." : hi ? "समुदाय।" : "community."}</span></h1>
+<p>{ms ? "Pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project — tempat untuk interaksi komuniti, permainan dan sokongan pembangunan." : hi ? "Maryna Coazt Development Project की प्रत्येक परियोजना का सहायता सर्वर — सामुदायिक मेलजोल, गेमिंग और विकास सहायता का स्थान।" : "The support server for every project under Maryna Coazt Development Project — a place for community interaction, gaming and development support."}</p>
+<a class="button button-primary" href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">{ms ? "Sertai Discord kami ↗" : hi ? "हमारे Discord से जुड़ें ↗" : "Join our Discord ↗"}</a>
 </section>
 
 <section class="section community-intro">
-<div class="section-heading"><span class="eyebrow">{ms ? "01 / TENTANG PELAYAN" : "01 / ABOUT THE SERVER"}</span><h2>{ms ? <>Tempat untuk menyokong, <span>menyertai dan menyumbang.</span></> : <>A place to support, <span>participate and contribute.</span></>}</h2><p>{ms ? "Sertai untuk menyokong MCDP atau mengambil peranan lebih aktif dalam pembangunan projek kami." : "Join to support MCDP or take a more active role in the development of our projects."}</p></div>
+<div class="section-heading"><span class="eyebrow">{ms ? "01 / TENTANG PELAYAN" : hi ? "01 / सर्वर के बारे में" : "01 / ABOUT THE SERVER"}</span><h2>{ms ? <>Tempat untuk menyokong, <span>menyertai dan menyumbang.</span></> : hi ? <>सहयोग, <span>भागीदारी और योगदान का स्थान।</span></> : <>A place to support, <span>participate and contribute.</span></>}</h2><p>{ms ? "Sertai untuk menyokong MCDP atau mengambil peranan lebih aktif dalam pembangunan projek kami." : hi ? "MCDP का समर्थन करने या हमारी परियोजनाओं के विकास में अधिक सक्रिय भूमिका निभाने के लिए जुड़ें।" : "Join to support MCDP or take a more active role in the development of our projects."}</p></div>
 <div class="discord-department-intro">
 <article class="discord-info-block"><h3>{ms ? "Acara komuniti" : "Community events"}</h3><p>{ms ? "Sertai aktiviti komuniti, acara projek dan pemberian hadiah." : "Contribute to community activities, project events and giveaways."}</p></article>
 <article class="discord-info-block"><h3>{ms ? "Pengambilan & kerjasama" : "Recruitment & collaboration"}</h3><p>{ms ? "Dapatkan maklumat tentang pengambilan kakitangan dan peluang kerjasama." : "Find information about staff recruitment and collaboration availability."}</p></article>
@@ -22,13 +24,13 @@ const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === '
 <article class="discord-info-block"><h3>{ms ? "Idea & cadangan" : "Ideas & suggestions"}</h3><p>{ms ? "Kongsikan idea dan cadangan untuk membantu menambah baik projek kami." : "Share ideas and suggestions to help improve our projects."}</p></article>
 </div></section>
 <section class="section">
-<div class="section-heading"><span class="eyebrow">{ms ? "02 / ORGANISASI" : "02 / ORGANIZATION"}</span><h2>{ms ? <>Struktur <span>organisasi.</span></> : <>Organizational <span>structure.</span></>}</h2><p>{ms ? "Gambaran keseluruhan struktur komuniti MCDP dan pasukan yang menyokong projeknya." : "An overview of the MCDP community structure and the teams supporting its projects."}</p></div>
+<div class="section-heading"><span class="eyebrow">{ms ? "02 / ORGANISASI" : hi ? "02 / संगठन" : "02 / ORGANIZATION"}</span><h2>{ms ? <>Struktur <span>organisasi.</span></> : hi ? <>संगठनात्मक <span>संरचना।</span></> : <>Organizational <span>structure.</span></>}</h2><p>{ms ? "Gambaran keseluruhan struktur komuniti MCDP dan pasukan yang menyokong projeknya." : hi ? "MCDP समुदाय की संरचना और इसकी परियोजनाओं को समर्थन देने वाली टीमों का परिचय।" : "An overview of the MCDP community structure and the teams supporting its projects."}</p></div>
 <div class="org-structure" id="org-tree">
 <div class="org-tree-toolbar">
-<label class="org-tree-search"><span class="sr-only">{ms ? "Cari carta organisasi dan jabatan" : "Search the organizational chart and departments"}</span><input id="org-tree-search" type="search" placeholder={ms ? "Cari jawatan, jabatan atau individu..." : "Search positions, departments or people..."} autocomplete="off" aria-controls="org-tree-canvas org-department-explorer" aria-describedby="org-caption org-tree-results"></label>
-<div class="org-tree-actions"><button type="button" class="org-tree-action" data-org-expand>{ms ? "Kembangkan semua" : "Expand all"}</button><button type="button" class="org-tree-action" data-org-collapse>{ms ? "Runtuhkan semua" : "Collapse all"}</button></div>
+<label class="org-tree-search"><span class="sr-only">{ms ? "Cari carta organisasi dan jabatan" : hi ? "संगठन चार्ट और विभाग खोजें" : "Search the organizational chart and departments"}</span><input id="org-tree-search" type="search" placeholder={ms ? "Cari jawatan, jabatan atau individu..." : hi ? "पद, विभाग या व्यक्ति खोजें..." : "Search positions, departments or people..."} autocomplete="off" aria-controls="org-tree-canvas org-department-explorer" aria-describedby="org-caption org-tree-results"></label>
+<div class="org-tree-actions"><button type="button" class="org-tree-action" data-org-expand>{ms ? "Kembangkan semua" : hi ? "सभी खोलें" : "Expand all"}</button><button type="button" class="org-tree-action" data-org-collapse>{ms ? "Runtuhkan semua" : hi ? "सभी बंद करें" : "Collapse all"}</button></div>
 </div>
-<p class="org-caption" id="org-caption">{ms ? "Pilih mana-mana cabang untuk meneroka jawatan, pasukan dan kakitangan yang ditugaskan. Gunakan ruang carian untuk mencari peranan atau jabatan." : "Select any branch to explore its positions, teams and assigned personnel. Use the search field to find a role or department."}</p><p class="org-tree-results" id="org-tree-results" role="status" aria-live="polite"></p>
+<p class="org-caption" id="org-caption">{ms ? "Pilih mana-mana cabang untuk meneroka jawatan, pasukan dan kakitangan yang ditugaskan. Gunakan ruang carian untuk mencari peranan atau jabatan." : hi ? "पदों, टीमों और नियुक्त कर्मचारियों को देखने के लिए किसी भी शाखा को चुनें। किसी भूमिका या विभाग को खोजने के लिए खोज फ़ील्ड का उपयोग करें।" : "Select any branch to explore its positions, teams and assigned personnel. Use the search field to find a role or department."}</p><p class="org-tree-results" id="org-tree-results" role="status" aria-live="polite"></p>
 <div class="org-tree-canvas" id="org-tree-canvas">
 <details class="org-node org-node-root" data-org-node data-search="management leadership founder owner co-owner supervisor human resources hr development moderation entertainment">
 <summary class="org-node-summary">
