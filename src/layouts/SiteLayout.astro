@@ -69,18 +69,7 @@ const navItems = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
-      (() => {
-        try {
-          const language = localStorage.getItem('mcdp-language');
-          if (['en','ms','hi','ar','zh'].includes(language)) {
-            document.documentElement.lang = language;
-            document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-          }
-        } catch {}
-      })();
-    </script>
-    <meta name="description" content={description} />
+<meta name="description" content={description} />
     <meta name="google-site-verification" content="ryJ8CeQ95XbSjIJjaqqA4XjEH0tp_My5x0Sjrvlz-Pc" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="theme-color" content="#0b1422" />
@@ -111,43 +100,43 @@ const navItems = [
   <body>
     <div class="mcdp-loading-progress" role="progressbar" aria-label={messages.loadingPage} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <header class="site-header">
-      <a class="brand" href={`${basePath}`}>
+      <a class="brand" href={localizePath(basePath, locale, basePath)}>
         <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt="MCDP logo" width="34" height="34" /></span>
         <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label={messages.openNavigation} aria-controls="primary-navigation" aria-expanded="false">☰</button>
-      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+      <nav class="main-nav" id="primary-navigation" aria-label={locale === 'ms' ? 'Navigasi utama' : 'Main navigation'}>
         {navItems.map((item) => (
           <a href={item.href} data-i18n={item.key} aria-current={activePage === item.key ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
     </header>
     <div id="site-content"><slot /></div>
-    <footer class="site-footer" aria-label="Official MCDP footer">
+    <footer class="site-footer" aria-label={locale === 'ms' ? 'Pengaki rasmi MCDP' : 'Official MCDP footer'}>
       <div class="footer-main">
         <div class="footer-identity">
           <a class="footer-brand" href={localizePath(basePath, locale, basePath)} aria-label="Maryna Coazt Development Project home">
             <img class="footer-logo" src={`${basePath}assets/profiles/mcdp.webp`} alt="" width="42" height="42" loading="lazy" />
             <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
           </a>
-          <p>Maryna Coazt is the support community for every project under Maryna Coazt Development Project (MCDP), which operates as both a Discord community and a GitHub organization.</p>
+          <p>{messages.footerDescription ?? 'Maryna Coazt is the support community for every project under Maryna Coazt Development Project (MCDP), which operates as both a Discord community and a GitHub organization.'}</p>
         </div>
         <nav class="footer-column" aria-label="Explore MCDP">
-          <h2 data-i18n="footerExplore">Explore MCDP</h2>
-          <a href={basePath}>Home</a>
-          <a href={localizePath(`${basePath}about.html`, locale, basePath)}>About Us</a>
-          <a href={localizePath(`${basePath}history.html`, locale, basePath)}>Our History</a>
+          <h2>{messages.footerExplore ?? 'Explore MCDP'}</h2>
+          <a href={localizePath(basePath, locale, basePath)}>{messages.footerHome ?? 'Home'}</a>
+          <a href={localizePath(`${basePath}about.html`, locale, basePath)}>{messages.footerAbout ?? 'About Us'}</a>
+          <a href={localizePath(`${basePath}history.html`, locale, basePath)}>{messages.footerHistory ?? 'Our History'}</a>
         </nav>
         <nav class="footer-column" aria-label="Organization">
-          <h2 data-i18n="footerOrganization">Organization</h2>
-          <a href={localizePath(`${basePath}discord.html`, locale, basePath)}>Discord Server</a>
-          <a href={localizePath(`${basePath}github.html`, locale, basePath)}>Development</a>
+          <h2>{messages.footerOrganization ?? 'Organization'}</h2>
+          <a href={localizePath(`${basePath}discord.html`, locale, basePath)}>{messages.footerDiscord ?? 'Discord Server'}</a>
+          <a href={localizePath(`${basePath}github.html`, locale, basePath)}>{messages.footerDevelopment ?? 'Development'}</a>
           <a href={localizePath(`${basePath}settings/`, locale, basePath)}>Settings</a>
         </nav>
         <div class="footer-column footer-platforms">
-          <h2 data-i18n="footerPlatforms">Official platforms</h2>
-          <a href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">Join our Discord ↗</a>
-          <a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer">Visit GitHub Organization ↗</a>
+          <h2>{messages.footerPlatforms ?? 'Official platforms'}</h2>
+          <a href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">{messages.footerJoinDiscord ?? 'Join our Discord ↗'}</a>
+          <a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer">{messages.footerVisitGithub ?? 'Visit GitHub Organization ↗'}</a>
         </div>
       </div>
       <div class="footer-bottom">
