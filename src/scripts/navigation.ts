@@ -6,10 +6,11 @@ function initializeNavigation() {
   menuButton.dataset.navigationReady = 'true';
 
   const isCompact = () => window.matchMedia('(max-width: 1100px)').matches;
+  const isMalay = document.documentElement.lang === 'ms';
   const setMenuOpen = (open: boolean) => {
     navigation.classList.toggle('open', open);
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    menuButton.setAttribute('aria-label', open ? (isMalay ? 'Tutup menu navigasi' : 'Close navigation menu') : (isMalay ? 'Buka menu navigasi' : 'Open navigation menu'));
     menuButton.textContent = open ? '×' : '☰';
   };
 
