@@ -1,5 +1,6 @@
 ---
 import { getLocaleFromPath, getMessages, LOCALE_META, localizePath } from '../i18n';
+import { getPageMetadata } from '../i18n/page-metadata';
 
 interface Props {
   title: string;
@@ -19,13 +20,16 @@ const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_U
 const locale = getLocaleFromPath(Astro.url.pathname, basePath);
 const localeMeta = LOCALE_META[locale];
 const messages = getMessages(locale);
+const localizedMetadata = getPageMetadata(locale, Astro.url.pathname, { title, description });
 const canonicalPath = Astro.url.pathname.startsWith(basePath)
   ? Astro.url.pathname
   : `${basePath}${Astro.url.pathname.substring(1)}`;
-const canonicalUrl = title.startsWith('Page Not Found')
+const canonicalUrl = (effectiveTitle.startsWith('Page Not Found') || effectiveTitle.startsWith('Halaman Tidak Ditemui'))
   ? 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/'
   : new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
-const pageTitle = title.includes('MCDP') ? title : `${title} | MCDP — Maryna Coazt Development Project`;
+const effectiveTitle = localizedMetadata.title;
+const effectiveDescription = localizedMetadata.description;
+const pageTitle = effectiveTitle.includes('MCDP') ? effectiveTitle : `${effectiveTitle} | MCDP — Maryna Coazt Development Project`;
 const siteUrl = 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/';
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -69,7 +73,7 @@ const navItems = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content={description} />
+<meta name="description" content={effectiveDescription} />
     <meta name="google-site-verification" content="ryJ8CeQ95XbSjIJjaqqA4XjEH0tp_My5x0Sjrvlz-Pc" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="theme-color" content="#0b1422" />
@@ -77,13 +81,13 @@ const navItems = [
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Maryna Coazt Development Project" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={effectiveDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${siteUrl}assets/profiles/mcdp.webp`} />
     <meta property="og:image:alt" content="Maryna Coazt Development Project logo" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={effectiveDescription} />
     <meta name="twitter:image" content={`${siteUrl}assets/profiles/mcdp.webp`} />
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
