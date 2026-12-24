@@ -124,6 +124,96 @@ function initializeSite() {
     navigationButton:'Butang kembali ke atas',navigationDesc:'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.',
     footerExplore:'Terokai MCDP',footerOrganization:'Organisasi',footerPlatforms:'Platform rasmi'
   }};
+  const translations = {
+    ms: {
+      home:'Utama',games:'Permainan',discord:'Discord',development:'Pembangunan',settings:'Tetapan',about:'Mengenai Kami',history:'Sejarah Kami',
+      footerExplore:'Terokai MCDP',footerOrganization:'Organisasi',footerPlatforms:'Platform rasmi'
+    },
+    hi: {
+      home:'होम',games:'खेल',discord:'डिस्कॉर्ड',development:'विकास',settings:'सेटिंग्स',about:'हमारे बारे में',history:'हमारा इतिहास',
+      footerExplore:'MCDP देखें',footerOrganization:'संगठन',footerPlatforms:'आधिकारिक प्लेटफ़ॉर्म'
+    },
+    ar: {
+      home:'الرئيسية',games:'الألعاب',discord:'ديسكورد',development:'التطوير',settings:'الإعدادات',about:'معلومات عنا',history:'تاريخنا',
+      footerExplore:'استكشف MCDP',footerOrganization:'المنظمة',footerPlatforms:'المنصات الرسمية'
+    },
+    zh: {
+      home:'首页',games:'游戏',discord:'Discord',development:'开发',settings:'设置',about:'关于我们',history:'发展历程',
+      footerExplore:'探索 MCDP',footerOrganization:'组织',footerPlatforms:'官方平台'
+    }
+  };
+  const localizedTextTranslations = {
+    hi: {
+      'Home':'होम','Setting':'सेट置','Settings':'सेटिंग्स','About Us':'हमारे बारे में','Our History':'हमारा इतिहास','Development':'विकास','Discord Server':'Discord सर्वर',
+      'General Preferences':'सामान्य प्राथमिकताएँ','Language':'भाषा','Appearance':'दिखावट','Accessibility':'सुलभता',
+      'Choose the language used across the website.':'पूरी वेबसाइट में उपयोग की जाने वाली भाषा चुनें।',
+      'Choose your preferred website language.':'अपनी पसंदीदा वेबसाइट भाषा चुनें।',
+      'Select your preferred website language. Your choice is saved automatically on this device. English and Malay have existing translation coverage; Hindi, Arabic and Chinese translations still need to be completed.':'अपनी पसंदीदा वेबसाइट भाषा चुनें। आपका चयन इस डिवाइस पर अपने आप सहेजा जाता है।',
+      'Customize the way the website looks on your device.':'अपने डिवाइस पर वेबसाइट का रूप अनुकूलित करें।',
+      'Explore options that make the website easier to use.':'वे विकल्प देखें जो वेबसाइट का उपयोग आसान बनाते हैं।',
+      'Settings coming later':'सेटिंग्स जल्द उपलब्ध होंगी','Not configured yet':'अभी कॉन्फ़िगर नहीं किया गया',
+      'Your selection is saved automatically. Some language translations are still in development.':'आपका चयन अपने आप सहेजा जाता है। कुछ भाषाओं का अनुवाद अभी विकसित किया जा रहा है।',
+      'English':'अंग्रेज़ी','Malay':'मलय','Hindi':'हिंदी','Arabic':'अरबी','Chinese (Simplified)':'चीनी (सरलीकृत)',
+      'Select your preferred website language.':'अपनी पसंदीदा वेबसाइट भाषा चुनें।',
+      'One project.':'एक परियोजना।','Many possibilities.':'अनेक संभावनाएँ।','People behind':'वे लोग जो MCDP के पीछे हैं','MCDP.':'MCDP।',
+      'The community,':'समुदाय,','in motion.':'सक्रिय रूप में।','Connect with':'जुड़ें','The community':'समुदाय','community.':'समुदाय।',
+      'Our development':'हमारी विकास','teams.':'टीमें।','Who ':'कौन ','we are.':'हम हैं।','What we ':'हम क्या ','do.':'करते हैं।',
+      'Ideas into':'विचारों को','projects.':'परियोजनाओं में।','Our focus.':'हमारा लक्ष्य।','Organizational':'संगठनात्मक','structure.':'संरचना।',
+      'Where the journey':'जहाँ यात्रा','began.':'शुरू हुई।','The journey,':'यात्रा,','step by step.':'कदम दर कदम।',
+      'How decisions are':'निर्णय कैसे','managed.':'प्रबंधित होते हैं।','Preserving our':'हमारे अभिलेखों को','records.':'सुरक्षित रखना।',
+      'The story':'यह कहानी','continues.':'जारी है।','Department':'विभाग','overview.':'का अवलोकन।',
+      'Overview':'अवलोकन','Purpose':'उद्देश्य','Responsibilities':'ज़िम्मेदारियाँ','Expand all':'सभी खोलें','Collapse all':'सभी बंद करें',
+      'Join our Discord ↗':'हमारे Discord से जुड़ें ↗','Official Discord Server ↗':'आधिकारिक Discord सर्वर ↗','GitHub Organization ↗':'GitHub संगठन ↗',
+      'Explore MCDP':'MCDP देखें','Organization':'संगठन','Official platforms':'आधिकारिक प्लेटफ़ॉर्म',
+      'Your selection is saved automatically.':'आपका चयन अपने आप सहेजा जाता है।'
+    },
+    ar: {
+      'Home':'الرئيسية','Setting':'الإعدادات','Settings':'الإعدادات','About Us':'معلومات عنا','Our History':'تاريخنا','Development':'التطوير','Discord Server':'خادم Discord',
+      'General Preferences':'التفضيلات العامة','Language':'اللغة','Appearance':'المظهر','Accessibility':'إمكانية الوصول',
+      'Choose the language used across the website.':'اختر اللغة المستخدمة في جميع أنحاء الموقع.',
+      'Choose your preferred website language.':'اختر لغة الموقع المفضلة لديك.',
+      'Select your preferred website language. Your choice is saved automatically on this device. English and Malay have existing translation coverage; Hindi, Arabic and Chinese translations still need to be completed.':'اختر لغة الموقع المفضلة لديك. يتم حفظ اختيارك تلقائياً على هذا الجهاز.',
+      'Customize the way the website looks on your device.':'خصّص مظهر الموقع على جهازك.',
+      'Explore options that make the website easier to use.':'استكشف الخيارات التي تجعل استخدام الموقع أسهل.',
+      'Settings coming later':'الإعدادات ستتوفر لاحقاً','Not configured yet':'لم يتم الإعداد بعد',
+      'Your selection is saved automatically. Some language translations are still in development.':'يتم حفظ اختيارك تلقائياً. لا تزال بعض الترجمات قيد التطوير.',
+      'English':'الإنجليزية','Malay':'الملايوية','Hindi':'الهندية','Arabic':'العربية','Chinese (Simplified)':'الصينية (المبسطة)',
+      'One project.':'مشروع واحد.','Many possibilities.':'إمكانات متعددة.','People behind':'الأشخاص وراء','MCDP.':'MCDP.',
+      'The community,':'المجتمع،','in motion.':'في حركة.','Connect with':'تواصل مع','The community':'المجتمع','community.':'المجتمع.',
+      'Our development':'فرق التطوير','teams.':'لدينا.','Who ':'من ','we are.':'نحن.','What we ':'ماذا ','do.':'نفعل.',
+      'Ideas into':'تحويل الأفكار إلى','projects.':'مشاريع.','Our focus.':'تركيزنا.','Organizational':'الهيكل','structure.':'التنظيمي.',
+      'Where the journey':'حيث بدأت','began.':'الرحلة.','The journey,':'الرحلة،','step by step.':'خطوة بخطوة.',
+      'How decisions are':'كيف تتم','managed.':'إدارة القرارات.','Preserving our':'الحفاظ على','records.':'سجلاتنا.',
+      'The story':'القصة','continues.':'مستمرة.','Department':'القسم','overview.':'نظرة عامة.',
+      'Overview':'نظرة عامة','Purpose':'الهدف','Responsibilities':'المسؤوليات','Expand all':'توسيع الكل','Collapse all':'طي الكل',
+      'Join our Discord ↗':'انضم إلى Discord ↗','Official Discord Server ↗':'خادم Discord الرسمي ↗','GitHub Organization ↗':'منظمة GitHub ↗',
+      'Explore MCDP':'استكشف MCDP','Organization':'المنظمة','Official platforms':'المنصات الرسمية',
+      'Your selection is saved automatically.':'يتم حفظ اختيارك تلقائياً.'
+    },
+    zh: {
+      'Home':'首页','Setting':'设置','Settings':'设置','About Us':'关于我们','Our History':'发展历程','Development':'开发','Discord Server':'Discord 服务器',
+      'General Preferences':'常规偏好设置','Language':'语言','Appearance':'外观','Accessibility':'无障碍',
+      'Choose the language used across the website.':'选择整个网站使用的语言。',
+      'Choose your preferred website language.':'选择您偏好的网站语言。',
+      'Select your preferred website language. Your choice is saved automatically on this device. English and Malay have existing translation coverage; Hindi, Arabic and Chinese translations still need to be completed.':'选择您偏好的网站语言。您的选择会自动保存在此设备上。',
+      'Customize the way the website looks on your device.':'自定义网站在您设备上的显示方式。',
+      'Explore options that make the website easier to use.':'查看让网站更易于使用的选项。',
+      'Settings coming later':'设置即将推出','Not configured yet':'尚未配置',
+      'Your selection is saved automatically. Some language translations are still in development.':'您的选择会自动保存。部分语言翻译仍在开发中。',
+      'English':'英语','Malay':'马来语','Hindi':'印地语','Arabic':'阿拉伯语','Chinese (Simplified)':'简体中文',
+      'One project.':'一个项目。','Many possibilities.':'无限可能。','People behind':'MCDP 背后的团队','MCDP.':'MCDP。',
+      'The community,':'社区，','in motion.':'持续活跃。','Connect with':'联系','The community':'社区','community.':'社区。',
+      'Our development':'我们的开发','teams.':'团队。','Who ':'我们','we are.':'是谁。','What we ':'我们','do.':'做什么。',
+      'Ideas into':'将创意变成','projects.':'项目。','Our focus.':'我们的重点。','Organizational':'组织','structure.':'架构。',
+      'Where the journey':'旅程开始','began.':'的地方。','The journey,':'发展历程，','step by step.':'一步一步。',
+      'How decisions are':'决策如何','managed.':'管理。','Preserving our':'保存我们的','records.':'记录。',
+      'The story':'故事','continues.':'仍在继续。','Department':'部门','overview.':'概览。',
+      'Overview':'概览','Purpose':'目的','Responsibilities':'职责','Expand all':'全部展开','Collapse all':'全部收起',
+      'Join our Discord ↗':'加入我们的 Discord ↗','Official Discord Server ↗':'官方 Discord 服务器 ↗','GitHub Organization ↗':'GitHub 组织 ↗',
+      'Explore MCDP':'探索 MCDP','Organization':'组织','Official platforms':'官方平台',
+      'Your selection is saved automatically.':'您的选择会自动保存。'
+    }
+  };
   const textTranslations = {
     'Home':'Utama','Setting':'Tetapan','Settings':'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami','Development':'Pembangunan','Discord Server':'Pelayan Discord',
     'Who ':'Siapa ','we are.':'kami.','What we ':'Apa yang kami ','do.':'lakukan.','Our ':'Fokus ','focus.':'kami.','Our development ':'Pasukan ','teams.':'pembangunan.','Our development divisions.':'Bahagian pembangunan kami.',
@@ -312,7 +402,7 @@ function initializeSite() {
     document.documentElement.dir = selected === 'ar' ? 'rtl' : 'ltr';
     $$('[data-i18n]').forEach(el => {
       const key=el.dataset.i18n;
-      el.innerHTML=selected==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english;
+      el.innerHTML=(translations[selected] && translations[selected][key]) ? translations[selected][key] : (selected==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english);
     });
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
@@ -321,8 +411,9 @@ function initializeSite() {
       if(node.__mcdpEnglishText===undefined)node.__mcdpEnglishText=node.nodeValue;
       const source=node.__mcdpEnglishText||'';
       const key=source.trim();
-      if(selected==='ms' && textTranslations[key])node.nodeValue=source.replace(key,textTranslations[key]);
-      else if(selected==='en')node.nodeValue=source;
+      const translated=(selected==='ms'?textTranslations[key]:localizedTextTranslations[selected]?.[key]);
+      if(translated)node.nodeValue=source.replace(key,translated);
+      else node.nodeValue=source;
     });
     const headingTranslations = {
       'A community. Three divisions.':'Satu komuniti. Tiga bahagian.',
@@ -358,8 +449,8 @@ function initializeSite() {
     $$('h1,h2,h3').forEach(el=>{
       if(el.dataset.mcdpEnglishHeading===undefined)el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();
       const original=el.dataset.mcdpEnglishHeading;
-      const translated=headingTranslations[original];
-      if(selected==='ms'&&translated){
+      const translated=selected==='ms'?headingTranslations[original]:localizedTextTranslations[selected]?.[original];
+      if(selected!=='en'&&translated){
         if(el.dataset.mcdpEnglishMarkup===undefined)el.dataset.mcdpEnglishMarkup=el.innerHTML;
         el.textContent=translated;
       }else if(selected==='en'&&el.dataset.mcdpEnglishMarkup!==undefined){
@@ -375,7 +466,8 @@ function initializeSite() {
     if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
     const floatButton=$('#navigation-float');
     if(floatButton){floatButton.setAttribute('aria-label',selected==='ms'?'Kembali ke atas':'Back to top');floatButton.title=selected==='ms'?'Kembali ke atas':'Back to top';}
-    document.title=selected==='ms' ? document.title.replace('Settings','Tetapan').replace('About Us','Mengenai Kami').replace('Our History','Sejarah Kami').replace('Development','Pembangunan') : document.title.replace('Tetapan','Settings').replace('Mengenai Kami','About Us').replace('Sejarah Kami','Our History').replace('Pembangunan','Development');
+    const titleLabels={en:{Settings:'Settings','About Us':'About Us','Our History':'Our History',Development:'Development'},ms:{Settings:'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami',Development:'Pembangunan'},hi:{Settings:'सेटिंग्स','About Us':'हमारे बारे में','Our History':'हमारा इतिहास',Development:'विकास'},ar:{Settings:'الإعدادات','About Us':'معلومات عنا','Our History':'تاريخنا',Development:'التطوير'},zh:{Settings:'设置','About Us':'关于我们','Our History':'发展历程',Development:'开发'}};
+    document.title=document.title.replace(/Settings|Tetapan|सेटिंग्स|الإعدادات|设置|About Us|Mengenai Kami|हमारे बारे में|معلومات عنا|关于我们|Our History|Sejarah Kami|हमारा इतिहास|تاريخنا|发展历程|Development|Pembangunan|विकास|التطوير|开发/g,match=>{const key=Object.keys(titleLabels.en).find(k=>titleLabels.en[k]===match)||Object.keys(titleLabels.ms).find(k=>titleLabels.ms[k]===match)||Object.keys(titleLabels.hi).find(k=>titleLabels.hi[k]===match)||Object.keys(titleLabels.ar).find(k=>titleLabels.ar[k]===match)||Object.keys(titleLabels.zh).find(k=>titleLabels.zh[k]===match);return titleLabels[selected]?.[key]||match;});
   }
   function applyTheme(theme) {
     const selected=theme==='light'?'light':'dark';
