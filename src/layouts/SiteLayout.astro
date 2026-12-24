@@ -136,7 +136,7 @@ const navItems = [
           <h2>{messages.footerOrganization ?? 'Organization'}</h2>
           <a href={localizePath(`${basePath}discord.html`, locale, basePath)}>{messages.footerDiscord ?? 'Discord Server'}</a>
           <a href={localizePath(`${basePath}github.html`, locale, basePath)}>{messages.footerDevelopment ?? 'Development'}</a>
-          <a href={localizePath(`${basePath}settings/`, locale, basePath)}>Settings</a>
+          <a href={localizePath(`${basePath}settings/`, locale, basePath)}>{isMalay ? "Tetapan" : "Settings"}</a>
         </nav>
         <div class="footer-column footer-platforms">
           <h2>{messages.footerPlatforms ?? 'Official platforms'}</h2>
