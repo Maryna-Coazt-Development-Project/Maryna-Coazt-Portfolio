@@ -16,8 +16,11 @@ export function isLocale(value: string): value is Locale {
 }
 
 /** Resolve a locale from a pathname. Unprefixed paths are the English default. */
-export function getLocaleFromPath(pathname: string): Locale {
-  const firstSegment = pathname.replace(/^\/+/, '').split('/')[0];
+export function getLocaleFromPath(pathname: string, basePath = '/'): Locale {
+  const base = `/${basePath.split('/').filter(Boolean).join('/')}`;
+  const prefix = base === '/' ? '' : base;
+  const pathWithoutBase = prefix && pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname;
+  const firstSegment = pathWithoutBase.replace(/^\/+/, '').split('/')[0];
   return isLocale(firstSegment) ? firstSegment : DEFAULT_LOCALE;
 }
 
@@ -36,7 +39,7 @@ export function getUnlocalizedPath(pathname: string): string {
 export function localizePath(pathname: string, locale: Locale, basePath = '/'): string {
   const base = `/${basePath.split('/').filter(Boolean).join('/')}`;
   const basePrefix = base === '/' ? '' : base;
-  const withoutBase = pathname.startsWith(basePrefix) ? pathname.slice(basePrefix.length) : pathname;
+  const withoutBase = basePrefix && pathname.startsWith(basePrefix) ? pathname.slice(basePrefix.length) : pathname;
   const unlocalized = getUnlocalizedPath(withoutBase || '/');
   const localized = locale === DEFAULT_LOCALE ? unlocalized : `/${locale}${unlocalized === '/' ? '/' : unlocalized}`;
   return `${basePrefix}${localized}` || '/';
