@@ -3,7 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { getLocaleFromPath } from '../i18n';
 const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === 'ms';
 ---
-<SiteLayout title="Our History | MCDP" description="The history of Maryna Coazt and the Maryna Coazt Development Project, from its 2026 community foundations through the ChillHub era and MCDP restructuring." activePage="history">
+<SiteLayout title={ms ? "Sejarah Kami | MCDP" : "Our History | MCDP"} description={ms ? "Sejarah Maryna Coazt dan Maryna Coazt Development Project, daripada asas komuniti 2026 hingga era ChillHub dan penstrukturan semula MCDP." : "The history of Maryna Coazt and the Maryna Coazt Development Project, from its 2026 community foundations through the ChillHub era and MCDP restructuring."} activePage="history">
 <main>
 <section class="history-hero" aria-labelledby="history-title">
   <div class="history-hero-orbit history-orbit-one" aria-hidden="true"></div><div class="history-hero-orbit history-orbit-two" aria-hidden="true"></div>
