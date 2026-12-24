@@ -52,6 +52,8 @@ const hi = locale === 'hi';
 </style>
 <script is:inline type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const ms = document.documentElement.lang === 'ms';
+const hi = document.documentElement.lang === 'hi';
 const supabase = createClient('https://ulkxudwcxzrvmgjkusdu.supabase.co','sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-');
 const loading=document.querySelector('#member-profile-loading');
 const unavailable=document.querySelector('#member-profile-unavailable');
