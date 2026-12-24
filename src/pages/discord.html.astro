@@ -147,6 +147,7 @@ const hi = locale === 'hi';
 </main>
 <script>
   const isMalay = document.documentElement.lang === "ms";
+const isHindi = document.documentElement.lang === "hi";
   const search = document.getElementById("org-tree-search");
   const tree = document.getElementById("org-tree-canvas");
   const result = document.getElementById("org-tree-results");
@@ -176,7 +177,7 @@ const hi = locale === 'hi';
       ? ""
       : isMalay
         ? `${visibleNodes} bahagian carta dan ${visibleDepartments} jabatan sepadan.`
-        : `${visibleNodes} chart sections and ${visibleDepartments} departments matched.`;
+        : isHindi ? `${visibleNodes} चार्ट अनुभाग और ${visibleDepartments} विभाग मेल खाते हैं।` : `${visibleNodes} chart sections and ${visibleDepartments} departments matched.`;
   }
 
   search?.addEventListener("input", applyOrganizationSearch);
