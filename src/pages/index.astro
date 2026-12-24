@@ -5,49 +5,51 @@ import DepartmentOverview from '../components/home/DepartmentOverview.astro';
 import MilestonePreview from '../components/home/MilestonePreview.astro';
 import '../styles/home.css';
 import { getLocaleFromPath } from '../i18n';
-const isMalay = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === 'ms';
+const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
+const isMalay = locale === 'ms';
+const isHindi = locale === 'hi';
 ---
-<SiteLayout activePage="home" title={isMalay ? "Maryna Coazt Development Project | Laman Rasmi" : "Maryna Coazt Development Project | Official Website"} description={isMalay ? "Kenali Maryna Coazt Development Project (MCDP), bahagian pembangunan, pasukan kepimpinan, sejarah projek dan komuniti Discord rasmi." : "Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community."}>
+<SiteLayout activePage="home" title={isMalay ? "Maryna Coazt Development Project | Laman Rasmi" : isHindi ? "Maryna Coazt Development Project | आधिकारिक वेबसाइट" : "Maryna Coazt Development Project | Official Website"} description={isMalay ? "Kenali Maryna Coazt Development Project (MCDP), bahagian pembangunan, pasukan kepimpinan, sejarah projek dan komuniti Discord rasmi." : isHindi ? "Maryna Coazt Development Project (MCDP), इसके विकास विभागों, नेतृत्व टीम, परियोजना इतिहास और आधिकारिक Discord समुदाय के बारे में जानें।" : "Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community."}>
   <main class="home-page">
     <Hero />
     <section class="section home-intro" id="home-overview">
-      <div class="section-heading"><span class="eyebrow">01 / {isMalay ? "SIAPA KAMI" : "WHO WE ARE"}</span><h2>{isMalay ? <>Satu projek. <span>Pelbagai kemungkinan.</span></> : <>One project. <span>Many possibilities.</span></>}</h2></div>
+      <div class="section-heading"><span class="eyebrow">01 / {isMalay ? "SIAPA KAMI" : isHindi ? "हम कौन हैं" : "WHO WE ARE"}</span><h2>{isMalay ? <>Satu projek. <span>Pelbagai kemungkinan.</span></> : isHindi ? <>एक परियोजना। <span>अनेक संभावनाएँ।</span></> : <>One project. <span>Many possibilities.</span></>}</h2></div>
       <div class="intro-grid"><p class="lead">{isMalay ? "Maryna Coazt ialah pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project (MCDP). MCDP beroperasi sebagai komuniti Discord dan organisasi GitHub." : "Maryna Coazt is the support server for every project under Maryna Coazt Development Project (MCDP). MCDP operates as both a Discord community and a GitHub organization."}</p><p class="muted">{isMalay ? "Komuniti kami ialah tempat untuk menyokong usaha kami, menyumbangkan idea, menyertai acara dan pemberian hadiah projek, meneroka peluang pengambilan kakitangan serta kerjasama, dan mengambil bahagian dalam perbincangan Majlis." : "Our community is a place to support our work, contribute ideas, participate in project events and giveaways, explore staff recruitment and collaboration opportunities, and take part in Council discussions."}</p></div>
     </section>
     <section class="section home-leadership" aria-labelledby="home-leadership-title">
-      <div class="section-heading"><span class="eyebrow">02 / {isMalay ? "ORGANISASI" : "ORGANIZATION"}</span><h2 id="home-leadership-title">{isMalay ? <>Individu di sebalik <span>MCDP.</span></> : <>People behind <span>MCDP.</span></>}</h2><p>{isMalay ? "Kenali pasukan kepimpinan yang menyokong organisasi ini." : "Meet the leadership team supporting the organization."}</p></div>
+      <div class="section-heading"><span class="eyebrow">02 / {isMalay ? "ORGANISASI" : isHindi ? "संगठन" : "ORGANIZATION"}</span><h2 id="home-leadership-title">{isMalay ? <>Individu di sebalik <span>MCDP.</span></> : isHindi ? <><span>MCDP.</span> के पीछे की टीम।</> : <>People behind <span>MCDP.</span></>}</h2><p>{isMalay ? "Kenali pasukan kepimpinan yang menyokong organisasi ini." : isHindi ? "संगठन को आगे बढ़ाने वाली नेतृत्व टीम से मिलें।" : "Meet the leadership team supporting the organization."}</p></div>
       <div class="member-grid leadership-grid">
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt={isMalay ? "Gambar profil Alti" : "Alti profile picture"} width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>Alti</h3><div class="member-badges" aria-label={isMalay ? "Pengasas, MCWO dan Majlis" : "Founder, MCWO and Council"}><span class="member-badge founder">{isMalay ? "PENGASAS" : "FOUNDER"}</span><span class="member-badge mcwo">MCWO</span><span class="member-badge council">{isMalay ? "MAJLIS" : "COUNCIL"}</span></div></div>
+          <div class="member-identity"><h3>Alti</h3><div class="member-badges" aria-label={isMalay ? "Pengasas, MCWO dan Majlis" : isHindi ? "संस्थापक, MCWO और परिषद" : "Founder, MCWO and Council"}><span class="member-badge founder">{isMalay ? "PENGASAS" : isHindi ? "संस्थापक" : "FOUNDER"}</span><span class="member-badge mcwo">MCWO</span><span class="member-badge council">{isMalay ? "MAJLIS" : isHindi ? "परिषद" : "COUNCIL"}</span></div></div>
           <p>1ts_alticraft</p>
           <div class="member-presence" data-presence-username="1ts_alticraft" hidden aria-live="polite"></div>
         </article>
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/unbreakilo.webp`} alt={isMalay ? "Gambar profil Unbreakilo" : "Unbreakilo profile picture"} width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>Unbreakilo</h3><div class="member-badges" aria-label={isMalay ? "Pemilik dan Majlis" : "Owner and Council"}><span class="member-badge owner">{isMalay ? "PEMILIK" : "OWNER"}</span><span class="member-badge council">COUNCIL</span></div></div>
+          <div class="member-identity"><h3>Unbreakilo</h3><div class="member-badges" aria-label={isMalay ? "Pemilik dan Majlis" : isHindi ? "स्वामी और परिषद" : "Owner and Council"}><span class="member-badge owner">{isMalay ? "PEMILIK" : isHindi ? "स्वामी" : "OWNER"}</span><span class="member-badge council">COUNCIL</span></div></div>
           <p>unbreakilo</p>
           <div class="member-presence" data-presence-username="unbreakilo" hidden aria-live="polite"></div>
         </article>
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/subaru.webp`} alt={isMalay ? "Gambar profil Subaru" : "Subaru profile picture"} width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>Subaru</h3><div class="member-badges" aria-label={isMalay ? "Penyelia dan Majlis" : "Supervisor and Council"}><span class="member-badge supervisor">{isMalay ? "PENYELIA" : "SUPERVISOR"}</span><span class="member-badge council">COUNCIL</span></div></div>
+          <div class="member-identity"><h3>Subaru</h3><div class="member-badges" aria-label={isMalay ? "Penyelia dan Majlis" : isHindi ? "पर्यवेक्षक और परिषद" : "Supervisor and Council"}><span class="member-badge supervisor">{isMalay ? "PENYELIA" : isHindi ? "पर्यवेक्षक" : "SUPERVISOR"}</span><span class="member-badge council">COUNCIL</span></div></div>
           <p>ng.whoknowsme</p>
           <div class="member-presence" data-presence-username="subaru092" hidden aria-live="polite"></div>
         </article>
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/raygaming.webp`} alt={isMalay ? "Gambar profil RayGaming" : "RayGaming profile picture"} width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>RayGaming</h3><div class="member-badges" aria-label={isMalay ? "Pengurus Sumber Manusia" : "Human Resources Manager"}><span class="member-badge hr">{isMalay ? "PENGURUS SUMBER MANUSIA" : "HR MANAGER"}</span></div></div>
+          <div class="member-identity"><h3>RayGaming</h3><div class="member-badges" aria-label={isMalay ? "Pengurus Sumber Manusia" : isHindi ? "मानव संसाधन प्रबंधक" : "Human Resources Manager"}><span class="member-badge hr">{isMalay ? "PENGURUS SUMBER MANUSIA" : isHindi ? "मानव संसाधन प्रबंधक" : "HR MANAGER"}</span></div></div>
           <p>raygaming0729</p>
           <div class="member-presence" data-presence-username="raygaming0729" hidden aria-live="polite"></div>
         </article>
       </div>
-      <p class="home-more-link"><a class="card-link" href={`${import.meta.env.BASE_URL}discord.html`}>{isMalay ? "Terokai struktur organisasi kami ↗" : "Explore our organizational structure ↗"}</a></p>
+      <p class="home-more-link"><a class="card-link" href={`${import.meta.env.BASE_URL}discord.html`}>{isMalay ? "Terokai struktur organisasi kami ↗" : isHindi ? "हमारी संगठनात्मक संरचना देखें ↗" : "Explore our organizational structure ↗"}</a></p>
     </section>
     <DepartmentOverview />
     <MilestonePreview />
     <section class="section home-community" id="community" aria-labelledby="community-title">
-      <div class="section-heading"><span class="eyebrow">05 / {isMalay ? "PUSAT KOMUNITI" : "COMMUNITY HUB"}</span><h2 id="community-title">{isMalay ? <>Komuniti yang <span>aktif.</span></> : <>The community, <span>in motion.</span></>}</h2><p>{isMalay ? "Terokai aktiviti, pertandingan mesra, misi dan maklumat komuniti yang dikuasakan oleh CommunityOne." : "Explore activity, friendly competition, quests and community insights powered by CommunityOne."}</p></div>
+      <div class="section-heading"><span class="eyebrow">05 / {isMalay ? "PUSAT KOMUNITI" : isHindi ? "समुदाय केंद्र" : "COMMUNITY HUB"}</span><h2 id="community-title">{isMalay ? <>Komuniti yang <span>aktif.</span></> : <>The community, <span>in motion.</span></>}</h2><p>{isMalay ? "Terokai aktiviti, pertandingan mesra, misi dan maklumat komuniti yang dikuasakan oleh CommunityOne." : "Explore activity, friendly competition, quests and community insights powered by CommunityOne."}</p></div>
       <div class="community-feature-grid">
         <article class="community-feature" data-community-feature="statistics"><span class="community-feature-kicker">01 / {isMalay ? "ANALITIK" : "ANALYTICS"}</span><h3>{isMalay ? "Statistik Komuniti" : "Community Statistics"}</h3><p>{isMalay ? "Metrik penglibatan dan prestasi komuniti yang dikemas kini daripada analitik CommunityOne." : "Engagement and community performance metrics, refreshed from CommunityOne analytics."}</p><span class="community-feature-state">{isMalay ? "Sambungan data langsung belum tersedia" : "Live data connection pending"}</span></article>
         <article class="community-feature" data-community-feature="leaderboard"><span class="community-feature-kicker">02 / {isMalay ? "PENGGERAK KOMUNITI" : "HYPE ENGINE"}</span><h3>{isMalay ? "Papan Kedudukan Komuniti" : "Community Leaderboard"}</h3><p>{isMalay ? "Menonjolkan ahli aktif dan menghargai mereka yang menyumbang kepada komuniti kami." : "Highlight active members and celebrate the people contributing to our community."}</p><span class="community-feature-state">{isMalay ? "Sambungan data langsung belum tersedia" : "Live data connection pending"}</span></article>
@@ -56,8 +58,8 @@ const isMalay = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) 
       </div>
     </section>
     <section class="section contact-panel home-contact">
-      <div><span class="eyebrow">06 / {isMalay ? "KEKAL TERHUBUNG" : "STAY CONNECTED"}</span><h2>{isMalay ? <>Hubungi <span>MCDP.</span></> : <>Connect with <span>MCDP.</span></>}</h2><p>{isMalay ? "Sertai komuniti sokongan kami atau terokai organisasi GitHub di sebalik projek kami." : "Join our support community or explore the GitHub organization behind our projects."}</p></div>
-      <div class="contact-links"><a href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/discord.webp`} alt="" width="25" height="25" loading="lazy" /><span>{isMalay ? "Pelayan Discord Rasmi ↗" : "Official Discord Server ↗"}</span></a><a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/github.webp`} alt="" width="25" height="25" loading="lazy" /><span>{isMalay ? "Organisasi GitHub ↗" : "GitHub Organization ↗"}</span></a></div>
+      <div><span class="eyebrow">06 / {isMalay ? "KEKAL TERHUBUNG" : isHindi ? "जुड़े रहें" : "STAY CONNECTED"}</span><h2>{isMalay ? <>Hubungi <span>MCDP.</span></> : <>Connect with <span>MCDP.</span></>}</h2><p>{isMalay ? "Sertai komuniti sokongan kami atau terokai organisasi GitHub di sebalik projek kami." : "Join our support community or explore the GitHub organization behind our projects."}</p></div>
+      <div class="contact-links"><a href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/discord.webp`} alt="" width="25" height="25" loading="lazy" /><span>{isMalay ? "Pelayan Discord Rasmi ↗" : isHindi ? "आधिकारिक Discord सर्वर ↗" : "Official Discord Server ↗"}</span></a><a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/github.webp`} alt="" width="25" height="25" loading="lazy" /><span>{isMalay ? "Organisasi GitHub ↗" : isHindi ? "GitHub संगठन ↗" : "GitHub Organization ↗"}</span></a></div>
     </section>
   </main>
 
