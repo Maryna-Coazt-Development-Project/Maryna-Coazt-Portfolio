@@ -8,7 +8,7 @@ import { messages as zh } from './dictionaries/zh';
 
 const dictionaries: Record<Locale, CoreMessages> = { en, ms, hi, ar, zh };
 
-export { DEFAULT_LOCALE, LOCALES, LOCALE_META };
+export { DEFAULT_LOCALE, LOCALES, LOCALE_META, getLocaleFromPath, getUnlocalizedPath, localizePath, isLocale };
 export type { Locale, CoreMessages };
 
 /** English is the authoritative fallback for missing or invalid locale input. */
