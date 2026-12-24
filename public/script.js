@@ -392,7 +392,33 @@ function initializeSite() {
     'Follow moderator directions.':'Ikuti arahan moderator.',
     'If you disagree with a moderation decision, submit a Staff Complaint through a support ticket privately.':'Jika anda tidak bersetuju dengan keputusan moderasi, hantar Aduan Kakitangan secara peribadi melalui tiket sokongan.',
   };
-  $$('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
+
+  Object.assign(textTranslations, {
+    'More than a':'Lebih daripada sebuah','community.':'komuniti.','One organization.':'Satu organisasi.','Connected projects.':'Projek yang saling berkaitan.','Three specialist':'Tiga bahagian','divisions.':'khusus.','Each division contributes a different capability to the wider MCDP organization.':'Setiap bahagian menyumbang keupayaan yang berbeza kepada organisasi MCDP yang lebih luas.',
+    'Maryna Coazt is the support server for every project under Maryna Coazt Development Project (MCDP) — an organization with a presence on Discord and GitHub.':'Maryna Coazt ialah pelayan sokongan bagi setiap projek di bawah Maryna Coazt Development Project (MCDP), sebuah organisasi yang hadir di Discord dan GitHub.',
+    'Maryna Coazt is the support community for every project under Maryna Coazt Development Project.':'Maryna Coazt ialah komuniti sokongan bagi setiap projek di bawah Maryna Coazt Development Project.',
+    'MCDP is not limited to a Discord community. It is also an organization on GitHub, where our projects and development work are organized. The Discord server brings people together to support our work, contribute ideas and participate in community activities.':'MCDP bukan sekadar komuniti Discord. Ia juga merupakan organisasi di GitHub, tempat projek dan kerja pembangunan kami disusun. Pelayan Discord menghimpunkan orang ramai untuk menyokong kerja kami, menyumbang idea dan menyertai aktiviti komuniti.',
+    'A team that develops and creates games for websites and Roblox Studio.':'Pasukan yang membangunkan dan menghasilkan permainan untuk laman web dan Roblox Studio.',
+    'A team that manages website operations, support and related website services.':'Pasukan yang mengurus operasi laman web, sokongan dan perkhidmatan berkaitan laman web.',
+    'A team that develops and manages the bot used to support our Discord server.':'Pasukan yang membangunkan dan mengurus bot untuk menyokong pelayan Discord kami.',
+    'Ways to':'Cara untuk','contribute.':'menyumbang.','Community events':'Acara komuniti','Take part in community activities, project events and giveaways.':'Sertai aktiviti komuniti, acara projek dan pemberian hadiah.',
+    'Staff & collaboration':'Pengambilan kakitangan & kerjasama','Follow staff recruitment opportunities and collaboration availability.':'Ikuti peluang pengambilan kakitangan dan ketersediaan kerjasama.',
+    'Council enrollment':'Penyertaan Majlis','Participate in Council enrollment, discussions and decisions about upcoming agendas and updates.':'Sertai penyertaan Majlis, perbincangan dan keputusan berkaitan agenda serta kemas kini akan datang.',
+    'Ideas & suggestions':'Idea & cadangan','Support our projects by sharing ideas and suggestions for improvement.':'Sokong projek kami dengan berkongsi idea dan cadangan penambahbaikan.',
+    'A respectful place to':'Tempat yang saling menghormati untuk','participate.':'mengambil bahagian.','Be civil and respectful':'Bersopan dan saling menghormati',
+    'Disagree respectfully. Discuss ideas rather than attacking people. Harassment, hate speech and threats are not permitted in text, voice or direct messages.':'Berbeza pendapat secara hormat. Bincangkan idea dan bukannya menyerang individu. Gangguan, ucapan kebencian dan ugutan tidak dibenarkan dalam teks, suara atau mesej langsung.',
+    'Keep sensitive topics out':'Elakkan topik sensitif','Religious, faith-related and political discussions or activities are not permitted in the server.':'Perbincangan atau aktiviti berkaitan agama, kepercayaan dan politik tidak dibenarkan dalam pelayan ini.',
+    'No NSFW association or sharing':'Jangan berkongsi kandungan NSFW','NSFW content sharing is not tolerated in any form.':'Perkongsian kandungan NSFW tidak diterima dalam apa jua bentuk.',
+    'Use the proper report channels':'Gunakan saluran laporan yang betul','Submit problems through a Report Centre support ticket. If you disagree with a moderation decision, submit a Staff Complaint privately and follow moderator directions.':'Hantar masalah melalui tiket sokongan Pusat Laporan. Jika anda tidak bersetuju dengan keputusan moderasi, hantar Aduan Kakitangan secara peribadi dan ikuti arahan moderator.',
+    'Search the organizational chart and departments':'Cari carta organisasi dan jabatan','Select any branch to explore its positions, teams and assigned personnel. Use the search field to find a role or department.':'Pilih mana-mana cabang untuk meneroka jawatan, pasukan dan kakitangan yang ditugaskan. Gunakan ruangan carian untuk mencari peranan atau jabatan.',
+    'Position currently unassigned.':'Jawatan ini masih belum diisi.','Leadership and management roles':'Peranan kepimpinan dan pengurusan','Teams and assigned members':'Pasukan dan ahli yang ditugaskan','These standards apply to text channels, voice channels and direct messages connected to the community.':'Piawaian ini terpakai pada saluran teks, suara dan mesej langsung yang berkaitan dengan komuniti.',
+    'Community Statistics':'Statistik Komuniti','Community Leaderboard':'Papan Pendahulu Komuniti','Featured Quests':'Misi Pilihan','Community Intelligence':'Analisis Komuniti','Live data connection pending':'Sambungan data langsung belum tersedia',
+    'Personalize how the MCDP website works on this device. Your choices are saved in this browser.':'Peribadikan cara laman web MCDP berfungsi pada peranti ini. Pilihan anda disimpan dalam pelayar ini.',
+    'Select your preferred website language. Your choice is saved automatically on this device.':'Pilih bahasa laman web pilihan anda. Pilihan anda disimpan secara automatik pada peranti ini.',
+    'Your selection is saved automatically.':'Pilihan anda disimpan secara automatik.','Not configured yet':'Belum dikonfigurasikan','Settings coming later':'Tetapan akan tersedia kemudian'
+  });
+
+  $('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
   function applyLanguage(language) {
     const selected = ['en','ms','hi','ar','zh'].includes(language) ? language : 'en';
     $$('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
@@ -410,7 +436,7 @@ function initializeSite() {
       if(node.__mcdpEnglishText===undefined)node.__mcdpEnglishText=node.nodeValue;
       const source=node.__mcdpEnglishText||'';
       const key=source.trim();
-      const nameNode = node.parentElement?.matches('h3,strong') ? localizedDisplayNames[selected]?.[key] : undefined;
+      const nameNode = localizedDisplayNames[selected]?.[key];
       const translated=(selected==='ms'?textTranslations[key]:(nameNode || localizedTextTranslations[selected]?.[key]));
       if(translated)node.nodeValue=source.replace(key,translated);
       else node.nodeValue=source;
