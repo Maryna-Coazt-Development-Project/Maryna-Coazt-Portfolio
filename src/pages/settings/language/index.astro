@@ -1,16 +1,17 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { getLocaleFromPath, getMessages, LOCALES, LOCALE_META, localizePath } from '../../../i18n';
 const base = import.meta.env.BASE_URL;
+const locale = getLocaleFromPath(Astro.url.pathname, base);
+const messages = getMessages(locale);
 ---
-<SiteLayout title="Language" description="Choose your preferred language for the MCDP website." activePage="settings">
-<main class="language-page"><a class="back-link" href={`${base}settings/`}>← General Preferences</a><header><span class="eyebrow">MCDP / GENERAL PREFERENCES</span><h1>Language</h1><p>Select your preferred website language. Your choice is saved automatically on this device.</p></header>
-<section class="language-options" aria-label="Available languages">
-<button type="button" class="language-option" data-language="ms"><span lang="ms">Bahasa Melayu</span><small>Malay</small><b aria-hidden="true">✓</b></button>
-<button type="button" class="language-option" data-language="en"><span lang="en">English</span><small>English</small><b aria-hidden="true">✓</b></button>
-<button type="button" class="language-option" data-language="hi"><span lang="hi">हिन्दी</span><small>Hindi</small><b aria-hidden="true">✓</b></button>
-<button type="button" class="language-option" data-language="ar"><span lang="ar" dir="rtl">العربية</span><small>Arabic</small><b aria-hidden="true">✓</b></button>
-<button type="button" class="language-option" data-language="zh"><span lang="zh">中文</span><small>Chinese (Simplified)</small><b aria-hidden="true">✓</b></button></section><p id="language-feedback" role="status" aria-live="polite">Your selection is saved automatically.</p></main>
+<SiteLayout title={messages.language} description={messages.languageDescription} activePage="settings">
+<main class="language-page"><a class="back-link" href={localizePath(`${base}settings/`, locale, base)}>← {messages.backToSettings}</a><header><span class="eyebrow">MCDP / {messages.generalPreferences.toUpperCase()}</span><h1>{messages.chooseLanguage}</h1><p>{messages.languageDescription}</p></header>
+<section class="language-options" aria-label={messages.availableLanguages}>
+{LOCALES.map((code) => <button type="button" class="language-option" data-language={code} data-language-href={localizePath(Astro.url.pathname, code, base)} aria-pressed={code === locale}>
+  <span lang={code} dir={LOCALE_META[code].dir}>{LOCALE_META[code].nativeName}</span><small>{LOCALE_META[code].name}</small><b aria-hidden="true">✓</b>
+</button>)}</section><p id="language-feedback" role="status" aria-live="polite">{messages.languageDescription}</p></main>
 <style>.language-page{width:min(820px,calc(100% - 36px));margin:0 auto;padding:42px 0 100px;min-height:60vh}.back-link{display:inline-block;color:var(--muted);margin-bottom:34px}.language-page header{margin-bottom:25px}.language-page h1{font-size:clamp(2.3rem,6vw,3.7rem);margin:12px 0}.language-page p{color:var(--muted);line-height:1.7}.language-options{display:grid;gap:10px}.language-option{display:flex;align-items:center;gap:12px;width:100%;min-height:70px;padding:15px 19px;text-align:left;color:var(--text);background:var(--mcdp-surface);border:1px solid var(--mcdp-border);border-radius:14px;cursor:pointer}.language-option:hover,.language-option[aria-pressed=true]{border-color:var(--mcdp-teal);background:color-mix(in srgb,var(--mcdp-teal) 8%,var(--mcdp-surface))}.language-option>span{font-size:1.05rem;font-weight:700}.language-option small{color:var(--muted)}.language-option b{margin-left:auto;color:var(--mcdp-teal);opacity:0}.language-option[aria-pressed=true] b{opacity:1}#language-feedback{font-size:.86rem;margin-top:16px}</style>
 <script is:inline>
-(()=>{const supported=['en','ms','hi','ar','zh'];const buttons=[...document.querySelectorAll('[data-language]')];const current=()=>{try{const v=localStorage.getItem('mcdp-language')||'en';return supported.includes(v)?v:'en'}catch{return'en'}};const sync=()=>buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===current())));buttons.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.language;if(!supported.includes(v)||v===current())return;try{localStorage.setItem('mcdp-language',v)}catch{};window.location.reload()}));sync();document.addEventListener('astro:page-load',sync)})();
+(()=>{const buttons=[...document.querySelectorAll('[data-language-href]')];buttons.forEach(button=>button.addEventListener('click',()=>{const target=button.getAttribute('data-language-href');if(target)window.location.assign(target)}))})();
 </script></SiteLayout>

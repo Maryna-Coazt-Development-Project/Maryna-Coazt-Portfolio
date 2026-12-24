@@ -1,0 +1,38 @@
+---
+import AboutPage from '../about.html.astro';
+import DiscordPage from '../discord.html.astro';
+import DevelopmentPage from '../github.html.astro';
+import HistoryPage from '../history.html.astro';
+import MemberPage from '../member.html.astro';
+import ForbiddenPage from '../403.html.astro';
+import NotFoundPage from '../404.astro';
+import MaintenancePage from '../maintenance.html.astro';
+import SettingsPage from '../settings/index.astro';
+import LanguagePage from '../settings/language/index.astro';
+import AppearancePage from '../settings/appearance/index.astro';
+import AccessibilityPage from '../settings/accessibility/index.astro';
+import { LOCALES } from '../../i18n';
+
+const pages = {
+  'about.html': AboutPage,
+  'discord.html': DiscordPage,
+  'github.html': DevelopmentPage,
+  'history.html': HistoryPage,
+  'member.html': MemberPage,
+  '403.html': ForbiddenPage,
+  '404.html': NotFoundPage,
+  'maintenance.html': MaintenancePage,
+  'settings': SettingsPage,
+  'settings/language': LanguagePage,
+  'settings/appearance': AppearancePage,
+  'settings/accessibility': AccessibilityPage,
+};
+
+export function getStaticPaths() {
+  const slugs = ['about.html', 'discord.html', 'github.html', 'history.html', 'member.html', '403.html', '404.html', 'maintenance.html', 'settings', 'settings/language', 'settings/appearance', 'settings/accessibility'];
+  return LOCALES.flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const Page = pages[Astro.params.slug ?? ''];
+---
+<Page />
