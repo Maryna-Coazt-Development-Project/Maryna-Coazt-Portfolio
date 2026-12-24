@@ -9,7 +9,7 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const isMalay = locale === 'ms';
 const isHindi = locale === 'hi';
 ---
-<SiteLayout activePage="home" title={isMalay ? "Maryna Coazt Development Project | Laman Rasmi" : isHindi ? "Maryna Coazt Development Project | आधिकारिक वेबसाइट" : isHindi ? "Maryna Coazt Development Project | आधिकारिक वेबसाइट" : "Maryna Coazt Development Project | Official Website"} description={isMalay ? "Kenali Maryna Coazt Development Project (MCDP), bahagian pembangunan, pasukan kepimpinan, sejarah projek dan komuniti Discord rasmi." : isHindi ? "Maryna Coazt Development Project (MCDP), इसके विकास विभागों, नेतृत्व टीम, परियोजना इतिहास और आधिकारिक Discord समुदाय के बारे में जानें।" : "Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community."}>
+<SiteLayout activePage="home" title={isMalay ? "Maryna Coazt Development Project | Laman Rasmi"  : isHindi ? "Maryna Coazt Development Project | आधिकारिक वेबसाइट" : "Maryna Coazt Development Project | Official Website"} description={isMalay ? "Kenali Maryna Coazt Development Project (MCDP), bahagian pembangunan, pasukan kepimpinan, sejarah projek dan komuniti Discord rasmi." : isHindi ? "Maryna Coazt Development Project (MCDP), इसके विकास विभागों, नेतृत्व टीम, परियोजना इतिहास और आधिकारिक Discord समुदाय के बारे में जानें।" : "Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community."}>
   <main class="home-page">
     <Hero />
     <section class="section home-intro" id="home-overview">
@@ -33,7 +33,7 @@ const isHindi = locale === 'hi';
         </article>
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/subaru.webp`} alt={isMalay ? "Gambar profil Subaru" : isHindi ? "Subaru की प्रोफ़ाइल तस्वीर" : "Subaru profile picture"} width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>Subaru</h3><div class="member-badges" aria-label={isMalay ? "Penyelia dan Majlis" : isHindi ? "पर्यवेक्षक और परिषद" : "Supervisor and Council"}><span class="member-badge supervisor">{isMalay ? "PENYELIA" : isHindi ? "पर्यवेक्षक" : "SUPERVISOR"}</span><span class="member-badge council">COUNCIL</span></div></div>
+          <div class="member-identity"><h3>Subaru</h3><div class="member-badges" aria-label={isMalay ? "Penyelia dan Majlis" : isHindi ? "पर्यवेक्षक और परिषद" : "Supervisor and Council"}><span class="member-badge supervisor">{isMalay ? "PENYELIA" : isHindi ? "पर्यवेक्षक" : "SUPERVISOR"}</span><span class="member-badge council">{isHindi ? "परिषद" : "COUNCIL"}</span></div></div>
           <p>ng.whoknowsme</p>
           <div class="member-presence" data-presence-username="subaru092" hidden aria-live="polite"></div>
         </article>
