@@ -745,6 +745,25 @@ function initializeSite() {
     'Community participation':'Penyertaan komuniti'
   });
 
+  Object.assign(textTranslations, {
+    '06 / STAY CONNECTED':'06 / KEKAL BERHUBUNG',
+    '01 / COMMUNITY ROOTS':'01 / ASAS KOMUNITI',
+    'Late 2026 – Ongoing':'Penghujung 2026 – Kini',
+    'Feb · Collaborations':'Feb · Kerjasama',
+    'Apr · SecEra reform':'Apr · Pembaharuan SecEra',
+    'Ramadan Announcement':'Pengumuman Ramadan',
+    '01 / ARCHIVE RECORD':'01 / REKOD ARKIB',
+    'Recorded milestones':'Pencapaian yang direkodkan',
+    'DOCUMENT COLLECTIONS':'KOLEKSI DOKUMEN',
+    'From ChillHub teams':'Daripada pasukan ChillHub',
+    'to an MCDP Council.':'kepada Majlis MCDP.',
+    'MCDP / MEMBER PROFILE':'MCDP / PROFIL AHLI',
+    'Join our community ↗':'Sertai komuniti kami ↗',
+    'SCROLL TO EXPLORE ↓':'SKROL UNTUK MENEROKAI ↓',
+    'SUCCESSOR COMMUNITY':'KOMUNITI PENGGANTI',
+    'Leadership profiles':'Profil kepimpinan'
+  });
+
   function applyLanguage(language) {
     const selected = ['en','ms','hi','ar','zh'].includes(language) ? language : 'en';
     if(document.documentElement.dataset.mcdpEnglishTitle===undefined)document.documentElement.dataset.mcdpEnglishTitle=document.title;
