@@ -5,14 +5,14 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
 ---
-<SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : "Member Profile | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : "A member profile published by its owner on Maryna Coazt Development Project."} activePage="">
+<SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : "Member Profile | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : "A member profile published by its owner on Maryna Coazt Development Project."} activePage="">
 <main class="member-profile-page">
   <section class="member-profile-shell">
     <div id="member-profile-loading" class="member-profile-message">{ms ? "Memuatkan profil ahli…" : hi ? "सदस्य प्रोफ़ाइल लोड हो रही है…" : "Loading member profile…"}</div>
     <div id="member-profile-unavailable" class="member-profile-message" hidden>
       <span class="eyebrow">MCDP / {ms ? "PROFIL AHLI" : hi ? "सदस्य प्रोफ़ाइल" : "MEMBER PROFILE"}</span>
       <h1>{ms ? <>Profil <span>tidak tersedia.</span></> : hi ? <>प्रोफ़ाइल <span>उपलब्ध नहीं है।</span></> : <>Profile <span>unavailable.</span></>}</h1>
-      <p>{ms ? "Profil ini bersifat peribadi, telah dinyahterbitkan atau pautannya tidak sah." : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : "This profile is private, has been unpublished, or the link is invalid."}</p>
+      <p>{ms ? "Profil ini bersifat peribadi, telah dinyahterbitkan atau pautannya tidak sah." : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : "This profile is private, has been unpublished, or the link is invalid."}</p>
       <a class="button button-primary" href={import.meta.env.BASE_URL}>{ms ? "Kembali ke MCDP" : hi ? "MCDP पर वापस जाएँ" : "Return to MCDP"}</a>
     </div>
     <article id="member-profile-card" class="member-public-card" hidden>
@@ -27,7 +27,7 @@ const hi = locale === 'hi';
         <a id="member-public-website" class="member-public-website" target="_blank" rel="noopener noreferrer" hidden>{ms ? "Lawati laman web" : hi ? "वेबसाइट देखें" : "Visit website"}</a>
       </div>
     </article>
-    <p class="member-public-footnote">{ms ? "Diterbitkan oleh ahli Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : "Published by a member of Maryna Coazt Development Project."}</p>
+    <p class="member-public-footnote">{ms ? "Diterbitkan oleh ahli Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : "Published by a member of Maryna Coazt Development Project."}</p>
   </section>
 </main>
 <style>
