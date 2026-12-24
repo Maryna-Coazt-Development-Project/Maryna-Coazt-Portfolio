@@ -142,7 +142,7 @@ function initializeSite() {
       footerExplore:'探索 MCDP',footerOrganization:'组织',footerPlatforms:'官方平台'
     }
   };
-  Object.assign(translations, additionalTranslations);
+  Object.keys(additionalTranslations).forEach(locale => { translations[locale] = { ...(translations[locale] || {}), ...additionalTranslations[locale] }; });
   const localizedTextTranslations = {
     hi: {
       'Home':'होम','Setting':'सेट置','Settings':'सेटिंग्स','About Us':'हमारे बारे में','Our History':'हमारा इतिहास','Development':'विकास','Discord Server':'Discord सर्वर',
