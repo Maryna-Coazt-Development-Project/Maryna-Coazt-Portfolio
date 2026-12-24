@@ -10,7 +10,7 @@ const pages = [
   { route: 'github.html/index.html', label: 'development', required: ['Idea menjadi', 'projek.', 'BAHAGIAN PEMBANGUNAN', 'PENGENDALIAN LAMAN WEB'] },
   { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
   { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
-  { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda', 'Bahasa yang tersedia'] },
+  { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda'], requiredAttributes: ['aria-label="Bahasa yang tersedia"'] },
   { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Belum dikonfigurasikan'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
 ];
