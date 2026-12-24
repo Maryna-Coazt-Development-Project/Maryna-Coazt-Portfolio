@@ -7,7 +7,7 @@ const pages = [
 {route:'history.html/index.html',label:'history',required:['ऐतिहासिक अभिलेख','Maryna Coazt.','समयरेखा देखें','चार अध्याय।','सर्वर की स्थापना और प्रारंभिक आधार']},
 {route:'discord.html/index.html',label:'Discord',required:['Discord सर्वर','सर्वर के बारे में','संगठनात्मक','संस्थापक','विवादास्पद सामग्री'],requiredAttributes:['placeholder="पद, विभाग या व्यक्ति खोजें..."']},
 {route:'github.html/index.html',label:'development',required:['विकास','विचारों से','विकास विभाग','वेबसाइट संचालन']},
-{route:'member.html/index.html',label:'member profile',required:['सदस्य प्रोफ़ाइल','प्रोफ़ाइल','उपलब्ध नहीं है।','MCDP सदस्य']},
+{route:'member.html/index.html',label:'member profile',required:['सदस्य प्रोफ़ाइल','प्रोफ़ाइल','उपलब्ध नहीं है।','सदस्य द्वारा प्रकाशित']},
 {route:'settings/index.html',label:'settings',required:['सेटिंग्स','सामान्य प्राथमिकताएँ','रूप-रंग','सुगम्यता','हिन्दी']},
 {route:'settings/language/index.html',label:'language settings',required:['अपनी पसंदीदा भाषा चुनें','उपलब्ध भाषाएँ']},
 {route:'settings/appearance/index.html',label:'appearance settings',required:['रूप-रंग','अभी कॉन्फ़िगर नहीं किया गया']},
