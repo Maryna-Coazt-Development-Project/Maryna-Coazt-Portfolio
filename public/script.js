@@ -490,6 +490,19 @@ function initializeSite() {
     'Join our Discord ↗':'Sertai Discord kami ↗','Visit GitHub Organization ↗':'Lawati Organisasi GitHub ↗'
   });
 
+
+  Object.assign(textTranslations, {
+    'Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community.':'Kenali Maryna Coazt Development Project (MCDP), bahagian pembangunan, pasukan kepimpinan, sejarah projek dan komuniti Discord rasminya.',
+    'Learn about Maryna Coazt Development Project, its Discord support community, GitHub organization and three development divisions.':'Ketahui tentang Maryna Coazt Development Project, komuniti sokongan Discord, organisasi GitHub dan tiga bahagian pembangunannya.',
+    'The history of Maryna Coazt and the Maryna Coazt Development Project, from its 2026 community foundations through the ChillHub era and MCDP restructuring.':'Sejarah Maryna Coazt dan Maryna Coazt Development Project, daripada asas komuniti pada tahun 2026, era ChillHub hingga penstrukturan semula MCDP.',
+    'Join Maryna Coazt, the official support community for every project under Maryna Coazt Development Project (MCDP). Read our community standards and explore our divisions.':'Sertai Maryna Coazt, komuniti sokongan rasmi bagi setiap projek di bawah Maryna Coazt Development Project (MCDP). Baca piawaian komuniti dan terokai bahagian kami.',
+    'Explore the digital development work of Maryna Coazt Development Project (MCDP), including website development, game projects and bot development.':'Terokai kerja pembangunan digital Maryna Coazt Development Project (MCDP), termasuk pembangunan laman web, projek permainan dan pembangunan bot.',
+    'Manage language, appearance and accessibility preferences for the MCDP website.':'Urus keutamaan bahasa, penampilan dan kebolehcapaian untuk laman web MCDP.',
+    'Choose your preferred language for the MCDP website.':'Pilih bahasa pilihan anda untuk laman web MCDP.',
+    'Customize the visual presentation of the MCDP website when these settings are defined.':'Sesuaikan paparan visual laman web MCDP apabila tetapan ini tersedia.',
+    'Explore accessibility options when the available controls are defined.':'Terokai pilihan kebolehcapaian apabila kawalan yang tersedia ditetapkan.'
+  });
+
   function applyLanguage(language) {
     const selected = ['en','ms','hi','ar','zh'].includes(language) ? language : 'en';
     if(document.documentElement.dataset.mcdpEnglishTitle===undefined)document.documentElement.dataset.mcdpEnglishTitle=document.title;
@@ -640,6 +653,8 @@ function initializeSite() {
     });
     const pageTitles = {
       'Maryna Coazt Development Project | Official Website':'Maryna Coazt Development Project | Laman Web Rasmi',
+      'About Us | MCDP':'Mengenai Kami | MCDP',
+      'Our History | MCDP':'Sejarah Kami | MCDP',
       'About Us | MCDP — Maryna Coazt Development Project':'Mengenai Kami | MCDP — Maryna Coazt Development Project',
       'Our History | MCDP — Maryna Coazt Development Project':'Sejarah Kami | MCDP — Maryna Coazt Development Project',
       'Discord Server | MCDP':'Pelayan Discord | MCDP',
