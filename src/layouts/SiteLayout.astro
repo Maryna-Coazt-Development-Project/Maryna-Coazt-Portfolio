@@ -106,7 +106,7 @@ const navItems = [
     <div class="mcdp-loading-progress" role="progressbar" aria-label={messages.loadingPage} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <header class="site-header">
       <a class="brand" href={localizePath(basePath, locale, basePath)}>
-        <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt="MCDP logo" width="34" height="34" /></span>
+        <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt={isMalay ? "Logo MCDP" : "MCDP logo"} width="34" height="34" /></span>
         <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label={messages.openNavigation} aria-controls="primary-navigation" aria-expanded="false">☰</button>
