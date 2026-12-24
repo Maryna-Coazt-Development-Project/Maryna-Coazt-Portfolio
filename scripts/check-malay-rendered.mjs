@@ -6,7 +6,7 @@ const pages = [
   { route: 'index.html', label: 'homepage', required: ['Sebuah komuniti.', 'Tiga bahagian.', 'PENGASAS', 'PEMILIK', 'PENYELIA', 'PENGURUS SUMBER MANUSIA', 'Terokai MCDP'] },
   { route: 'about.html/index.html', label: 'about', required: ['Lebih daripada sebuah', 'komuniti.', 'TENTANG KAMI', 'PENGHASILAN INTERAKTIF', 'AUTOMASI DISCORD'] },
   { route: 'history.html/index.html', label: 'history', required: ['Sejarah', 'Maryna Coazt.', 'REKOD PERKEMBANGAN KAMI', 'Akhir 2026 – Kini', 'DITUBUHKAN 2026'] },
-  { route: 'discord.html/index.html', label: 'Discord', required: ['komuniti.', 'TENTANG PELAYAN', 'PENGURUSAN', 'PENGASAS', 'PEMILIK BERSAMA', 'Cari jawatan, jabatan atau individu'] },
+  { route: 'discord.html/index.html', label: 'Discord', required: ['komuniti.', 'TENTANG PELAYAN', 'PENGURUSAN', 'PENGASAS', 'PEMILIK BERSAMA'], requiredAttributes: ['placeholder="Cari jawatan, jabatan atau individu..."'] },
   { route: 'github.html/index.html', label: 'development', required: ['Idea menjadi', 'projek.', 'BAHAGIAN PEMBANGUNAN', 'PENGENDALIAN LAMAN WEB'] },
   { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
   { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
@@ -34,6 +34,7 @@ for (const page of pages) {
   assert.match(html, /<html[^>]*lang=["']ms["']/, `Malay document language missing on ${page.label}`);
   const text = visibleText(html);
   for (const phrase of page.required) assert.ok(text.includes(phrase), `Malay ${page.label} page is missing rendered text: ${phrase}`);
+  for (const attribute of page.requiredAttributes ?? []) assert.ok(html.includes(attribute), `Malay ${page.label} page is missing localized control text: ${attribute}`);
   for (const phrase of forbiddenEnglish) assert.ok(!text.includes(phrase), `English fallback remains visible on Malay ${page.label} page: ${phrase}`);
 }
 console.log(`Rendered Malay coverage passed: ${pages.length} generated public and settings pages checked for actual visible text.`);
