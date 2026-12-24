@@ -124,7 +124,7 @@ function initializeSite() {
     navigationButton:'Butang kembali ke atas',navigationDesc:'Paparkan butang terapung selepas menatal untuk kembali ke bahagian atas.',
     footerExplore:'Terokai MCDP',footerOrganization:'Organisasi',footerPlatforms:'Platform rasmi'
   }};
-  const translations = {
+  const additionalTranslations = {
     ms: {
       home:'Utama',games:'Permainan',discord:'Discord',development:'Pembangunan',settings:'Tetapan',about:'Mengenai Kami',history:'Sejarah Kami',
       footerExplore:'Terokai MCDP',footerOrganization:'Organisasi',footerPlatforms:'Platform rasmi'
@@ -142,6 +142,7 @@ function initializeSite() {
       footerExplore:'探索 MCDP',footerOrganization:'组织',footerPlatforms:'官方平台'
     }
   };
+  Object.assign(translations, additionalTranslations);
   const localizedTextTranslations = {
     hi: {
       'Home':'होम','Setting':'सेट置','Settings':'सेटिंग्स','About Us':'हमारे बारे में','Our History':'हमारा इतिहास','Development':'विकास','Discord Server':'Discord सर्वर',
