@@ -29,7 +29,7 @@ const pages = {
 };
 
 export function getStaticPaths() {
-  const slugs = Object.keys(pages);
+  const slugs = ['about.html', 'discord.html', 'github.html', 'history.html', 'member.html', '403.html', '404.html', 'maintenance.html', 'settings', 'settings/language', 'settings/appearance', 'settings/accessibility'];
   return LOCALES.flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
 }
 
