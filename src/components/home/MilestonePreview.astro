@@ -1,21 +1,13 @@
+---
+import { getLocaleFromPath } from '../../i18n';
+const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === 'ms';
+---
 <section class="section home-milestones">
-  <div class="section-heading"><span class="eyebrow">04 / OUR HISTORY</span><h2>From community roots to <span>MCDP.</span></h2><p>The three community identities that shaped Maryna Coazt.</p></div>
+  <div class="section-heading"><span class="eyebrow">{ms ? '04 / SEJARAH KAMI' : '04 / OUR HISTORY'}</span><h2>{ms ? <>Daripada asas komuniti kepada <span>MCDP.</span></> : <>From community roots to <span>MCDP.</span></>}</h2><p>{ms ? 'Tiga identiti komuniti yang membentuk Maryna Coazt.' : 'The three community identities that shaped Maryna Coazt.'}</p></div>
   <div class="milestone-preview-grid">
-    <article class="milestone-preview">
-      <div class="milestone-preview-identity"><img src={`${import.meta.env.BASE_URL}assets/profiles/chillhub.webp`} alt="ChillHub Community server logo" width="58" height="58" loading="lazy" decoding="async" /><span>DISSOLVED · 1 OCTOBER 2026</span></div>
-      <h3>ChillHub Community</h3>
-      <p>An earlier friendship community, later dissolved after unwanted activity.</p>
-    </article>
-    <article class="milestone-preview">
-      <div class="milestone-preview-identity"><img src={`${import.meta.env.BASE_URL}assets/profiles/astryne.webp`} alt="Astryne Odyssey server logo" width="58" height="58" loading="lazy" decoding="async" /><span>SUCCESSOR COMMUNITY</span></div>
-      <h3>Astryne Odyssey</h3>
-      <p>A temporary successor community following ChillHub's dissolution.</p>
-    </article>
-    <article class="milestone-preview">
-      <div class="milestone-preview-identity"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt="Maryna Coazt community logo" width="58" height="58" loading="lazy" decoding="async" /><span>CURRENT IDENTITY</span></div>
-      <h3>Maryna Coazt</h3>
-      <p>The current support community for members and MCDP projects.</p>
-    </article>
+    <article class="milestone-preview"><div class="milestone-preview-identity"><img src={`${import.meta.env.BASE_URL}assets/profiles/chillhub.webp`} alt="ChillHub Community server logo" width="58" height="58" loading="lazy" decoding="async" /><span>{ms ? 'DIBUBARKAN · 1 OKTOBER 2026' : 'DISSOLVED · 1 OCTOBER 2026'}</span></div><h3>ChillHub Community</h3><p>{ms ? 'Komuniti persahabatan terdahulu yang kemudiannya dibubarkan selepas aktiviti yang tidak diingini.' : 'An earlier friendship community, later dissolved after unwanted activity.'}</p></article>
+    <article class="milestone-preview"><div class="milestone-preview-identity"><img src={`${import.meta.env.BASE_URL}assets/profiles/astryne.webp`} alt="Astryne Odyssey server logo" width="58" height="58" loading="lazy" decoding="async" /><span>{ms ? 'KOMUNITI PENGGANTI' : 'SUCCESSOR COMMUNITY'}</span></div><h3>Astryne Odyssey</h3><p>{ms ? 'Komuniti pengganti sementara selepas pembubaran ChillHub.' : "A temporary successor community following ChillHub's dissolution."}</p></article>
+    <article class="milestone-preview"><div class="milestone-preview-identity"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt="Maryna Coazt community logo" width="58" height="58" loading="lazy" decoding="async" /><span>{ms ? 'IDENTITI SEMASA' : 'CURRENT IDENTITY'}</span></div><h3>Maryna Coazt</h3><p>{ms ? 'Komuniti sokongan semasa untuk ahli dan projek MCDP.' : 'The current support community for members and MCDP projects.'}</p></article>
   </div>
-  <a class="home-text-link" href={`${import.meta.env.BASE_URL}history.html#milestones`}>Explore the full history ↗</a>
+  <a class="home-text-link" href={`${import.meta.env.BASE_URL}history.html#milestones`}>{ms ? 'Terokai sejarah penuh ↗' : 'Explore the full history ↗'}</a>
 </section>
