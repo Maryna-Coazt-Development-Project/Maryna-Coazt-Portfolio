@@ -20,7 +20,7 @@ if (!window.__mcdpLanguageControlBound) {
     document.documentElement.dataset.theme=theme;
     if(document.body) document.body.classList.toggle('light',theme==='light');
     const themeSwitch=document.querySelector('#theme-switch');
-    if(themeSwitch){themeSwitch.checked=theme==='light';themeSwitch.setAttribute('aria-checked',String(theme==='light'));themeSwitch.setAttribute('aria-label',theme==='light'?'Switch to dark theme':'Switch to light theme');}
+    if(themeSwitch){themeSwitch.checked=theme==='light';themeSwitch.setAttribute('aria-checked',String(theme==='light'));const lang=document.documentElement.lang;const labels={ms:theme==='light'?'Tukar ke tema gelap':'Tukar ke tema cerah',hi:theme==='light'?'डार्क थीम पर स्विच करें':'लाइट थीम पर स्विच करें'};themeSwitch.setAttribute('aria-label',labels[lang]||(theme==='light'?'Switch to dark theme':'Switch to light theme'));}
     document.querySelectorAll('[data-theme-choice]').forEach(button=>{
       const active=button.dataset.themeChoice===theme;
       button.classList.toggle('selected',active);
@@ -803,6 +803,17 @@ function initializeSite() {
       'The requested page could not be found on the official MCDP website.':'Halaman yang diminta tidak ditemui di laman web rasmi MCDP.',
       'The MCDP website is temporarily undergoing maintenance.':'Laman web MCDP sedang menjalani penyelenggaraan sementara.'
     };
+    const hindiAttributeTranslations = {
+      'Open navigation menu':'नेविगेशन मेनू खोलें','Close navigation menu':'नेविगेशन मेनू बंद करें',
+      'Main navigation':'मुख्य नेविगेशन','Official MCDP footer':'MCDP का आधिकारिक फ़ुटर',
+      'Maryna Coazt Development Project home':'Maryna Coazt Development Project का होम पेज',
+      'MCDP logo':'MCDP लोगो','Alti profile picture':'Alti की प्रोफ़ाइल तस्वीर',
+      'Unbreakilo profile picture':'Unbreakilo की प्रोफ़ाइल तस्वीर','Subaru profile picture':'Subaru की प्रोफ़ाइल तस्वीर',
+      'RayGaming profile picture':'RayGaming की प्रोफ़ाइल तस्वीर',
+      'Search positions, departments or people...':'पद, विभाग या व्यक्ति खोजें...',
+      'Search the organizational chart and departments':'संगठन चार्ट और विभाग खोजें',
+      'Back to top':'ऊपर जाएँ','Show back-to-top button':'ऊपर जाने का बटन दिखाएँ'
+    };
     $('[aria-label],[title],[placeholder],img[alt]').forEach(el=>{
       ['aria-label','title','placeholder','alt'].forEach(attribute=>{
         const current=el.getAttribute(attribute);
@@ -810,7 +821,7 @@ function initializeSite() {
         const sourceKey='mcdpEnglish'+attribute.replace(/[^a-z]/gi,'').replace(/^./,c=>c.toUpperCase());
         if(el.dataset[sourceKey]===undefined)el.dataset[sourceKey]=current;
         const original=el.dataset[sourceKey];
-        const translated=selected==='ms'?(attributeTranslations[original]||textTranslations[original]):null;
+        const translated=selected==='ms'?(attributeTranslations[original]||textTranslations[original]):selected==='hi'?(hindiAttributeTranslations[original]||localizedTextTranslations.hi?.[original]):null;
         el.setAttribute(attribute,translated||original);
       });
     });
@@ -896,9 +907,9 @@ function initializeSite() {
       window.__mcdpLocalizationObserver.observe(document.body, {childList:true,subtree:true});
     }
     const navToggle=$('#navigation-toggle');
-    if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
+    if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':selected==='hi'?'ऊपर जाने का बटन दिखाएँ':'Show back-to-top button');
     const floatButton=$('#navigation-float');
-    if(floatButton){floatButton.setAttribute('aria-label',selected==='ms'?'Kembali ke atas':'Back to top');floatButton.title=selected==='ms'?'Kembali ke atas':'Back to top';}
+    if(floatButton){const label=selected==='ms'?'Kembali ke atas':selected==='hi'?'ऊपर जाएँ':'Back to top';floatButton.setAttribute('aria-label',label);floatButton.title=label;}
     const titleLabels={
       en:{Settings:'Settings','About Us':'About Us','Our History':'Our History',Development:'Development','Discord Server':'Discord Server','General Preferences':'General Preferences',Language:'Language',Appearance:'Appearance',Accessibility:'Accessibility'},
       ms:{Settings:'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami',Development:'Pembangunan','Discord Server':'Pelayan Discord','General Preferences':'Keutamaan Umum',Language:'Bahasa',Appearance:'Penampilan',Accessibility:'Kebolehcapaian'},
