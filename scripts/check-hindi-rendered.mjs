@@ -9,7 +9,7 @@ const pages = [
 {route:'github.html/index.html',label:'development',required:['विकास','विचारों से','विकास विभाग','वेबसाइट संचालन']},
 {route:'member.html/index.html',label:'member profile',required:['सदस्य प्रोफ़ाइल','प्रोफ़ाइल','उपलब्ध नहीं है।','सदस्य द्वारा प्रकाशित']},
 {route:'settings/index.html',label:'settings',required:['सेटिंग्स','सामान्य प्राथमिकताएँ','रूप-रंग','सुगम्यता','हिन्दी']},
-{route:'settings/language/index.html',label:'language settings',required:['अपनी पसंदीदा भाषा चुनें','उपलब्ध भाषाएँ']},
+{route:'settings/language/index.html',label:'language settings',required:['अपनी पसंदीदा भाषा चुनें'],requiredAttributes:['aria-label="उपलब्ध भाषाएँ"']},
 {route:'settings/appearance/index.html',label:'appearance settings',required:['रूप-रंग','अभी कॉन्फ़िगर नहीं किया गया']},
 {route:'settings/accessibility/index.html',label:'accessibility settings',required:['सुगम्यता','अभी कॉन्फ़िगर नहीं किया गया']}
 ];
