@@ -54,7 +54,7 @@ function renderMemberPresence() {
     const entries = Object.values(state).flat().filter(item => item.user_id === userId);
     node.className = 'member-presence';
     if (!entries.length) {
-      node.textContent = document.documentElement.lang === 'ms' ? 'Luar talian' : 'Offline';
+      node.textContent = document.documentElement.lang === 'ms' ? 'Luar talian' : document.documentElement.lang === 'hi' ? 'ऑफ़लाइन' : 'Offline';
       node.classList.add('presence-offline');
       node.hidden = false;
       return;
@@ -64,7 +64,8 @@ function renderMemberPresence() {
       : entries.some(item => item.activity_state === 'active') ? 'online' : 'idle';
     node.classList.add('presence-' + mode);
     const isMalay = document.documentElement.lang === 'ms';
-    const labels = isMalay ? { online: 'Dalam talian', idle: 'Tidak aktif', dnd: 'Jangan ganggu' } : { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb' };
+    const isHindi = document.documentElement.lang === 'hi';
+    const labels = isMalay ? { online: 'Dalam talian', idle: 'Tidak aktif', dnd: 'Jangan ganggu' } : isHindi ? { online: 'ऑनलाइन', idle: 'निष्क्रिय', dnd: 'परेशान न करें' } : { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb' };
     const message = preferred.custom_status ? ' · ' + preferred.custom_status : '';
     node.textContent = (preferred.custom_emoji ? preferred.custom_emoji + ' ' : '') + labels[mode] + message;
     node.hidden = false;
