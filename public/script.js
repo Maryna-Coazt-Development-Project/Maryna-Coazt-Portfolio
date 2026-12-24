@@ -495,8 +495,19 @@ function initializeSite() {
     if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
     const floatButton=$('#navigation-float');
     if(floatButton){floatButton.setAttribute('aria-label',selected==='ms'?'Kembali ke atas':'Back to top');floatButton.title=selected==='ms'?'Kembali ke atas':'Back to top';}
-    const titleLabels={en:{Settings:'Settings','About Us':'About Us','Our History':'Our History',Development:'Development'},ms:{Settings:'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami',Development:'Pembangunan'},hi:{Settings:'सेटिंग्स','About Us':'हमारे बारे में','Our History':'हमारा इतिहास',Development:'विकास'},ar:{Settings:'الإعدادات','About Us':'معلومات عنا','Our History':'تاريخنا',Development:'التطوير'},zh:{Settings:'设置','About Us':'关于我们','Our History':'发展历程',Development:'开发'}};
-    document.title=document.title.replace(/Settings|Tetapan|सेटिंग्स|الإعدادات|设置|About Us|Mengenai Kami|हमारे बारे में|معلومات عنا|关于我们|Our History|Sejarah Kami|हमारा इतिहास|تاريخنا|发展历程|Development|Pembangunan|विकास|التطوير|开发/g,match=>{const key=Object.keys(titleLabels.en).find(k=>titleLabels.en[k]===match)||Object.keys(titleLabels.ms).find(k=>titleLabels.ms[k]===match)||Object.keys(titleLabels.hi).find(k=>titleLabels.hi[k]===match)||Object.keys(titleLabels.ar).find(k=>titleLabels.ar[k]===match)||Object.keys(titleLabels.zh).find(k=>titleLabels.zh[k]===match);return titleLabels[selected]?.[key]||match;});
+    const titleLabels={
+      en:{Settings:'Settings','About Us':'About Us','Our History':'Our History',Development:'Development','Discord Server':'Discord Server','General Preferences':'General Preferences',Language:'Language',Appearance:'Appearance',Accessibility:'Accessibility'},
+      ms:{Settings:'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami',Development:'Pembangunan','Discord Server':'Pelayan Discord','General Preferences':'Keutamaan Umum',Language:'Bahasa',Appearance:'Penampilan',Accessibility:'Kebolehcapaian'},
+      hi:{Settings:'सेटिंग्स','About Us':'हमारे बारे में','Our History':'हमारा इतिहास',Development:'विकास','Discord Server':'Discord सर्वर','General Preferences':'सामान्य प्राथमिकताएँ',Language:'भाषा',Appearance:'दिखावट',Accessibility:'सुलभता'},
+      ar:{Settings:'الإعدادات','About Us':'معلومات عنا','Our History':'تاريخنا',Development:'التطوير','Discord Server':'خادم Discord','General Preferences':'التفضيلات العامة',Language:'اللغة',Appearance:'المظهر',Accessibility:'إمكانية الوصول'},
+      zh:{Settings:'设置','About Us':'关于我们','Our History':'发展历程',Development:'开发','Discord Server':'Discord 服务器','General Preferences':'常规偏好设置',Language:'语言',Appearance:'外观',Accessibility:'无障碍'}
+    };
+    Object.keys(titleLabels.en).forEach(key=>{
+      const target=titleLabels[selected]?.[key]||titleLabels.en[key];
+      Object.values(titleLabels).map(locale=>locale[key]).forEach(term=>{
+        document.title=document.title.split(term).join(target);
+      });
+    });
   }
   function applyTheme(theme) {
     const selected=theme==='light'?'light':'dark';
