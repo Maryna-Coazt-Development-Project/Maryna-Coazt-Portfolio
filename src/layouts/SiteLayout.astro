@@ -24,11 +24,11 @@ const localizedMetadata = getPageMetadata(locale, Astro.url.pathname, { title, d
 const canonicalPath = Astro.url.pathname.startsWith(basePath)
   ? Astro.url.pathname
   : `${basePath}${Astro.url.pathname.substring(1)}`;
+const effectiveTitle = localizedMetadata.title;
+const effectiveDescription = localizedMetadata.description;
 const canonicalUrl = (effectiveTitle.startsWith('Page Not Found') || effectiveTitle.startsWith('Halaman Tidak Ditemui'))
   ? 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/'
   : new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
-const effectiveTitle = localizedMetadata.title;
-const effectiveDescription = localizedMetadata.description;
 const pageTitle = effectiveTitle.includes('MCDP') ? effectiveTitle : `${effectiveTitle} | MCDP — Maryna Coazt Development Project`;
 const siteUrl = 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/';
 const organizationSchema = {
