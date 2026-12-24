@@ -512,6 +512,44 @@ function initializeSite() {
       if(translated)node.nodeValue=source.replace(key,translated);
       else node.nodeValue=source;
     });
+
+    // Translate interface attributes as well as visible text (labels, hints and accessibility text).
+    const attributeTranslations = {
+      'Open navigation menu':'Buka menu navigasi','Close navigation menu':'Tutup menu navigasi',
+      'Main navigation':'Navigasi utama','Official MCDP footer':'Pengaki rasmi MCDP',
+      'Maryna Coazt Development Project home':'Laman utama Maryna Coazt Development Project',
+      'MCDP logo':'Logo MCDP','Alti profile picture':'Gambar profil Alti',
+      'Unbreakilo profile picture':'Gambar profil Unbreakilo','Subaru profile picture':'Gambar profil Subaru',
+      'RayGaming profile picture':'Gambar profil RayGaming',
+      'Search positions, departments or people...':'Cari jawatan, jabatan atau individu...',
+      'Search the organizational chart and departments':'Cari carta organisasi dan jabatan',
+      'Back to top':'Kembali ke atas','Show back-to-top button':'Tunjukkan butang kembali ke atas',
+      'Access to this resource is restricted.':'Akses kepada sumber ini disekat.',
+      'The requested page could not be found on the official MCDP website.':'Halaman yang diminta tidak ditemui di laman web rasmi MCDP.',
+      'The MCDP website is temporarily undergoing maintenance.':'Laman web MCDP sedang menjalani penyelenggaraan sementara.'
+    };
+    $('[aria-label],[title],[placeholder],img[alt]').forEach(el=>{
+      ['aria-label','title','placeholder','alt'].forEach(attribute=>{
+        const current=el.getAttribute(attribute);
+        if(!current)return;
+        const sourceKey='mcdpEnglish'+attribute.replace(/[^a-z]/gi,'').replace(/^./,c=>c.toUpperCase());
+        if(el.dataset[sourceKey]===undefined)el.dataset[sourceKey]=current;
+        const original=el.dataset[sourceKey];
+        const translated=selected==='ms'?(attributeTranslations[original]||textTranslations[original]):null;
+        el.setAttribute(attribute,translated||original);
+      });
+    });
+    const descriptionMeta=document.querySelector('meta[name="description"]');
+    if(descriptionMeta){
+      if(descriptionMeta.dataset.mcdpEnglish===undefined)descriptionMeta.dataset.mcdpEnglish=descriptionMeta.content;
+      descriptionMeta.content=selected==='ms'?(textTranslations[descriptionMeta.dataset.mcdpEnglish]||descriptionMeta.dataset.mcdpEnglish):descriptionMeta.dataset.mcdpEnglish;
+    }
+    const ogDescription=document.querySelector('meta[property="og:description"]');
+    if(ogDescription){
+      if(ogDescription.dataset.mcdpEnglish===undefined)ogDescription.dataset.mcdpEnglish=ogDescription.content;
+      ogDescription.content=selected==='ms'?(textTranslations[ogDescription.dataset.mcdpEnglish]||ogDescription.dataset.mcdpEnglish):ogDescription.dataset.mcdpEnglish;
+    }
+
     const headingTranslations = {
       'A community. Three divisions.':'Satu komuniti. Tiga bahagian.',
       'One project. Many possibilities.':'Satu projek. Pelbagai kemungkinan.',
