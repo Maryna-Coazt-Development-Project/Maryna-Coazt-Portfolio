@@ -1,3 +1,5 @@
 ---
-return Astro.redirect('/Maryna-Coazt-Portfolio/settings/', 302);
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const base = import.meta.env.BASE_URL;
 ---
+<SiteLayout title="Appearance" description="Customize the visual presentation of the MCDP website when these settings are defined." activePage="settings"><main class="placeholder-page"><a href={`${base}settings/`}>← General Preferences</a><span class="eyebrow">MCDP / GENERAL PREFERENCES</span><h1>Appearance</h1><p>Customize the visual presentation of the MCDP website when these settings are defined.</p><section><strong>Not configured yet</strong><span>This section is reserved for future settings. No inactive controls are displayed.</span></section></main><style>.placeholder-page{width:min(820px,calc(100% - 36px));margin:0 auto;padding:42px 0 100px;min-height:60vh}.placeholder-page>a{display:inline-block;color:var(--muted);margin-bottom:38px}.placeholder-page h1{font-size:clamp(2.3rem,6vw,3.7rem);margin:12px 0}.placeholder-page>p{color:var(--muted);line-height:1.7}.placeholder-page section{display:grid;gap:7px;margin-top:28px;padding:22px;border:1px solid var(--mcdp-border);border-radius:14px;background:var(--mcdp-surface)}.placeholder-page section span{color:var(--muted);line-height:1.6}</style></SiteLayout>
