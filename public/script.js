@@ -483,7 +483,7 @@ function initializeSite() {
     'The website is temporarily undergoing maintenance while improvements are being applied. Please check again shortly.':'Laman web sedang menjalani penyelenggaraan sementara bagi melaksanakan penambahbaikan. Sila cuba lagi sebentar nanti.',
     'Official website of Maryna Coazt Development Project':'Laman web rasmi Maryna Coazt Development Project',
     '© Maryna Coazt Development Project':'© Maryna Coazt Development Project',
-    'Loading page':'Halaman sedang dimuatkan','Open navigation menu':'Buka menu navigasi','Close navigation menu':'Tutup menu navigasi',
+    'Loading page':'Halaman sedang dimuatkan','Open navigation menu':'Buka menu navigasi','Close navigation menu':'Tutup menu navigasi','Available languages':'Bahasa yang tersedia',
     'Search positions, departments or people...':'Cari jawatan, jabatan atau individu...',
     'Expand all':'Kembangkan semua','Collapse all':'Runtuhkan semua',
     'Explore MCDP':'Terokai MCDP','Organization':'Organisasi','Official platforms':'Platform rasmi',
