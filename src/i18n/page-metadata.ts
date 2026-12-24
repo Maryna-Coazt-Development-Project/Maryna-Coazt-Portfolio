@@ -20,7 +20,11 @@ const msMetadata: Record<string, PageMetadata> = {
 
 export function getPageMetadata(locale: Locale, pathname: string, fallback: PageMetadata): PageMetadata {
   if (locale !== 'ms') return fallback;
-  const normalized = pathname.replace(/\\/+$/, '') || '/';
-  const match = Object.keys(msMetadata).sort((a, b) => b.length - a.length).find((route) => route === '/' ? normalized.endsWith('/ms') || normalized.endsWith('/ms/index.html') || normalized === '/' : normalized.endsWith(route));
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  const match = Object.keys(msMetadata).sort((a, b) => b.length - a.length).find((route) =>
+    route === '/'
+      ? normalized.endsWith('/ms') || normalized.endsWith('/ms/index.html') || normalized === '/'
+      : normalized.endsWith(route)
+  );
   return match ? msMetadata[match] : fallback;
 }
