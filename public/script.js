@@ -734,6 +734,17 @@ function initializeSite() {
     'Future milestones will be added as MCDP completes projects, introduces new initiatives and records significant community developments. The timeline will continue to distinguish confirmed milestones from estimates and directory snapshots.':'Pencapaian akan datang akan ditambah apabila MCDP menyiapkan projek, memperkenalkan inisiatif baharu dan merekodkan perkembangan penting komuniti. Garis masa ini akan terus membezakan pencapaian yang disahkan daripada anggaran dan rekod direktori.'
   });
 
+
+  Object.assign(textTranslations, {
+    'MCDP / COMMUNITY':'MCDP / KOMUNITI','02 / ORGANIZATION':'02 / ORGANISASI',
+    'LEADERSHIP & MANAGEMENT':'KEPIMPINAN & PENGURUSAN',
+    'Event Team Leader':'Ketua Pasukan Acara','Event Team Manager':'Pengurus Pasukan Acara',
+    'Event Team Staff':'Petugas Pasukan Acara','SENSITIVE CONTENT':'KANDUNGAN SENSITIF',
+    'Our community standards':'Piawaian komuniti kami',
+    'Please follow these standards to help keep the community safe, respectful and welcoming.':'Sila patuhi piawaian ini untuk membantu memastikan komuniti kekal selamat, saling menghormati dan mesra.',
+    'Community participation':'Penyertaan komuniti'
+  });
+
   function applyLanguage(language) {
     const selected = ['en','ms','hi','ar','zh'].includes(language) ? language : 'en';
     if(document.documentElement.dataset.mcdpEnglishTitle===undefined)document.documentElement.dataset.mcdpEnglishTitle=document.title;
