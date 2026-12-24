@@ -14,4 +14,25 @@ export interface CoreMessages {
   loadingPage: string;
   openNavigation: string;
   closeNavigation: string;
+  footerExplore?: string;
+  footerOrganization?: string;
+  footerPlatforms?: string;
+  footerDescription?: string;
+  footerHome?: string;
+  footerAbout?: string;
+  footerHistory?: string;
+  footerDiscord?: string;
+  footerDevelopment?: string;
+  footerJoinDiscord?: string;
+  footerVisitGithub?: string;
+  generalPreferencesDescription?: string;
+  appearance?: string;
+  appearanceDescription?: string;
+  accessibility?: string;
+  accessibilityDescription?: string;
+  settingsComingLater?: string;
+  settingsReserved?: string;
+  notConfigured?: string;
+  backToPreferences?: string;
+  settingsAriaLabel?: string;
 }
