@@ -179,12 +179,12 @@ const hi = locale === 'hi';
   const archiveResults = document.getElementById('archive-results');
   const archiveReset = document.getElementById('archive-reset');
   const categoryTerms = {
-    collaboration: /collaboration|cooperation|partnership|kerjasama|outlast|phantom|rs clan/i,
-    governance: /team|pasukan|committee|jawatankuasa|moderator|moderation|moderasi|hierarchy|management|pengurusan|council|majlis|society|persatuan|override|recruitment|pengambilan/i,
-    security: /security|keselamatan|lockdown|sekatan|scam|penipuan|breach|compromised|safety/i,
-    community: /community|komuniti|ramadan|celebration|sambutan|appreciation|penghargaan|event|activity|aktiviti|booster|ekonomi/i,
-    development: /project|projek|website|laman web|web|development|pembangunan|programme|program|training|latihan|division|bahagian|automation|automasi/i,
-    identity: /foundation|penubuhan|creation|penciptaan|dissolved|dissolution|pembubaran|successor|pengganti|return|kembali|identity|identiti|astryne|maryna coazt/i
+    collaboration: /collaboration|cooperation|partnership|kerjasama|सहयोग|outlast|phantom|rs clan/i,
+    governance: /team|pasukan|टीम|committee|समिति|jawatankuasa|moderator|मॉडरेटर|moderation|मॉडरेशन|moderasi|hierarchy|पदानुक्रम|management|प्रबंधन|pengurusan|council|परिषद|majlis|society|सोसाइटी|persatuan|override|हस्तक्षेप|recruitment|भर्ती|pengambilan/i,
+    security: /security|सुरक्षा|keselamatan|lockdown|लॉकडाउन|sekatan|scam|धोखाधड़ी|penipuan|breach|compromised|safety|सुरक्षित/i,
+    community: /community|समुदाय|komuniti|ramadan|रमज़ान|celebration|उत्सव|sambutan|appreciation|आभार|penghargaan|event|कार्यक्रम|activity|गतिविधि|aktiviti|booster|बूस्टर|ekonomi|अर्थव्यवस्था/i,
+    development: /project|परियोजना|projek|website|वेबसाइट|laman web|web|development|विकास|pembangunan|programme|कार्यक्रम|program|training|प्रशिक्षण|latihan|division|विभाग|bahagian|automation|स्वचालन|automasi/i,
+    identity: /foundation|स्थापना|penubuhan|creation|निर्माण|penciptaan|dissolved|dissolution|विघटन|pembubaran|successor|उत्तराधिकारी|pengganti|return|वापसी|kembali|identity|पहचान|identiti|astryne|maryna coazt/i
   };
   function filterArchive() {
     const query = archiveSearch.value.trim().toLocaleLowerCase();
