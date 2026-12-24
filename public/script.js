@@ -492,6 +492,7 @@ function initializeSite() {
 
   function applyLanguage(language) {
     const selected = ['en','ms','hi','ar','zh'].includes(language) ? language : 'en';
+    if(document.documentElement.dataset.mcdpEnglishTitle===undefined)document.documentElement.dataset.mcdpEnglishTitle=document.title;
     $$('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
     writePreference('mcdp-language',selected);
     document.documentElement.lang = selected;
@@ -637,6 +638,21 @@ function initializeSite() {
         document.title=document.title.split(term).join(target);
       });
     });
+    const pageTitles = {
+      'Maryna Coazt Development Project | Official Website':'Maryna Coazt Development Project | Laman Web Rasmi',
+      'About Us | MCDP — Maryna Coazt Development Project':'Mengenai Kami | MCDP — Maryna Coazt Development Project',
+      'Our History | MCDP — Maryna Coazt Development Project':'Sejarah Kami | MCDP — Maryna Coazt Development Project',
+      'Discord Server | MCDP':'Pelayan Discord | MCDP',
+      'Development | MCDP':'Pembangunan | MCDP',
+      'General Preferences | MCDP — Maryna Coazt Development Project':'Keutamaan Umum | MCDP — Maryna Coazt Development Project',
+      'Language | MCDP — Maryna Coazt Development Project':'Bahasa | MCDP — Maryna Coazt Development Project',
+      'Appearance | MCDP — Maryna Coazt Development Project':'Penampilan | MCDP — Maryna Coazt Development Project',
+      'Accessibility | MCDP — Maryna Coazt Development Project':'Kebolehcapaian | MCDP — Maryna Coazt Development Project',
+      'Access Restricted | MCDP':'Akses Disekat | MCDP','Page Not Found | MCDP':'Halaman Tidak Ditemui | MCDP',
+      'Under Maintenance | MCDP':'Dalam Penyelenggaraan | MCDP'
+    };
+    const originalTitle=document.documentElement.dataset.mcdpEnglishTitle;
+    document.title=selected==='ms'?(pageTitles[originalTitle]||originalTitle):originalTitle;
   }
   function applyTheme(theme) {
     const selected=theme==='light'?'light':'dark';
