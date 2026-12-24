@@ -19,7 +19,7 @@ const isMalay = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) 
       <div class="member-grid leadership-grid">
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt="Alti profile picture" width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>Alti</h3><div class="member-badges" aria-label={isMalay ? "Pengasas, MCWO dan Majlis" : "Founder, MCWO and Council"}><span class="member-badge founder">{isMalay ? "PENGASAS" : "FOUNDER"}</span><span class="member-badge mcwo">MCWO</span><span class="member-badge council">COUNCIL</span></div></div>
+          <div class="member-identity"><h3>Alti</h3><div class="member-badges" aria-label={isMalay ? "Pengasas, MCWO dan Majlis" : "Founder, MCWO and Council"}><span class="member-badge founder">{isMalay ? "PENGASAS" : "FOUNDER"}</span><span class="member-badge mcwo">MCWO</span><span class="member-badge council">{isMalay ? "MAJLIS" : "COUNCIL"}</span></div></div>
           <p>1ts_alticraft</p>
           <div class="member-presence" data-presence-username="1ts_alticraft" hidden aria-live="polite"></div>
         </article>
