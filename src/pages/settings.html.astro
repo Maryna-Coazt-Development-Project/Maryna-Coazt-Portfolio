@@ -1,15 +1,10 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="Settings | MCDP" description="Manage your MCDP account and website preferences." activePage="settings">
+<SiteLayout title="Settings | MCDP" description="Website display preferences." activePage="settings">
   <main class="settings-redirect">
-    <p>Settings have moved to the new settings centre.</p>
-    <a href="/Maryna-Coazt-Portfolio/settings/">Open settings</a>
+    <p>Opening website settings…</p>
+    <a href="/Maryna-Coazt-Portfolio/settings/">Open website settings</a>
   </main>
-  <script is:inline>
-    window.location.replace('/Maryna-Coazt-Portfolio/settings/');
-  </script>
-  <style>
-    .settings-redirect{min-height:55vh;display:grid;place-content:center;text-align:center;gap:14px;padding:40px 20px}.settings-redirect a{color:#b89a62}
-  </style>
+  <script is:inline>window.location.replace('/Maryna-Coazt-Portfolio/settings/');</script>
 </SiteLayout>
