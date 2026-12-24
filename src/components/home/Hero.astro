@@ -1,13 +1,17 @@
+---
+import { getLocaleFromPath } from '../../i18n';
+const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === 'ms';
+---
 <section class="hero home-hero">
   <div class="hero-content">
     <span class="hero-welcome">MARYNA COAZT DEVELOPMENT PROJECT</span>
-    <h1><span class="home-main-title">A community.<br /><span>Three divisions.</span></span></h1>
-    <p>Maryna Coazt is the support community for every project under MCDP — connecting people, ideas and development across our Discord server and GitHub organization.</p>
+    <h1><span class="home-main-title">{ms ? <>Sebuah komuniti.<br /><span>Tiga bahagian.</span></> : <>A community.<br /><span>Three divisions.</span></>}</span></h1>
+    <p>{ms ? 'Maryna Coazt ialah komuniti sokongan untuk setiap projek di bawah MCDP — menghubungkan orang, idea dan pembangunan melalui pelayan Discord serta organisasi GitHub kami.' : 'Maryna Coazt is the support community for every project under MCDP — connecting people, ideas and development across our Discord server and GitHub organization.'}</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">Join our community ↗</a>
-      <a class="button button-quiet" href={`${import.meta.env.BASE_URL}/about.html`}>Discover MCDP</a>
+      <a class="button button-primary" href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">{ms ? 'Sertai komuniti kami ↗' : 'Join our community ↗'}</a>
+      <a class="button button-quiet" href={`${import.meta.env.BASE_URL}about.html`}>{ms ? 'Kenali MCDP' : 'Discover MCDP'}</a>
     </div>
   </div>
-  <div class="hero-emblem"><img src={`${import.meta.env.BASE_URL}/assets/profiles/mcdp.webp`} alt="MCDP emblem" /><small>MARYNA COAZT</small></div>
-  <div class="hero-bottom"><span>COMMUNITY · DEVELOPMENT · COLLABORATION</span><a href="#home-overview">SCROLL TO EXPLORE ↓</a></div>
+  <div class="hero-emblem"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt="MCDP emblem" /><small>MARYNA COAZT</small></div>
+  <div class="hero-bottom"><span>{ms ? 'KOMUNITI · PEMBANGUNAN · KERJASAMA' : 'COMMUNITY · DEVELOPMENT · COLLABORATION'}</span><a href="#home-overview">{ms ? 'TEROKAI LAMAN ↓' : 'SCROLL TO EXPLORE ↓'}</a></div>
 </section>

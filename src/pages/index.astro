@@ -4,16 +4,18 @@ import Hero from '../components/home/Hero.astro';
 import DepartmentOverview from '../components/home/DepartmentOverview.astro';
 import MilestonePreview from '../components/home/MilestonePreview.astro';
 import '../styles/home.css';
+import { getLocaleFromPath } from '../i18n';
+const isMalay = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === 'ms';
 ---
 <SiteLayout activePage="home" title="Maryna Coazt Development Project | Official Website" description="Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community.">
   <main class="home-page">
     <Hero />
     <section class="section home-intro" id="home-overview">
-      <div class="section-heading"><span class="eyebrow">01 / WHO WE ARE</span><h2>One project. <span>Many possibilities.</span></h2></div>
-      <div class="intro-grid"><p class="lead">Maryna Coazt is the support server for every project under Maryna Coazt Development Project (MCDP). MCDP operates as both a Discord community and a GitHub organization.</p><p class="muted">Our community is a place to support our work, contribute ideas, participate in project events and giveaways, explore staff recruitment and collaboration opportunities, and take part in Council discussions.</p></div>
+      <div class="section-heading"><span class="eyebrow">01 / {isMalay ? "SIAPA KAMI" : "WHO WE ARE"}</span><h2>{isMalay ? <>Satu projek. <span>Pelbagai kemungkinan.</span></> : <>One project. <span>Many possibilities.</span></>}</h2></div>
+      <div class="intro-grid"><p class="lead">{isMalay ? "Maryna Coazt ialah pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project (MCDP). MCDP beroperasi sebagai komuniti Discord dan organisasi GitHub." : "Maryna Coazt is the support server for every project under Maryna Coazt Development Project (MCDP). MCDP operates as both a Discord community and a GitHub organization."}</p><p class="muted">{isMalay ? "Komuniti kami ialah tempat untuk menyokong usaha kami, menyumbangkan idea, menyertai acara dan pemberian hadiah projek, meneroka peluang pengambilan kakitangan serta kerjasama, dan mengambil bahagian dalam perbincangan Majlis." : "Our community is a place to support our work, contribute ideas, participate in project events and giveaways, explore staff recruitment and collaboration opportunities, and take part in Council discussions."}</p></div>
     </section>
     <section class="section home-leadership" aria-labelledby="home-leadership-title">
-      <div class="section-heading"><span class="eyebrow">02 / ORGANIZATION</span><h2 id="home-leadership-title">People behind <span>MCDP.</span></h2><p>Meet the leadership team supporting the organization.</p></div>
+      <div class="section-heading"><span class="eyebrow">02 / {isMalay ? "ORGANISASI" : "ORGANIZATION"}</span><h2 id="home-leadership-title">{isMalay ? <>Individu di sebalik <span>MCDP.</span></> : <>People behind <span>MCDP.</span></>}</h2><p>{isMalay ? "Kenali pasukan kepimpinan yang menyokong organisasi ini." : "Meet the leadership team supporting the organization."}</p></div>
       <div class="member-grid leadership-grid">
         <article class="member leadership-member">
           <img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt="Alti profile picture" width="76" height="76" loading="lazy" decoding="async" />
@@ -40,22 +42,22 @@ import '../styles/home.css';
           <div class="member-presence" data-presence-username="raygaming0729" hidden aria-live="polite"></div>
         </article>
       </div>
-      <p class="home-more-link"><a class="card-link" href={`${import.meta.env.BASE_URL}discord.html`}>Explore our organizational structure ↗</a></p>
+      <p class="home-more-link"><a class="card-link" href={`${import.meta.env.BASE_URL}discord.html`}>{isMalay ? "Terokai struktur organisasi kami ↗" : "Explore our organizational structure ↗"}</a></p>
     </section>
     <DepartmentOverview />
     <MilestonePreview />
     <section class="section home-community" id="community" aria-labelledby="community-title">
-      <div class="section-heading"><span class="eyebrow">05 / COMMUNITY HUB</span><h2 id="community-title">The community, <span>in motion.</span></h2><p>Explore activity, friendly competition, quests and community insights powered by CommunityOne.</p></div>
+      <div class="section-heading"><span class="eyebrow">05 / {isMalay ? "PUSAT KOMUNITI" : "COMMUNITY HUB"}</span><h2 id="community-title">{isMalay ? <>Komuniti yang <span>aktif.</span></> : <>The community, <span>in motion.</span></>}</h2><p>{isMalay ? "Terokai aktiviti, pertandingan mesra, misi dan maklumat komuniti yang dikuasakan oleh CommunityOne." : "Explore activity, friendly competition, quests and community insights powered by CommunityOne."}</p></div>
       <div class="community-feature-grid">
-        <article class="community-feature" data-community-feature="statistics"><span class="community-feature-kicker">01 / ANALYTICS</span><h3>Community Statistics</h3><p>Engagement and community performance metrics, refreshed from CommunityOne analytics.</p><span class="community-feature-state">Live data connection pending</span></article>
-        <article class="community-feature" data-community-feature="leaderboard"><span class="community-feature-kicker">02 / HYPE ENGINE</span><h3>Community Leaderboard</h3><p>Highlight active members and celebrate the people contributing to our community.</p><span class="community-feature-state">Live data connection pending</span></article>
-        <article class="community-feature" data-community-feature="quests"><span class="community-feature-kicker">03 / QUESTS</span><h3>Featured Quests</h3><p>Discover community quests and opportunities to participate and earn rewards.</p><span class="community-feature-state">Live data connection pending</span></article>
-        <article class="community-feature" data-community-feature="intelligence"><span class="community-feature-kicker">04 / INSIGHTS</span><h3>Community Intelligence</h3><p>Understand member activity and engagement patterns through CommunityOne insights.</p><span class="community-feature-state">Live data connection pending</span></article>
+        <article class="community-feature" data-community-feature="statistics"><span class="community-feature-kicker">01 / ANALYTICS</span><h3>{isMalay ? "Statistik Komuniti" : "Community Statistics"}</h3><p>{isMalay ? "Metrik penglibatan dan prestasi komuniti yang dikemas kini daripada analitik CommunityOne." : "Engagement and community performance metrics, refreshed from CommunityOne analytics."}</p><span class="community-feature-state">{isMalay ? "Sambungan data langsung belum tersedia" : "Live data connection pending"}</span></article>
+        <article class="community-feature" data-community-feature="leaderboard"><span class="community-feature-kicker">02 / HYPE ENGINE</span><h3>{isMalay ? "Papan Kedudukan Komuniti" : "Community Leaderboard"}</h3><p>{isMalay ? "Menonjolkan ahli aktif dan menghargai mereka yang menyumbang kepada komuniti kami." : "Highlight active members and celebrate the people contributing to our community."}</p><span class="community-feature-state">{isMalay ? "Sambungan data langsung belum tersedia" : "Live data connection pending"}</span></article>
+        <article class="community-feature" data-community-feature="quests"><span class="community-feature-kicker">03 / QUESTS</span><h3>{isMalay ? "Misi Pilihan" : "Featured Quests"}</h3><p>{isMalay ? "Temui misi komuniti serta peluang untuk menyertai aktiviti dan memperoleh ganjaran." : "Discover community quests and opportunities to participate and earn rewards."}</p><span class="community-feature-state">{isMalay ? "Sambungan data langsung belum tersedia" : "Live data connection pending"}</span></article>
+        <article class="community-feature" data-community-feature="intelligence"><span class="community-feature-kicker">04 / INSIGHTS</span><h3>{isMalay ? "Wawasan Komuniti" : "Community Intelligence"}</h3><p>{isMalay ? "Fahami aktiviti ahli dan corak penglibatan melalui wawasan CommunityOne." : "Understand member activity and engagement patterns through CommunityOne insights."}</p><span class="community-feature-state">{isMalay ? "Sambungan data langsung belum tersedia" : "Live data connection pending"}</span></article>
       </div>
     </section>
     <section class="section contact-panel home-contact">
-      <div><span class="eyebrow">06 / STAY CONNECTED</span><h2>Connect with <span>MCDP.</span></h2><p>Join our support community or explore the GitHub organization behind our projects.</p></div>
-      <div class="contact-links"><a href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/discord.webp`} alt="" width="25" height="25" loading="lazy" /><span>Official Discord Server ↗</span></a><a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/github.webp`} alt="" width="25" height="25" loading="lazy" /><span>GitHub Organization ↗</span></a></div>
+      <div><span class="eyebrow">06 / {isMalay ? "KEKAL TERHUBUNG" : "STAY CONNECTED"}</span><h2>{isMalay ? <>Hubungi <span>MCDP.</span></> : <>Connect with <span>MCDP.</span></>}</h2><p>{isMalay ? "Sertai komuniti sokongan kami atau terokai organisasi GitHub di sebalik projek kami." : "Join our support community or explore the GitHub organization behind our projects."}</p></div>
+      <div class="contact-links"><a href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/discord.webp`} alt="" width="25" height="25" loading="lazy" /><span>{isMalay ? "Pelayan Discord Rasmi ↗" : "Official Discord Server ↗"}</span></a><a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}assets/profiles/github.webp`} alt="" width="25" height="25" loading="lazy" /><span>{isMalay ? "Organisasi GitHub ↗" : "GitHub Organization ↗"}</span></a></div>
     </section>
   </main>
 
