@@ -1,56 +1,50 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-const base = '/Maryna-Coazt-Portfolio/';
 ---
-<SiteLayout title="Website settings" description="Access your MCDP member settings." activePage="settings">
+<SiteLayout title="Website settings" description="Adjust local display preferences for the MCDP website." activePage="settings">
   <main class="visitor-settings">
-    <span class="eyebrow">MCDP / SETTINGS</span>
-    <h1>Settings</h1>
-    <p>Sign in to access your MCDP account settings.</p>
-    <a class="settings-login-button" href={base + 'signin/'}>Sign In or Sign Up</a>
-    <section id="member-settings" hidden aria-label="Member settings">
-      <h2>Member settings</h2>
-      <div class="settings-cards">
-        <a href={base+'settings/account.html'}><strong>Account</strong><span>Profile, login methods and account security.</span></a>
-        <a href={base+'settings/privacy/'}><strong>Data &amp; Privacy</strong><span>Profile visibility and personal data controls.</span></a>
-        <a href={base+'settings/devices/'}><strong>Devices</strong><span>Review and manage signed-in sessions.</span></a>
-        <a href={base+'settings/appearance/'}><strong>Appearance</strong><span>Website theme and interface preferences.</span></a>
-        <a href={base+'settings/language/'}><strong>Language</strong><span>Interface language and regional preferences.</span></a>
-        <a href={base+'settings/notifications/'}><strong>Notifications</strong><span>Security and community notification preferences.</span></a>
+    <span class="eyebrow">MCDP / WEBSITE</span>
+    <h1>Website settings</h1>
+    <p>These preferences apply only to this browser. No account or sign-in is required.</p>
+    <section class="preference-group" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <p>Choose the website colour theme.</p>
+      <div class="choice-row">
+        <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      </div>
+    </section>
+    <section class="preference-group" aria-labelledby="language-title">
+      <h2 id="language-title">Language</h2>
+      <p>Choose the display language where translations are available.</p>
+      <div class="choice-row">
+        <button type="button" data-lang-choice="en">English</button>
+        <button type="button" data-lang-choice="ms">Bahasa Melayu</button>
       </div>
     </section>
   </main>
   <style>
-    .visitor-settings{width:min(900px,calc(100% - 36px));margin:0 auto;padding:clamp(70px,10vw,120px) 0;min-height:55vh}
-    .visitor-settings h1{font-size:clamp(2.5rem,7vw,4.5rem);margin:14px 0}.visitor-settings p{color:var(--muted,#a9b0bb);line-height:1.7}
-    .settings-login-button{display:inline-flex;margin-top:18px;padding:13px 22px;border-radius:999px;background:#b89a62;color:#101722;text-decoration:none;font-weight:700}
-    .settings-login-button[hidden]{display:none!important}
-    #member-settings{margin-top:32px}#member-settings[hidden]{display:none}
-    .settings-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .settings-cards a{padding:18px;border:1px solid rgba(184,154,98,.2);border-radius:14px;color:inherit;text-decoration:none;background:rgba(13,24,39,.76)}
-    .settings-cards strong,.settings-cards span{display:block}.settings-cards span{margin-top:7px;color:var(--muted,#a9b0bb);font-size:.9rem}
-    @media(max-width:600px){.settings-cards{grid-template-columns:1fr}}
+    .visitor-settings{width:min(900px,calc(100% - 36px));margin:0 auto;padding:clamp(65px,9vw,110px) 0;min-height:60vh}
+    .visitor-settings h1{font-size:clamp(2.4rem,7vw,4rem);margin:14px 0}
+    .visitor-settings>p,.preference-group p{color:var(--muted,#a9b0bb);line-height:1.7}
+    .preference-group{margin-top:28px;padding:22px;border:1px solid var(--line,rgba(184,154,98,.2));border-radius:14px;background:var(--surface,rgba(13,24,39,.5))}
+    .preference-group h2{margin:0}
+    .choice-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .choice-row button{padding:10px 17px;border:1px solid var(--line,rgba(184,154,98,.25));border-radius:9px;background:transparent;color:inherit;cursor:pointer}
+    .choice-row button.selected,.choice-row button[aria-pressed="true"]{border-color:#b89a62;background:rgba(184,154,98,.12)}
   </style>
-  <script is:inline type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
-    const base = "/Maryna-Coazt-Portfolio/";
-    const supabase = createClient("https://ulkxudwcxzrvmgjkusdu.supabase.co", "sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-", { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-    const login = document.querySelector(".settings-login-button");
-    const member = document.querySelector("#member-settings");
-    const verify = async () => {
-      member.hidden = true;
-      login.hidden = false;
-      const { data: sessionData } = await supabase.auth.getSession();
-      const session = sessionData?.session;
-      if (!session?.user) return;
-      const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(session.access_token);
-      const claims = claimsData?.claims;
-      if (!claimsError && claims?.sub === session.user.id && claims?.aal === "aal2" && claims?.mcdp_identity_verified === true) {
-        login.hidden = true;
-        member.hidden = false;
-      }
-    };
-    verify().catch(() => {});
-    document.addEventListener("astro:page-load", () => verify().catch(() => {}));
+  <script is:inline>
+    (() => {
+      const sync = () => {
+        const theme = document.documentElement.dataset.theme || 'dark';
+        document.querySelectorAll('[data-theme-choice]').forEach(button => {
+          const active = button.dataset.themeChoice === theme;
+          button.classList.toggle('selected', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      };
+      document.addEventListener('astro:page-load', sync);
+      sync();
+    })();
   </script>
 </SiteLayout>
