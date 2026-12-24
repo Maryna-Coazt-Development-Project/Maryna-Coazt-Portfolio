@@ -491,6 +491,29 @@ function initializeSite() {
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
     });
     window.mcdpApplyLanguage = applyLanguage;
+    // Keep late-arriving presence, profile and community data localized after page load.
+    if (!window.__mcdpLocalizationObserver && 'MutationObserver' in window) {
+      window.__mcdpLocalizationObserver = new MutationObserver(records => {
+        const locale = document.documentElement.lang || 'en';
+        const translateNode = node => {
+          if (node.nodeType !== Node.TEXT_NODE || node.parentElement?.closest('script,style,noscript')) return;
+          if (node.__mcdpEnglishText === undefined) node.__mcdpEnglishText = node.nodeValue;
+          const source = node.__mcdpEnglishText || '';
+          const key = source.trim();
+          const alias = localizedDisplayNames[locale]?.[key];
+          const translated = locale === 'ms' ? textTranslations[key] : (alias || localizedTextTranslations[locale]?.[key]);
+          node.nodeValue = translated ? source.replace(key, translated) : source;
+        };
+        records.forEach(record => record.addedNodes.forEach(added => {
+          if (added.nodeType === Node.TEXT_NODE) translateNode(added);
+          else if (added.nodeType === Node.ELEMENT_NODE) {
+            const walker = document.createTreeWalker(added, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) translateNode(walker.currentNode);
+          }
+        }));
+      });
+      window.__mcdpLocalizationObserver.observe(document.body, {childList:true,subtree:true});
+    }
     const navToggle=$('#navigation-toggle');
     if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
     const floatButton=$('#navigation-float');
