@@ -49,7 +49,7 @@ const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === '
 </details>
 <details class="org-node" data-org-node data-search="co-owner">
 <summary class="org-node-summary"><span class="org-node-copy"><strong>{ms ? "Pemilik Bersama" : "Co-Owner"}</strong><small>{ms ? "Membantu pemilik dan operasi harian pelayan." : "Supports ownership and day-to-day server operations."}</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
-<div class="org-node-panel"><p>{ms ? 'Membantu Pemilik mengurus operasi harian pelayan.' : "Assists the Owner and helps manage the server's day-to-day operations."}</p><p class="org-vacancy">{ms ? "Jawatan ini belum diisi." : "Position currently unassigned."}</p></div>
+<div class="org-node-panel"><p>{ms ? 'Membantu Pemilik mengurus operasi harian pelayan.' : "Assists the Owner and helps manage the server's day-to-day operations."}</p><p class="org-vacancy">{ms ? "Jawatan ini belum diisi." : "{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}"}</p></div>
 </details>
 <details class="org-node" data-org-node data-search="supervisor subaru ng.whoknowsme">
 <summary class="org-node-summary"><span class="org-node-copy"><strong>{ms ? "Penyelia" : "Supervisor"}</strong><small>{ms ? "Menyelia operasi pelayan dan mengemukakan perkara berkaitan kepada pihak atasan." : "Oversees server operations and escalates relevant matters."}</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
@@ -76,17 +76,17 @@ const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === '
 <details class="org-node org-node-department" data-org-node data-search="moderation head mod senior mod junior mod vacant">
 <summary class="org-node-summary"><span class="org-node-copy"><strong>{ms ? "MODERASI" : "MODERATION"}</strong><small>{ms ? "Menyokong keselamatan komuniti, piawaian dan bantuan kepada ahli." : "Supports community safety, standards and member assistance."}</small></span><span class="org-node-indicator"><span>{ms ? "3 peranan" : "3 roles"}</span><b aria-hidden="true">⌄</b></span></summary>
 <div class="org-node-panel"><p>{ms ? "Membantu mengekalkan komuniti Discord yang selamat, saling menghormati dan teratur." : "Helps maintain a safe, respectful and organized Discord community."}</p><div class="org-subnodes">
-<div class="org-subnode"><strong>{ms ? "Ketua Moderator" : "Head Mod"}</strong><small>Position currently unassigned.</small></div>
-<div class="org-subnode"><strong>{ms ? "Moderator Kanan" : "Senior Mod"}</strong><small>Position currently unassigned.</small></div>
-<div class="org-subnode"><strong>{ms ? "Moderator Junior" : "Junior Mod"}</strong><small>Position currently unassigned.</small></div>
+<div class="org-subnode"><strong>{ms ? "Ketua Moderator" : "Head Mod"}</strong><small>{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</small></div>
+<div class="org-subnode"><strong>{ms ? "Moderator Kanan" : "Senior Mod"}</strong><small>{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</small></div>
+<div class="org-subnode"><strong>{ms ? "Moderator Junior" : "Junior Mod"}</strong><small>{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</small></div>
 </div></div>
 </details>
 <details class="org-node org-node-department" data-org-node data-search="entertainment event team leader manager staff vacant">
 <summary class="org-node-summary"><span class="org-node-copy"><strong>{ms ? "HIBURAN" : "ENTERTAINMENT"}</strong><small>{ms ? "Merancang aktiviti dan acara komuniti." : "Plans community activities and events."}</small></span><span class="org-node-indicator"><span>{ms ? "3 peranan" : "3 roles"}</span><b aria-hidden="true">⌄</b></span></summary>
 <div class="org-node-panel"><p>{ms ? "Merancang dan menyokong aktiviti yang menyatukan komuniti Discord." : "Plans and supports activities that bring the Discord community together."}</p><div class="org-subnodes">
-<div class="org-subnode"><strong>{ms ? "Ketua Pasukan Acara" : "Event Team Leader"}</strong><small>Position currently unassigned.</small></div>
-<div class="org-subnode"><strong>{ms ? "Pengurus Pasukan Acara" : "Event Team Manager"}</strong><small>Position currently unassigned.</small></div>
-<div class="org-subnode"><strong>{ms ? "Kakitangan Pasukan Acara" : "Event Team Staff"}</strong><small>Position currently unassigned.</small></div>
+<div class="org-subnode"><strong>{ms ? "Ketua Pasukan Acara" : "Event Team Leader"}</strong><small>{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</small></div>
+<div class="org-subnode"><strong>{ms ? "Pengurus Pasukan Acara" : "Event Team Manager"}</strong><small>{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</small></div>
+<div class="org-subnode"><strong>{ms ? "Kakitangan Pasukan Acara" : "Event Team Staff"}</strong><small>{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</small></div>
 </div></div>
 </details>
 </div>
@@ -105,7 +105,7 @@ const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === '
 <div class="discord-positions">
 <article class="discord-position"><h3>Founder</h3><p>{ms ? "Pengasas rasmi Maryna Coazt Development Project dan semua entiti yang ditubuhkan di bawahnya." : "The official founder of Maryna Coazt Development Project and all the entities established under it."}</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt="Alti"><div><strong>Alti</strong><span class="member-role-badge badge-founder">{ms ? "PENGASAS" : "FOUNDER"}</span><span class="member-role-badge badge-council">{ms ? "MAJLIS" : "COUNCIL"}</span><small>1ts_alticraft</small></div></div></article>
 <article class="discord-position"><h3>Owner</h3><p>{ms ? "Pemilik pelayan Discord yang bertanggungjawab mengurus operasinya serta perkara berkaitan Maryna Coazt." : "The owner of the Discord server, responsible for managing its operations and matters connected to Maryna Coazt."}</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/unbreakilo.webp`} alt="Unbreakilo"><div><strong>Unbreakilo</strong><span class="member-role-badge badge-owner">{ms ? "PEMILIK" : "OWNER"}</span><span class="member-role-badge badge-council">{ms ? "MAJLIS" : "COUNCIL"}</span><small>unbreakilo</small></div></div></article>
-<article class="discord-position"><h3>{ms ? "Pemilik Bersama" : "Co-Owner"}</h3><p>{ms ? 'Membantu Pemilik mengurus operasi harian pelayan.' : "Assists the Owner and helps manage the server's day-to-day operations."}</p><p class="org-vacancy"><span class="member-role-badge badge-coowner">{ms ? "PEMILIK BERSAMA" : "CO OWNER"}</span><br>{ms ? "Jawatan ini belum diisi." : "Position currently unassigned."}</p></article>
+<article class="discord-position"><h3>{ms ? "Pemilik Bersama" : "Co-Owner"}</h3><p>{ms ? 'Membantu Pemilik mengurus operasi harian pelayan.' : "Assists the Owner and helps manage the server's day-to-day operations."}</p><p class="org-vacancy"><span class="member-role-badge badge-coowner">{ms ? "PEMILIK BERSAMA" : "CO OWNER"}</span><br>{ms ? "Jawatan ini belum diisi." : "{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}"}</p></article>
 <article class="discord-position"><h3>{ms ? "Penyelia" : "Supervisor"}</h3><p>{ms ? "Menyelia operasi pelayan dan melaporkan perkara berkaitan kepada Pemilik atau Pemilik Bersama." : "Oversees server operations and reports relevant matters to the Owner or Co-Owner."}</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/subaru.webp`} alt="Subaru"><div><strong>Subaru</strong><span class="member-role-badge badge-supervisor">{ms ? "PENYELIA" : "SUPERVISOR"}</span><span class="member-role-badge badge-council">{ms ? "MAJLIS" : "COUNCIL"}</span><small>ng.whoknowsme</small></div></div></article>
 <article class="discord-position"><h3>{ms ? "Pengurus Sumber Manusia" : "HR Manager"}</h3><p>{ms ? "Mengurus kenaikan pangkat kakitangan, kelayakan dan hal ehwal personel berkaitan." : "Manages staff promotions, qualifications and related personnel matters."}</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/raygaming.webp`} alt="RayGaming"><div><span class="member-role-badge badge-hr">{ms ? "PENGURUS SUMBER MANUSIA" : "HR MANAGER"}</span><strong>RayGaming</strong><small>raygaming0729</small></div></div></article>
 </div></section>
@@ -122,14 +122,14 @@ const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === '
 <article class="discord-position"><h3>MCDA — Discord Automation</h3><p>MCDA develops and manages the bot used by the MCDP Discord server.</p><div class="discord-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/unbreakilo.webp`} alt="Unbreakilo"><div><strong>Unbreakilo</strong><small>unbreakilo</small></div></div></article>
 </div></section>
 <section class="discord-department" data-org-department><h2>{ms ? "MODERASI" : "MODERATION"}</h2><div class="discord-department-intro"><article class="discord-info-block"><h3>{ms ? "Gambaran keseluruhan" : "Overview"}</h3><p>{ms ? "Jabatan Moderasi membantu mengekalkan komuniti Discord yang selamat, saling menghormati dan teratur." : "The Moderation Department helps maintain a safe, respectful and organized Discord community."}</p></article><article class="discord-info-block"><h3>{ms ? "Tujuan" : "Purpose"}</h3><p>{ms ? "Menyokong piawaian komuniti dan memastikan ahli dapat mengambil bahagian secara membina." : "Support community standards and ensure members can participate constructively."}</p></article><article class="discord-info-block"><h3>{ms ? "Tanggungjawab" : "Responsibilities"}</h3><ul><li>{ms ? "Memantau aktiviti komuniti" : "Monitor community activity"}</li><li>{ms ? "Menangani pelanggaran peraturan" : "Respond to rule violations"}</li><li>{ms ? "Membantu ahli yang menghadapi masalah berkaitan pelayan" : "Assist members with server concerns"}</li><li>{ms ? "Mengemukakan isu serius kepada pihak Pengurusan" : "Escalate serious issues to Management"}</li></ul></article></div><p class="discord-section-label">{ms ? "Peranan moderasi" : "Moderation roles"}</p><div class="discord-positions">
-<article class="discord-position"><h3>{ms ? "Ketua Moderator" : "Head Mod"}</h3><div class="discord-vacant">Position currently unassigned.</div></article>
-<article class="discord-position"><h3>{ms ? "Moderator Kanan" : "Senior Mod"}</h3><div class="discord-vacant">Position currently unassigned.</div></article>
-<article class="discord-position"><h3>{ms ? "Moderator Junior" : "Junior Mod"}</h3><div class="discord-vacant">Position currently unassigned.</div></article>
+<article class="discord-position"><h3>{ms ? "Ketua Moderator" : "Head Mod"}</h3><div class="discord-vacant">{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</div></article>
+<article class="discord-position"><h3>{ms ? "Moderator Kanan" : "Senior Mod"}</h3><div class="discord-vacant">{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</div></article>
+<article class="discord-position"><h3>{ms ? "Moderator Junior" : "Junior Mod"}</h3><div class="discord-vacant">{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</div></article>
 </div></section>
 <section class="discord-department" data-org-department><h2>{ms ? "HIBURAN" : "ENTERTAINMENT"}</h2><div class="discord-department-intro"><article class="discord-info-block"><h3>{ms ? "Gambaran keseluruhan" : "Overview"}</h3><p>{ms ? "Jabatan Hiburan merancang dan menyokong aktiviti yang menyatukan komuniti Discord." : "The Entertainment Department plans and supports activities that bring the Discord community together."}</p></article><article class="discord-info-block"><h3>{ms ? "Tujuan" : "Purpose"}</h3><p>{ms ? "Mewujudkan pengalaman komuniti yang menarik dan menggalakkan penyertaan ahli." : "Create engaging community experiences and encourage member participation."}</p></article><article class="discord-info-block"><h3>{ms ? "Tanggungjawab" : "Responsibilities"}</h3><ul><li>{ms ? "Merancang dan menyelaras acara komuniti" : "Plan and coordinate community events"}</li><li>{ms ? "Mengatur kakitangan dan jadual acara" : "Organize event staff and schedules"}</li><li>{ms ? "Menyokong pelaksanaan acara" : "Support event activities"}</li><li>{ms ? "Mengumpulkan maklum balas untuk menambah baik acara akan datang" : "Gather feedback to improve future events"}</li></ul></article></div><p class="discord-section-label">{ms ? "Peranan hiburan" : "Entertainment roles"}</p><div class="discord-positions">
-<article class="discord-position"><h3>{ms ? "Ketua Pasukan Acara" : "Event Team Leader"}</h3><div class="discord-vacant">Position currently unassigned.</div></article>
-<article class="discord-position"><h3>{ms ? "Pengurus Pasukan Acara" : "Event Team Manager"}</h3><div class="discord-vacant">Position currently unassigned.</div></article>
-<article class="discord-position"><h3>{ms ? "Kakitangan Pasukan Acara" : "Event Team Staff"}</h3><div class="discord-vacant">Position currently unassigned.</div></article>
+<article class="discord-position"><h3>{ms ? "Ketua Pasukan Acara" : "Event Team Leader"}</h3><div class="discord-vacant">{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</div></article>
+<article class="discord-position"><h3>{ms ? "Pengurus Pasukan Acara" : "Event Team Manager"}</h3><div class="discord-vacant">{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</div></article>
+<article class="discord-position"><h3>{ms ? "Kakitangan Pasukan Acara" : "Event Team Staff"}</h3><div class="discord-vacant">{ms ? 'Jawatan ini belum diisi.' : 'Position currently unassigned.'}</div></article>
 </div></section>
 </div>
 </section>
@@ -143,6 +143,45 @@ const ms = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL) === '
 <section class="discord-department"><h2>{ms ? "CAMPUR TANGAN PERTIKAIAN & PELAPORAN" : "ARGUMENT INTERVENTION & REPORTING"}</h2><div class="discord-info-block"><ul><li>{ms ? "Laporkan masalah melalui tiket sokongan Pusat Laporan dan bukannya bertengkar secara terbuka." : "Report problems through a Report Centre support ticket instead of arguing publicly."}</li><li>{ms ? "Patuhi arahan moderator." : "Follow moderator directions."}</li><li>{ms ? "Jika tidak bersetuju dengan keputusan moderasi, kemukakan Aduan Kakitangan secara peribadi melalui tiket sokongan." : "If you disagree with a moderation decision, submit a Staff Complaint through a support ticket privately."}</li></ul></div></section>
 </div></section>
 </main>
+<script>
+  const isMalay = document.documentElement.lang === "ms";
+  const search = document.getElementById("org-tree-search");
+  const tree = document.getElementById("org-tree-canvas");
+  const result = document.getElementById("org-tree-results");
+  const nodes = [...document.querySelectorAll("[data-org-node]")];
+  const departments = [...document.querySelectorAll("[data-org-department]")];
+  const expand = document.querySelector("[data-org-expand]");
+  const collapse = document.querySelector("[data-org-collapse]");
+
+  function applyOrganizationSearch() {
+    const query = (search?.value || "").trim().toLocaleLowerCase();
+    let visibleNodes = 0;
+    let visibleDepartments = 0;
+    nodes.forEach((node) => {
+      const ownText = `${node.dataset.search || ""} ${node.querySelector(":scope > summary")?.textContent || ""}`.toLocaleLowerCase();
+      const descendantMatch = [...node.querySelectorAll(":scope details[data-org-node]")].some((child) => `${child.dataset.search || ""} ${child.querySelector(":scope > summary")?.textContent || ""}`.toLocaleLowerCase().includes(query));
+      const matches = !query || ownText.includes(query) || descendantMatch;
+      node.hidden = !matches;
+      if (matches) visibleNodes += 1;
+      if (query && matches && (ownText.includes(query) || descendantMatch)) node.open = true;
+    });
+    departments.forEach((department) => {
+      const matches = !query || department.textContent.toLocaleLowerCase().includes(query);
+      department.hidden = !matches;
+      if (matches) visibleDepartments += 1;
+    });
+    if (result) result.textContent = !query
+      ? ""
+      : isMalay
+        ? `${visibleNodes} bahagian carta dan ${visibleDepartments} jabatan sepadan.`
+        : `${visibleNodes} chart sections and ${visibleDepartments} departments matched.`;
+  }
+
+  search?.addEventListener("input", applyOrganizationSearch);
+  expand?.addEventListener("click", () => nodes.forEach((node) => { if (!node.hidden) node.open = true; }));
+  collapse?.addEventListener("click", () => nodes.forEach((node) => { node.open = false; }));
+  applyOrganizationSearch();
+</script>
 </SiteLayout>
 <style>
 .discord-departments{display:grid;gap:34px}
