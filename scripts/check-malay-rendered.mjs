@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const pages = [
+  { route: 'index.html', label: 'homepage', required: ['Sebuah komuniti.', 'Tiga bahagian.', 'PENGASAS', 'PEMILIK', 'PENYELIA', 'PENGURUS SUMBER MANUSIA', 'Terokai MCDP'] },
+  { route: 'about.html/index.html', label: 'about', required: ['Lebih daripada sebuah', 'komuniti.', 'TENTANG KAMI', 'PENGHASILAN INTERAKTIF', 'AUTOMASI DISCORD'] },
+  { route: 'history.html/index.html', label: 'history', required: ['Sejarah', 'Maryna Coazt.', 'REKOD PERKEMBANGAN KAMI', 'Akhir 2026 – Kini', 'DITUBUHKAN 2026'] },
+  { route: 'discord.html/index.html', label: 'Discord', required: ['komuniti.', 'TENTANG PELAYAN', 'PENGURUSAN', 'PENGASAS', 'PEMILIK BERSAMA', 'Cari jawatan, jabatan atau individu'] },
+  { route: 'github.html/index.html', label: 'development', required: ['Idea menjadi', 'projek.', 'BAHAGIAN PEMBANGUNAN', 'PENGENDALIAN LAMAN WEB'] },
+  { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
+  { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
+  { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda', 'Bahasa yang tersedia'] },
+  { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Belum dikonfigurasikan'] },
+  { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
+];
+const forbiddenEnglish = [
+  'Official website of Maryna Coazt Development Project', 'Explore MCDP',
+  'Back to General Preferences', 'Loading member profile', 'Profile unavailable.',
+  'This profile is private, has been unpublished, or the link is invalid.',
+  'Late 2026 – Ongoing', 'Position currently unassigned.',
+];
+function visibleText(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+}
+for (const page of pages) {
+  const file = join('dist', 'ms', page.route);
+  assert.ok(existsSync(file), `Missing generated Malay ${page.label} page: ${file}`);
+  const html = readFileSync(file, 'utf8');
+  assert.match(html, /<html[^>]*lang=["']ms["']/, `Malay document language missing on ${page.label}`);
+  const text = visibleText(html);
+  for (const phrase of page.required) assert.ok(text.includes(phrase), `Malay ${page.label} page is missing rendered text: ${phrase}`);
+  for (const phrase of forbiddenEnglish) assert.ok(!text.includes(phrase), `English fallback remains visible on Malay ${page.label} page: ${phrase}`);
+}
+console.log(`Rendered Malay coverage passed: ${pages.length} generated public and settings pages checked for actual visible text.`);
