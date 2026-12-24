@@ -35,6 +35,9 @@ jobs:
       - name: Verify actual rendered Malay page content
         run: npm run check:ms:rendered
 
+      - name: Verify actual rendered Hindi page content
+        run: npm run check:hi:rendered
+
       - name: Prepare GitHub Pages base path for local checks
         run: ln -s dist Maryna-Coazt-Portfolio
 
