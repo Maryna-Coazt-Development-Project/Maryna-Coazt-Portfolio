@@ -20,6 +20,7 @@ const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_U
 const locale = getLocaleFromPath(Astro.url.pathname, basePath);
 const localeMeta = LOCALE_META[locale];
 const messages = getMessages(locale);
+const isMalay = locale === 'ms';
 const localizedMetadata = getPageMetadata(locale, Astro.url.pathname, { title, description });
 const canonicalPath = Astro.url.pathname.startsWith(basePath)
   ? Astro.url.pathname
@@ -119,19 +120,19 @@ const navItems = [
     <footer class="site-footer" aria-label={locale === 'ms' ? 'Pengaki rasmi MCDP' : 'Official MCDP footer'}>
       <div class="footer-main">
         <div class="footer-identity">
-          <a class="footer-brand" href={localizePath(basePath, locale, basePath)} aria-label="Maryna Coazt Development Project home">
+          <a class="footer-brand" href={localizePath(basePath, locale, basePath)} aria-label={isMalay ? "Laman utama Maryna Coazt Development Project" : "Maryna Coazt Development Project home"}>
             <img class="footer-logo" src={`${basePath}assets/profiles/mcdp.webp`} alt="" width="42" height="42" loading="lazy" />
             <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
           </a>
           <p>{messages.footerDescription ?? 'Maryna Coazt is the support community for every project under Maryna Coazt Development Project (MCDP), which operates as both a Discord community and a GitHub organization.'}</p>
         </div>
-        <nav class="footer-column" aria-label="Explore MCDP">
+        <nav class="footer-column" aria-label={isMalay ? 'Terokai MCDP' : 'Explore MCDP'}>
           <h2>{messages.footerExplore ?? 'Explore MCDP'}</h2>
           <a href={localizePath(basePath, locale, basePath)}>{messages.footerHome ?? 'Home'}</a>
           <a href={localizePath(`${basePath}about.html`, locale, basePath)}>{messages.footerAbout ?? 'About Us'}</a>
           <a href={localizePath(`${basePath}history.html`, locale, basePath)}>{messages.footerHistory ?? 'Our History'}</a>
         </nav>
-        <nav class="footer-column" aria-label="Organization">
+        <nav class="footer-column" aria-label={isMalay ? 'Organisasi' : 'Organization'}>
           <h2>{messages.footerOrganization ?? 'Organization'}</h2>
           <a href={localizePath(`${basePath}discord.html`, locale, basePath)}>{messages.footerDiscord ?? 'Discord Server'}</a>
           <a href={localizePath(`${basePath}github.html`, locale, basePath)}>{messages.footerDevelopment ?? 'Development'}</a>
@@ -145,10 +146,10 @@ const navItems = [
       </div>
       <div class="footer-bottom">
         <span>{footerCopyright} · <span data-year>2026</span></span>
-        <span>Official website of Maryna Coazt Development Project</span>
+        <span>{isMalay ? 'Laman rasmi Maryna Coazt Development Project' : 'Official website of Maryna Coazt Development Project'}</span>
       </div>
     </footer>
-    <button id="navigation-float" class="navigation-float" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
+    <button id="navigation-float" class="navigation-float" type="button" aria-label={isMalay ? "Kembali ke atas" : "Back to top"} title={isMalay ? "Kembali ke atas" : "Back to top"} hidden>↑</button>
     <script is:inline>
       (() => {
         const bar = document.querySelector('.mcdp-loading-progress');
