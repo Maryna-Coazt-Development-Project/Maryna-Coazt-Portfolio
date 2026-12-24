@@ -47,7 +47,7 @@ const websiteSchema = {
   name: 'Maryna Coazt Development Project',
   alternateName: ['MCDP', 'Maryna Coazt'],
   url: siteUrl,
-  inLanguage: ['en', 'ms'],
+  inLanguage: ['en', 'ms', 'hi', 'ar', 'zh'],
   publisher: { '@type': 'Organization', name: 'Maryna Coazt Development Project', url: siteUrl }
 };
 const navItems = [
@@ -64,6 +64,17 @@ const navItems = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        try {
+          const language = localStorage.getItem('mcdp-language');
+          if (['en','ms','hi','ar','zh'].includes(language)) {
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+          }
+        } catch {}
+      })();
+    </script>
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="ryJ8CeQ95XbSjIJjaqqA4XjEH0tp_My5x0Sjrvlz-Pc" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
