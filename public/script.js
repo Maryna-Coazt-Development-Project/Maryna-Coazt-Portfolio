@@ -305,10 +305,11 @@ function initializeSite() {
   };
   $$('[data-i18n]').forEach(el => { if(!el.dataset.english) el.dataset.english = el.innerHTML; });
   function applyLanguage(language) {
-    const selected = language === 'ms' ? 'ms' : 'en';
+    const selected = ['en','ms','hi','ar','zh'].includes(language) ? language : 'en';
     $$('h1,h2,h3').forEach(el=>{if(el.dataset.mcdpEnglishHeading===undefined){el.dataset.mcdpEnglishHeading=el.textContent.replace(/\s+/g,' ').trim();el.dataset.mcdpEnglishMarkup=el.innerHTML;}});
     writePreference('mcdp-language',selected);
     document.documentElement.lang = selected;
+    document.documentElement.dir = selected === 'ar' ? 'rtl' : 'ltr';
     $$('[data-i18n]').forEach(el => {
       const key=el.dataset.i18n;
       el.innerHTML=selected==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english;
