@@ -15,7 +15,12 @@ const zh = locale === 'zh';
       <a class="button button-primary" href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">{ms ? 'Sertai komuniti kami ↗' : hi ? 'हमारे समुदाय से जुड़ें ↗' : ar ? 'انضم إلى مجتمعنا ↗' : zh ? "加入我们的社区 ↗" : 'Join our community ↗'}</a>
       <a class="button button-quiet" href={`${import.meta.env.BASE_URL}about.html`}>{ms ? 'Kenali MCDP' : hi ? 'MCDP को जानें' : ar ? 'اكتشف MCDP' : zh ? "了解 MCDP" : 'Discover MCDP'}</a>
     </div>
+    <div class="hero-pill-row" aria-label={ms ? 'Saluran MCDP' : hi ? 'MCDP चैनल' : ar ? 'قنوات MCDP' : zh ? 'MCDP 平台' : 'MCDP platforms'}>
+      <span><i aria-hidden="true">◈</i>{ms ? 'Komuniti Discord' : hi ? 'Discord समुदाय' : ar ? 'مجتمع Discord' : zh ? 'Discord 社区' : 'Discord community'}</span>
+      <span><i aria-hidden="true">⌘</i>{ms ? 'Organisasi GitHub' : hi ? 'GitHub संगठन' : ar ? 'منظمة GitHub' : zh ? 'GitHub 组织' : 'GitHub organization'}</span>
+      <span><i aria-hidden="true">✦</i>{ms ? '3 bahagian pembangunan' : hi ? '3 विकास विभाग' : ar ? '3 أقسام تطوير' : zh ? '三个开发部门' : '3 development divisions'}</span>
+    </div>
   </div>
-  <div class="hero-emblem"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt={ms ? "Lambang MCDP" : hi ? "MCDP का प्रतीक" : ar ? "شعار MCDP" : zh ? "MCDP 标志" : "MCDP emblem"} /><small>MARYNA COAZT</small></div>
+  <div class="hero-emblem"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt={ms ? "Lambang MCDP" : hi ? "MCDP का प्रतीक" : ar ? "شعار MCDP" : zh ? "MCDP 标志" : "MCDP emblem"} /><small>MARYNA COAZT</small><span class="hero-emblem-caption">{ms ? 'DIBINA ATAS IDEA' : hi ? 'विचारों से निर्मित' : ar ? 'مبني على الأفكار' : zh ? '由创意构建' : 'BUILT ON IDEAS'}</span></div>
   <div class="hero-bottom"><span>{ms ? 'KOMUNITI · PEMBANGUNAN · KERJASAMA' : hi ? 'समुदाय · विकास · सहयोग' : ar ? 'المجتمع · التطوير · التعاون' : zh ? "社区 · 开发 · 合作" : 'COMMUNITY · DEVELOPMENT · COLLABORATION'}</span><a href="#home-overview">{ms ? 'TEROKAI LAMAN ↓' : hi ? 'देखने के लिए नीचे जाएँ ↓' : ar ? 'مرّر لاستكشاف المزيد ↓' : zh ? "向下滚动以探索 ↓" : 'SCROLL TO EXPLORE ↓'}</a></div>
 </section>
