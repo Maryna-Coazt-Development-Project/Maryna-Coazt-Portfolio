@@ -4,6 +4,7 @@ import { getLocaleFromPath } from '../i18n';
 const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
+const ar = locale === 'ar';
 ---
 
 <SiteLayout title={ms ? "Pembangunan | MCDP" : hi ? "विकास | MCDP" : "Development | MCDP"} description={ms ? "Terokai kerja pembangunan digital Maryna Coazt Development Project (MCDP), termasuk pembangunan laman web, projek permainan dan pembangunan bot." : hi ? "Maryna Coazt Development Project (MCDP) के डिजिटल विकास कार्यों को देखें, जिनमें वेबसाइट, गेम परियोजनाएँ और बॉट विकास शामिल हैं।" : "Explore the digital development work of Maryna Coazt Development Project (MCDP), including website development, game projects and bot development."} activePage="development" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
