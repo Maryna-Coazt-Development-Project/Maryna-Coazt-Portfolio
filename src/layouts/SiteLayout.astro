@@ -87,7 +87,7 @@ const navItems = [
     <meta property="og:description" content={effectiveDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${siteUrl}assets/profiles/mcdp.webp`} />
-    <meta property="og:image:alt" content="Maryna Coazt Development Project logo" />
+    <meta property="og:image:alt" content={isMalay ? "Logo Maryna Coazt Development Project" : isHindi ? "Maryna Coazt Development Project का लोगो" : isArabic ? "شعار Maryna Coazt Development Project" : "Maryna Coazt Development Project logo"} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={effectiveDescription} />
