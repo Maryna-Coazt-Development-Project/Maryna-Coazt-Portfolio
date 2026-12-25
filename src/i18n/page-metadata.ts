@@ -39,7 +39,7 @@ export function getPageMetadata(locale: Locale, pathname: string, fallback: Page
   if (!metadata) return fallback;
   const normalized = pathname.replace(/\/+$/, '') || '/';
   const match = Object.keys(metadata).sort((a, b) => b.length - a.length).find((route) => {
-    const normalizedRoute = route.replace(/\/+$/, '') || '/';
+    const normalizedRoute = route.endsWith('/') ? route.slice(0, -1) : route;
     return normalizedRoute === '/'
       ? normalized.endsWith(`/${locale}`) || normalized.endsWith(`/${locale}/index.html`) || normalized === '/'
       : normalized === normalizedRoute || normalized.endsWith(normalizedRoute);
