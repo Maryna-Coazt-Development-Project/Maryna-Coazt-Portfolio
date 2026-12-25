@@ -4,6 +4,7 @@ import { getLocaleFromPath } from '../i18n';
 const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
+const ar = locale === 'ar';
 ---
 <SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : "Member Profile | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : "A member profile published by its owner on Maryna Coazt Development Project."} activePage="">
 <main class="member-profile-page">
