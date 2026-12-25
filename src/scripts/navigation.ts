@@ -9,10 +9,11 @@ function initializeNavigation() {
   const isMalay = document.documentElement.lang === 'ms';
   const isHindi = document.documentElement.lang === 'hi';
   const isArabic = document.documentElement.lang === 'ar';
+  const isChinese = document.documentElement.lang === 'zh';
   const setMenuOpen = (open: boolean) => {
     navigation.classList.toggle('open', open);
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? (isMalay ? 'Tutup menu navigasi' : isHindi ? 'नेविगेशन मेनू बंद करें' : isArabic ? 'إغلاق قائمة التنقل' : 'Close navigation menu') : (isMalay ? 'Buka menu navigasi' : isHindi ? 'नेविगेशन मेनू खोलें' : isArabic ? 'فتح قائمة التنقل' : 'Open navigation menu'));
+    menuButton.setAttribute('aria-label', open ? (isMalay ? 'Tutup menu navigasi' : isHindi ? 'नेविगेशन मेनू बंद करें' : isArabic ? 'إغلاق قائمة التنقل' : isChinese ? '关闭导航菜单' : 'Close navigation menu') : (isMalay ? 'Buka menu navigasi' : isHindi ? 'नेविगेशन मेनू खोलें' : isArabic ? 'فتح قائمة التنقل' : isChinese ? '打开导航菜单' : 'Open navigation menu'));
     menuButton.textContent = open ? '×' : '☰';
   };
 
