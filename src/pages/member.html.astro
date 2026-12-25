@@ -7,15 +7,15 @@ const hi = locale === 'hi';
 const ar = locale === 'ar';
 const zh = locale === 'zh';
 ---
-<SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : ar ? "الملف الشخصي للعضو | MCDP" : "Member Profile | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : ar ? "ملف شخصي ينشره صاحبه على Maryna Coazt Development Project." : "A member profile published by its owner on Maryna Coazt Development Project."} activePage="">
+<SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : ar ? "الملف الشخصي للعضو | MCDP" : zh ? "成员资料 | MCDP" : "Member Profile | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : ar ? "ملف شخصي ينشره صاحبه على Maryna Coazt Development Project." : zh ? "由成员本人在 Maryna Coazt Development Project 发布的公开个人资料。" : "A member profile published by its owner on Maryna Coazt Development Project."} activePage="">
 <main class="member-profile-page">
   <section class="member-profile-shell">
-    <div id="member-profile-loading" class="member-profile-message">{ms ? "Memuatkan profil ahli…" : hi ? "सदस्य प्रोफ़ाइल लोड हो रही है…" : ar ? "جارٍ تحميل الملف الشخصي للعضو…" : "Loading member profile…" }</div>
+    <div id="member-profile-loading" class="member-profile-message">{ms ? "Memuatkan profil ahli…" : hi ? "सदस्य प्रोफ़ाइल लोड हो रही है…" : ar ? "جارٍ تحميل الملف الشخصي للعضو…" : zh ? "正在加载成员资料…" : "Loading member profile…" }</div>
     <div id="member-profile-unavailable" class="member-profile-message" hidden>
-      <span class="eyebrow">MCDP / {ms ? "PROFIL AHLI" : hi ? "सदस्य प्रोफ़ाइल" : ar ? "الملف الشخصي للعضو" : "MEMBER PROFILE"}</span>
-      <h1>{ms ? <>Profil <span>tidak tersedia.</span></> : hi ? <>प्रोफ़ाइल <span>उपलब्ध नहीं है।</span></> : ar ? <>الملف الشخصي <span>غير متاح.</span></> : <>Profile <span>unavailable.</span></>}</h1>
-      <p>{ms ? "Profil ini bersifat peribadi, telah dinyahterbitkan atau pautannya tidak sah." : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : ar ? "هذا الملف الشخصي خاص أو أُلغي نشره أو أن الرابط غير صالح." : "This profile is private, has been unpublished, or the link is invalid."}</p>
-      <a class="button button-primary" href={import.meta.env.BASE_URL}>{ms ? "Kembali ke MCDP" : hi ? "MCDP पर वापस जाएँ" : ar ? "العودة إلى MCDP" : "Return to MCDP"}</a>
+      <span class="eyebrow">MCDP / {ms ? "PROFIL AHLI" : hi ? "सदस्य प्रोफ़ाइल" : ar ? "الملف الشخصي للعضو" : zh ? "成员资料" : "MEMBER PROFILE"}</span>
+      <h1>{ms ? <>Profil <span>tidak tersedia.</span></> : hi ? <>प्रोफ़ाइल <span>उपलब्ध नहीं है।</span></> : ar ? <>الملف الشخصي <span>غير متاح.</span></> : zh ? <>资料<span>暂不可用。</span></> : <>Profile <span>unavailable.</span></>}</h1>
+      <p>{ms ? "Profil ini bersifat peribadi, telah dinyahterbitkan atau pautannya tidak sah." : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : ar ? "هذا الملف الشخصي خاص أو أُلغي نشره أو أن الرابط غير صالح." : zh ? "此资料为私密资料、已取消发布，或链接无效。" : "This profile is private, has been unpublished, or the link is invalid."}</p>
+      <a class="button button-primary" href={import.meta.env.BASE_URL}>{ms ? "Kembali ke MCDP" : hi ? "MCDP पर वापस जाएँ" : ar ? "العودة إلى MCDP" : zh ? "返回 MCDP" : "Return to MCDP"}</a>
     </div>
     <article id="member-profile-card" class="member-public-card" hidden>
       <div id="member-public-banner" class="member-public-banner"></div>
@@ -26,10 +26,10 @@ const zh = locale === 'zh';
         <div id="member-presence" class="member-presence" data-presence-user="" hidden aria-live="polite"></div>
         <p id="member-public-username" class="member-public-username" hidden></p>
         <p id="member-public-bio" class="member-public-bio" hidden></p>
-        <a id="member-public-website" class="member-public-website" target="_blank" rel="noopener noreferrer" hidden>{ms ? "Lawati laman web" : hi ? "वेबसाइट देखें" : ar ? "زيارة الموقع الإلكتروني" : "Visit website"}</a>
+        <a id="member-public-website" class="member-public-website" target="_blank" rel="noopener noreferrer" hidden>{ms ? "Lawati laman web" : hi ? "वेबसाइट देखें" : ar ? "زيارة الموقع الإلكتروني" : zh ? "访问网站" : "Visit website"}</a>
       </div>
     </article>
-    <p class="member-public-footnote">{ms ? "Diterbitkan oleh ahli Maryna Coazt Development Project."  : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : ar ? "نشره أحد أعضاء Maryna Coazt Development Project." : "Published by a member of Maryna Coazt Development Project."}</p>
+    <p class="member-public-footnote">{ms ? "Diterbitkan oleh ahli Maryna Coazt Development Project."  : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : ar ? "نشره أحد أعضاء Maryna Coazt Development Project." : zh ? "由 Maryna Coazt Development Project 的成员发布。" : "Published by a member of Maryna Coazt Development Project."}</p>
   </section>
 </main>
 <style>
@@ -57,6 +57,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const ms = document.documentElement.lang === 'ms';
 const hi = document.documentElement.lang === 'hi';
 const ar = document.documentElement.lang === 'ar';
+const zh = document.documentElement.lang === 'zh';
 const supabase = createClient('https://ulkxudwcxzrvmgjkusdu.supabase.co','sb_publishable_ObTT4yRluTNmGCVQn8ONTw_pXcNX6a-');
 const loading=document.querySelector('#member-profile-loading');
 const unavailable=document.querySelector('#member-profile-unavailable');
@@ -67,7 +68,7 @@ async function loadPublicProfile(){
   const {data,error}=await supabase.from('member_public_profiles').select('username,display_name,avatar_path,bio,website_url,banner_path,profile_accent_color,avatar_frame,profile_card_style').eq('id',id).maybeSingle();
   loading.hidden=true;
   if(error || !data){unavailable.hidden=false;return;}
-  const name=data.display_name || (ms ? 'Ahli MCDP' : hi ? 'MCDP सदस्य' : ar ? 'عضو في MCDP' : 'MCDP member');
+  const name=data.display_name || (ms ? 'Ahli MCDP' : hi ? 'MCDP सदस्य' : ar ? 'عضو في MCDP' : zh ? 'MCDP 成员' : 'MCDP member');
   const accent=/^#[0-9a-f]{6}$/i.test(data.profile_accent_color || '') ? data.profile_accent_color : '#B89A62';
   const frame=['none','gold','silver','gradient'].includes(data.avatar_frame) ? data.avatar_frame : 'none';
   const style=['classic','minimal','glass'].includes(data.profile_card_style) ? data.profile_card_style : 'classic';
@@ -82,7 +83,7 @@ async function loadPublicProfile(){
   if(data.website_url && /^https:\/\//i.test(data.website_url)){website.href=data.website_url;website.hidden=false;}
   const placeholder=document.querySelector('#member-public-avatar-placeholder');if(frame!=='none')placeholder.classList.add('frame-'+frame);
   const storage=supabase.storage.from('member-avatars');
-  if(data.avatar_path){const avatar=document.querySelector('#member-public-avatar');avatar.src=storage.getPublicUrl(data.avatar_path).data.publicUrl;avatar.alt=ms ? 'Gambar profil '+name : hi ? name+' की प्रोफ़ाइल तस्वीर' : ar ? 'الصورة الشخصية لـ '+name : name+' profile picture';if(frame!=='none')avatar.classList.add('frame-'+frame);avatar.hidden=false;document.querySelector('#member-public-avatar-placeholder').hidden=true;}
+  if(data.avatar_path){const avatar=document.querySelector('#member-public-avatar');avatar.src=storage.getPublicUrl(data.avatar_path).data.publicUrl;avatar.alt=ms ? 'Gambar profil '+name : hi ? name+' की प्रोफ़ाइल तस्वीर' : ar ? 'الصورة الشخصية لـ '+name : zh ? name+' 的头像' : name+' profile picture';if(frame!=='none')avatar.classList.add('frame-'+frame);avatar.hidden=false;document.querySelector('#member-public-avatar-placeholder').hidden=true;}
   if(data.banner_path){document.querySelector('#member-public-banner').style.backgroundImage='url("'+storage.getPublicUrl(data.banner_path).data.publicUrl+'")';}
   document.querySelector('#member-presence').dataset.presenceUser=id;
   card.hidden=false;
