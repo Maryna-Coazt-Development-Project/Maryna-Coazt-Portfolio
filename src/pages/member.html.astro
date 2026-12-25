@@ -6,15 +6,15 @@ const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
 ---
-<SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : "الملف الشخصي للعضو | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : "ملف شخصي ينشره صاحبه على Maryna Coazt Development Project."} activePage="">
+<SiteLayout title={ms ? "Profil Ahli | MCDP" : hi ? "सदस्य प्रोफ़ाइल | MCDP" : ar ? "الملف الشخصي للعضو | MCDP" : "Member Profile | MCDP"} description={ms ? "Profil ahli yang diterbitkan secara umum oleh pemiliknya di Maryna Coazt Development Project." : hi ? "Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।" : ar ? "ملف شخصي ينشره صاحبه على Maryna Coazt Development Project." : "A member profile published by its owner on Maryna Coazt Development Project."} activePage="">
 <main class="member-profile-page">
   <section class="member-profile-shell">
-    <div id="member-profile-loading" class="member-profile-message">{ms ? "Memuatkan profil ahli…" : hi ? "सदस्य प्रोफ़ाइल लोड हो रही है…" : "جارٍ تحميل الملف الشخصي للعضو…" }</div>
+    <div id="member-profile-loading" class="member-profile-message">{ms ? "Memuatkan profil ahli…" : hi ? "सदस्य प्रोफ़ाइल लोड हो रही है…" : ar ? "جارٍ تحميل الملف الشخصي للعضو…" : "Loading member profile…" }</div>
     <div id="member-profile-unavailable" class="member-profile-message" hidden>
-      <span class="eyebrow">MCDP / {ms ? "PROFIL AHLI" : hi ? "सदस्य प्रोफ़ाइल" : "الملف الشخصي للعضو"}</span>
-      <h1>{ms ? <>Profil <span>tidak tersedia.</span></> : hi ? <>प्रोफ़ाइल <span>उपलब्ध नहीं है।</span></> : <>الملف الشخصي <span>غير متاح.</span></>}</h1>
-      <p>{ms ? "Profil ini bersifat peribadi, telah dinyahterbitkan atau pautannya tidak sah." : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : "هذا الملف الشخصي خاص أو أُلغي نشره أو أن الرابط غير صالح."}</p>
-      <a class="button button-primary" href={import.meta.env.BASE_URL}>{ms ? "Kembali ke MCDP" : hi ? "MCDP पर वापस जाएँ" : "العودة إلى MCDP"}</a>
+      <span class="eyebrow">MCDP / {ms ? "PROFIL AHLI" : hi ? "सदस्य प्रोफ़ाइल" : ar ? "الملف الشخصي للعضو" : "MEMBER PROFILE"}</span>
+      <h1>{ms ? <>Profil <span>tidak tersedia.</span></> : hi ? <>प्रोफ़ाइल <span>उपलब्ध नहीं है।</span></> : ar ? <>الملف الشخصي <span>غير متاح.</span></> : <>Profile <span>unavailable.</span></>}</h1>
+      <p>{ms ? "Profil ini bersifat peribadi, telah dinyahterbitkan atau pautannya tidak sah." : hi ? "यह प्रोफ़ाइल निजी है, अप्रकाशित कर दी गई है या इसका लिंक अमान्य है।" : ar ? "هذا الملف الشخصي خاص أو أُلغي نشره أو أن الرابط غير صالح." : "This profile is private, has been unpublished, or the link is invalid."}</p>
+      <a class="button button-primary" href={import.meta.env.BASE_URL}>{ms ? "Kembali ke MCDP" : hi ? "MCDP पर वापस जाएँ" : ar ? "العودة إلى MCDP" : "Return to MCDP"}</a>
     </div>
     <article id="member-profile-card" class="member-public-card" hidden>
       <div id="member-public-banner" class="member-public-banner"></div>
@@ -25,10 +25,10 @@ const ar = locale === 'ar';
         <div id="member-presence" class="member-presence" data-presence-user="" hidden aria-live="polite"></div>
         <p id="member-public-username" class="member-public-username" hidden></p>
         <p id="member-public-bio" class="member-public-bio" hidden></p>
-        <a id="member-public-website" class="member-public-website" target="_blank" rel="noopener noreferrer" hidden>{ms ? "Lawati laman web" : hi ? "वेबसाइट देखें" : "زيارة الموقع الإلكتروني"}</a>
+        <a id="member-public-website" class="member-public-website" target="_blank" rel="noopener noreferrer" hidden>{ms ? "Lawati laman web" : hi ? "वेबसाइट देखें" : ar ? "زيارة الموقع الإلكتروني" : "Visit website"}</a>
       </div>
     </article>
-    <p class="member-public-footnote">{ms ? "Diterbitkan oleh ahli Maryna Coazt Development Project."  : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : "نشره أحد أعضاء Maryna Coazt Development Project."}</p>
+    <p class="member-public-footnote">{ms ? "Diterbitkan oleh ahli Maryna Coazt Development Project."  : hi ? "Maryna Coazt Development Project के एक सदस्य द्वारा प्रकाशित।" : ar ? "نشره أحد أعضاء Maryna Coazt Development Project." : "Published by a member of Maryna Coazt Development Project."}</p>
   </section>
 </main>
 <style>
