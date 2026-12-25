@@ -38,10 +38,11 @@ export function getPageMetadata(locale: Locale, pathname: string, fallback: Page
   const metadata = locale === 'ms' ? msMetadata : locale === 'ar' ? arMetadata : null;
   if (!metadata) return fallback;
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  const match = Object.keys(metadata).sort((a, b) => b.length - a.length).find((route) =>
-    route === '/'
+  const match = Object.keys(metadata).sort((a, b) => b.length - a.length).find((route) => {
+    const normalizedRoute = route.replace(/\\/+$/, '') || '/';
+    return normalizedRoute === '/'
       ? normalized === `/${locale}` || normalized === `/${locale}/index.html` || normalized === '/'
-      : normalized.endsWith(route)
-  );
+      : normalized === normalizedRoute || normalized.endsWith(normalizedRoute);
+  });
   return match ? metadata[match] : fallback;
 }
