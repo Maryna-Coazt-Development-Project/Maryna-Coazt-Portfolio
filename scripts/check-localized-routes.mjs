@@ -30,4 +30,23 @@ for (const locale of locales) {
     }
   }
 }
-console.log(`Localized route check passed: ${locales.length} locales × ${routes.length} routes.`);
+
+const excludedPages = [
+  { route: '403.html/index.html', label: '403', phrases: ['Access ', 'restricted.', 'This resource is not available with the current access permissions.', 'Return home', 'Contact MCDP'] },
+  { route: '404.html/index.html', label: '404', phrases: ['Page not ', 'found.', 'The page may have moved, been renamed, or no longer exists.', 'Return home', 'About MCDP'] },
+  { route: 'maintenance.html/index.html', label: 'maintenance', phrases: ['We’ll be ', 'right back.', 'The website is temporarily undergoing maintenance while improvements are being applied.', 'Return home', 'Official Discord'] },
+];
+
+for (const locale of locales) {
+  for (const page of excludedPages) {
+    const html = readFileSync(join('dist', locale, page.route), 'utf8');
+    for (const phrase of page.phrases) {
+      assert.ok(html.includes(phrase), `Excluded ${page.label} body content changed for ${locale}: missing "${phrase}"`);
+    }
+  }
+}
+
+const sharedScript = readFileSync('public/script.js', 'utf8');
+assert.match(sharedScript, /preserveEnglishBody/, 'Shared language script must preserve excluded error-page body content.');
+
+console.log(`Localized route check passed: ${locales.length} locales × ${routes.length} routes; excluded error-page body content preserved.`);
