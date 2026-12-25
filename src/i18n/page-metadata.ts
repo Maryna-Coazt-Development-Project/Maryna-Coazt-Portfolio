@@ -19,7 +19,7 @@ const msMetadata: Record<string, PageMetadata> = {
 };
 
 const arMetadata: Record<string, PageMetadata> = {
-  '/': { title: 'الرئيسية | MCDP', description: 'تعرّف على Maryna Coazt Development Project (MCDP) وأقسام التطوير وفريق القيادة وتاريخ المشروع ومجتمع Discord الرسمي.' },
+  '/': { title: 'Maryna Coazt Development Project | الموقع الرسمي', description: 'تعرّف على Maryna Coazt Development Project (MCDP) وأقسام التطوير وفريق القيادة وتاريخ المشروع ومجتمع Discord الرسمي.' },
   '/about.html': { title: 'من نحن | MCDP', description: 'تعرّف على Maryna Coazt Development Project ومجتمع الدعم على Discord ومنظمة GitHub وأقسام التطوير الثلاثة.' },
   '/history.html': { title: 'تاريخنا | MCDP', description: 'السجل التاريخي الموثق لـ Maryna Coazt وChillHub Community وAstryne Odyssey وMaryna Coazt Development Project.' },
   '/discord.html': { title: 'مجتمع Discord | MCDP', description: 'تعرّف على مجتمع Maryna Coazt الرسمي على Discord وهيكله التنظيمي ومشاركة المجتمع وإرشادات الخادم.' },
