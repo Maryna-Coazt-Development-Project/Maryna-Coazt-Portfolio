@@ -17,6 +17,20 @@ const forbidden=['Official website of Maryna Coazt Development Project','Explore
 function visibleText(html){return html.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();}
 for(const page of pages){const file=join('dist','hi',page.route);assert.ok(existsSync(file),`Missing generated Hindi ${page.label} page: ${file}`);const html=readFileSync(file,'utf8');assert.match(html,/<html[^>]*lang=["']hi["']/, `Hindi document language missing on ${page.label}`);const title=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]??'';const description=html.match(/<meta name=[\"']description[\"'] content=[\"']([^\"']*)[\"']/i)?.[1]??'';assert.ok(title.includes(page.title),`Hindi ${page.label} title is missing localized metadata: ${page.title}`);assert.ok(description.includes(page.description),`Hindi ${page.label} description is missing localized metadata: ${page.description}`);const text=visibleText(html);for(const phrase of page.required)assert.ok(text.includes(phrase),`Hindi ${page.label} page is missing rendered text: ${phrase}`);for(const attr of page.requiredAttributes??[])assert.ok(html.includes(attr),`Hindi ${page.label} page is missing localized control text: ${attr}`);for(const phrase of forbidden)assert.ok(!text.includes(phrase),`English fallback remains visible on Hindi ${page.label} page: ${phrase}`);}
 
+
+const excludedMetadata = [
+  { route: '403.html/index.html', title: 'पहुँच प्रतिबंधित | MCDP', description: 'वर्तमान अनुमति के साथ इस संसाधन तक पहुँचना उपलब्ध नहीं है।' },
+  { route: '404.html/index.html', title: 'पृष्ठ नहीं मिला | MCDP', description: 'MCDP की आधिकारिक वेबसाइट पर अनुरोधित पृष्ठ नहीं मिला।' },
+  { route: 'maintenance.html/index.html', title: 'रखरखाव जारी | MCDP', description: 'MCDP वेबसाइट पर अस्थायी रूप से रखरखाव किया जा रहा है।' }
+];
+for (const page of excludedMetadata) {
+  const html = readFileSync(join('dist', 'hi', page.route), 'utf8');
+  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] ?? '';
+  const description = html.match(/<meta name=["']description["'] content=["']([^"']*)["']/i)?.[1] ?? '';
+  assert.ok(title.includes(page.title), `Hindi ${page.route} title metadata is not localized.`);
+  assert.ok(description.includes(page.description), `Hindi ${page.route} description metadata is not localized.`);
+}
+
 const typography = readFileSync('public/responsive.css', 'utf8');
 assert.ok(typography.includes('html[lang="hi"] body'), 'Hindi-specific typography rules are missing.');
 assert.ok(typography.includes('"Noto Sans Devanagari"'), 'Devanagari font fallback stack is missing.');
