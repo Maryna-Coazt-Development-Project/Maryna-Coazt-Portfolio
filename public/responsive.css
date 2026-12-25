@@ -659,3 +659,79 @@ html[dir="rtl"] select {
   direction: rtl;
   text-align: right;
 }
+
+
+/* RTL refinements for History and Discord layouts */
+html[dir="rtl"] .timeline {
+  padding-left: 0;
+  padding-right: 27px;
+}
+html[dir="rtl"] .timeline::before {
+  left: auto;
+  right: 8px;
+}
+html[dir="rtl"] .timeline-item::before {
+  left: auto;
+  right: -25px;
+}
+html[dir="rtl"] .org-caption {
+  text-align: right;
+}
+html[dir="rtl"] .discord-info-block ul {
+  padding-left: 0;
+  padding-right: 17px;
+}
+html[dir="rtl"] .org-node-children {
+  margin: 15px 22px 0 0;
+  padding: 0 20px 2px 0;
+  border-left: 0;
+  border-right: 1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+}
+html[dir="rtl"] .org-node-panel {
+  margin: 0 14px 0 0;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+html[dir="rtl"] .member-role-badge {
+  margin-left: 0;
+  margin-right: 7px;
+}
+html[dir="rtl"] .main-nav a.active::after {
+  left: auto;
+  right: 13px;
+}
+html[dir="rtl"] .page-progress {
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .switch span::after {
+  left: auto;
+  right: 4px;
+}
+html[dir="rtl"] .switch input:checked + span::after {
+  transform: translateX(-21px);
+}
+@media (max-width: 700px) {
+  html[dir="rtl"] .timeline {
+    padding-right: 23px;
+  }
+  html[dir="rtl"] .timeline-item::before {
+    right: -21px;
+  }
+  html[dir="rtl"] .org-node-children {
+    margin-right: 10px;
+    padding-right: 12px;
+  }
+  html[dir="rtl"] .org-node-panel {
+    margin-right: 8px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 520px) {
+  html[dir="rtl"] .timeline {
+    padding-right: 18px;
+  }
+  html[dir="rtl"] .timeline-item::before {
+    right: -17px;
+  }
+}
