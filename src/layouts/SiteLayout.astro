@@ -30,7 +30,7 @@ const canonicalPath = Astro.url.pathname.startsWith(basePath)
   : `${basePath}${Astro.url.pathname.substring(1)}`;
 const effectiveTitle = localizedMetadata.title;
 const effectiveDescription = localizedMetadata.description;
-const canonicalUrl = (effectiveTitle.startsWith('Page Not Found') || effectiveTitle.startsWith('Halaman Tidak Ditemui') || effectiveTitle.startsWith('الصفحة غير موجودة') || effectiveTitle.startsWith('页面未找到'))
+const canonicalUrl = (effectiveTitle.startsWith('Page Not Found') || effectiveTitle.startsWith('Halaman Tidak Ditemui') || effectiveTitle.startsWith('पृष्ठ नहीं मिला') || effectiveTitle.startsWith('الصفحة غير موجودة') || effectiveTitle.startsWith('页面未找到'))
   ? 'https://maryna-coazt-development-project.github.io/Maryna-Coazt-Portfolio/'
   : new URL(canonicalPath, Astro.site ?? 'https://maryna-coazt-development-project.github.io').toString();
 const pageTitle = effectiveTitle.includes('MCDP') ? effectiveTitle : `${effectiveTitle} | MCDP — Maryna Coazt Development Project`;
