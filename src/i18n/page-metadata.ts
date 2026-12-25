@@ -41,7 +41,7 @@ export function getPageMetadata(locale: Locale, pathname: string, fallback: Page
   const match = Object.keys(metadata).sort((a, b) => b.length - a.length).find((route) => {
     const normalizedRoute = route.replace(/\/+$/, '') || '/';
     return normalizedRoute === '/'
-      ? normalized === `/${locale}` || normalized === `/${locale}/index.html` || normalized === '/'
+      ? normalized.endsWith(`/${locale}`) || normalized.endsWith(`/${locale}/index.html`) || normalized === '/'
       : normalized === normalizedRoute || normalized.endsWith(normalizedRoute);
   });
   return match ? metadata[match] : fallback;
