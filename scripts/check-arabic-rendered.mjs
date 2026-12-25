@@ -52,6 +52,7 @@ const rtlCss = readFileSync('public/responsive.css', 'utf8');
 assert.ok(rtlCss.includes('html[dir="rtl"] .timeline'), 'Arabic RTL timeline overrides are missing.');
 assert.ok(rtlCss.includes('html[dir="rtl"] .org-node-children'), 'Arabic RTL organization-chart overrides are missing.');
 const sharedScript = readFileSync('public/script.js', 'utf8');
+assert.ok(sharedScript.includes('routeLanguage=document.documentElement.lang'), 'Localized route must take priority over stale language preferences.');
 for (const phrase of ['العودة إلى الأعلى','إظهار زر العودة إلى الأعلى','arabicAttributeTranslations','preserveEnglishBody']) {
   assert.ok(sharedScript.includes(phrase), `Shared Arabic browser localization is missing: ${phrase}`);
 }
