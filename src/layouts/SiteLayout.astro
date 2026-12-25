@@ -104,6 +104,17 @@ const navItems = [
     <script>import '../scripts/locale-links.ts';</script>
     <script>import '../scripts/presence.ts';</script>
     <script src={`${basePath}script.js`} defer></script>
+    <script is:inline>
+      (() => {
+        if (!('serviceWorker' in navigator)) return;
+        const basePath = '/Maryna-Coazt-Portfolio/';
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register(basePath + 'sw.js', { scope: basePath, updateViaCache: 'none' })
+            .then(registration => registration.update())
+            .catch(() => { /* Caching is optional; keep normal navigation available. */ });
+        }, { once: true });
+      })();
+    </script>
   </head>
   <body>
     <div class="mcdp-loading-progress" role="progressbar" aria-label={messages.loadingPage} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
