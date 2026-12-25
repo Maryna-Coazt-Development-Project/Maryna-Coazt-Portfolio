@@ -4,6 +4,7 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
+const zh = locale === 'zh';
 ---
 <section class="section home-milestones">
   <div class="section-heading"><span class="eyebrow">{ms ? '04 / SEJARAH KAMI' : hi ? '04 / हमारा इतिहास' : ar ? '04 / تاريخنا' : '04 / OUR HISTORY'}</span><h2>{ms ? <>Daripada asas komuniti kepada <span>MCDP.</span></> : hi ? <>समुदाय की शुरुआत से <span>MCDP.</span> तक।</> : ar ? <>من جذور المجتمع إلى <span>MCDP.</span></> : <>From community roots to <span>MCDP.</span></>}</h2><p>{ms ? 'Tiga identiti komuniti yang membentuk Maryna Coazt.' : hi ? 'Maryna Coazt को आकार देने वाली तीन सामुदायिक पहचानें।' : ar ? 'الهويات المجتمعية الثلاث التي شكّلت Maryna Coazt.' : 'The three community identities that shaped Maryna Coazt.'}</p></div>
