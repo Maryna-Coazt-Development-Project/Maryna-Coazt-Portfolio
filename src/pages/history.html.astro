@@ -128,6 +128,7 @@ const zh = locale === 'zh';
 <p class="governance-intro">{ms ? 'Struktur ini membezakan pasukan dan jawatankuasa ChillHub, pasukan Astryne Odyssey, serta Majlis, jabatan dan bahagian pembangunan Maryna Coazt.' : hi ? "यह संरचना ChillHub की टीमों और समितियों, Astryne Odyssey की टीमों तथा Maryna Coazt की परिषद, विभागों और विकास प्रभागों को अलग-अलग दर्शाती है।" : ar ? "يوضح هذا الهيكل الفرق بين فرق ولجان ChillHub، وفرق Astryne Odyssey، ومجلس وأقسام وقطاعات تطوير Maryna Coazt." : zh ? "此架构分别展示 ChillHub 的团队与委员会、Astryne Odyssey 的团队，以及 Maryna Coazt 的理事会、部门和开发单位。" : 'This structure distinguishes ChillHub teams and committees, Astryne Odyssey teams, and the Council, departments and development divisions of Maryna Coazt.'}</p>
 <div class="governance-comparison governance-three-eras">
 <article class="governance-era governance-era-legacy">
+<div class="governance-era-brand"><div class="governance-era-logo"><img src={`${import.meta.env.BASE_URL}assets/profiles/chillhub.webp`} alt="ChillHub Community logo" width="76" height="76" loading="lazy" decoding="async" /></div><div class="governance-era-brand-copy"><span class="governance-era-brand-label">FOUNDATION COMMUNITY</span><span class="governance-era-brand-name">ChillHub</span></div><span class="governance-era-brand-index">01</span></div>
 <div class="governance-era-heading"><span class="governance-era-index">CHILLHUB COMMUNITY</span><span class="governance-era-period">01 · TEAMS & COMMITTEES</span></div>
 <h3>01 / Team</h3><div class="governance-role-list">
 <div class="governance-role governance-role-block"><div><strong>ChillHub Management Team (CMaT)</strong><span>Owner · Co Owner</span></div></div>
@@ -139,6 +140,7 @@ const zh = locale === 'zh';
 <div class="governance-role governance-role-block"><div><strong>Chess Academy Committee (CAC)</strong><span>Leader · Manager · Helper</span></div></div></div>
 </article>
 <article class="governance-era governance-era-astryne">
+<div class="governance-era-brand"><div class="governance-era-logo"><img src={`${import.meta.env.BASE_URL}assets/profiles/astryne.webp`} alt="Astryne Odyssey logo" width="76" height="76" loading="lazy" decoding="async" /></div><div class="governance-era-brand-copy"><span class="governance-era-brand-label">SUCCESSOR COMMUNITY</span><span class="governance-era-brand-name">Astryne Odyssey</span></div><span class="governance-era-brand-index">02</span></div>
 <div class="governance-era-heading"><span class="governance-era-index">ASTRYNE ODYSSEY</span><span class="governance-era-period">02 · TEAMS</span></div>
 <h3>01 / Team</h3><div class="governance-role-list">
 <div class="governance-role governance-role-block"><div><strong>Astryne Management Team (AMaT)</strong><span>Owner · Co Owner · Supervisor</span></div></div>
@@ -146,6 +148,7 @@ const zh = locale === 'zh';
 <div class="governance-role governance-role-block"><div><strong>Astryne Entertainment Team (AET)</strong><span>ELT · EMT · ETS</span></div></div></div>
 </article>
 <article class="governance-era governance-era-current">
+<div class="governance-era-brand"><div class="governance-era-logo"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt="Maryna Coazt Development Project logo" width="76" height="76" loading="lazy" decoding="async" /></div><div class="governance-era-brand-copy"><span class="governance-era-brand-label">CURRENT ORGANIZATION</span><span class="governance-era-brand-name">Maryna Coazt</span></div><span class="governance-era-brand-index">03</span></div>
 <div class="governance-era-heading"><span class="governance-era-index">MARYNA COAZT</span><span class="governance-era-period">03 · CURRENT STRUCTURE</span></div>
 <h3>01 / The Council</h3><div class="governance-role-list"><div class="governance-role governance-role-block"><div><strong>The Council</strong><span>Founder · Owner · Co Owner · Supervisor · HR Manager</span></div></div></div>
 <h3>02 / Department</h3><div class="governance-role-list">
@@ -484,6 +487,95 @@ const zh = locale === 'zh';
 }
 @media (hover: none) {
   .identity-card:hover, .timeline-item:hover { transform: none; }
+}
+
+
+/* Branded governance cards */
+.governance-era {
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 21px 21px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.10);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.governance-era::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #77a8d8, #c9a45b);
+}
+.governance-era::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  top: 70px;
+  right: -105px;
+  border: 1px solid rgba(201,164,91,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(201,164,91,.025), 0 0 0 38px rgba(201,164,91,.018);
+  pointer-events: none;
+}
+.governance-era:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(0,0,0,.16);
+}
+.governance-era-astryne::before { background: linear-gradient(90deg,#9c8ce0,#75d8d3); }
+.governance-era-current::before { background: linear-gradient(90deg,#c9a45b,#f0d69a,#75d8d3); }
+.governance-era-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  margin: 0 -21px 18px;
+  padding: 20px 21px 17px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(115deg,rgba(255,255,255,.035),transparent 75%);
+}
+.governance-era-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: 1px solid rgba(201,164,91,.32);
+  border-radius: 17px;
+  background: rgba(201,164,91,.09);
+  box-shadow: 0 7px 20px rgba(0,0,0,.16), inset 0 0 18px rgba(255,255,255,.035);
+}
+.governance-era-logo img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 11px;
+  filter: drop-shadow(0 4px 9px rgba(0,0,0,.24));
+}
+.governance-era-astryne .governance-era-logo { border-color: rgba(156,140,224,.45); background: rgba(156,140,224,.1); }
+.governance-era-current .governance-era-logo { border-color: rgba(201,164,91,.5); background: rgba(201,164,91,.12); }
+.governance-era-brand-copy { display: grid; gap: 5px; min-width: 0; }
+.governance-era-brand-label { color: var(--dim); font-size: 8px; font-weight: 900; letter-spacing: .14em; line-height: 1.5; }
+.governance-era-brand-name { color: var(--text); font: 800 clamp(15px,1.6vw,19px)/1.2 'Manrope',sans-serif; overflow-wrap: anywhere; }
+.governance-era-brand-index { margin-left: auto; color: var(--dim); font: 800 27px/1 'Manrope',sans-serif; opacity: .48; }
+.governance-era-heading { position: relative; z-index: 1; }
+.governance-era h3 { position: relative; z-index: 1; margin-top: 22px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.governance-role { position: relative; z-index: 1; background: linear-gradient(120deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); }
+.governance-era-astryne .governance-role-mark { background: rgba(156,140,224,.13); color: #b9aaf5; }
+.governance-era-current .governance-role { border-color: rgba(201,164,91,.18); }
+@media (max-width: 720px) {
+  .governance-era { padding: 0 17px 18px; }
+  .governance-era-brand { margin: 0 -17px 15px; padding: 16px 17px 14px; }
+  .governance-era-logo { flex-basis: 56px; width: 56px; height: 56px; border-radius: 14px; }
+  .governance-era-logo img { width: 42px; height: 42px; }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .governance-era { transition: none; }
+  .governance-era:hover { transform: none; }
 }
 
 </style>
