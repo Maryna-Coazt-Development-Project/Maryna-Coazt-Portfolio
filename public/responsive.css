@@ -735,3 +735,28 @@ html[dir="rtl"] .switch input:checked + span::after {
     right: -17px;
   }
 }
+
+
+/* Simplified Chinese typography */
+html[lang="zh"] body {
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Heiti SC", Arial, sans-serif;
+  line-height: 1.65;
+}
+html[lang="zh"] .eyebrow,
+html[lang="zh"] .role-label,
+html[lang="zh"] .brand strong,
+html[lang="zh"] .brand small,
+html[lang="zh"] .hero h1,
+html[lang="zh"] .page-hero h1,
+html[lang="zh"] .discord-info-block h3,
+html[lang="zh"] .discord-department > h2,
+html[lang="zh"] .org-top strong,
+html[lang="zh"] .org-unit strong {
+  letter-spacing: normal;
+}
+html[lang="zh"] input,
+html[lang="zh"] textarea,
+html[lang="zh"] select,
+html[lang="zh"] button {
+  font-family: inherit;
+}
