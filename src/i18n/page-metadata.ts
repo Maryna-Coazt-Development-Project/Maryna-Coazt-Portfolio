@@ -18,13 +18,30 @@ const msMetadata: Record<string, PageMetadata> = {
   '/settings/accessibility/': { title: 'Kebolehcapaian | MCDP', description: 'Terokai pilihan kebolehcapaian untuk menjadikan laman web MCDP lebih mudah digunakan.' },
 };
 
+const arMetadata: Record<string, PageMetadata> = {
+  '/': { title: 'الرئيسية | MCDP', description: 'تعرّف على Maryna Coazt Development Project (MCDP) وأقسام التطوير وفريق القيادة وتاريخ المشروع ومجتمع Discord الرسمي.' },
+  '/about.html': { title: 'من نحن | MCDP', description: 'تعرّف على Maryna Coazt Development Project ومجتمع الدعم على Discord ومنظمة GitHub وأقسام التطوير الثلاثة.' },
+  '/history.html': { title: 'تاريخنا | MCDP', description: 'السجل التاريخي الموثق لـ Maryna Coazt وChillHub Community وAstryne Odyssey وMaryna Coazt Development Project.' },
+  '/discord.html': { title: 'مجتمع Discord | MCDP', description: 'تعرّف على مجتمع Maryna Coazt الرسمي على Discord وهيكله التنظيمي ومشاركة المجتمع وإرشادات الخادم.' },
+  '/github.html': { title: 'التطوير | MCDP', description: 'استكشف أعمال التطوير الرقمي في Maryna Coazt Development Project، بما في ذلك تطوير المواقع ومشاريع الألعاب والروبوتات.' },
+  '/member.html': { title: 'الملف الشخصي للعضو | MCDP', description: 'ملف شخصي ينشره صاحبه على Maryna Coazt Development Project.' },
+  '/403.html': { title: 'الوصول مقيّد | MCDP', description: 'الوصول إلى هذا المورد مقيّد.' },
+  '/404.html': { title: 'الصفحة غير موجودة | MCDP', description: 'لم يتم العثور على الصفحة المطلوبة في موقع MCDP الرسمي.' },
+  '/maintenance.html': { title: 'الصيانة | MCDP', description: 'يخضع موقع MCDP لصيانة مؤقتة.' },
+  '/settings/': { title: 'الإعدادات | MCDP', description: 'إدارة التفضيلات العامة وخيارات موقع MCDP.' },
+  '/settings/language/': { title: 'اللغة | MCDP', description: 'اختر اللغة المستخدمة في جميع صفحات موقع MCDP.' },
+  '/settings/appearance/': { title: 'المظهر | MCDP', description: 'خصّص مظهر موقع MCDP على جهازك.' },
+  '/settings/accessibility/': { title: 'إمكانية الوصول | MCDP', description: 'استكشف خيارات إمكانية الوصول لتسهيل استخدام موقع MCDP.' },
+};
+
 export function getPageMetadata(locale: Locale, pathname: string, fallback: PageMetadata): PageMetadata {
-  if (locale !== 'ms') return fallback;
+  const metadata = locale === 'ms' ? msMetadata : locale === 'ar' ? arMetadata : null;
+  if (!metadata) return fallback;
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  const match = Object.keys(msMetadata).sort((a, b) => b.length - a.length).find((route) =>
+  const match = Object.keys(metadata).sort((a, b) => b.length - a.length).find((route) =>
     route === '/'
       ? normalized.endsWith('/ms') || normalized.endsWith('/ms/index.html') || normalized === '/'
       : normalized.endsWith(route)
   );
-  return match ? msMetadata[match] : fallback;
+  return match ? metadata[match] : fallback;
 }
