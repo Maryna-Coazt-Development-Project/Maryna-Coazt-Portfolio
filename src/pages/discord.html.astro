@@ -5,6 +5,7 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
+const zh = locale === 'zh';
 ---
 
 <SiteLayout title={ms ? "Pelayan Discord | MCDP" : hi ? "Discord सर्वर | MCDP" : ar ? "خادم Discord | MCDP" : "Discord Server | MCDP"} description={ms ? "Sertai Maryna Coazt, komuniti sokongan rasmi bagi setiap projek di bawah Maryna Coazt Development Project (MCDP). Baca piawaian komuniti dan terokai bahagian kami." : hi ? "Maryna Coazt से जुड़ें, जो Maryna Coazt Development Project (MCDP) की सभी परियोजनाओं का आधिकारिक सहायता समुदाय है। सामुदायिक नियम पढ़ें और विभागों को जानें।" : ar ? "انضم إلى Maryna Coazt، مجتمع الدعم الرسمي لجميع المشاريع التابعة لـ Maryna Coazt Development Project (MCDP). اطّلع على معايير المجتمع واستكشف أقسامنا." : "Join Maryna Coazt, the official support community for every project under Maryna Coazt Development Project (MCDP). Read our community standards and explore our divisions."} activePage="discord" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
