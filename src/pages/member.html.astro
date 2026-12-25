@@ -66,7 +66,7 @@ async function loadPublicProfile(){
   const {data,error}=await supabase.from('member_public_profiles').select('username,display_name,avatar_path,bio,website_url,banner_path,profile_accent_color,avatar_frame,profile_card_style').eq('id',id).maybeSingle();
   loading.hidden=true;
   if(error || !data){unavailable.hidden=false;return;}
-  const name=data.display_name || (ms ? 'Ahli MCDP' : hi ? 'MCDP सदस्य' : 'عضو في MCDP');
+  const name=data.display_name || (ms ? 'Ahli MCDP' : hi ? 'MCDP सदस्य' : ar ? 'عضو في MCDP' : 'MCDP member');
   const accent=/^#[0-9a-f]{6}$/i.test(data.profile_accent_color || '') ? data.profile_accent_color : '#B89A62';
   const frame=['none','gold','silver','gradient'].includes(data.avatar_frame) ? data.avatar_frame : 'none';
   const style=['classic','minimal','glass'].includes(data.profile_card_style) ? data.profile_card_style : 'classic';
