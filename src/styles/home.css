@@ -626,3 +626,181 @@
   .home-page .milestone-preview:hover .milestone-preview-identity img,
   .home-page .contact-links a:hover { transform: none; }
 }
+
+
+/* Section 03 — distinct division identity cards. */
+.home-page .home-divisions .division-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:clamp(14px,2vw,22px);
+}
+.home-page .home-divisions .division-card {
+  --division-accent:#e5c77f;
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  min-height:390px;
+  padding:clamp(20px,2.3vw,29px);
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--division-accent) 24%,var(--home-glass-line));
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 90% 14%,color-mix(in srgb,var(--division-accent) 15%,transparent),transparent 45%),
+    linear-gradient(150deg,rgba(19,33,52,.97),rgba(10,20,34,.94));
+  box-shadow:0 20px 48px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.075);
+  text-decoration:none;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.home-page .home-divisions .division-card-mcip { --division-accent:#e6bd73; }
+.home-page .home-divisions .division-card-mcwo { --division-accent:#7ed8c5; }
+.home-page .home-divisions .division-card-mcda { --division-accent:#9eb8f0; }
+.home-page .home-divisions .division-card::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-76px;
+  top:95px;
+  width:220px;
+  aspect-ratio:1;
+  border:1px solid color-mix(in srgb,var(--division-accent) 22%,transparent);
+  border-radius:50%;
+  box-shadow:0 0 0 22px color-mix(in srgb,var(--division-accent) 4%,transparent),
+             0 0 0 48px color-mix(in srgb,var(--division-accent) 3%,transparent);
+  pointer-events:none;
+}
+.home-page .home-divisions .division-card-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  color:rgba(224,235,248,.58);
+  font:800 9px/1.3 'Manrope',sans-serif;
+  letter-spacing:.13em;
+}
+.home-page .home-divisions .division-status {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:color-mix(in srgb,var(--division-accent) 85%,white);
+  text-align:right;
+}
+.home-page .home-divisions .division-status i {
+  width:6px;
+  height:6px;
+  flex:0 0 6px;
+  border-radius:50%;
+  background:var(--division-accent);
+  box-shadow:0 0 11px color-mix(in srgb,var(--division-accent) 65%,transparent);
+}
+.home-page .home-divisions .division-visual {
+  display:grid;
+  place-items:center;
+  width:76px;
+  height:76px;
+  margin:27px 0 17px;
+  border:1px solid color-mix(in srgb,var(--division-accent) 38%,transparent);
+  border-radius:22px;
+  color:var(--division-accent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--division-accent) 13%,transparent),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.14);
+}
+.home-page .home-divisions .division-visual svg { width:48px;height:48px; }
+.home-page .home-divisions .division-code {
+  display:block;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  color:var(--division-accent);
+  font:900 clamp(25px,2.5vw,32px)/1 'Manrope',sans-serif;
+  letter-spacing:.075em;
+}
+.home-page .home-divisions .role-label {
+  display:inline-flex;
+  margin-top:10px;
+  padding:6px 9px;
+  border:1px solid color-mix(in srgb,var(--division-accent) 23%,transparent);
+  border-radius:7px;
+  background:color-mix(in srgb,var(--division-accent) 7%,transparent);
+  color:color-mix(in srgb,var(--division-accent) 88%,white);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.12em;
+  line-height:1.35;
+}
+.home-page .home-divisions .division-card h3 {
+  max-width:22ch;
+  margin:17px 0 9px;
+  color:#f1f5fb;
+  font:750 clamp(17px,1.55vw,20px)/1.35 'Manrope',sans-serif;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.home-page .home-divisions .division-card p {
+  flex:1;
+  margin:0;
+  color:rgba(207,220,237,.72);
+  font-size:12px;
+  line-height:1.85;
+}
+.home-page .home-divisions .division-card-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin-top:22px;
+  padding-top:15px;
+  border-top:1px solid rgba(190,210,235,.14);
+  color:var(--division-accent);
+  font-size:11px;
+  font-weight:800;
+}
+.home-page .home-divisions .division-card-footer b {
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  border:1px solid color-mix(in srgb,var(--division-accent) 32%,transparent);
+  border-radius:50%;
+  background:color-mix(in srgb,var(--division-accent) 8%,transparent);
+  font-size:15px;
+  transition:transform .25s ease,background .25s ease;
+}
+.home-page .home-divisions .division-card:hover {
+  transform:translateY(-6px);
+  border-color:color-mix(in srgb,var(--division-accent) 58%,transparent);
+  box-shadow:0 27px 58px rgba(0,0,0,.25),0 0 32px color-mix(in srgb,var(--division-accent) 7%,transparent),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.home-page .home-divisions .division-card:hover .division-card-footer b {
+  transform:translate(2px,-2px);
+  background:color-mix(in srgb,var(--division-accent) 17%,transparent);
+}
+.home-page .home-divisions .division-card:focus-visible {
+  outline:2px solid var(--division-accent);
+  outline-offset:4px;
+}
+@media(max-width:900px) {
+  .home-page .home-divisions .division-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-page .home-divisions .division-card { min-height:370px; }
+}
+@media(max-width:620px) {
+  .home-page .home-divisions .division-grid { grid-template-columns:minmax(0,1fr); }
+  .home-page .home-divisions .division-card { min-height:0;padding:22px;border-radius:18px; }
+  .home-page .home-divisions .division-visual { width:64px;height:64px;margin:21px 0 14px;border-radius:18px; }
+  .home-page .home-divisions .division-visual svg { width:42px;height:42px; }
+  .home-page .home-divisions .division-card h3 { font-size:19px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-page .home-divisions .division-card,
+  .home-page .home-divisions .division-card-footer b { transition:none; }
+  .home-page .home-divisions .division-card:hover { transform:none; }
+}
