@@ -825,3 +825,128 @@
   border-color:color-mix(in srgb,var(--division-accent) 42%,rgba(190,205,224,.14));
   box-shadow:0 24px 48px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);
 }
+
+
+/* Hero card finish — refined framing, typography and emblem detail. */
+.home-page .hero {
+  isolation:isolate;
+  border-bottom:1px solid rgba(177,204,232,.12);
+}
+.home-page .hero::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:.34;
+  background:
+    linear-gradient(90deg,rgba(190,213,238,.08) 1px,transparent 1px),
+    linear-gradient(rgba(190,213,238,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(115deg,#000,transparent 72%);
+}
+.home-page .hero-content { z-index:2; }
+.home-page .hero-welcome {
+  width:fit-content;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+  padding:8px 12px;
+  border:1px solid rgba(220,194,137,.25);
+  border-radius:7px;
+  background:rgba(220,194,137,.055);
+  color:#e6c987;
+  font-size:9px;
+  letter-spacing:.19em;
+}
+.home-page .hero-welcome::before {
+  content:"";
+  width:6px;
+  height:6px;
+  flex:0 0 6px;
+  border-radius:2px;
+  background:var(--gold-light);
+  box-shadow:0 0 12px rgba(220,190,125,.5);
+}
+.home-page .hero h1 .home-main-title {
+  max-width:11ch;
+  text-wrap:balance;
+  text-shadow:0 8px 35px rgba(0,0,0,.2);
+}
+.home-page .hero h1 .home-main-title span {
+  background:linear-gradient(100deg,#f0d99f 0%,#d6b66e 58%,#a9c8df 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.home-page .hero-content>p {
+  max-width:60ch;
+  color:rgba(220,231,244,.78);
+  line-height:1.95;
+}
+.home-page .hero-emblem {
+  position:relative;
+  z-index:2;
+  min-width:clamp(190px,22vw,250px);
+  min-height:250px;
+  justify-content:center;
+  border-color:rgba(190,218,246,.2);
+  border-radius:22px;
+  background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.018));
+}
+.home-page .hero-emblem::before,
+.home-page .hero-emblem::after {
+  content:"";
+  position:absolute;
+  width:17px;
+  height:17px;
+  pointer-events:none;
+}
+.home-page .hero-emblem::before {
+  top:10px;left:10px;
+  border-top:1px solid rgba(226,199,139,.75);
+  border-left:1px solid rgba(226,199,139,.75);
+}
+.home-page .hero-emblem::after {
+  right:10px;bottom:10px;
+  border-right:1px solid rgba(226,199,139,.75);
+  border-bottom:1px solid rgba(226,199,139,.75);
+}
+.home-page .hero-emblem img {
+  width:clamp(112px,14vw,158px);
+  max-height:158px;
+  object-fit:contain;
+}
+.home-page .hero-emblem small {
+  margin-top:12px;
+  color:rgba(238,244,251,.9);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+.home-page .hero-pill-row span {
+  border-radius:8px;
+  background:rgba(255,255,255,.035);
+  border-color:rgba(177,205,235,.15);
+}
+.home-page .hero-actions .button {
+  min-height:46px;
+  border-radius:9px;
+}
+.home-page .hero-bottom {
+  z-index:2;
+  border-top:1px solid rgba(177,204,232,.12);
+}
+@media(max-width:760px) {
+  .home-page .hero-emblem { min-width:0;min-height:0; }
+  .home-page .hero::after { background-size:40px 40px; }
+}
+@media(max-width:520px) {
+  .home-page .hero-welcome { max-width:100%;font-size:8px;letter-spacing:.13em; }
+  .home-page .hero h1 .home-main-title { max-width:100%; }
+  .home-page .hero-emblem { width:min(100%,220px);margin:18px auto 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-page .hero-emblem img { transition:none; }
+}
