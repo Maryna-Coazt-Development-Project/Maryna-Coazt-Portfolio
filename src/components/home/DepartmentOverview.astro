@@ -4,6 +4,7 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
+const zh = locale === 'zh';
 ---
 <section class="section home-divisions" id="home-divisions">
   <div class="section-heading"><span class="eyebrow">{ms ? '03 / PROJEK KAMI' : hi ? '03 / हमारी परियोजनाएँ' : ar ? '03 / مشاريعنا' : '03 / OUR PROJECTS'}</span><h2>{ms ? <>Tiga bahagian. <span>Satu organisasi.</span></> : hi ? <>तीन विभाग। <span>एक संगठन।</span></> : ar ? <>ثلاثة أقسام. <span>منظمة واحدة.</span></> : <>Three divisions. <span>One organization.</span></>}</h2><p>{ms ? 'Setiap bahagian MCDP mempunyai peranan tersendiri dalam menghasilkan, mengendalikan dan menyokong projek kami.' : hi ? 'MCDP का प्रत्येक विभाग हमारी परियोजनाओं के निर्माण, संचालन और सहायता में एक विशिष्ट भूमिका निभाता है।' : ar ? 'لكل قسم من أقسام MCDP دور مميز في إنشاء مشاريعنا وتشغيلها ودعمها.' : 'Each MCDP division has a distinct role in creating, operating and supporting our projects.'}</p></div>
