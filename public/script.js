@@ -20,7 +20,7 @@ if (!window.__mcdpLanguageControlBound) {
     document.documentElement.dataset.theme=theme;
     if(document.body) document.body.classList.toggle('light',theme==='light');
     const themeSwitch=document.querySelector('#theme-switch');
-    if(themeSwitch){themeSwitch.checked=theme==='light';themeSwitch.setAttribute('aria-checked',String(theme==='light'));const lang=document.documentElement.lang;const labels={ms:theme==='light'?'Tukar ke tema gelap':'Tukar ke tema cerah',hi:theme==='light'?'डार्क थीम पर स्विच करें':'लाइट थीम पर स्विच करें'};themeSwitch.setAttribute('aria-label',labels[lang]||(theme==='light'?'Switch to dark theme':'Switch to light theme'));}
+    if(themeSwitch){themeSwitch.checked=theme==='light';themeSwitch.setAttribute('aria-checked',String(theme==='light'));const lang=document.documentElement.lang;const labels={ms:theme==='light'?'Tukar ke tema gelap':'Tukar ke tema cerah',hi:theme==='light'?'डार्क थीम पर स्विच करें':'लाइट थीम पर स्विच करें',ar:theme==='light'?'التبديل إلى المظهر الداكن':'التبديل إلى المظهر الفاتح'};themeSwitch.setAttribute('aria-label',labels[lang]||(theme==='light'?'Switch to dark theme':'Switch to light theme'));}
     document.querySelectorAll('[data-theme-choice]').forEach(button=>{
       const active=button.dataset.themeChoice===theme;
       button.classList.toggle('selected',active);
@@ -820,6 +820,17 @@ function initializeSite() {
       'Search the organizational chart and departments':'संगठन चार्ट और विभाग खोजें',
       'Back to top':'ऊपर जाएँ','Show back-to-top button':'ऊपर जाने का बटन दिखाएँ'
     };
+    const arabicAttributeTranslations = {
+      'Open navigation menu':'فتح قائمة التنقل','Close navigation menu':'إغلاق قائمة التنقل',
+      'Main navigation':'التنقل الرئيسي','Official MCDP footer':'تذييل MCDP الرسمي',
+      'Maryna Coazt Development Project home':'الصفحة الرئيسية لمشروع Maryna Coazt للتطوير',
+      'MCDP logo':'شعار MCDP','Alti profile picture':'الصورة الشخصية لـ Alti',
+      'Unbreakilo profile picture':'الصورة الشخصية لـ Unbreakilo','Subaru profile picture':'الصورة الشخصية لـ Subaru',
+      'RayGaming profile picture':'الصورة الشخصية لـ RayGaming',
+      'Search positions, departments or people...':'ابحث عن المناصب أو الأقسام أو الأشخاص...',
+      'Search the organizational chart and departments':'ابحث في الهيكل التنظيمي والأقسام',
+      'Back to top':'العودة إلى الأعلى','Show back-to-top button':'إظهار زر العودة إلى الأعلى'
+    };
     $('[aria-label],[title],[placeholder],img[alt]').forEach(el=>{
       ['aria-label','title','placeholder','alt'].forEach(attribute=>{
         const current=el.getAttribute(attribute);
@@ -827,7 +838,7 @@ function initializeSite() {
         const sourceKey='mcdpEnglish'+attribute.replace(/[^a-z]/gi,'').replace(/^./,c=>c.toUpperCase());
         if(el.dataset[sourceKey]===undefined)el.dataset[sourceKey]=current;
         const original=el.dataset[sourceKey];
-        const translated=selected==='ms'?(attributeTranslations[original]||textTranslations[original]):selected==='hi'?(hindiAttributeTranslations[original]||localizedTextTranslations.hi?.[original]):null;
+        const translated=selected==='ms'?(attributeTranslations[original]||textTranslations[original]):selected==='hi'?(hindiAttributeTranslations[original]||localizedTextTranslations.hi?.[original]):selected==='ar'?(arabicAttributeTranslations[original]||localizedTextTranslations.ar?.[original]):null;
         el.setAttribute(attribute,translated||original);
       });
     });
@@ -913,9 +924,9 @@ function initializeSite() {
       window.__mcdpLocalizationObserver.observe(document.body, {childList:true,subtree:true});
     }
     const navToggle=$('#navigation-toggle');
-    if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':selected==='hi'?'ऊपर जाने का बटन दिखाएँ':'Show back-to-top button');
+    if(navToggle)navToggle.setAttribute('aria-label',selected==='ms'?'Tunjukkan butang kembali ke atas':selected==='hi'?'ऊपर जाने का बटन दिखाएँ':selected==='ar'?'إظهار زر العودة إلى الأعلى':'Show back-to-top button');
     const floatButton=$('#navigation-float');
-    if(floatButton){const label=selected==='ms'?'Kembali ke atas':selected==='hi'?'ऊपर जाएँ':'Back to top';floatButton.setAttribute('aria-label',label);floatButton.title=label;}
+    if(floatButton){const label=selected==='ms'?'Kembali ke atas':selected==='hi'?'ऊपर जाएँ':selected==='ar'?'العودة إلى الأعلى':'Back to top';floatButton.setAttribute('aria-label',label);floatButton.title=label;}
     const titleLabels={
       en:{Settings:'Settings','About Us':'About Us','Our History':'Our History',Development:'Development','Discord Server':'Discord Server','General Preferences':'General Preferences',Language:'Language',Appearance:'Appearance',Accessibility:'Accessibility'},
       ms:{Settings:'Tetapan','About Us':'Mengenai Kami','Our History':'Sejarah Kami',Development:'Pembangunan','Discord Server':'Pelayan Discord','General Preferences':'Keutamaan Umum',Language:'Bahasa',Appearance:'Penampilan',Accessibility:'Kebolehcapaian'},
@@ -976,7 +987,7 @@ function initializeSite() {
   let navigationEnabled=readPreference('mcdp-navigation','true')!=='false';
   if(navigationToggle){
     navigationToggle.checked=navigationEnabled;
-    navigationToggle.setAttribute('aria-label',document.documentElement.lang==='ms'?'Tunjukkan butang kembali ke atas':document.documentElement.lang==='hi'?'ऊपर जाने का बटन दिखाएँ':'Show back-to-top button');
+    navigationToggle.setAttribute('aria-label',document.documentElement.lang==='ms'?'Tunjukkan butang kembali ke atas':document.documentElement.lang==='hi'?'ऊपर जाने का बटन दिखाएँ':document.documentElement.lang==='ar'?'إظهار زر العودة إلى الأعلى':'Show back-to-top button');
     if(navigationToggle.dataset.settingsBound!=='true'){
       navigationToggle.dataset.settingsBound='true';
       navigationToggle.addEventListener('change',()=>{
@@ -991,7 +1002,7 @@ function initializeSite() {
   if(!topButton){
     topButton=document.createElement('button');
     topButton.id='navigation-float';topButton.className='navigation-float';topButton.type='button';
-    topButton.textContent='↑';const topLabel=document.documentElement.lang==='ms'?'Kembali ke atas':document.documentElement.lang==='hi'?'ऊपर जाएँ':'Back to top';topButton.setAttribute('aria-label',topLabel);topButton.title=topLabel;
+    topButton.textContent='↑';const topLabel=document.documentElement.lang==='ms'?'Kembali ke atas':document.documentElement.lang==='hi'?'ऊपर जाएँ':document.documentElement.lang==='ar'?'العودة إلى الأعلى':'Back to top';topButton.setAttribute('aria-label',topLabel);topButton.title=topLabel;
     document.body.appendChild(topButton);
   }
   topButton.hidden=!navigationEnabled;
