@@ -26,13 +26,13 @@ const forbiddenEnglish = [
 ];
 
 function visibleText(html) {
-  return html.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
-    .replace(/<!--[\\s\\S]*?-->/g, ' ')
+  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/\\s+/g, ' ').trim();
+    .replace(/\s+/g, ' ').trim();
 }
 
 for (const page of pages) {
@@ -40,7 +40,7 @@ for (const page of pages) {
   assert.ok(existsSync(file), `Missing generated Chinese ${page.label} page: ${file}`);
   const html = readFileSync(file, 'utf8');
   assert.match(html, /<html[^>]*lang=["']zh["'][^>]*dir=["']ltr["']|<html[^>]*dir=["']ltr["'][^>]*lang=["']zh["']/, `Chinese document language or LTR direction missing on ${page.label}`);
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] ?? '';
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '';
   const description = html.match(/<meta name=["']description["'] content=["']([^"']*)["']/i)?.[1] ?? '';
   assert.ok(title.includes(page.title), `Chinese ${page.label} title is missing localized metadata: ${page.title}`);
   assert.ok(description.includes(page.description), `Chinese ${page.label} description is missing localized metadata: ${page.description}`);
