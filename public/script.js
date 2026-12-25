@@ -973,7 +973,8 @@ function initializeSite() {
   }
   const readPreference=(key,fallback)=>{try{return window.localStorage.getItem(key)??fallback;}catch{return fallback;}};
   const writePreference=(key,value)=>{try{window.localStorage.setItem(key,value);}catch{ /* Preferences remain usable for this page view. */ }};
-  const savedLanguage=readPreference('mcdp-language','en');
+  const routeLanguage=document.documentElement.lang;
+  const savedLanguage=['en','ms','hi','ar','zh'].includes(routeLanguage)?routeLanguage:readPreference('mcdp-language','en');
   const savedTheme=readPreference('mcdp-theme','dark');
   applyLanguage(savedLanguage);applyTheme(savedTheme);
   $$('[data-theme-choice]').forEach(b=>{
