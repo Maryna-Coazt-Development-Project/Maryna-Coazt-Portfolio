@@ -54,7 +54,7 @@ function renderMemberPresence() {
     const entries = Object.values(state).flat().filter(item => item.user_id === userId);
     node.className = 'member-presence';
     if (!entries.length) {
-      node.textContent = document.documentElement.lang === 'ms' ? 'Luar talian' : document.documentElement.lang === 'hi' ? 'ऑफ़लाइन' : 'Offline';
+      node.textContent = document.documentElement.lang === 'ms' ? 'Luar talian' : document.documentElement.lang === 'hi' ? 'ऑफ़लाइन' : document.documentElement.lang === 'ar' ? 'غير متصل' : 'Offline';
       node.classList.add('presence-offline');
       node.hidden = false;
       return;
@@ -65,7 +65,8 @@ function renderMemberPresence() {
     node.classList.add('presence-' + mode);
     const isMalay = document.documentElement.lang === 'ms';
     const isHindi = document.documentElement.lang === 'hi';
-    const labels = isMalay ? { online: 'Dalam talian', idle: 'Tidak aktif', dnd: 'Jangan ganggu' } : isHindi ? { online: 'ऑनलाइन', idle: 'निष्क्रिय', dnd: 'परेशान न करें' } : { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb' };
+    const isArabic = document.documentElement.lang === 'ar';
+    const labels = isMalay ? { online: 'Dalam talian', idle: 'Tidak aktif', dnd: 'Jangan ganggu' } : isHindi ? { online: 'ऑनलाइन', idle: 'निष्क्रिय', dnd: 'परेशान न करें' } : isArabic ? { online: 'متصل', idle: 'غير نشط', dnd: 'عدم الإزعاج' } : { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb' };
     const message = preferred.custom_status ? ' · ' + preferred.custom_status : '';
     node.textContent = (preferred.custom_emoji ? preferred.custom_emoji + ' ' : '') + labels[mode] + message;
     node.hidden = false;
