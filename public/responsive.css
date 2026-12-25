@@ -588,3 +588,74 @@ button, input, select, textarea { font-size: max(16px, 1em); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Arabic RTL layout */
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] .brand,
+html[dir="rtl"] .footer-brand {
+  direction: ltr;
+}
+html[dir="rtl"] .brand strong,
+html[dir="rtl"] .brand small,
+html[dir="rtl"] .footer-brand strong,
+html[dir="rtl"] .footer-brand small {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .role-label,
+html[dir="rtl"] .brand strong,
+html[dir="rtl"] .brand small,
+html[dir="rtl"] .hero h1,
+html[dir="rtl"] .page-hero h1 {
+  letter-spacing: normal;
+}
+html[dir="rtl"] .hero-emblem {
+  right: auto;
+  left: 14%;
+}
+html[dir="rtl"] .hero:after,
+html[dir="rtl"] .page-hero:after {
+  right: auto;
+  left: 7%;
+}
+html[dir="rtl"] .hero-bottom {
+  direction: rtl;
+}
+html[dir="rtl"] .navigation-float {
+  right: auto;
+  left: 14px;
+}
+html[dir="rtl"] .footer-column a:hover {
+  transform: translateX(-2px);
+}
+html[dir="rtl"] .button,
+html[dir="rtl"] .button-row,
+html[dir="rtl"] .hero-actions,
+html[dir="rtl"] .contact-links,
+html[dir="rtl"] .main-nav,
+html[dir="rtl"] .segmented {
+  direction: rtl;
+}
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] .ltr-content {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+html[dir="rtl"] input[type="search"],
+html[dir="rtl"] input[type="text"],
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  direction: rtl;
+  text-align: right;
+}
