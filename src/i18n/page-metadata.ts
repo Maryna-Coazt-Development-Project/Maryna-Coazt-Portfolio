@@ -18,6 +18,22 @@ const msMetadata: Record<string, PageMetadata> = {
   '/settings/accessibility/': { title: 'Kebolehcapaian | MCDP', description: 'Terokai pilihan kebolehcapaian untuk menjadikan laman web MCDP lebih mudah digunakan.' },
 };
 
+const hiMetadata: Record<string, PageMetadata> = {
+  '/': { title: 'Maryna Coazt Development Project | आधिकारिक वेबसाइट', description: 'Maryna Coazt Development Project (MCDP), इसके विकास विभागों, नेतृत्व टीम, परियोजना इतिहास और आधिकारिक Discord समुदाय के बारे में जानें।' },
+  '/about.html': { title: 'हमारे बारे में | MCDP', description: 'Maryna Coazt Development Project, इसके Discord सहायता समुदाय, GitHub संगठन और तीन विकास विभागों के बारे में जानें।' },
+  '/history.html': { title: 'हमारा इतिहास | MCDP', description: 'Maryna Coazt और Maryna Coazt Development Project का इतिहास—2026 में समुदाय की शुरुआत से लेकर ChillHub युग और MCDP के पुनर्गठन तक।' },
+  '/discord.html': { title: 'Discord सर्वर | MCDP', description: 'Maryna Coazt के आधिकारिक Discord सहायता समुदाय, संगठनात्मक संरचना, सामुदायिक भागीदारी और सर्वर नियमों के बारे में जानें।' },
+  '/github.html': { title: 'विकास | MCDP', description: 'Maryna Coazt Development Project के डिजिटल विकास कार्यों को जानें, जिनमें वेबसाइट, गेम परियोजनाएँ और बॉट विकास शामिल हैं।' },
+  '/member.html': { title: 'सदस्य प्रोफ़ाइल | MCDP', description: 'Maryna Coazt Development Project पर सदस्य द्वारा सार्वजनिक की गई प्रोफ़ाइल।' },
+  '/403.html': { title: 'पहुँच प्रतिबंधित | MCDP', description: 'वर्तमान अनुमति के साथ इस संसाधन तक पहुँचना उपलब्ध नहीं है।' },
+  '/404.html': { title: 'पृष्ठ नहीं मिला | MCDP', description: 'MCDP की आधिकारिक वेबसाइट पर अनुरोधित पृष्ठ नहीं मिला।' },
+  '/maintenance.html': { title: 'रखरखाव जारी | MCDP', description: 'MCDP वेबसाइट पर अस्थायी रूप से रखरखाव किया जा रहा है।' },
+  '/settings/': { title: 'सामान्य प्राथमिकताएँ | MCDP', description: 'इस डिवाइस पर MCDP वेबसाइट की सामान्य प्राथमिकताओं और विकल्पों को प्रबंधित करें।' },
+  '/settings/language/': { title: 'भाषा | MCDP', description: 'MCDP वेबसाइट के सभी पृष्ठों में उपयोग की जाने वाली भाषा चुनें।' },
+  '/settings/appearance/': { title: 'रूप-रंग | MCDP', description: 'अपने डिवाइस पर MCDP वेबसाइट का रूप अनुकूलित करें।' },
+  '/settings/accessibility/': { title: 'सुगम्यता | MCDP', description: 'MCDP वेबसाइट को उपयोग में आसान बनाने वाले सुगम्यता विकल्प देखें।' },
+};
+
 const arMetadata: Record<string, PageMetadata> = {
   '/': { title: 'Maryna Coazt Development Project | الموقع الرسمي', description: 'تعرّف على Maryna Coazt Development Project (MCDP) وأقسام التطوير وفريق القيادة وتاريخ المشروع ومجتمع Discord الرسمي.' },
   '/about.html': { title: 'من نحن | MCDP', description: 'تعرّف على Maryna Coazt Development Project ومجتمع الدعم على Discord ومنظمة GitHub وأقسام التطوير الثلاثة.' },
@@ -51,7 +67,7 @@ const zhMetadata: Record<string, PageMetadata> = {
 };
 
 export function getPageMetadata(locale: Locale, pathname: string, fallback: PageMetadata): PageMetadata {
-  const metadata = locale === 'ms' ? msMetadata : locale === 'ar' ? arMetadata : locale === 'zh' ? zhMetadata : null;
+  const metadata = locale === 'ms' ? msMetadata : locale === 'hi' ? hiMetadata : locale === 'ar' ? arMetadata : locale === 'zh' ? zhMetadata : null;
   if (!metadata) return fallback;
   const normalized = pathname.replace(/\/+$/, '') || '/';
   const match = Object.keys(metadata).sort((a, b) => b.length - a.length).find((route) => {
