@@ -804,3 +804,24 @@
   .home-page .home-divisions .division-card-footer b { transition:none; }
   .home-page .home-divisions .division-card:hover { transform:none; }
 }
+
+
+/* Section 03 refinement — remove oversized oval decoration and keep card surfaces calm. */
+.home-page .home-divisions .division-card {
+  background:linear-gradient(150deg,rgba(22,34,51,.98),rgba(11,21,35,.97));
+  border-color:rgba(190,205,224,.14);
+  box-shadow:0 18px 42px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.home-page .home-divisions .division-card::before {
+  content:none;
+  display:none;
+}
+.home-page .home-divisions .division-visual {
+  background:rgba(255,255,255,.035);
+  border-color:color-mix(in srgb,var(--division-accent) 25%,rgba(190,205,224,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.home-page .home-divisions .division-card:hover {
+  border-color:color-mix(in srgb,var(--division-accent) 42%,rgba(190,205,224,.14));
+  box-shadow:0 24px 48px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);
+}
