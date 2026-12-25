@@ -5,12 +5,41 @@ const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
 const zh = locale === 'zh';
+const explore = ms ? 'Terokai bahagian' : hi ? 'विभाग देखें' : ar ? 'استكشف القسم' : zh ? '探索部门' : 'Explore division';
 ---
 <section class="section home-divisions" id="home-divisions">
-  <div class="section-heading"><span class="eyebrow">{ms ? '03 / PROJEK KAMI' : hi ? '03 / हमारी परियोजनाएँ' : ar ? '03 / مشاريعنا' : zh ? "03 / 我们的项目" : '03 / OUR PROJECTS'}</span><h2>{ms ? <>Tiga bahagian. <span>Satu organisasi.</span></> : hi ? <>तीन विभाग। <span>एक संगठन।</span></> : ar ? <>ثلاثة أقسام. <span>منظمة واحدة.</span></> : zh ? <>三个部门。<span>一个组织。</span></> : <>Three divisions. <span>One organization.</span></>}</h2><p>{ms ? 'Setiap bahagian MCDP mempunyai peranan tersendiri dalam menghasilkan, mengendalikan dan menyokong projek kami.' : hi ? 'MCDP का प्रत्येक विभाग हमारी परियोजनाओं के निर्माण, संचालन और सहायता में एक विशिष्ट भूमिका निभाता है।' : ar ? 'لكل قسم من أقسام MCDP دور مميز في إنشاء مشاريعنا وتشغيلها ودعمها.' : zh ? "MCDP 的每个部门都在创建、运营和支持项目方面承担不同职责。" : 'Each MCDP division has a distinct role in creating, operating and supporting our projects.'}</p></div>
+  <div class="section-heading">
+    <span class="eyebrow">{ms ? '03 / PROJEK KAMI' : hi ? '03 / हमारी परियोजनाएँ' : ar ? '03 / مشاريعنا' : zh ? '03 / 我们的项目' : '03 / OUR PROJECTS'}</span>
+    <h2>{ms ? <>Tiga bahagian. <span>Satu organisasi.</span></> : hi ? <>तीन विभाग। <span>एक संगठन।</span></> : ar ? <>ثلاثة أقسام. <span>منظمة واحدة.</span></> : zh ? <>三个部门。<span>一个组织。</span></> : <>Three divisions. <span>One organization.</span></>}</h2>
+    <p>{ms ? 'Setiap bahagian MCDP mempunyai peranan tersendiri dalam menghasilkan, mengendalikan dan menyokong projek kami.' : hi ? 'MCDP का प्रत्येक विभाग हमारी परियोजनाओं के निर्माण, संचालन और सहायता में एक विशिष्ट भूमिका निभाता है।' : ar ? 'لكل قسم من أقسام MCDP دور مميز في إنشاء مشاريعنا وتشغيلها ودعمها.' : zh ? 'MCDP 的每个部门都在创建、运营和支持项目方面承担不同职责。' : 'Each MCDP division has a distinct role in creating, operating and supporting our projects.'}</p>
+  </div>
   <div class="division-grid">
-    <a class="division-card" href={`${import.meta.env.BASE_URL}github.html#mcip`}><strong class="division-code">MCIP</strong><span class="role-label">{ms ? 'PENGHASILAN INTERAKTIF' : hi ? 'इंटरैक्टिव निर्माण' : ar ? 'إنتاج التفاعلات' : zh ? "互动产品开发" : 'INTERACTION PRODUCTION'}</span><h3>Maryna Coazt Interaction Production</h3><p>{ms ? 'Membangunkan dan menghasilkan permainan untuk web serta Roblox Studio.' : hi ? 'वेब और Roblox Studio के लिए गेम विकसित और तैयार करता है।' : ar ? 'يطوّر الألعاب وينشئها للويب وRoblox Studio.' : zh ? "为网站和 Roblox Studio 开发并制作游戏。" : 'Develops and creates games for the web and Roblox Studio.'}</p><span class="card-link">{ms ? 'Terokai bahagian ↗' : hi ? 'विभाग देखें ↗' : ar ? 'استكشف القسم ↗' : zh ? "探索部门 ↗" : 'Explore division ↗'}</span></a>
-    <a class="division-card" href={`${import.meta.env.BASE_URL}github.html#mcwo`}><strong class="division-code">MCWO</strong><span class="role-label">{ms ? 'PENGENDALIAN LAMAN WEB' : hi ? 'वेबसाइट संचालन' : ar ? 'تشغيل الموقع' : zh ? "网站运营" : 'WEBSITE OPERATION'}</span><h3>Maryna Coazt Website Operation</h3><p>{ms ? 'Mengurus operasi laman web, sokongan dan penambahbaikan berterusan platform dalam talian kami.' : hi ? 'हमारी ऑनलाइन वेबसाइट का संचालन, सहायता और निरंतर सुधार करता है।' : ar ? 'يدير تشغيل موقعنا الإلكتروني ودعمه والتحسين المستمر لمنصتنا عبر الإنترنت.' : zh ? "负责网站运营、支持以及在线平台的持续改进。" : 'Manages website operations, support and the ongoing improvement of our online platform.'}</p><span class="card-link">{ms ? 'Terokai bahagian ↗' : hi ? 'विभाग देखें ↗' : ar ? 'استكشف القسم ↗' : zh ? "探索部门 ↗" : 'Explore division ↗'}</span></a>
-    <a class="division-card" href={`${import.meta.env.BASE_URL}github.html#mcda`}><strong class="division-code">MCDA</strong><span class="role-label">{ms ? 'AUTOMASI DISCORD' : hi ? 'Discord स्वचालन' : ar ? 'أتمتة Discord' : zh ? "Discord 自动化" : 'DISCORD AUTOMATION'}</span><h3>Maryna Coazt Discord Automation</h3><p>{ms ? 'Membangunkan dan mengurus sistem bot yang menyokong pelayan Discord kami.' : hi ? 'हमारे Discord सर्वर को सहायता देने वाले बॉट सिस्टम विकसित और प्रबंधित करता है।' : ar ? 'يطوّر ويدير أنظمة الروبوتات التي تدعم خادم Discord الخاص بنا.' : zh ? "开发并管理支持我们 Discord 服务器的机器人系统。" : 'Develops and manages the bot systems that support our Discord server.'}</p><span class="card-link">{ms ? 'Terokai bahagian ↗' : hi ? 'विभाग देखें ↗' : ar ? 'استكشف القسم ↗' : zh ? "探索部门 ↗" : 'Explore division ↗'}</span></a>
+    <a class="division-card division-card-mcip" href={`${import.meta.env.BASE_URL}github.html#mcip`} aria-label={`MCIP — ${explore}`}>
+      <div class="division-card-top"><span class="division-index">01 / DIVISION</span><span class="division-status"><i></i>{ms ? 'PEMBANGUNAN' : hi ? 'विकास' : ar ? 'تطوير' : zh ? '开发' : 'DEVELOPMENT'}</span></div>
+      <div class="division-visual" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M23 13 5 32l18 19M41 13l18 19-18 19M37 7 27 57" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity=".2"/></svg></div>
+      <strong class="division-code">MCIP</strong>
+      <span class="role-label">{ms ? 'PENGHASILAN INTERAKTIF' : hi ? 'इंटरैक्टिव निर्माण' : ar ? 'إنتاج التفاعلات' : zh ? '互动产品开发' : 'INTERACTION PRODUCTION'}</span>
+      <h3>Maryna Coazt Interaction Production</h3>
+      <p>{ms ? 'Membangunkan dan menghasilkan permainan untuk web serta Roblox Studio.' : hi ? 'वेब और Roblox Studio के लिए गेम विकसित और तैयार करता है।' : ar ? 'يطوّر الألعاب وينشئها للويب وRoblox Studio.' : zh ? '为网站和 Roblox Studio 开发并制作游戏。' : 'Develops and creates games for the web and Roblox Studio.'}</p>
+      <div class="division-card-footer"><span>{explore}</span><b aria-hidden="true">↗</b></div>
+    </a>
+    <a class="division-card division-card-mcwo" href={`${import.meta.env.BASE_URL}github.html#mcwo`} aria-label={`MCWO — ${explore}`}>
+      <div class="division-card-top"><span class="division-index">02 / DIVISION</span><span class="division-status"><i></i>{ms ? 'OPERASI' : hi ? 'संचालन' : ar ? 'تشغيل' : zh ? '运营' : 'OPERATIONS'}</span></div>
+      <div class="division-visual" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="39" rx="5" stroke="currentColor" stroke-width="3"/><path d="M8 20h48M18 15h.1M24 15h.1M32 57h.1M24 57h16M32 49v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m22 35 7 6 13-13" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity=".2"/></svg></div>
+      <strong class="division-code">MCWO</strong>
+      <span class="role-label">{ms ? 'PENGENDALIAN LAMAN WEB' : hi ? 'वेबसाइट संचालन' : ar ? 'تشغيل الموقع' : zh ? '网站运营' : 'WEBSITE OPERATION'}</span>
+      <h3>Maryna Coazt Website Operation</h3>
+      <p>{ms ? 'Mengurus operasi laman web, sokongan dan penambahbaikan berterusan platform dalam talian kami.' : hi ? 'हमारी ऑनलाइन वेबसाइट का संचालन, सहायता और निरंतर सुधार करता है।' : ar ? 'يدير تشغيل موقعنا الإلكتروني ودعمه والتحسين المستمر لمنصتنا عبر الإنترنت.' : zh ? '负责网站运营、支持以及在线平台的持续改进。' : 'Manages website operations, support and the ongoing improvement of our online platform.'}</p>
+      <div class="division-card-footer"><span>{explore}</span><b aria-hidden="true">↗</b></div>
+    </a>
+    <a class="division-card division-card-mcda" href={`${import.meta.env.BASE_URL}github.html#mcda`} aria-label={`MCDA — ${explore}`}>
+      <div class="division-card-top"><span class="division-index">03 / DIVISION</span><span class="division-status"><i></i>{ms ? 'AUTOMASI' : hi ? 'स्वचालन' : ar ? 'أتمتة' : zh ? '自动化' : 'AUTOMATION'}</span></div>
+      <div class="division-visual" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="17" y="19" width="30" height="27" rx="8" stroke="currentColor" stroke-width="3"/><path d="M32 10v9M24 32h.1M40 32h.1M25 40h14M11 28h6M47 28h6M11 39h6M47 39h6M24 51v4M40 51v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity=".2"/></svg></div>
+      <strong class="division-code">MCDA</strong>
+      <span class="role-label">{ms ? 'AUTOMASI DISCORD' : hi ? 'Discord स्वचालन' : ar ? 'أتمتة Discord' : zh ? 'Discord 自动化' : 'DISCORD AUTOMATION'}</span>
+      <h3>Maryna Coazt Discord Automation</h3>
+      <p>{ms ? 'Membangunkan dan mengurus sistem bot yang menyokong pelayan Discord kami.' : hi ? 'हमारे Discord सर्वर को सहायता देने वाले बॉट सिस्टम विकसित और प्रबंधित करता है।' : ar ? 'يطوّر ويدير أنظمة الروبوتات التي تدعم خادم Discord الخاص بنا.' : zh ? '开发并管理支持我们 Discord 服务器的机器人系统。' : 'Develops and manages the bot systems that support our Discord server.'}</p>
+      <div class="division-card-footer"><span>{explore}</span><b aria-hidden="true">↗</b></div>
+    </a>
   </div>
 </section>
