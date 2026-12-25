@@ -594,7 +594,7 @@ button, input, select, textarea { font-size: max(16px, 1em); }
 html[dir="rtl"] body {
   direction: rtl;
   text-align: right;
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
 }
 html[dir="rtl"] .brand,
 html[dir="rtl"] .footer-brand {
@@ -685,7 +685,7 @@ html[dir="rtl"] .org-node-children {
   margin: 15px 22px 0 0;
   padding: 0 20px 2px 0;
   border-left: 0;
-  border-right: 1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+  border-right: 1px solid var(--line);
 }
 html[dir="rtl"] .org-node-panel {
   margin: 0 14px 0 0;
