@@ -9,6 +9,7 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const isMalay = locale === 'ms';
 const isHindi = locale === 'hi';
 const isArabic = locale === 'ar';
+const isChinese = locale === 'zh';
 ---
 <SiteLayout activePage="home" title={isMalay ? "Maryna Coazt Development Project | Laman Rasmi" : isHindi ? "Maryna Coazt Development Project | आधिकारिक वेबसाइट" : isArabic ? "Maryna Coazt Development Project | الموقع الرسمي" : "Maryna Coazt Development Project | Official Website"} description={isMalay ? "Kenali Maryna Coazt Development Project (MCDP), bahagian pembangunan, pasukan kepimpinan, sejarah projek dan komuniti Discord rasmi." : isHindi ? "Maryna Coazt Development Project (MCDP), इसके विकास विभागों, नेतृत्व टीम, परियोजना इतिहास और आधिकारिक Discord समुदाय के बारे में जानें।" : isArabic ? "تعرّف على Maryna Coazt Development Project (MCDP) وأقسام التطوير وفريق القيادة وتاريخ المشروع ومجتمع Discord الرسمي." : "Discover Maryna Coazt Development Project (MCDP), its development divisions, leadership team, project history and official Discord community."}>
   <main class="home-page">
