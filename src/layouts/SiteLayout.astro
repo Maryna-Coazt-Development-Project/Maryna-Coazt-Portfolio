@@ -22,6 +22,7 @@ const localeMeta = LOCALE_META[locale];
 const messages = getMessages(locale);
 const isMalay = locale === 'ms';
 const isHindi = locale === 'hi';
+const isArabic = locale === 'ar';
 const localizedMetadata = getPageMetadata(locale, Astro.url.pathname, { title, description });
 const canonicalPath = Astro.url.pathname.startsWith(basePath)
   ? Astro.url.pathname
@@ -40,7 +41,7 @@ const organizationSchema = {
   alternateName: 'MCDP',
   url: siteUrl,
   logo: `${siteUrl}assets/profiles/mcdp.webp`,
-  description: 'Maryna Coazt is the support community for projects under Maryna Coazt Development Project, a GitHub organization with three development divisions.',
+  description: isArabic ? 'Maryna Coazt هو مجتمع الدعم للمشروعات التابعة لـ Maryna Coazt Development Project، وهي منظمة على GitHub تضم ثلاثة أقسام للتطوير.' : isHindi ? 'Maryna Coazt, Maryna Coazt Development Project के अंतर्गत आने वाली परियोजनाओं का सहायता समुदाय है।' : 'Maryna Coazt is the support community for projects under Maryna Coazt Development Project, a GitHub organization with three development divisions.',
   sameAs: [
     'https://github.com/Maryna-Coazt-Development-Project',
     'https://discord.gg/GTWtabuEwF'
@@ -107,37 +108,37 @@ const navItems = [
     <div class="mcdp-loading-progress" role="progressbar" aria-label={messages.loadingPage} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <header class="site-header">
       <a class="brand" href={localizePath(basePath, locale, basePath)}>
-        <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt={isMalay ? "Logo MCDP" : isHindi ? "MCDP लोगो" : "MCDP logo"} width="34" height="34" /></span>
+        <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt={isMalay ? "Logo MCDP" : isHindi ? "MCDP लोगो" : isArabic ? "شعار MCDP" : "MCDP logo"} width="34" height="34" /></span>
         <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label={messages.openNavigation} aria-controls="primary-navigation" aria-expanded="false">☰</button>
-      <nav class="main-nav" id="primary-navigation" aria-label={locale === 'ms' ? 'Navigasi utama' : isHindi ? 'मुख्य नेविगेशन' : 'Main navigation'}>
+      <nav class="main-nav" id="primary-navigation" aria-label={locale === 'ms' ? 'Navigasi utama' : isHindi ? 'मुख्य नेविगेशन' : isArabic ? 'التنقل الرئيسي' : 'Main navigation'}>
         {navItems.map((item) => (
           <a href={item.href} data-i18n={item.key} aria-current={activePage === item.key ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
     </header>
     <div id="site-content"><slot /></div>
-    <footer class="site-footer" aria-label={locale === 'ms' ? 'Pengaki rasmi MCDP' : isHindi ? 'MCDP का आधिकारिक फ़ुटर' : 'Official MCDP footer'}>
+    <footer class="site-footer" aria-label={locale === 'ms' ? 'Pengaki rasmi MCDP' : isHindi ? 'MCDP का आधिकारिक फ़ुटर' : isArabic ? 'تذييل MCDP الرسمي' : 'Official MCDP footer'}>
       <div class="footer-main">
         <div class="footer-identity">
-          <a class="footer-brand" href={localizePath(basePath, locale, basePath)} aria-label={isMalay ? "Laman utama Maryna Coazt Development Project" : isHindi ? "Maryna Coazt Development Project का होम पेज" : "Maryna Coazt Development Project home"}>
+          <a class="footer-brand" href={localizePath(basePath, locale, basePath)} aria-label={isMalay ? "Laman utama Maryna Coazt Development Project" : isHindi ? "Maryna Coazt Development Project का होम पेज" : isArabic ? "الصفحة الرئيسية لمشروع Maryna Coazt للتطوير" : "Maryna Coazt Development Project home"}>
             <img class="footer-logo" src={`${basePath}assets/profiles/mcdp.webp`} alt="" width="42" height="42" loading="lazy" />
             <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
           </a>
           <p>{messages.footerDescription ?? 'Maryna Coazt is the support community for every project under Maryna Coazt Development Project (MCDP), which operates as both a Discord community and a GitHub organization.'}</p>
         </div>
-        <nav class="footer-column" aria-label={isMalay ? 'Terokai MCDP' : isHindi ? 'MCDP को जानें' : 'Explore MCDP'}>
+        <nav class="footer-column" aria-label={isMalay ? 'Terokai MCDP' : isHindi ? 'MCDP को जानें' : isArabic ? 'استكشف MCDP' : 'Explore MCDP'}>
           <h2>{messages.footerExplore ?? 'Explore MCDP'}</h2>
           <a href={localizePath(basePath, locale, basePath)}>{messages.footerHome ?? 'Home'}</a>
           <a href={localizePath(`${basePath}about.html`, locale, basePath)}>{messages.footerAbout ?? 'About Us'}</a>
           <a href={localizePath(`${basePath}history.html`, locale, basePath)}>{messages.footerHistory ?? 'Our History'}</a>
         </nav>
-        <nav class="footer-column" aria-label={isMalay ? 'Organisasi' : isHindi ? 'संगठन' : 'Organization'}>
+        <nav class="footer-column" aria-label={isMalay ? 'Organisasi' : isHindi ? 'संगठन' : isArabic ? 'المنظمة' : 'Organization'}>
           <h2>{messages.footerOrganization ?? 'Organization'}</h2>
           <a href={localizePath(`${basePath}discord.html`, locale, basePath)}>{messages.footerDiscord ?? 'Discord Server'}</a>
           <a href={localizePath(`${basePath}github.html`, locale, basePath)}>{messages.footerDevelopment ?? 'Development'}</a>
-          <a href={localizePath(`${basePath}settings/`, locale, basePath)}>{isMalay ? "Tetapan" : isHindi ? "सेटिंग्स" : "Settings"}</a>
+          <a href={localizePath(`${basePath}settings/`, locale, basePath)}>{isMalay ? "Tetapan" : isHindi ? "सेटिंग्स" : isArabic ? "الإعدادات" : "Settings"}</a>
         </nav>
         <div class="footer-column footer-platforms">
           <h2>{messages.footerPlatforms ?? 'Official platforms'}</h2>
@@ -147,10 +148,10 @@ const navItems = [
       </div>
       <div class="footer-bottom">
         <span>{footerCopyright} · <span data-year>2026</span></span>
-        <span>{isMalay ? 'Laman rasmi Maryna Coazt Development Project' : isHindi ? 'Maryna Coazt Development Project की आधिकारिक वेबसाइट' : 'Official website of Maryna Coazt Development Project'}</span>
+        <span>{isMalay ? 'Laman rasmi Maryna Coazt Development Project' : isHindi ? 'Maryna Coazt Development Project की आधिकारिक वेबसाइट' : isArabic ? 'الموقع الرسمي لمشروع Maryna Coazt للتطوير' : 'Official website of Maryna Coazt Development Project'}</span>
       </div>
     </footer>
-    <button id="navigation-float" class="navigation-float" type="button" aria-label={isMalay ? "Kembali ke atas" : isHindi ? "ऊपर जाएँ" : "Back to top"} title={isMalay ? "Kembali ke atas" : isHindi ? "ऊपर जाएँ" : "Back to top"} hidden>↑</button>
+    <button id="navigation-float" class="navigation-float" type="button" aria-label={isMalay ? "Kembali ke atas" : isHindi ? "ऊपर जाएँ" : isArabic ? "العودة إلى الأعلى" : "Back to top"} title={isMalay ? "Kembali ke atas" : isHindi ? "ऊपर जाएँ" : isArabic ? "العودة إلى الأعلى" : "Back to top"} hidden>↑</button>
     <script is:inline>
       (() => {
         const bar = document.querySelector('.mcdp-loading-progress');
