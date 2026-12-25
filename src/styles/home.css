@@ -192,3 +192,155 @@
 .community-feature p{max-width:55ch;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .community-feature-state{display:inline-flex;margin-top:18px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px;font-weight:700}
 @media(max-width:620px){.home-community .community-feature-grid{grid-template-columns:1fr}.home-community .community-feature{padding:21px}}
+
+
+/* 2026 homepage visual refinement — dark glass, responsive polish and motion. */
+.home-page {
+  --home-glass: rgba(16, 27, 45, .76);
+  --home-glass-strong: rgba(13, 23, 39, .92);
+  --home-glass-line: rgba(166, 196, 229, .16);
+  --home-glass-highlight: rgba(255, 255, 255, .055);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(67, 112, 184, .13), transparent 34rem),
+    radial-gradient(ellipse at 88% 38%, rgba(54, 174, 176, .075), transparent 32rem);
+}
+.home-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .24;
+  background-image: radial-gradient(rgba(190, 215, 245, .22) .65px, transparent .65px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, #000, transparent 72%);
+}
+.home-page .hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 35%, rgba(74, 128, 196, .2), transparent 34%),
+    linear-gradient(135deg, #091321 0%, #101f34 55%, #0b1929 100%);
+}
+.home-page .hero::before {
+  content: "";
+  position: absolute;
+  inset: 12% 5% auto auto;
+  width: clamp(220px, 34vw, 480px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(169, 205, 238, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(169,205,238,.025), 0 0 0 72px rgba(169,205,238,.018);
+  pointer-events: none;
+}
+.home-page .hero-content { position: relative; z-index: 1; }
+.home-page .hero-emblem {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(190, 218, 246, .16);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+  box-shadow: 0 24px 80px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.home-page .hero-emblem img { filter: drop-shadow(0 12px 25px rgba(0,0,0,.28)); }
+.home-page :is(.member, .leadership-member, .division-card, .governance-card,
+  .milestone-preview, .community-feature, .announcement-state, .home-quicklinks,
+  .home-statistics, .contact-panel) {
+  border-color: var(--home-glass-line);
+  background: linear-gradient(145deg, var(--home-glass), rgba(12, 22, 37, .68));
+  box-shadow: 0 16px 42px rgba(0,0,0,.13), inset 0 1px 0 var(--home-glass-highlight);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.home-page .home-quicklinks {
+  border-radius: 18px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+.home-page .home-statistics { border-radius: 18px; }
+.home-page :is(.member, .leadership-member, .division-card, .governance-card,
+  .milestone-preview, .community-feature) {
+  position: relative;
+  overflow: hidden;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, background-color .28s ease;
+}
+.home-page :is(.member, .leadership-member, .division-card, .governance-card,
+  .milestone-preview, .community-feature)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.055) 48%, transparent 78%);
+  transform: translateX(-35%);
+  transition: opacity .3s ease, transform .55s ease;
+}
+.home-page :is(.member, .leadership-member, .division-card, .governance-card,
+  .milestone-preview, .community-feature):hover {
+  transform: translateY(-4px);
+  border-color: rgba(133, 190, 225, .34);
+  box-shadow: 0 22px 48px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.home-page :is(.member, .leadership-member, .division-card, .governance-card,
+  .milestone-preview, .community-feature):hover::after { opacity: 1; transform: translateX(35%); }
+.home-page .home-quicklinks>a {
+  transition: background .25s ease, color .25s ease;
+}
+.home-page .home-quicklinks>a:hover { background: rgba(118, 166, 215, .1); }
+.home-page .section-heading { max-width: 780px; }
+.home-page .section-heading h2 { text-wrap: balance; }
+.home-page .section-heading p,
+.home-page .intro-grid p { text-wrap: pretty; }
+.home-page .hero-actions .button,
+.home-page .home-text-link,
+.home-page .card-link { transition: transform .22s ease, filter .22s ease; }
+.home-page .hero-actions .button:hover,
+.home-page .home-text-link:hover,
+.home-page .card-link:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+/* Gentle entrance motion without a scroll observer or runtime dependency. */
+@keyframes home-rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.home-page > .hero { animation: home-rise-in .65s both; }
+.home-page > .section { animation: home-rise-in .62s both; }
+.home-page > .section:nth-of-type(2) { animation-delay: .06s; }
+.home-page > .section:nth-of-type(3) { animation-delay: .1s; }
+.home-page > .section:nth-of-type(4) { animation-delay: .14s; }
+.home-page > .section:nth-of-type(5) { animation-delay: .18s; }
+.home-page > .section:nth-of-type(6) { animation-delay: .22s; }
+.home-page > .section:nth-of-type(7) { animation-delay: .26s; }
+
+@media (max-width: 760px) {
+  .home-page .hero { isolation: isolate; }
+  .home-page .hero-emblem { border-radius: 22px; }
+  .home-page :is(.member, .leadership-member, .division-card, .governance-card,
+    .milestone-preview, .community-feature) { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
+@media (max-width: 520px) {
+  .home-page::before { background-size: 22px 22px; opacity: .16; }
+  .home-page .hero { background-position: center; }
+  .home-page .hero-emblem { padding: 12px; border-radius: 18px; }
+  .home-page .home-quicklinks,
+  .home-page .home-statistics { border-radius: 14px; }
+  .home-page :is(.member, .leadership-member, .division-card, .governance-card,
+    .milestone-preview, .community-feature) { border-radius: 14px; }
+}
+@media (hover: none) {
+  .home-page :is(.member, .leadership-member, .division-card, .governance-card,
+    .milestone-preview, .community-feature):hover { transform: none; }
+  .home-page :is(.member, .leadership-member, .division-card, .governance-card,
+    .milestone-preview, .community-feature):hover::after { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page > .hero,
+  .home-page > .section { animation: none; }
+  .home-page :is(.member, .leadership-member, .division-card, .governance-card,
+    .milestone-preview, .community-feature, .home-quicklinks>a,
+    .hero-actions .button, .home-text-link, .card-link) { transition: none; }
+}
