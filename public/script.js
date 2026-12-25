@@ -771,6 +771,12 @@ function initializeSite() {
     writePreference('mcdp-language',selected);
     document.documentElement.lang = selected;
     document.documentElement.dir = selected === 'ar' ? 'rtl' : 'ltr';
+    const currentPath = window.location.pathname.replace(/\/+$/, '');
+    const preserveEnglishBody = /(?:^|\/)(?:403(?:\.html)?|404(?:\.html)?|maintenance(?:\.html)?)(?:\/index\.html)?$/.test(currentPath);
+    if (preserveEnglishBody) {
+      window.mcdpApplyLanguage = applyLanguage;
+      return;
+    }
     $$('[data-i18n]').forEach(el => {
       const key=el.dataset.i18n;
       el.innerHTML=(translations[selected] && translations[selected][key]) ? translations[selected][key] : (selected==='ms' && translations.ms[key] ? translations.ms[key] : el.dataset.english);
