@@ -8,10 +8,11 @@ function initializeNavigation() {
   const isCompact = () => window.matchMedia('(max-width: 1100px)').matches;
   const isMalay = document.documentElement.lang === 'ms';
   const isHindi = document.documentElement.lang === 'hi';
+  const isArabic = document.documentElement.lang === 'ar';
   const setMenuOpen = (open: boolean) => {
     navigation.classList.toggle('open', open);
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? (isMalay ? 'Tutup menu navigasi' : isHindi ? 'नेविगेशन मेनू बंद करें' : 'Close navigation menu') : (isMalay ? 'Buka menu navigasi' : isHindi ? 'नेविगेशन मेनू खोलें' : 'Open navigation menu'));
+    menuButton.setAttribute('aria-label', open ? (isMalay ? 'Tutup menu navigasi' : isHindi ? 'नेविगेशन मेनू बंद करें' : isArabic ? 'إغلاق قائمة التنقل' : 'Close navigation menu') : (isMalay ? 'Buka menu navigasi' : isHindi ? 'नेविगेशन मेनू खोलें' : isArabic ? 'فتح قائمة التنقل' : 'Open navigation menu'));
     menuButton.textContent = open ? '×' : '☰';
   };
 
