@@ -25,7 +25,7 @@ const excludedMetadata = [
 ];
 for (const page of excludedMetadata) {
   const html = readFileSync(join('dist', 'hi', page.route), 'utf8');
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] ?? '';
+  const title = html.split('<title>')[1]?.split('</title>')[0] ?? '';
   const description = html.match(/<meta name=["']description["'] content=["']([^"']*)["']/i)?.[1] ?? '';
   assert.ok(title.includes(page.title), `Hindi ${page.route} title metadata is not localized.`);
   assert.ok(description.includes(page.description), `Hindi ${page.route} description metadata is not localized.`);
