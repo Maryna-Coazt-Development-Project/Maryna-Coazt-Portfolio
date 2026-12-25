@@ -970,7 +970,7 @@ function initializeSite() {
   let navigationEnabled=readPreference('mcdp-navigation','true')!=='false';
   if(navigationToggle){
     navigationToggle.checked=navigationEnabled;
-    navigationToggle.setAttribute('aria-label',document.documentElement.lang==='ms'?'Tunjukkan butang kembali ke atas':'Show back-to-top button');
+    navigationToggle.setAttribute('aria-label',document.documentElement.lang==='ms'?'Tunjukkan butang kembali ke atas':document.documentElement.lang==='hi'?'ऊपर जाने का बटन दिखाएँ':'Show back-to-top button');
     if(navigationToggle.dataset.settingsBound!=='true'){
       navigationToggle.dataset.settingsBound='true';
       navigationToggle.addEventListener('change',()=>{
@@ -985,7 +985,7 @@ function initializeSite() {
   if(!topButton){
     topButton=document.createElement('button');
     topButton.id='navigation-float';topButton.className='navigation-float';topButton.type='button';
-    topButton.textContent='↑';topButton.setAttribute('aria-label','Back to top');topButton.title='Back to top';
+    topButton.textContent='↑';const topLabel=document.documentElement.lang==='ms'?'Kembali ke atas':document.documentElement.lang==='hi'?'ऊपर जाएँ':'Back to top';topButton.setAttribute('aria-label',topLabel);topButton.title=topLabel;
     document.body.appendChild(topButton);
   }
   topButton.hidden=!navigationEnabled;
