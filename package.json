@@ -9,7 +9,8 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:i18n:routes": "node scripts/check-localized-routes.mjs",
     "check:ms:rendered": "node scripts/check-malay-rendered.mjs",
-    "check:hi:rendered": "node scripts/check-hindi-rendered.mjs"
+    "check:hi:rendered": "node scripts/check-hindi-rendered.mjs",
+    "check:ar:rendered": "node scripts/check-arabic-rendered.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
