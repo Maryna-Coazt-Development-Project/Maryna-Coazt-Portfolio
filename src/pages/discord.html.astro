@@ -179,7 +179,7 @@ const isHindi = document.documentElement.lang === "hi";
       ? ""
       : isMalay
         ? `${visibleNodes} bahagian carta dan ${visibleDepartments} jabatan sepadan.`
-        : isHindi ? `${visibleNodes} चार्ट अनुभाग और ${visibleDepartments} विभाग मेल खाते हैं।` : `${visibleNodes} chart sections and ${visibleDepartments} departments matched.`;
+        : isHindi ? `${visibleNodes} चार्ट अनुभाग और ${visibleDepartments} विभाग मेल खाते हैं।` : isArabic ? `${visibleNodes} أقسام في المخطط و${visibleDepartments} أقسام تنظيمية مطابقة.` : `${visibleNodes} chart sections and ${visibleDepartments} departments matched.`;
   }
 
   search?.addEventListener("input", applyOrganizationSearch);
