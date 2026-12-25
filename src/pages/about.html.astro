@@ -4,6 +4,7 @@ import { getLocaleFromPath } from '../i18n';
 const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const ms = locale === 'ms';
 const hi = locale === 'hi';
+const ar = locale === 'ar';
 ---
 <SiteLayout title={ms ? "Tentang Kami | MCDP" : hi ? "हमारे बारे में | MCDP" : "About Us | MCDP"} description={ms ? "Ketahui tentang Maryna Coazt Development Project, komuniti sokongan Discord, organisasi GitHub dan tiga bahagian pembangunannya." : hi ? "Maryna Coazt Development Project, इसके Discord सहायता समुदाय, GitHub संगठन और तीन विकास विभागों के बारे में जानें।" : "Learn about Maryna Coazt Development Project, its Discord support community, GitHub organization and three development divisions."} activePage="about">
 <main class="about-page">
