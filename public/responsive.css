@@ -760,3 +760,30 @@ html[lang="zh"] select,
 html[lang="zh"] button {
   font-family: inherit;
 }
+
+
+/* Hindi / Devanagari typography */
+html[lang="hi"] body {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Arial Unicode MS", sans-serif;
+  line-height: 1.75;
+}
+html[lang="hi"] .eyebrow,
+html[lang="hi"] .role-label,
+html[lang="hi"] .brand strong,
+html[lang="hi"] .brand small,
+html[lang="hi"] .hero h1,
+html[lang="hi"] .page-hero h1,
+html[lang="hi"] .discord-info-block h3,
+html[lang="hi"] .discord-department > h2,
+html[lang="hi"] .org-top strong,
+html[lang="hi"] .org-unit strong,
+html[lang="hi"] .footer-brand strong,
+html[lang="hi"] .footer-brand small {
+  letter-spacing: normal;
+}
+html[lang="hi"] input,
+html[lang="hi"] textarea,
+html[lang="hi"] select,
+html[lang="hi"] button {
+  font-family: inherit;
+}
