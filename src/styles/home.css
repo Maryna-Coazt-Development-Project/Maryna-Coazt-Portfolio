@@ -950,3 +950,24 @@
 @media(prefers-reduced-motion:reduce) {
   .home-page .hero-emblem img { transition:none; }
 }
+
+
+/* Homepage brand identity and three primary navigation actions. */
+.home-page .home-brand-heading{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 18px}
+.home-page .hero h1.home-brand-heading .home-main-title{display:block;max-width:none;font-size:clamp(48px,7.2vw,88px);line-height:.98;letter-spacing:-.065em;color:#f4f7fc;text-wrap:balance}
+.home-page .hero h1.home-brand-heading .home-sub-title{display:block;max-width:32ch;color:rgba(222,233,246,.78);font:600 clamp(14px,1.65vw,19px)/1.45 'Manrope',sans-serif;letter-spacing:.015em}
+.home-page .home-primary-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.home-page .home-primary-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:clamp(112px,12vw,150px);min-height:48px;padding:0 18px;border:1px solid rgba(190,214,239,.2);border-radius:10px;background:rgba(255,255,255,.055);color:#edf4fc;font-size:11px;font-weight:800;letter-spacing:.12em;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.home-page .home-primary-actions .button span{color:var(--gold-light);font-size:15px;transition:transform .22s ease}
+.home-page .home-primary-actions .button-primary{border-color:rgba(220,194,137,.42);background:linear-gradient(135deg,rgba(220,194,137,.17),rgba(220,194,137,.07))}
+.home-page .home-primary-actions .button:hover{transform:translateY(-3px);border-color:rgba(220,194,137,.52);background:rgba(255,255,255,.095)}
+.home-page .home-primary-actions .button:hover span{transform:translate(2px,-2px)}
+.home-page .home-brand-emblem{position:relative;isolation:isolate;overflow:visible;min-width:clamp(220px,25vw,290px);min-height:290px;border-radius:50%;border:1px solid rgba(190,218,246,.22);background:radial-gradient(circle,rgba(112,151,190,.13),rgba(255,255,255,.025) 65%,transparent 70%);box-shadow:0 24px 80px rgba(0,0,0,.22),inset 0 0 35px rgba(190,218,246,.045)}
+.home-page .home-brand-emblem img{position:relative;z-index:2;width:clamp(132px,16vw,176px);height:auto;max-height:none;object-fit:contain;filter:drop-shadow(0 12px 26px rgba(0,0,0,.38))}
+.home-page .home-brand-emblem small,.home-page .home-brand-emblem .hero-emblem-caption{position:relative;z-index:2}
+.home-page .home-emblem-ring{position:absolute;z-index:1;top:50%;left:50%;border:1px solid rgba(211,190,145,.26);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.home-page .home-emblem-ring-outer{width:86%;aspect-ratio:1;box-shadow:0 0 0 12px rgba(177,204,232,.025)}
+.home-page .home-emblem-ring-inner{width:68%;aspect-ratio:1;border-style:dashed;border-color:rgba(190,218,246,.2)}
+@media(max-width:760px){.home-page .home-brand-emblem{min-width:0;min-height:240px;width:min(100%,260px);margin:24px auto 0}.home-page .home-brand-emblem img{width:132px}}
+@media(max-width:520px){.home-page .hero h1.home-brand-heading .home-main-title{font-size:clamp(43px,12vw,62px)}.home-page .hero h1.home-brand-heading .home-sub-title{font-size:14px;max-width:27ch}.home-page .home-primary-actions{display:grid;grid-template-columns:1fr;max-width:100%;gap:9px}.home-page .home-primary-actions .button{width:100%;justify-content:space-between;padding:0 17px}.home-page .home-brand-emblem{opacity:1;min-height:220px}}
+@media(prefers-reduced-motion:reduce){.home-page .home-primary-actions .button,.home-page .home-primary-actions .button span{transition:none}.home-page .home-primary-actions .button:hover{transform:none}}
