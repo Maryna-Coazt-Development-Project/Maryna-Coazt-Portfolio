@@ -24,29 +24,7 @@ const isChinese = locale === 'zh';
       <div class="section-heading"><span class="eyebrow">03 / {isMalay ? "ORGANISASI" : isHindi ? "संगठन" : isArabic ? "المنظمة" : isChinese ? "组织架构" : "ORGANIZATION"}</span><h2 id="home-leadership-title">{isMalay ? <>Individu di sebalik <span>MCDP.</span></> : isHindi ? <><span>MCDP.</span> के पीछे की टीम।</> : isArabic ? <>الأشخاص الذين يقفون وراء <span>MCDP.</span></> : isChinese ? <>站在 <span>MCDP.</span> 背后的团队。</> : <>People behind <span>MCDP.</span></>}</h2><p>{isMalay ? "Kenali pasukan kepimpinan yang menyokong organisasi ini." : isHindi ? "संगठन को आगे बढ़ाने वाली नेतृत्व टीम से मिलें।" : isArabic ? "تعرّف على فريق القيادة الذي يدعم المنظمة." : "Meet the leadership team supporting the organization."}</p></div>
       <div class="member-grid leadership-grid">
         <article class="member leadership-member alti-member">
-          <div class="member-flag-art" aria-hidden="true">
-            <svg viewBox="0 0 160 100" role="presentation" focusable="false">
-              <defs>
-                <pattern id="alti-my-stripes" width="160" height="14.2857" patternUnits="userSpaceOnUse">
-                  <rect width="160" height="7.14285" fill="#d92736" />
-                  <rect y="7.14285" width="160" height="7.14285" fill="#f7f4ed" />
-                </pattern>
-                <filter id="alti-my-wave" x="-8%" y="-12%" width="116%" height="124%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="2" seed="8" result="flagNoise">
-                    <animate attributeName="baseFrequency" values="0.012 0.045;0.018 0.06;0.012 0.045" dur="8s" repeatCount="indefinite" />
-                  </feTurbulence>
-                  <feDisplacementMap in="SourceGraphic" in2="flagNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
-              </defs>
-              <g filter="url(#alti-my-wave)">
-                <rect width="160" height="100" fill="url(#alti-my-stripes)" />
-                <rect width="80" height="50" fill="#102b59" />
-                <circle cx="31" cy="25" r="15" fill="#f3c94f" />
-                <circle cx="37" cy="21" r="13" fill="#102b59" />
-                <polygon points="57.00,9.50 59.83,12.62 63.73,11.03 64.92,15.07 69.12,15.34 68.44,19.49 72.11,21.55 69.70,25.00 72.11,28.45 68.44,30.51 69.12,34.66 64.92,34.93 63.73,38.97 59.83,37.38 57.00,40.50 54.17,37.38 50.27,38.97 49.08,34.93 44.88,34.66 45.56,30.51 41.89,28.45 44.30,25.00 41.89,21.55 45.56,19.49 44.88,15.34 49.08,15.07 50.27,11.03 54.17,12.62" fill="#f3c94f" />
-              </g>
-            </svg>
-          </div>
+          <div class="member-flag-art" aria-hidden="true"><span class="member-flag-emoji">🇲🇾</span></div>
           <img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt={isMalay ? "Gambar profil Alti" : isHindi ? "Alti की प्रोफ़ाइल तस्वीर" : isArabic ? "الصورة الشخصية لـ Alti" : isChinese ? "Alti 的头像" : "Alti profile picture"} width="76" height="76" loading="lazy" decoding="async" />
           <div class="member-identity"><h3>Alti</h3><div class="member-badges" aria-label={isMalay ? "Pengasas, MCWO dan Majlis" : isHindi ? "संस्थापक, MCWO और परिषद" : isArabic ? "المؤسس وMCWO والمجلس" : isChinese ? "创始人、MCWO 与理事会" : "Founder, MCWO and Council"}><button type="button" class="member-badge founder" data-role="founder">FOUNDER</button><button type="button" class="member-badge council" data-role="council">COUNCIL</button><button type="button" class="member-badge" data-role="tlro">TLRO</button><button type="button" class="member-badge" data-role="cdo">CDO</button><button type="button" class="member-badge" data-role="iso">ISO</button></div></div>
           <p>1ts_alticraft</p>
@@ -83,6 +61,45 @@ const isChinese = locale === 'zh';
   </main>
 
   <style>
+    .alti-member .member-flag-art {
+      position:absolute;
+      z-index:0;
+      inset:0 0 0 auto;
+      width:76%;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      padding:0 12px 0 0;
+      overflow:hidden;
+      opacity:1;
+      pointer-events:none;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 24%,#000 72%);
+      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 24%,#000 72%);
+    }
+    .alti-member .member-flag-emoji {
+      display:block;
+      font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+      font-size:clamp(92px,11vw,142px);
+      line-height:1;
+      opacity:.34;
+      filter:drop-shadow(0 9px 18px rgba(0,0,0,.28));
+      transform:rotate(-9deg) translate3d(0,0,0);
+      transform-origin:center;
+      animation:alti-flag-float 7s ease-in-out infinite;
+      user-select:none;
+      white-space:nowrap;
+    }
+    @keyframes alti-flag-float {
+      0%,100% { transform:rotate(-9deg) translateY(0) scale(1); }
+      50% { transform:rotate(-6deg) translateY(-5px) scale(1.025); }
+    }
+    @media(max-width:900px) {
+      .alti-member .member-flag-art { width:72%; padding-right:8px; }
+      .alti-member .member-flag-emoji { font-size:clamp(100px,19vw,138px); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .alti-member .member-flag-emoji { animation:none; transform:rotate(-8deg); }
+    }
     .member-presence{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
     .member-presence[hidden]{display:none}
     .member-presence::before{content:"";width:8px;height:8px;border-radius:50%;background:#8993a1}
