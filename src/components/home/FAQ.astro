@@ -1,0 +1,51 @@
+---
+import { getLocaleFromPath } from '../../i18n';
+const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
+const ms = locale === 'ms';
+const hi = locale === 'hi';
+const ar = locale === 'ar';
+const zh = locale === 'zh';
+const title = ms ? 'SOALAN LAZIM' : hi ? 'अक्सर पूछे जाने वाले प्रश्न' : ar ? 'الأسئلة الشائعة' : zh ? '常见问题' : 'FREQUENTLY ASKED QUESTIONS';
+const intro = ms ? 'Jawapan ringkas tentang organisasi, prinsip dan projek kami.' : hi ? 'हमारे संगठन, सिद्धांतों और परियोजनाओं के बारे में संक्षिप्त उत्तर।' : ar ? 'إجابات موجزة حول منظمتنا ومبادئنا ومشاريعنا.' : zh ? '关于我们的组织、原则和项目的简要解答。' : 'Clear answers about our organization, principles and projects.';
+const questions = [
+  {
+    question: ms ? 'Apakah tujuan Majlis?' : hi ? 'परिषद का उद्देश्य क्या है?' : ar ? 'ما الغرض من المجلس؟' : zh ? '理事会的职责是什么？' : 'What is the Council for?',
+    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+  },
+  {
+    question: ms ? 'Apakah Prinsip Tadbir Urus?' : hi ? 'शासन सिद्धांत क्या हैं？' : ar ? 'ما المبادئ الحاكمة؟' : zh ? '什么是治理原则？' : 'What are the Governing Principles?',
+    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+  },
+  {
+    question: ms ? 'Apakah jenis projek yang kami hasilkan?' : hi ? 'हम किस प्रकार की परियोजनाएँ बनाते हैं?' : ar ? 'ما أنواع المشاريع التي ننفذها؟' : zh ? '我们开展哪些类型的项目？' : 'What kind of projects do we do?',
+    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+  },
+  {
+    question: ms ? 'Siapakah sasaran audiens kami dan mengapa?' : hi ? 'हमारे लक्षित दर्शक कौन हैं और क्यों?' : ar ? 'من هم جمهورنا المستهدف ولماذا؟' : zh ? '我们的目标受众是谁？为什么？' : 'Who is our target audience, and why?',
+    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+  }
+];
+---
+<section class="section home-faq" aria-labelledby="home-faq-title">
+  <div class="section-heading">
+    <span class="eyebrow">02 / {title}</span>
+    <h2 id="home-faq-title">{ms ? <>Perkara yang <span>sering ditanya.</span></> : hi ? <>अक्सर पूछे जाने वाले <span>सवाल।</span></> : ar ? <>أسئلة <span>تتكرر.</span></> : zh ? <>常见的<span>问题。</span></> : <>Questions worth <span>answering.</span></>}</h2>
+    <p>{intro}</p>
+  </div>
+  <div class="faq-list">
+    {questions.map((item, index) => (
+      <details class="faq-item" name="home-faq">
+        <summary>
+          <span class="faq-number">{String(index + 1).padStart(2, '0')}</span>
+          <span class="faq-question">{item.question}</span>
+          <span class="faq-toggle" aria-hidden="true"><span></span><span></span></span>
+        </summary>
+        <div class="faq-answer-clip">
+          <div class="faq-answer-inner">
+            <p>{item.answer}</p>
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
