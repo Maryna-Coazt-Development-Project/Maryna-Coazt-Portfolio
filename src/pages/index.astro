@@ -24,7 +24,66 @@ const isChinese = locale === 'zh';
       <div class="section-heading"><span class="eyebrow">03 / {isMalay ? "ORGANISASI" : isHindi ? "संगठन" : isArabic ? "المنظمة" : isChinese ? "组织架构" : "ORGANIZATION"}</span><h2 id="home-leadership-title">{isMalay ? <>Individu di sebalik <span>MCDP.</span></> : isHindi ? <><span>MCDP.</span> के पीछे की टीम।</> : isArabic ? <>الأشخاص الذين يقفون وراء <span>MCDP.</span></> : isChinese ? <>站在 <span>MCDP.</span> 背后的团队。</> : <>People behind <span>MCDP.</span></>}</h2><p>{isMalay ? "Kenali pasukan kepimpinan yang menyokong organisasi ini." : isHindi ? "संगठन को आगे बढ़ाने वाली नेतृत्व टीम से मिलें।" : isArabic ? "تعرّف على فريق القيادة الذي يدعم المنظمة." : "Meet the leadership team supporting the organization."}</p></div>
       <div class="member-grid leadership-grid">
         <article class="member leadership-member alti-member">
-          <div class="member-flag-art" aria-hidden="true"><span class="member-flag-emoji">🇲🇾</span></div>
+          <div class="member-flag-art" aria-hidden="true">
+            <svg class="member-flag-svg" viewBox="0 0 160 80" role="presentation" focusable="false">
+              <defs>
+                <linearGradient id="alti-my-red" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F0444E"/>
+                  <stop offset=".48" stop-color="#D92736"/>
+                  <stop offset="1" stop-color="#A9182A"/>
+                </linearGradient>
+                <linearGradient id="alti-my-white" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#FFFFFF"/>
+                  <stop offset="1" stop-color="#E9E8E3"/>
+                </linearGradient>
+                <linearGradient id="alti-my-blue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#173D78"/>
+                  <stop offset="1" stop-color="#071D43"/>
+                </linearGradient>
+                <linearGradient id="alti-my-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFE58A"/>
+                  <stop offset=".52" stop-color="#F4C84E"/>
+                  <stop offset="1" stop-color="#C99127"/>
+                </linearGradient>
+                <linearGradient id="alti-my-sheen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".24"/>
+                  <stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#061326" stop-opacity=".22"/>
+                </linearGradient>
+                <clipPath id="alti-my-flag-clip"><rect width="160" height="80" rx="1.5"/></clipPath>
+                <filter id="alti-my-fabric-wave" x="-8%" y="-14%" width="116%" height="128%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="2" seed="11" result="fabric">
+                    <animate attributeName="baseFrequency" values=".012 .045;.016 .058;.012 .045" dur="8s" repeatCount="indefinite"/>
+                  </feTurbulence>
+                  <feDisplacementMap in="SourceGraphic" in2="fabric" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+              <g clip-path="url(#alti-my-flag-clip)" filter="url(#alti-my-fabric-wave)">
+                <g>
+                  <rect x="0" y="0.0000" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="7.1429" width="160" height="7.1579" fill="#F8F7F2"/>
+                  <rect x="0" y="14.2857" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="21.4286" width="160" height="7.1579" fill="#F8F7F2"/>
+                  <rect x="0" y="28.5714" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="35.7143" width="160" height="7.1579" fill="#F8F7F2"/>
+                  <rect x="0" y="42.8571" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="50.0000" width="160" height="7.1579" fill="#F8F7F2"/>
+                  <rect x="0" y="57.1429" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="64.2857" width="160" height="7.1579" fill="#F8F7F2"/>
+                  <rect x="0" y="71.4286" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="78.5714" width="160" height="7.1579" fill="#F8F7F2"/>
+                  <rect x="0" y="85.7143" width="160" height="7.1579" fill="#D92736"/>
+                  <rect x="0" y="92.8571" width="160" height="7.1579" fill="#F8F7F2"/>
+                </g>
+                <rect width="80" height="40" fill="url(#alti-my-blue)"/>
+                <path d="M 29.5 10.2 A 14.8 14.8 0 1 0 29.5 29.8 A 11.8 11.8 0 1 1 29.5 10.2 Z" fill="url(#alti-my-gold)"/>
+                <polygon points="57.00,10.80 59.57,13.74 63.16,12.21 64.20,15.97 68.10,16.15 67.41,19.99 70.84,21.84 68.55,25.00 70.84,28.16 67.41,30.01 68.10,33.85 64.20,34.03 63.16,37.79 59.57,36.26 57.00,39.20 54.43,36.26 50.84,37.79 49.80,34.03 45.90,33.85 46.59,30.01 43.16,28.16 45.45,25.00 43.16,21.84 46.59,19.99 45.90,16.15 49.80,15.97 50.84,12.21 54.43,13.74" fill="url(#alti-my-gold)" stroke="#D7A83C" stroke-width=".35" stroke-linejoin="round"/>
+                <rect width="160" height="80" fill="url(#alti-my-sheen)"/>
+                <path d="M0 2 C34 8 48 -1 80 5 S130 12 160 3" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="1.4"/>
+                <path d="M0 76 C38 67 58 82 94 73 S132 68 160 76" fill="none" stroke="#071326" stroke-opacity=".2" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
           <img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt={isMalay ? "Gambar profil Alti" : isHindi ? "Alti की प्रोफ़ाइल तस्वीर" : isArabic ? "الصورة الشخصية لـ Alti" : isChinese ? "Alti 的头像" : "Alti profile picture"} width="76" height="76" loading="lazy" decoding="async" />
           <div class="member-identity"><h3>Alti</h3><div class="member-badges" aria-label={isMalay ? "Pengasas, MCWO dan Majlis" : isHindi ? "संस्थापक, MCWO और परिषद" : isArabic ? "المؤسس وMCWO والمجلس" : isChinese ? "创始人、MCWO 与理事会" : "Founder, MCWO and Council"}><button type="button" class="member-badge founder" data-role="founder">FOUNDER</button><button type="button" class="member-badge council" data-role="council">COUNCIL</button><button type="button" class="member-badge" data-role="tlro">TLRO</button><button type="button" class="member-badge" data-role="cdo">CDO</button><button type="button" class="member-badge" data-role="iso">ISO</button></div></div>
           <p>1ts_alticraft</p>
@@ -61,46 +120,7 @@ const isChinese = locale === 'zh';
   </main>
 
   <style>
-    .alti-member .member-flag-art {
-      position:absolute;
-      z-index:0;
-      inset:0 0 0 auto;
-      width:76%;
-      display:flex;
-      align-items:center;
-      justify-content:flex-end;
-      padding:0 12px 0 0;
-      overflow:hidden;
-      opacity:1;
-      pointer-events:none;
-      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 24%,#000 72%);
-      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 24%,#000 72%);
-    }
-    .alti-member .member-flag-emoji {
-      display:block;
-      font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-      font-size:clamp(92px,11vw,142px);
-      line-height:1;
-      opacity:.34;
-      filter:drop-shadow(0 9px 18px rgba(0,0,0,.28));
-      transform:rotate(-9deg) translate3d(0,0,0);
-      transform-origin:center;
-      animation:alti-flag-float 7s ease-in-out infinite;
-      user-select:none;
-      white-space:nowrap;
-    }
-    @keyframes alti-flag-float {
-      0%,100% { transform:rotate(-9deg) translateY(0) scale(1); }
-      50% { transform:rotate(-6deg) translateY(-5px) scale(1.025); }
-    }
-    @media(max-width:900px) {
-      .alti-member .member-flag-art { width:72%; padding-right:8px; }
-      .alti-member .member-flag-emoji { font-size:clamp(100px,19vw,138px); }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .alti-member .member-flag-emoji { animation:none; transform:rotate(-8deg); }
-    }
-    .member-presence{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+.member-presence{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
     .member-presence[hidden]{display:none}
     .member-presence::before{content:"";width:8px;height:8px;border-radius:50%;background:#8993a1}
     .member-presence.presence-online::before{background:#3dbb78}
