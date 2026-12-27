@@ -16,9 +16,18 @@ const description = ms ? 'Membangunkan projek, menghubungkan komuniti dan mencip
     <p class="home-hero-subtitle">Maryna Coazt Development Project</p>
     <p class="home-hero-description">{description}</p>
   </div>
-  <div class="home-hero-logo">
-    <img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt={ms ? 'Lambang rasmi MCDP' : hi ? 'MCDP का आधिकारिक प्रतीक' : ar ? 'الشعار الرسمي لـ MCDP' : zh ? 'MCDP 官方标识' : 'Official MCDP emblem'} width="176" height="176" fetchpriority="high" decoding="async" />
-  </div>
+  <details class="home-hero-logo">
+    <summary aria-label={ms ? 'Terokai lambang MCDP' : hi ? 'MCDP प्रतीक देखें' : ar ? 'استكشف شعار MCDP' : zh ? '探索 MCDP 标识' : 'Explore the MCDP emblem'}>
+      <span class="home-hero-logo-orbit" aria-hidden="true"></span>
+      <img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt={ms ? 'Lambang rasmi MCDP' : hi ? 'MCDP का आधिकारिक प्रतीक' : ar ? 'الشعار الرسمي لـ MCDP' : zh ? 'MCDP 官方标识' : 'Official MCDP emblem'} width="176" height="176" fetchpriority="high" decoding="async" />
+      <span class="home-hero-logo-hint" aria-hidden="true">{ms ? 'TEROKAI' : hi ? 'खोलें' : ar ? 'اكتشف' : zh ? '探索' : 'EXPLORE'}</span>
+    </summary>
+    <div class="home-hero-logo-reveal">
+      <span class="home-hero-logo-kicker">{ms ? 'LAMBANG RASMI' : hi ? 'आधिकारिक प्रतीक' : ar ? 'الشعار الرسمي' : zh ? '官方标识' : 'OFFICIAL EMBLEM'}</span>
+      <strong>Maryna Coazt</strong>
+      <span>Development Project · MCDP</span>
+    </div>
+  </details>
 </section>
 <nav class="home-hero-quicknav" aria-label={ms ? 'Pautan utama' : hi ? 'मुख्य लिंक' : ar ? 'روابط رئيسية' : zh ? '主要链接' : 'Key destinations'}>
   <a href={`${import.meta.env.BASE_URL}settings/language/`}><span>01</span><strong>{languageLabel}</strong><b aria-hidden="true">↗</b></a>
