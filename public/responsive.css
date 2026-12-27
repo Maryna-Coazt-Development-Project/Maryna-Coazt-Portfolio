@@ -787,3 +787,32 @@ html[lang="hi"] select,
 html[lang="hi"] button {
   font-family: inherit;
 }
+
+
+/* RTL alignment: keep the compact navigation attached to the menu control
+   and mirror directional separators and active indicators for Arabic pages. */
+html[dir="rtl"] .main-nav {
+  right: auto;
+  left: max(12px, var(--page-gutter));
+}
+html[dir="rtl"] .main-nav a.active:after {
+  left: auto;
+  right: 13px;
+}
+html[dir="rtl"] .home-page .home-hero-quicknav a {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+html[dir="rtl"] .home-page .home-hero-quicknav a:last-child {
+  border-left: 0;
+}
+@media (max-width: 860px) {
+  html[dir="rtl"] .main-nav { left: max(12px, var(--page-gutter)); right: auto; }
+}
+@media (max-width: 620px) {
+  html[dir="rtl"] .main-nav { left: 10px; right: auto; }
+  html[dir="rtl"] .home-page .home-hero-quicknav a {
+    border-left: 0;
+    border-right: 0;
+  }
+}
