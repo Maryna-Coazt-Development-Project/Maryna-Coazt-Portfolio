@@ -233,30 +233,43 @@ const zh = locale === 'zh';
     archiveItems.forEach((item) => {
       item.querySelectorAll('mark.archive-match').forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
       item.normalize();
-      if (!query) return;
-      const terms = query.split(/\\s+/).filter((term) => term.length > 1).map((term) => term.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  const archiveReset = document.getElementById('archive-reset');'));
+      const terms = query.toLocaleLowerCase().split(/\\s+/).filter((term) => term.length > 1);
       if (!terms.length) return;
-      const pattern = new RegExp('(' + terms.join('|') + ')', 'giu');
       const targets = [item.querySelector('h3'), ...item.querySelectorAll('p')].filter(Boolean);
       targets.forEach((target) => {
         const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         nodes.forEach((node) => {
-          if (!pattern.test(node.nodeValue)) { pattern.lastIndex = 0; return; }
-          pattern.lastIndex = 0;
+          const source = node.nodeValue;
+          const lower = source.toLocaleLowerCase();
+          const hits = [];
+          terms.forEach((term) => {
+            let from = 0, index;
+            while ((index = lower.indexOf(term, from)) !== -1) {
+              hits.push([index, index + term.length]);
+              from = index + term.length;
+            }
+          });
+          if (!hits.length) return;
+          hits.sort((x, y) => x[0] - y[0] || y[1] - x[1]);
+          const merged = [];
+          hits.forEach((hit) => {
+            const last = merged[merged.length - 1];
+            if (last && hit[0] <= last[1]) last[1] = Math.max(last[1], hit[1]);
+            else merged.push(hit);
+          });
           const fragment = document.createDocumentFragment();
-          let last = 0;
-          node.nodeValue.replace(pattern, (match, _group, offset) => {
-            fragment.append(document.createTextNode(node.nodeValue.slice(last, offset)));
+          let cursor = 0;
+          merged.forEach(([start, finish]) => {
+            fragment.append(document.createTextNode(source.slice(cursor, start)));
             const mark = document.createElement('mark');
             mark.className = 'archive-match';
-            mark.textContent = match;
+            mark.textContent = source.slice(start, finish);
             fragment.append(mark);
-            last = offset + match.length;
-            return match;
+            cursor = finish;
           });
-          fragment.append(document.createTextNode(node.nodeValue.slice(last)));
+          fragment.append(document.createTextNode(source.slice(cursor)));
           node.replaceWith(fragment);
         });
       });
