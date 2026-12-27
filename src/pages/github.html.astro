@@ -13,14 +13,16 @@ const zh = locale === 'zh';
 <section class="section"><div class="section-heading"><span class="eyebrow">{ms ? '01 / BAHAGIAN PEMBANGUNAN' : hi ? '01 / विकास विभाग' : ar ? "01 / أقسام التطوير" : zh ? "01 / 开发部门" : '01 / DEVELOPMENT DIVISIONS'}</span><h2>{ms ? <>Pasukan <span>pembangunan kami.</span></> : hi ? <>हमारी <span>विकास टीमें।</span></> : ar ? <>فرق <span>التطوير.</span></> : zh ? <>我们的<span>开发团队。</span></> : <>Our development <span>teams.</span></>}</h2><p>{ms ? 'Ketiga-tiga bahagian sedang dalam proses pembangunan.' : hi ? 'तीनों विभागों का विकास कार्य अभी जारी है।' : ar ? "الأقسام الثلاثة قيد التطوير حاليًا." : zh ? "三个部门目前都在持续建设中。" : 'All three divisions are currently under development.'}</p></div>
 <div class="division-grid">
 <article class="division-card" id="mcip"><strong class="division-code">MCIP</strong><span class="role-label">{ms ? 'PENGHASILAN INTERAKTIF' : hi ? 'इंटरैक्टिव निर्माण' : ar ? "إنتاج التفاعلات" : zh ? "互动产品开发" : 'INTERACTION PRODUCTION'}</span><h3>Maryna Coazt Interaction Production</h3><p>{ms ? 'Membangunkan dan menghasilkan permainan untuk laman web serta Roblox Studio.' : hi ? 'वेबसाइट और Roblox Studio के लिए गेम विकसित और तैयार करता है।' : 'Develops and creates games for websites and Roblox Studio.'}</p><div class="team-list"><span>{ms ? 'PASUKAN PEMBANGUNAN' : hi ? 'विकास टीम' : ar ? "فريق التطوير" : zh ? "开发团队" : 'DEVELOPMENT TEAM'}</span>
+<div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/unbreakilo.webp`} alt="Unbreakilo"><div class="dev-name"><b>Unbreakilo</b><span class="dev-badge badge-leader">{ms ? 'Ketua' : hi ? 'लीडर' : ar ? "قائد" : zh ? "负责人" : 'Leader'}</span></div><small>unbreakilo</small></div>
+
 <div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/captain.webp`} alt="Captain"><div class="dev-name"><b>Captain</b><span class="dev-badge badge-manager">{ms ? 'Pengurus' : hi ? 'प्रबंधक' : ar ? "مدير" : zh ? "经理" : 'Manager'}</span></div><small>reliable_gaming_</small></div>
 <div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/dark.webp`} alt="Dark"><div class="dev-name"><b>Dark</b><span class="dev-badge badge-scripter">{ms ? 'Pengatur Cara' : hi ? 'स्क्रिप्ट डेवलपर' : ar ? "مبرمج" : zh ? "脚本开发人员" : 'Scripter'}</span></div><small>dark_gotscammed</small></div>
 <div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/zach.webp`} alt="Zach"><div class="dev-name"><b>Zach</b><span class="dev-badge badge-builder">{ms ? 'Pembina' : hi ? 'निर्माता' : ar ? "منشئ" : zh ? "建造师" : 'Builder'}</span></div><small>calfyboi.</small></div>
-<div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/unbreakilo.webp`} alt="Unbreakilo"><div class="dev-name"><b>Unbreakilo</b><span class="dev-badge badge-manager">{ms ? 'Ketua' : hi ? 'लीडर' : ar ? "قائد" : zh ? "负责人" : 'Leader'}</span></div><small>unbreakilo</small></div>
+
 
 </div></article>
 <article class="division-card" id="mcwo"><strong class="division-code">MCWO</strong><span class="role-label">{ms ? 'PENGENDALIAN LAMAN WEB' : hi ? 'वेबसाइट संचालन' : ar ? "تشغيل الموقع" : zh ? "网站运营" : 'WEBSITE OPERATION'}</span><h3>Maryna Coazt Website Operation</h3><p>{ms ? 'Mengurus operasi laman web, sokongan dan perkhidmatan lain yang disediakan melalui laman web rasmi.' : hi ? 'आधिकारिक वेबसाइट के माध्यम से उपलब्ध वेबसाइट संचालन, सहायता और अन्य सेवाओं का प्रबंधन करता है।' : ar ? "يدير تشغيل الموقع الإلكتروني والدعم والخدمات الأخرى المقدمة عبر الموقع الرسمي." : zh ? "负责官方网站的运营、支持及其他相关服务。" : 'Manages website operations, support and other services delivered through the official website.'}</p><div class="team-list"><span>{ms ? 'PASUKAN PEMBANGUNAN' : hi ? 'विकास टीम' : ar ? "فريق التطوير" : zh ? "开发团队" : 'DEVELOPMENT TEAM'}</span><div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/alti.webp`} alt="Alti"><div class="dev-name"><b>Alti</b><span class="dev-badge badge-manager">{ms ? 'Ketua' : hi ? 'लीडर' : ar ? "قائد" : zh ? "负责人" : 'Leader'}</span></div><small>1ts_alticraft</small></div>
-<div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/sameer.webp`} alt="Sameer"><div class="dev-name"><b>Sameer</b><span class="dev-badge badge-builder">{ms ? 'Pembantu' : hi ? 'सहायक' : ar ? "مساعد" : zh ? "助理" : 'Assistant'}</span></div><small>Sameer</small></div></div></article>
+<div class="dev-member"><img src={`${import.meta.env.BASE_URL}assets/profiles/sameer.webp`} alt="Sameer"><div class="dev-name"><b>Sameer</b><span class="dev-badge badge-assistant">{ms ? 'Pembantu' : hi ? 'सहायक' : ar ? "مساعد" : zh ? "助理" : 'Assistant'}</span></div><small>Sameer</small></div></div></article>
 <article class="division-card" id="mcda"><strong class="division-code">MCDA</strong><span class="role-label">{ms ? 'AUTOMASI DISCORD' : hi ? 'Discord स्वचालन' : ar ? "أتمتة Discord" : zh ? "Discord 自动化" : 'DISCORD AUTOMATION'}</span><h3>Maryna Coazt Discord Automation</h3><p>{ms ? 'Membangunkan dan mengurus bot yang menyokong pelayan Discord MCDP.' : hi ? 'MCDP Discord सर्वर को सहायता देने वाले बॉट का विकास और प्रबंधन करता है।' : ar ? "يطوّر الروبوت الذي يدعم خادم MCDP على Discord ويديره." : zh ? "负责开发和管理支持 MCDP Discord 服务器的机器人。" : 'Develops and manages the bot that supports the MCDP Discord server.'}</p></article>
 </div></section>
 
@@ -90,6 +92,49 @@ const zh = locale === 'zh';
     .coaztguard-shot-feature { grid-column: span 2; grid-row: span 1; }
   }
   @media (prefers-reduced-motion: reduce) { .coaztguard-shot img, .coaztguard-division-link { transition: none; } }
+
+  /* Development division cards — editorial, department-led presentation */
+  .development-page .division-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: stretch; }
+  .development-page .division-card {
+    --division-accent: #75b9d8;
+    position: relative; display:flex; flex-direction:column; min-width:0; min-height:100%;
+    overflow:hidden; isolation:isolate; padding:26px;
+    border:1px solid color-mix(in srgb,var(--division-accent) 24%,var(--line));
+    border-radius:20px;
+    background:linear-gradient(155deg,color-mix(in srgb,var(--division-accent) 9%,var(--panel)),var(--panel) 48%);
+    box-shadow:0 14px 38px rgba(0,0,0,.12);
+    transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+  }
+  .development-page .division-card:before { content:""; position:absolute; z-index:-1; width:190px; height:190px; right:-86px; top:-96px; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--division-accent) 19%,transparent),transparent 70%); pointer-events:none; }
+  .development-page .division-card:after { content:""; position:absolute; top:0; left:24px; right:24px; height:2px; background:linear-gradient(90deg,var(--division-accent),transparent); opacity:.85; }
+  .development-page .division-card:hover { transform:translateY(-5px); border-color:color-mix(in srgb,var(--division-accent) 55%,var(--line)); box-shadow:0 22px 52px rgba(0,0,0,.2); }
+  .development-page #mcip { --division-accent:#68bce8; }
+  .development-page #mcwo { --division-accent:#70c9aa; }
+  .development-page #mcda { --division-accent:#b39ae9; }
+  .development-page .division-code { display:inline-flex; align-self:flex-start; align-items:center; justify-content:center; min-width:76px; padding:8px 11px; border:1px solid color-mix(in srgb,var(--division-accent) 38%,transparent); border-radius:9px; color:var(--division-accent); background:color-mix(in srgb,var(--division-accent) 10%,transparent); font:800 15px 'Manrope',sans-serif; letter-spacing:.14em; }
+  .development-page .role-label { display:block; margin-top:19px; color:var(--division-accent); font-size:9px; font-weight:800; letter-spacing:.16em; }
+  .development-page .division-card h3 { margin:8px 0 10px; max-width:290px; font:750 clamp(19px,2vw,23px)/1.2 'Manrope',sans-serif; letter-spacing:-.035em; }
+  .development-page .division-card>p { min-height:62px; max-width:390px; color:var(--muted); font-size:13px; line-height:1.75; }
+  .development-page .team-list { margin-top:24px; padding-top:17px; border-top:1px solid color-mix(in srgb,var(--division-accent) 22%,var(--line)); }
+  .development-page .team-list>span { display:flex; align-items:center; gap:9px; margin-bottom:13px; color:var(--dim); font-size:9px; font-weight:800; letter-spacing:.15em; }
+  .development-page .team-list>span:after { content:""; flex:1; height:1px; background:var(--line); }
+  .development-page .dev-member { position:relative; display:grid; grid-template-columns:42px minmax(0,1fr); column-gap:11px; align-items:center; margin:7px 0; padding:9px; border:1px solid transparent; border-radius:12px; transition:background .2s,border-color .2s; }
+  .development-page .dev-member:hover { background:color-mix(in srgb,var(--division-accent) 7%,var(--panel)); border-color:color-mix(in srgb,var(--division-accent) 18%,var(--line)); }
+  .development-page .dev-member img { grid-row:span 2; width:42px; height:42px; border:1px solid color-mix(in srgb,var(--division-accent) 48%,var(--line)); box-shadow:0 3px 12px rgba(0,0,0,.18); }
+  .development-page .dev-member b { font:700 12px 'Manrope',sans-serif; }
+  .development-page .dev-member small { align-self:start; color:var(--muted); font-size:10px; }
+  .development-page .dev-name { display:flex; align-items:center; flex-wrap:wrap; gap:7px; min-width:0; }
+  .development-page .dev-badge { padding:4px 7px; font-size:8px; letter-spacing:.07em; }
+  .development-page #mcip .dev-member:first-of-type { background:color-mix(in srgb,#e7bd62 8%,var(--panel)); border-color:color-mix(in srgb,#e7bd62 26%,var(--line)); }
+  @media(max-width:900px) { .development-page .division-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:620px) {
+    .development-page .division-grid { grid-template-columns:1fr; gap:14px; }
+    .development-page .division-card { padding:22px; border-radius:17px; }
+    .development-page .division-card>p { min-height:0; }
+  }
+  @media(hover:none) { .development-page .division-card:hover { transform:none; } }
+  @media(prefers-reduced-motion:reduce) { .development-page .division-card,.development-page .dev-member { transition:none; } }
+
 </style>
 </main>
 </SiteLayout>
