@@ -398,31 +398,36 @@
 }
 
 
-/* Leadership role badges: compact circular seals with a focused detail dialog. */
-.home-page .leadership-member .member-badges { align-items:center; gap:7px; }
+/* Leadership role badges: quiet, lightweight labels that keep the profiles in focus. */
+.home-page .leadership-member .member-badges {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:2px;
+}
 .home-page .leadership-member .member-badge {
   appearance:none;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:36px;
-  min-height:36px;
-  padding:7px 10px;
-  border:1px solid rgba(218,188,119,.42);
-  border-radius:999px;
-  background:rgba(218,188,119,.075);
-  color:var(--gold-light);
-  font:800 8px/1.1 'Manrope',sans-serif;
-  letter-spacing:.055em;
+  min-width:0;
+  min-height:25px;
+  padding:5px 8px;
+  border:1px solid rgba(218,188,119,.22);
+  border-radius:5px;
+  background:rgba(218,188,119,.035);
+  color:var(--muted);
+  font:600 8px/1.15 'Manrope',sans-serif;
+  letter-spacing:.075em;
   text-align:center;
   cursor:pointer;
-  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
 }
 .home-page .leadership-member .member-badge:hover {
-  transform:translateY(-2px);
-  border-color:var(--gold-light);
-  background:rgba(218,188,119,.16);
-  box-shadow:0 5px 16px rgba(0,0,0,.16);
+  color:var(--gold-light);
+  border-color:rgba(218,188,119,.55);
+  background:rgba(218,188,119,.085);
 }
 .home-page .leadership-member .member-badge:focus-visible {
   outline:2px solid var(--gold-light);
@@ -431,7 +436,11 @@
 .home-page .leadership-member .member-badge.founder,
 .home-page .leadership-member .member-badge.owner,
 .home-page .leadership-member .member-badge.supervisor,
-.home-page .leadership-member .member-badge.hr { border-color:rgba(218,188,119,.7); background:rgba(218,188,119,.13); }
+.home-page .leadership-member .member-badge.hr {
+  color:var(--gold-light);
+  border-color:rgba(218,188,119,.38);
+  background:rgba(218,188,119,.07);
+}
 .home-page .leadership-role-dialog {
   width:min(520px,calc(100% - 32px));
   max-width:none;
