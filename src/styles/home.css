@@ -477,41 +477,35 @@
 }
 
 
-/* Alti's Malaysian flag: accurate 14-stripe / 14-point-star SVG with a soft fabric wave. */
+/* Alti's Malaysian flag: full-bleed card coverage with a soft static fabric wave. */
 .home-page .alti-member {
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  background:
-    linear-gradient(112deg,rgba(16,29,48,.99) 0%,rgba(16,29,48,.94) 45%,rgba(16,29,48,.77) 100%),
-    var(--panel);
+  background:#101d30;
 }
 .home-page .alti-member .member-flag-art {
   position:absolute;
   z-index:0;
-  inset:0 0 0 18%;
-  width:82%;
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  padding:0 7px 0 0;
+  inset:-1px;
+  width:auto;
+  height:auto;
+  display:block;
+  padding:0;
   overflow:hidden;
-  opacity:.94;
+  opacity:1;
   pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,#000 34%);
-  mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,#000 34%);
 }
 .home-page .alti-member .member-flag-svg {
   display:block;
-  flex:0 0 auto;
-  width:128%;
-  height:auto;
-  max-height:118%;
-  overflow:visible;
-  opacity:.48;
-  transform:rotate(-8deg) translate3d(0,0,0) scale(1.04);
-  transform-origin:center;
-  filter:saturate(1.08) drop-shadow(0 8px 15px rgba(0,0,0,.28));
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  overflow:hidden;
+  opacity:.58;
+  transform:none;
+  filter:saturate(1.08);
 }
 .home-page .alti-member > img,
 .home-page .alti-member .member-identity,
@@ -523,11 +517,6 @@
 .home-page .alti-member > img {
   box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 0 1px rgba(218,188,119,.22);
 }
-@media(max-width:900px) {
-  .home-page .alti-member .member-flag-art { inset-inline-start:14%; width:86%; }
-  .home-page .alti-member .member-flag-svg { width:126%; }
-}
 @media(prefers-reduced-motion:reduce) {
-  .home-page .alti-member .member-flag-svg { transform:rotate(-7deg) scale(1.04); }
-  .home-page .alti-member .member-flag-svg feTurbulence animate { display:none; }
+  .home-page .alti-member .member-flag-svg { transform:none; }
 }
