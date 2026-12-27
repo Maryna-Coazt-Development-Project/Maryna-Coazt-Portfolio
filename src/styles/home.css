@@ -512,7 +512,6 @@
   transform:rotate(-8deg) translate3d(0,0,0) scale(1.04);
   transform-origin:center;
   filter:saturate(1.08) drop-shadow(0 8px 15px rgba(0,0,0,.28));
-  animation:alti-flag-drift 8s ease-in-out infinite;
 }
 .home-page .alti-member > img,
 .home-page .alti-member .member-identity,
@@ -524,15 +523,11 @@
 .home-page .alti-member > img {
   box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 0 1px rgba(218,188,119,.22);
 }
-@keyframes alti-flag-drift {
-  0%,100% { transform:rotate(-8deg) translate3d(0,0,0) scale(1.04); }
-  50% { transform:rotate(-5.5deg) translate3d(0,-3px,0) scale(1.06); }
-}
 @media(max-width:900px) {
   .home-page .alti-member .member-flag-art { width:73%; }
   .home-page .alti-member .member-flag-svg { width:120%; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .home-page .alti-member .member-flag-svg { animation:none; transform:rotate(-7deg) scale(1.04); }
+  .home-page .alti-member .member-flag-svg { transform:rotate(-7deg) scale(1.04); }
   .home-page .alti-member .member-flag-svg feTurbulence animate { display:none; }
 }
