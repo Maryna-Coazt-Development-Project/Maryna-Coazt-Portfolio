@@ -9,7 +9,20 @@ const zh = locale === 'zh';
 ---
 
 <SiteLayout title={ms ? "Pembangunan | MCDP" : hi ? "विकास | MCDP" : ar ? "التطوير | MCDP" : ar ? "التطوير | MCDP" : zh ? "开发 | MCDP" : "Development | MCDP"} description={ms ? "Terokai kerja pembangunan digital Maryna Coazt Development Project (MCDP), termasuk pembangunan laman web, projek permainan dan pembangunan bot." : hi ? "Maryna Coazt Development Project (MCDP) के डिजिटल विकास कार्यों को देखें, जिनमें वेबसाइट, गेम परियोजनाएँ और बॉट विकास शामिल हैं।" : ar ? "استكشف أعمال التطوير الرقمي في Maryna Coazt Development Project (MCDP)، بما في ذلك تطوير المواقع ومشاريع الألعاب وتطوير الروبوتات." : ar ? "استكشف أعمال التطوير الرقمي في Maryna Coazt Development Project (MCDP)، بما في ذلك تطوير المواقع ومشاريع الألعاب وتطوير الروبوتات." : zh ? "探索 Maryna Coazt Development Project (MCDP) 的数字开发工作，包括网站开发、游戏项目和机器人开发。" : "Explore the digital development work of Maryna Coazt Development Project (MCDP), including website development, game projects and bot development."} activePage="development" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
-<main class="development-page"><section class="page-hero"><span class="eyebrow">MCDP / {ms ? "PEMBANGUNAN" : hi ? "विकास" : ar ? "التطوير" : ar ? "التطوير" : zh ? "开发" : "DEVELOPMENT"}</span><h1>{ms ? <>Idea menjadi <span>projek.</span></> : hi ? <>विचारों से <span>परियोजनाएँ।</span></> : ar ? <>من الأفكار إلى <span>مشاريع.</span></> : zh ? <>将创意转化为<span>项目。</span></> : <>Ideas into <span>projects.</span></>}</h1><p>{ms ? 'Kerja pembangunan kami dibahagikan kepada tiga bahagian, setiap satunya mempunyai fokus dan tanggungjawab tersendiri.' : hi ? 'हमारा विकास कार्य तीन विभागों में बाँटा गया है, जिनमें से प्रत्येक का अपना विशेष ध्यान और उत्तरदायित्व है।' : ar ? "تنقسم أعمال التطوير لدينا إلى ثلاثة أقسام، لكل منها مجال تركيز ومسؤوليات خاصة." : zh ? "我们的开发工作分为三个部门，每个部门都有各自的重点和职责。" : 'Our development work is organised into three divisions, each with its own focus and responsibilities.'}</p><a class="button button-primary" href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener">{ms ? 'Lawati Organisasi GitHub ↗' : hi ? 'GitHub संगठन देखें ↗' : ar ? "زيارة منظمة GitHub ↗" : zh ? "访问 GitHub 组织 ↗" : 'Visit GitHub Organization ↗'}</a></section>
+<main class="development-page"><section class="page-hero"><span class="eyebrow">MCDP / {ms ? "PEMBANGUNAN" : hi ? "विकास" : ar ? "التطوير" : ar ? "التطوير" : zh ? "开发" : "DEVELOPMENT"}</span><h1>{ms ? <>Idea menjadi <span>projek.</span></> : hi ? <>विचारों से <span>परियोजनाएँ।</span></> : ar ? <>من الأفكار إلى <span>مشاريع.</span></> : zh ? <>将创意转化为<span>项目。</span></> : <>Ideas into <span>projects.</span></>}</h1><p>{ms ? 'Kerja pembangunan kami dibahagikan kepada tiga bahagian, setiap satunya mempunyai fokus dan tanggungjawab tersendiri.' : hi ? 'हमारा विकास कार्य तीन विभागों में बाँटा गया है, जिनमें से प्रत्येक का अपना विशेष ध्यान और उत्तरदायित्व है।' : ar ? "تنقسم أعمال التطوير لدينا إلى ثلاثة أقسام، لكل منها مجال تركيز ومسؤوليات خاصة." : zh ? "我们的开发工作分为三个部门，每个部门都有各自的重点和职责。" : 'Our development work is organised into three divisions, each with its own focus and responsibilities.'}</p><a class="button button-primary" href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener">{ms ? 'Lawati Organisasi GitHub ↗' : hi ? 'GitHub संगठन देखें ↗' : ar ? "زيارة منظمة GitHub ↗" : zh ? "访问 GitHub 组织 ↗" : 'Visit GitHub Organization ↗'}</a>
+  <details class="dev-hero-logo">
+    <summary aria-label={ms ? 'Terokai lambang GitHub' : hi ? 'GitHub प्रतीक देखें' : ar ? 'استكشف شعار GitHub' : zh ? '探索 GitHub 标识' : 'Explore the GitHub emblem'}>
+      <span class="dev-hero-logo-orbit" aria-hidden="true"></span>
+      <img src={`${import.meta.env.BASE_URL}assets/profiles/github.webp`} alt={ms ? 'Lambang GitHub' : hi ? 'GitHub का प्रतीक' : ar ? 'شعار GitHub' : zh ? 'GitHub 标识' : 'GitHub emblem'} width="176" height="176" loading="eager" decoding="async">
+      <span class="dev-hero-logo-hint" aria-hidden="true">{ms ? 'TEROKAI' : hi ? 'खोलें' : ar ? 'اكتشف' : zh ? '探索' : 'EXPLORE'}</span>
+    </summary>
+    <div class="dev-hero-logo-reveal">
+      <span class="dev-hero-logo-kicker">{ms ? 'ORGANISASI KOD' : hi ? 'कोड संगठन' : ar ? 'منظمة الشيفرة' : zh ? '代码组织' : 'CODE ORGANIZATION'}</span>
+      <strong>Maryna Coazt</strong>
+      <span>GitHub · Development Project</span>
+    </div>
+  </details>
+</section>
 <section class="section coaztguard-section" id="coaztguard">
   <div class="section-heading">
     <span class="eyebrow">{ms ? '01 / PAPARAN PROJEK' : hi ? '01 / परियोजना प्रदर्शनी' : ar ? '01 / عرض المشروع' : zh ? '01 / 项目展示' : '01 / PROJECT SHOWCASE'}</span>
@@ -136,6 +149,37 @@ const zh = locale === 'zh';
   @media(hover:none) { .development-page .division-card:hover { transform:none; } }
   @media(prefers-reduced-motion:reduce) { .development-page .division-card,.development-page .dev-member { transition:none; } }
 
+
+  /* Interactive GitHub emblem — mirrors the homepage's expandable seal. */
+  .development-page .page-hero { padding-right:max(calc((100vw - var(--max))/2 + 300px),calc(5vw + 300px)); transition:min-height .45s ease; }
+  .development-page .page-hero:has(.dev-hero-logo[open]) { min-height:390px; }
+  .development-page .dev-hero-logo { position:absolute; z-index:2; top:50%; right:max(calc((100vw - var(--max))/2),5vw); width:250px; transform:translateY(-50%); isolation:isolate; overflow:visible; border:0; background:transparent; box-shadow:none; }
+  .development-page .dev-hero-logo summary { position:relative; isolation:isolate; width:100%; aspect-ratio:1; display:grid; place-items:center; padding:0; border:1px solid rgba(218,188,119,.72); border-radius:50%; background:radial-gradient(circle at 50% 44%,rgba(207,171,99,.13),transparent 54%),radial-gradient(circle,#17283d 0%,#101d30 66%,#0b1422 100%); box-shadow:0 0 0 7px rgba(218,188,119,.055),0 0 0 8px rgba(218,188,119,.25),0 22px 60px rgba(0,0,0,.28),inset 0 0 35px rgba(0,0,0,.32); cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; }
+  .development-page .dev-hero-logo summary::-webkit-details-marker { display:none; }
+  .development-page .dev-hero-logo summary img { position:relative; z-index:1; display:block; width:67%; height:67%; aspect-ratio:1; border:1px solid rgba(218,188,119,.35); border-radius:50%; object-fit:cover; box-shadow:0 8px 30px rgba(0,0,0,.32); transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .5s ease; }
+  .development-page .dev-hero-logo-orbit { position:absolute; inset:8px; border:1px dashed rgba(218,188,119,.48); border-radius:50%; pointer-events:none; transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+  .development-page .dev-hero-logo-orbit:before,.development-page .dev-hero-logo-orbit:after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:#dabc77; box-shadow:0 0 12px rgba(218,188,119,.7); }
+  .development-page .dev-hero-logo-orbit:before { top:12%; left:18%; }
+  .development-page .dev-hero-logo-orbit:after { right:12%; bottom:20%; }
+  .development-page .dev-hero-logo-hint { position:absolute; z-index:2; bottom:13%; padding:5px 10px; border:1px solid rgba(218,188,119,.45); border-radius:30px; background:rgba(7,19,35,.88); color:#f0d58a; font-size:8px; font-weight:800; letter-spacing:.18em; opacity:0; transform:translateY(5px); transition:opacity .3s ease,transform .3s ease; }
+  .development-page .dev-hero-logo summary:hover .dev-hero-logo-hint,.development-page .dev-hero-logo summary:focus-visible .dev-hero-logo-hint { opacity:1; transform:translateY(0); }
+  .development-page .dev-hero-logo summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:7px; }
+  .development-page .dev-hero-logo[open] summary img { transform:rotate(8deg) scale(.91); filter:drop-shadow(0 0 12px rgba(218,188,119,.28)); }
+  .development-page .dev-hero-logo[open] .dev-hero-logo-orbit { transform:rotate(115deg) scale(1.035); }
+  .development-page .dev-hero-logo-reveal { display:grid; justify-items:center; gap:5px; padding:14px 8px 0; text-align:center; animation:dev-emblem-reveal .55s cubic-bezier(.2,.8,.2,1) both; }
+  .development-page .dev-hero-logo-kicker { color:var(--gold-light); font-size:8px; font-weight:800; letter-spacing:.2em; }
+  .development-page .dev-hero-logo-reveal strong { color:var(--text); font:800 15px 'Manrope',sans-serif; }
+  .development-page .dev-hero-logo-reveal>span:last-child { color:var(--muted); font-size:10px; letter-spacing:.04em; }
+  @keyframes dev-emblem-reveal { from { opacity:0; transform:translateY(-9px); } to { opacity:1; transform:translateY(0); } }
+  @media(hover:hover) { .development-page .dev-hero-logo summary:hover img { transform:scale(1.035); } }
+  @media(max-width:760px) {
+    .development-page .page-hero { padding-right:max(calc((100vw - var(--max))/2),5vw); padding-bottom:45px; }
+    .development-page .page-hero:has(.dev-hero-logo[open]) { min-height:0; }
+    .development-page .dev-hero-logo { position:relative; top:auto; right:auto; width:210px; margin:42px auto 0; transform:none; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .development-page .page-hero,.development-page .dev-hero-logo summary img,.development-page .dev-hero-logo-orbit,.development-page .dev-hero-logo-hint,.development-page .dev-hero-logo-reveal { transition:none; animation:none; }
+  }
 </style>
 </main>
 </SiteLayout>
