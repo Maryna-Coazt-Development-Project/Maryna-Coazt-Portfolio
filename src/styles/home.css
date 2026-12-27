@@ -477,37 +477,42 @@
 }
 
 
-/* Alti's Malaysian identity is woven into the card surface, not shown as a separate badge. */
+/* Alti's Malaysian flag: accurate 14-stripe / 14-point-star SVG with a soft fabric wave. */
 .home-page .alti-member {
   position:relative;
   isolation:isolate;
   overflow:hidden;
   background:
-    linear-gradient(115deg,rgba(16,29,48,.98) 0%,rgba(16,29,48,.94) 48%,rgba(16,29,48,.72) 100%),
+    linear-gradient(112deg,rgba(16,29,48,.99) 0%,rgba(16,29,48,.94) 45%,rgba(16,29,48,.77) 100%),
     var(--panel);
 }
 .home-page .alti-member .member-flag-art {
   position:absolute;
-  z-index:-1;
-  top:0;
-  right:0;
+  z-index:0;
+  inset:0 0 0 auto;
   width:76%;
-  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:0 7px 0 0;
   overflow:hidden;
-  opacity:.17;
+  opacity:.94;
   pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 28%,#000 100%);
-  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 28%,#000 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 20%,#000 64%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 20%,#000 64%);
 }
-.home-page .alti-member .member-flag-art svg {
-  position:absolute;
-  top:50%;
-  right:-18px;
-  width:100%;
-  height:115%;
-  object-fit:cover;
-  transform:translateY(-50%) rotate(-8deg) scale(1.12);
-  filter:saturate(.78);
+.home-page .alti-member .member-flag-svg {
+  display:block;
+  flex:0 0 auto;
+  width:112%;
+  height:auto;
+  max-height:118%;
+  overflow:visible;
+  opacity:.34;
+  transform:rotate(-8deg) translate3d(0,0,0) scale(1.04);
+  transform-origin:center;
+  filter:saturate(1.08) drop-shadow(0 8px 15px rgba(0,0,0,.28));
+  animation:alti-flag-drift 8s ease-in-out infinite;
 }
 .home-page .alti-member > img,
 .home-page .alti-member .member-identity,
@@ -519,20 +524,15 @@
 .home-page .alti-member > img {
   box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 0 1px rgba(218,188,119,.22);
 }
-@media(prefers-reduced-motion:reduce) {
-  .home-page .alti-member .member-flag-art svg { transform:translateY(-50%); }
+@keyframes alti-flag-drift {
+  0%,100% { transform:rotate(-8deg) translate3d(0,0,0) scale(1.04); }
+  50% { transform:rotate(-5.5deg) translate3d(0,-3px,0) scale(1.06); }
 }
-
-
-/* Give the flag a gentle fabric ripple while preserving the card layout. */
-.home-page .alti-member .member-flag-art {
-  opacity:.2;
-}
-.home-page .alti-member .member-flag-art svg {
-  filter:saturate(.9) drop-shadow(0 5px 12px rgba(0,0,0,.12));
+@media(max-width:900px) {
+  .home-page .alti-member .member-flag-art { width:73%; }
+  .home-page .alti-member .member-flag-svg { width:120%; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .home-page .alti-member .member-flag-art svg feTurbulence animate {
-    display:none;
-  }
+  .home-page .alti-member .member-flag-svg { animation:none; transform:rotate(-7deg) scale(1.04); }
+  .home-page .alti-member .member-flag-svg feTurbulence animate { display:none; }
 }
