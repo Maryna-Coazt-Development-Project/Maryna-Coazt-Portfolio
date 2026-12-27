@@ -249,8 +249,8 @@
 }
 @media (max-width: 700px) {
   .home-page .home-hero { min-height: 0; padding-block: 58px 42px; grid-template-columns: 1fr; gap: 28px; }
-  .home-page .home-hero-logo { min-height: 190px; padding: 18px; }
-  .home-page .home-hero-logo img { width: 132px; max-height: 132px; }
+  .home-page .home-hero-logo { width: 210px; min-height: 0; padding: 0; }
+  .home-page .home-hero-logo img { width: 67%; height: 67%; max-height: none; }
   .home-page .home-hero-quicknav { grid-template-columns: 1fr; }
   .home-page .home-hero-quicknav a { min-height: 58px; padding: 14px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
   .home-page .home-hero-quicknav a:last-child { border-bottom: 0; }
