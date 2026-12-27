@@ -1144,3 +1144,75 @@
 @media(prefers-reduced-motion:reduce){
  .home-hero-primary,.home-hero-quicknav>a,.home-page .home-divisions .division-card,.home-page .milestone-preview{transition:none}
 }
+
+
+/* Editorial section system — content below the hero */
+.home-page .section{position:relative;padding-top:clamp(68px,8vw,108px);padding-bottom:clamp(68px,8vw,108px)}
+.home-page .section-heading{max-width:760px;margin-bottom:34px}
+.home-page .section-heading .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:9px;letter-spacing:.2em}
+.home-page .section-heading .eyebrow:before{content:"";display:inline-block;width:25px;height:1px;background:var(--gold)}
+.home-page .section-heading h2{max-width:720px;font-size:clamp(30px,4.4vw,48px);line-height:1.13;margin:17px 0 13px}
+.home-page .section-heading>p{max-width:620px;font-size:13px;line-height:1.85}
+.home-page .home-intro{border-bottom:1px solid var(--line)}
+.home-page .home-intro .section-heading{margin-bottom:27px}
+.home-page .home-intro .intro-grid{align-items:start}
+.home-page .home-intro .lead{max-width:620px;font:600 clamp(19px,2.3vw,26px)/1.55 'Manrope',sans-serif;letter-spacing:-.025em;color:var(--text)}
+.home-page .home-intro .muted{max-width:460px;font-size:13px;line-height:1.95;padding-left:20px;border-left:1px solid rgba(197,164,91,.48)}
+.home-page .home-leadership{padding-top:65px}
+.home-page .home-leadership .member-grid{gap:13px}
+.home-page .home-leadership .member{padding:20px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(150deg,var(--panel),rgba(13,24,39,.55))}
+.home-page .home-leadership .member:after{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:linear-gradient(90deg,rgba(197,164,91,.75),transparent)}
+.home-page .home-leadership .member img{border:1px solid rgba(213,181,107,.6);padding:3px;background:rgba(213,181,107,.08)}
+.home-page .home-leadership .member-identity{align-items:flex-start;flex-direction:column}
+.home-page .home-leadership .member h3{font-size:16px}
+.home-page .home-leadership .member p{color:var(--dim);font-size:10px;letter-spacing:.04em}
+.home-page .home-more-link{margin-top:24px}
+.home-page .home-divisions{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(20,32,49,.32),transparent)}
+.home-page .home-divisions .division-grid{gap:15px}
+.home-page .home-divisions .division-card{min-height:390px;padding:23px 22px 19px;display:flex;flex-direction:column;gap:0;border-radius:4px;box-shadow:0 15px 35px rgba(0,0,0,.08)}
+.home-page .home-divisions .division-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.home-page .home-divisions .division-index{color:var(--dim);font-size:8px;letter-spacing:.16em;font-weight:800}
+.home-page .home-divisions .division-status{font-size:8px;letter-spacing:.1em}
+.home-page .home-divisions .division-visual{width:60px;height:60px;display:grid;place-items:center;margin:27px 0 17px;border:1px solid rgba(197,164,91,.28);background:rgba(197,164,91,.055);color:var(--gold-light)}
+.home-page .home-divisions .division-visual svg{width:35px;height:35px}
+.home-page .home-divisions .division-code{font:800 27px 'Manrope';letter-spacing:.06em;color:var(--gold-light)}
+.home-page .home-divisions .role-label{font-size:8px;letter-spacing:.15em;margin-top:5px}
+.home-page .home-divisions .division-card h3{font:700 17px/1.35 'Manrope';margin:13px 0 8px}
+.home-page .home-divisions .division-card>p{font-size:11px;line-height:1.8}
+.home-page .home-divisions .division-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:20px;color:var(--gold-light);font-size:10px;font-weight:700;letter-spacing:.08em}
+.home-page .home-divisions .division-card-footer b{font-size:17px;font-weight:400}
+.home-page .home-milestones{padding-bottom:80px}
+.home-page .milestone-preview-grid{position:relative;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.home-page .milestone-preview{min-height:235px;padding:26px 24px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.home-page .milestone-preview:last-child{border-right:0}
+.home-page .milestone-preview:before{left:0;top:0;bottom:auto;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent 80%)}
+.home-page .milestone-preview-identity img{border-radius:3px}
+.home-page .milestone-preview-identity span{font-size:8px;letter-spacing:.13em}
+.home-page .milestone-preview h3{font-size:17px;margin-top:19px}
+.home-page .milestone-preview p{font-size:11px;line-height:1.85}
+.home-page .home-text-link{margin-top:23px;padding-bottom:5px;border-bottom:1px solid rgba(197,164,91,.45);letter-spacing:.04em}
+.home-page .home-contact{position:relative;overflow:hidden;max-width:1110px;margin:0 auto 80px;padding:clamp(26px,4vw,44px);background:linear-gradient(110deg,#18283b,#111e2f);border:1px solid rgba(197,164,91,.27);border-top:2px solid var(--gold);border-radius:4px}
+.home-page .home-contact:after{content:"MCDP";position:absolute;right:25px;bottom:-35px;color:rgba(213,181,107,.045);font:800 clamp(100px,18vw,190px)/1 'Manrope';letter-spacing:-.08em;pointer-events:none}
+.home-page .home-contact>div{position:relative;z-index:1}
+.home-page .home-contact h2{font-size:clamp(29px,4vw,43px);margin:12px 0}
+.home-page .home-contact p{max-width:520px;font-size:12px;line-height:1.9}
+.home-page .home-contact .contact-links{gap:12px}
+.home-page .home-contact .contact-links a{min-height:43px;padding:8px 12px;border:1px solid rgba(213,181,107,.24);color:#e4cf9d;font-size:10px;letter-spacing:.035em;transition:background .2s,border-color .2s}
+.home-page .home-contact .contact-links a:hover{background:rgba(213,181,107,.09);border-color:rgba(213,181,107,.58)}
+@media(max-width:760px){
+ .home-page .home-intro .muted{padding-left:14px}
+ .home-page .milestone-preview-grid{grid-template-columns:1fr}
+ .home-page .milestone-preview{min-height:0;padding:24px 20px;border-right:0;border-bottom:1px solid var(--line)}
+ .home-page .milestone-preview:last-child{border-bottom:0}
+ .home-page .milestone-preview:before{width:3px;height:auto;top:20px;bottom:20px}
+ .home-page .home-divisions .division-card{min-height:360px}
+}
+@media(max-width:520px){
+ .home-page .section{padding-top:62px;padding-bottom:62px}
+ .home-page .home-leadership .member{grid-template-columns:56px minmax(0,1fr);display:grid}
+ .home-page .home-leadership .member img{grid-column:1;grid-row:1 / span 2;width:52px;height:52px}
+ .home-page .home-leadership .member-identity{grid-column:2;grid-row:1;align-items:flex-start}
+ .home-page .home-leadership .member>p{grid-column:2;grid-row:2}
+ .home-page .home-divisions .division-card{min-height:0}
+ .home-page .home-contact{margin-bottom:55px}
+}
