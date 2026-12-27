@@ -48,6 +48,14 @@ const zh = locale === 'zh';
   <div class="archive-search-wrap"><label for="archive-search">{ms ? 'CARI DALAM ARKIB' : hi ? 'अभिलेख में खोजें' : ar ? "ابحث في الأرشيف" : zh ? "搜索档案" : 'SEARCH THE ARCHIVE'}</label><input id="archive-search" type="search" placeholder={ms ? 'Cari peristiwa, tarikh, individu atau kata kunci…' : hi ? 'घटनाएँ, तिथियाँ, लोग या कीवर्ड खोजें…' : ar ? "ابحث عن الفعاليات أو التواريخ أو الأشخاص أو الكلمات المفتاحية…" : zh ? "搜索事件、日期、人物或关键词…" : 'Search events, dates, people or keywords…'} autocomplete="off" /></div>
   <div class="archive-filter-wrap"><label for="archive-category">{ms ? 'KATEGORI' : hi ? 'श्रेणी' : ar ? "الفئة" : zh ? "类别" : 'CATEGORY'}</label><select id="archive-category"><option value="all">{ms ? 'Semua kategori' : hi ? 'सभी श्रेणियाँ' : ar ? "جميع الفئات" : ar ? "جميع الفئات" : zh ? "所有类别" : 'All categories'}</option><option value="collaboration">{ms ? 'Kerjasama' : hi ? 'सहयोग' : ar ? "التعاونات" : zh ? "合作" : 'Collaborations'}</option><option value="governance">{ms ? 'Tadbir urus dan kepimpinan' : hi ? 'शासन और नेतृत्व' : ar ? "الحوكمة والقيادة" : zh ? "治理与领导" : 'Governance &amp; leadership'}</option><option value="security">{ms ? 'Keselamatan' : hi ? 'सुरक्षा' : ar ? "الأمن" : zh ? "安全" : 'Security'}</option><option value="community">{ms ? 'Komuniti dan acara' : hi ? 'समुदाय और कार्यक्रम' : ar ? "المجتمع والفعاليات" : zh ? "社区与活动" : 'Community &amp; events'}</option><option value="development">{ms ? 'Projek dan pembangunan' : hi ? 'परियोजनाएँ और विकास' : ar ? "المشاريع والتطوير" : zh ? "项目与开发" : 'Projects &amp; development'}</option><option value="identity">{ms ? 'Identiti dan peralihan' : hi ? 'पहचान और बदलाव' : ar ? "الهويات والتحولات" : zh ? "身份与转变" : 'Identity &amp; transitions'}</option></select></div>
   <div class="archive-filter-wrap"><label for="archive-month">{ms ? 'BULAN' : hi ? 'महीना' : ar ? "الشهر" : zh ? "月份" : 'MONTH'}</label><select id="archive-month"><option value="all">{ms ? 'Semua bulan' : hi ? 'सभी महीने' : ar ? "جميع الأشهر" : ar ? "جميع الأشهر" : zh ? "所有月份" : 'All months'}</option><option value="february">{ms ? 'Februari' : hi ? 'फ़रवरी' : ar ? "فبراير" : zh ? '2月' : 'February'}</option><option value="march">{ms ? 'Mac' : hi ? 'मार्च' : ar ? "مارس" : zh ? '3月' : 'March'}</option><option value="april">{ms ? 'April' : hi ? 'अप्रैल' : ar ? "أبريل" : zh ? '4月' : 'April'}</option><option value="may">{ms ? 'Mei' : hi ? 'मई' : ar ? "مايو" : zh ? '5月' : 'May'}</option><option value="june">{ms ? 'Jun' : hi ? 'जून' : ar ? "يونيو" : zh ? '6月' : 'June'}</option><option value="july">{ms ? 'Julai' : hi ? 'जुलाई' : ar ? "يوليو" : zh ? '7月' : 'July'}</option><option value="august">{ms ? 'Ogos' : hi ? 'अगस्त' : ar ? "أغسطس" : zh ? '8月' : 'August'}</option><option value="september">{ms ? 'September' : hi ? 'सितंबर' : ar ? "سبتمبر" : zh ? '9月' : 'September'}</option><option value="october">{ms ? 'Oktober' : hi ? 'अक्टूबर' : ar ? "أكتوبر" : zh ? '10月' : 'October'}</option><option value="november">{ms ? 'November' : hi ? 'नवंबर' : ar ? "نوفمبر" : zh ? '11月' : 'November'}</option><option value="december">{ms ? 'Disember' : hi ? 'दिसंबर' : ar ? "ديسمبر" : zh ? '12月' : 'December'}</option></select></div>
+  <details class="archive-advanced">
+    <summary>{ms ? 'PENAPIS LANJUTAN' : hi ? 'उन्नत फ़िल्टर' : ar ? "عوامل تصفية متقدمة" : zh ? "高级筛选" : "Advanced filters"}</summary>
+    <div class="archive-advanced-grid">
+      <div class="archive-filter-wrap"><label for="archive-era">{ms ? "ERA / IDENTITI" : hi ? "युग / पहचान" : ar ? "العصر / الهوية" : zh ? "时期 / 身份" : "ERA / IDENTITY"}</label><select id="archive-era"><option value="all">{ms ? "Semua era" : hi ? "सभी युग" : ar ? "كل العصور" : zh ? "所有时期" : "All eras"}</option><option value="early">{ms ? "Komuniti awal & ChillHub" : hi ? "प्रारंभिक समुदाय और ChillHub" : ar ? "المجتمع المبكر و ChillHub" : zh ? "早期社区与 ChillHub" : "Early community & ChillHub"}</option><option value="astryne">Astryne Odyssey</option><option value="mcdp">Maryna Coazt / MCDP</option></select></div>
+      <div class="archive-filter-wrap"><label for="archive-evidence">{ms ? "DOKUMENTASI" : hi ? "दस्तावेज़" : ar ? "التوثيق" : zh ? "文档证据" : "DOCUMENTATION"}</label><select id="archive-evidence"><option value="all">{ms ? "Semua rekod" : hi ? "सभी रिकॉर्ड" : ar ? "كل السجلات" : zh ? "全部记录" : "All records"}</option><option value="with">{ms ? "Dengan dokumen" : hi ? "दस्तावेज़ सहित" : ar ? "مع وثيقة" : zh ? "有文档" : "With documents"}</option><option value="without">{ms ? "Tanpa dokumen" : hi ? "दस्तावेज़ के बिना" : ar ? "دون وثيقة" : zh ? "无文档" : "Without documents"}</option></select></div>
+      <div class="archive-filter-wrap"><label for="archive-sort">{ms ? "SUSUN MENGIKUT" : hi ? "क्रमबद्ध करें" : ar ? "ترتيب حسب" : zh ? "排序方式" : "SORT BY"}</label><select id="archive-sort"><option value="oldest">{ms ? "Terlama dahulu" : hi ? "सबसे पुराना पहले" : ar ? "الأقدم أولًا" : zh ? "最早优先" : "Oldest first"}</option><option value="newest">{ms ? "Terbaharu dahulu" : hi ? "सबसे नया पहले" : ar ? "الأحدث أولًا" : zh ? "最新优先" : "Newest first"}</option><option value="number-asc">{ms ? "Nombor: menaik" : hi ? "संख्या: आरोही" : ar ? "الرقم: تصاعدي" : zh ? "编号：升序" : "Milestone number: ascending"}</option><option value="number-desc">{ms ? "Nombor: menurun" : hi ? "संख्या: अवरोही" : ar ? "الرقم: تنازلي" : zh ? "编号：降序" : "Milestone number: descending"}</option><option value="alphabetical">{ms ? "Mengikut abjad" : hi ? "वर्णानुक्रम" : ar ? "أبجديًا" : zh ? "按字母顺序" : "Alphabetical"}</option><option value="documents">{ms ? "Dokumen dahulu" : hi ? "दस्तावेज़ पहले" : ar ? "الوثائق أولًا" : zh ? "文档优先" : "Documents first"}</option></select></div>
+    </div>
+  </details>
   <button class="archive-reset" id="archive-reset" type="button">{ms ? 'Tetapkan semula penapis' : hi ? 'फ़िल्टर रीसेट करें' : ar ? "إعادة ضبط عوامل التصفية" : zh ? "重置筛选条件" : 'Reset filters'}</button>
   <p class="archive-results" id="archive-results" role="status" aria-live="polite">{ms ? 'Memaparkan kesemua 32 peristiwa yang direkodkan.' : hi ? 'सभी 32 दर्ज की गई प्रमुख घटनाएँ दिखाई जा रही हैं।' : ar ? "يتم عرض المحطات الاثنين والثلاثين المسجلة." : ar ? "يتم عرض المحطات الاثنين والثلاثين المسجلة." : zh ? "正在显示全部 32 个已记录节点。" : 'Showing all 32 recorded milestones.'}</p>
 </div>
@@ -133,49 +141,110 @@ const zh = locale === 'zh';
   const isHindi = document.documentElement.lang === 'hi';
   const isArabic = document.documentElement.lang === 'ar';
   const isChinese = document.documentElement.lang === 'zh';
+  const archiveList = document.querySelector('.timeline');
   const archiveItems = [...document.querySelectorAll('.timeline-item')];
   const archiveSearch = document.getElementById('archive-search');
   const archiveCategory = document.getElementById('archive-category');
   const archiveMonth = document.getElementById('archive-month');
+  const archiveEra = document.getElementById('archive-era');
+  const archiveEvidence = document.getElementById('archive-evidence');
+  const archiveSort = document.getElementById('archive-sort');
   const archiveResults = document.getElementById('archive-results');
   const archiveReset = document.getElementById('archive-reset');
-  const categoryTerms = {
-    collaboration: /collaboration|cooperation|partnership|合作|协作|kerjasama|سجل|تعاون|شراكة|सहयोग|outlast|phantom|rs clan/i,
-    governance: /team|团队|团队|pasukan|فريق|فرق|टीम|committee|委员会|社团|لجنة|لجان|समिति|jawatankuasa|moderator|版主|管理|领导|组织|理事会|招募|مشرف|مشرفون|مراقب|إشراف|मॉडरेटर|moderation|मॉडरेशन|moderasi|hierarchy|تسلسل|पदानुक्रम|management|إدارة|प्रबंधन|pengurusan|council|مجلس|परिषद|majlis|society|جمعية|جمعيات|सोसाइटी|persatuan|override|تدخل|हस्तक्षेप|recruitment|توظيف|भर्ती|pengambilan/i,
-    security: /security|安全|锁定|诈骗|欺诈|账号|入侵|أمن|سلامة|اختراق|احتيال|سرقة|सुरक्षा|keselamatan|lockdown|लॉकडाउन|sekatan|scam|धोखाधड़ी|penipuan|breach|compromised|safety|सुरक्षित/i,
-    community: /community|समुदाय|komuniti|ramadan|रमज़ान|celebration|उत्सव|sambutan|appreciation|आभार|penghargaan|event|कार्यक्रम|activity|गतिविधि|aktiviti|booster|बूस्टर|ekonomi|अर्थव्यवस्था/i,
-    development: /project|项目|开发|网站|游戏|机器人|部门|自动化|مشروع|مشاريع|تطوير|موقع|ويب|تدريب|قسم|أتمتة|परियोजना|projek|website|वेबसाइट|laman web|web|development|विकास|pembangunan|programme|कार्यक्रम|program|training|प्रशिक्षण|latihan|division|विभाग|bahagian|automation|स्वचालन|automasi/i,
-    identity: /foundation|起点|创建|成立|解散|继任|回归|身份|转变|تأسيس|إنشاء|حل|منحل|خلف|عودة|هوية|स्थापना|penubuhan|creation|निर्माण|penciptaan|dissolved|dissolution|विघटन|pembubaran|successor|उत्तराधिकारी|pengganti|return|वापसी|kembali|identity|पहचान|identiti|astryne|maryna coazt/i
+  const monthNames = {
+    february: ['february','februari','फ़रवरी','فبراير','二月','2月'], march: ['march','mac','مارس','मार्च','三月','3月'],
+    april: ['april','أبريل','अप्रैल','四月','4月'], may: ['may','mei','مايو','मई','五月','5月'],
+    june: ['june','jun','يونيو','जून','六月','6月'], july: ['july','julai','يوليو','जुलाई','七月','7月'],
+    august: ['august','ogos','أغسطس','अगस्त','八月','8月'], september: ['september','سبتمبر','सितंबर','九月','9月'],
+    october: ['october','oktober','أكتوبر','अक्टूबर','十月','10月'], november: ['november','نوفمبر','नवंबर','十一月','11月'],
+    december: ['december','disember','ديسمبر','दिसंबर','十二月','12月']
   };
+  const categoryTerms = {
+    collaboration: /collaboration|cooperation|partnership|合作|协作|kerjasama|تعاون|شراكة|सहयोग|outlast|phantom|rs clan/i,
+    governance: /team|pasukan|فريق|टीम|committee|委员会|لجنة|समिति|jawatankuasa|moderator|版主|管理|领导|组织|理事会|招募|مشرف|إشراف|मॉडरेटर|moderation|moderasi|hierarchy|تسلسل|पदानुक्रम|management|إدارة|प्रबंधन|pengurusan|council|مجلس|परिषद|majlis|society|جمعية|सोसाइटी|persatuan|override|تدخل|हस्तक्षेप|recruitment|توظيف|भर्ती|pengambilan|governing|governance|principles|مبادئ|सिद्धांत|tadbir urus/i,
+    security: /security|安全|锁定|诈骗|欺诈|账号|入侵|أمن|سلامة|اختراق|احتيال|سرقة|सुरक्षा|keselamatan|lockdown|लॉकडाउन|sekatan|scam|धोखाधड़ी|penipuan|breach|compromised|safety/i,
+    community: /community|समुदाय|komuniti|ramadan|रमज़ान|celebration|उत्सव|sambutan|appreciation|आभार|penghargaan|event|कार्यक्रम|activity|गतिविधि|aktiviti|booster|बूस्टर|ekonomi|अर्थव्यवस्था|independence|kemerdekaan|استقلال|स्वतंत्रता/i,
+    development: /project|项目|开发|网站|游戏|机器人|部门|自动化|مشروع|تطوير|موقع|ويب|تدريب|قسم|أتمتة|परियोजना|projek|website|वेबसाइट|development|विकास|pembangunan|programme|program|training|प्रशिक्षण|latihan|division|विभाग|bahagian|automation|स्वचालन|automasi|economy|اقتصاد|अर्थव्यवस्था/i,
+    identity: /foundation|起点|创建|成立|解散|继任|回归|身份|转变|تأسيس|إنشاء|حل|خلف|عودة|هوية|स्थापना|penubuhan|creation|निर्माण|dissolved|dissolution|विघटन|pembubaran|successor|उत्तराधिकारी|pengganti|return|वापसी|kembali|identity|पहचान|identiti|astryne|maryna coazt|reformation|transition|peralihan|إعادة الهيكلة|पुनर्गठन/i
+  };
+  const aliases = {
+    foundation: 'server creation founding origin 1ts alticraft alticraft 1ts alexander',
+    'outlast-first': 'outlast network smp minecraft partnership', ramadan: 'ramadhan ramzan islamic calendar',
+    'rs-clan': 'rs clan gaming partnership', 'outlast-enhanced': 'outlast network smp expanded partnership',
+    'minecraft-society': 'minecraft society persatuan', 'rs-moderation': 'rs clan gaming moderation',
+    'chillhub-reform': 'chillhub secera reform april', 'moderator-hierarchy': 'moderation team hierarchy recruitment',
+    'outlast-appreciation': 'outlast network smp thanks recognition', 'chatterbot-lockdown': 'chatter bot security scam compromised',
+    'anime-art-committee': 'anime art committee', 'art-academy-restructure': 'anime art society art academy',
+    chillhubsmp: 'chillhub smp minecraft', 'crypto-scam': 'mrbeast cryptocurrency fraud scam',
+    'islamic-new-year': '1448h hijri muharram', chillhubweb: 'website web development',
+    'chillhub-management': 'chillhub secera management', 'phantom-hangout': 'phantom hangout cooperation document evidence',
+    'chess-academy': 'chess academy dissolution', 'heavenly-empire': 'heavenly empire cooperation document evidence',
+    booster: 'community booster programme', merdeka: 'malaysia independence day national day',
+    economy: 'chillhub economy system', 'community-override': 'society dissolution restructuring',
+    'cmot-training': 'chillhub moderation team public training', 'chillhub-dissolution': 'chillhub community dissolved',
+    'astryne-odyssey': 'astryne odyssey successor', 'maryna-coazt-return': 'maryna coazt community identity return',
+    'mcdp-council': 'maryna coazt development project council mcip mcwo mcda',
+    'server-reformation': 'astryne odyssey maryna coazt mcip mcwo mcda rebrand transition',
+    'governing-principles': 'governing principles agreement council mcdp governance document evidence'
+  };
+  const eraFor = (item) => {
+    if (item.id === 'astryne-odyssey') return 'astryne';
+    if (['maryna-coazt-return','mcdp-council','server-reformation','governing-principles'].includes(item.id)) return 'mcdp';
+    return 'early';
+  };
+  const numberFor = (item) => Number(item.style.getPropertyValue('--timeline-index')) || 0;
+  const titleFor = (item) => item.querySelector('h3')?.textContent.trim() || '';
+  const hasDocument = (item) => Boolean(item.querySelector('.timeline-document-badge'));
+  const searchableText = (item) => (item.textContent + ' ' + (aliases[item.id] || '')).toLocaleLowerCase();
   function filterArchive() {
     const query = archiveSearch.value.trim().toLocaleLowerCase();
-    const category = archiveCategory.value;
-    const month = archiveMonth.value;
+    const category = archiveCategory.value, month = archiveMonth.value, era = archiveEra.value, evidence = archiveEvidence.value;
     let visible = 0;
     archiveItems.forEach((item) => {
-      const text = item.textContent.toLocaleLowerCase();
-      const monthNames = { february: ['february', 'februari', 'फ़रवरी', 'فبراير', '二月', '2月'], march: ['march', 'mac', 'مارس', 'मार्च', '三月', '3月'], april: ['april', 'أبريل', 'अप्रैल', '四月', '4月'], may: ['may', 'mei', 'مايو', 'मई', '五月', '5月'], june: ['june', 'jun', 'يونيو', 'जून', '六月', '6月'], july: ['july', 'julai', 'يوليو', 'जुलाई', '七月', '7月'], august: ['august', 'ogos', 'أغسطس', 'अगस्त', '八月', '8月'], september: ['september', 'سبتمبر', 'सितंबर', '九月', '9月'], october: ['october', 'oktober', 'أكتوبر', 'अक्टूबर', '十月', '10月'], november: ['november', 'نوفمبر', 'नवंबर', '十一月', '11月'], december: ['december', 'disember', 'ديسمبر', 'दिसंबर', '十二月', '12月'] };
+      const text = searchableText(item);
       const monthMatch = month === 'all' || (monthNames[month] || [month]).some((name) => text.includes(name));
-      const categoryMatch = category === 'all' || categoryTerms[category].test(item.textContent);
+      const categoryMatch = category === 'all' || categoryTerms[category].test(text);
+      const eraMatch = era === 'all' || eraFor(item) === era;
+      const evidenceMatch = evidence === 'all' || (evidence === 'with' ? hasDocument(item) : !hasDocument(item));
       const queryMatch = !query || text.includes(query);
-      const show = monthMatch && categoryMatch && queryMatch;
+      const show = monthMatch && categoryMatch && eraMatch && evidenceMatch && queryMatch;
       item.hidden = !show;
-      if (show) visible += 1;
+      if (show) visible++;
     });
-    archiveResults.textContent = isMalay ? (visible === archiveItems.length ? `Memaparkan kesemua ${visible} peristiwa yang direkodkan.` : `${visible} daripada ${archiveItems.length} peristiwa dipaparkan.`) : isHindi ? (visible === archiveItems.length ? `सभी ${visible} दर्ज प्रमुख घटनाएँ दिखाई जा रही हैं।` : `${archiveItems.length} में से ${visible} प्रमुख घटनाएँ दिखाई जा रही हैं।`) : isArabic ? (visible === archiveItems.length ? `يتم عرض جميع المحطات المسجلة وعددها ${visible}.` : `يتم عرض ${visible} من أصل ${archiveItems.length} محطة مسجلة.`) : isChinese ? (visible === archiveItems.length ? `正在显示全部 ${visible} 个已记录节点。` : `正在显示 ${archiveItems.length} 个节点中的 ${visible} 个。`) : (visible === archiveItems.length ? `Showing all ${visible} recorded milestones.` : `Showing ${visible} of ${archiveItems.length} recorded milestones.`);
+    const messages = {
+      ms: visible === archiveItems.length ? 'Memaparkan kesemua ' + visible + ' peristiwa yang direkodkan.' : visible + ' daripada ' + archiveItems.length + ' peristiwa dipaparkan.',
+      hi: visible === archiveItems.length ? 'सभी ' + visible + ' दर्ज प्रमुख घटनाएँ दिखाई जा रही हैं।' : archiveItems.length + ' में से ' + visible + ' प्रमुख घटनाएँ दिखाई जा रही हैं।',
+      ar: visible === archiveItems.length ? 'يتم عرض جميع المحطات المسجلة وعددها ' + visible + '.' : 'يتم عرض ' + visible + ' من أصل ' + archiveItems.length + ' محطة مسجلة.',
+      zh: visible === archiveItems.length ? '正在显示全部 ' + visible + ' 个已记录节点。' : '正在显示 ' + archiveItems.length + ' 个节点中的 ' + visible + ' 个。',
+      en: visible === archiveItems.length ? 'Showing all ' + visible + ' recorded milestones.' : 'Showing ' + visible + ' of ' + archiveItems.length + ' recorded milestones.'
+    };
+    archiveResults.textContent = isMalay ? messages.ms : isHindi ? messages.hi : isArabic ? messages.ar : isChinese ? messages.zh : messages.en;
+    if (visible === 0) archiveResults.textContent += isMalay ? ' Tiada hasil ditemui. Cuba kata kunci atau penapis lain.' : isHindi ? ' कोई परिणाम नहीं मिला। कोई दूसरा शब्द या फ़िल्टर आज़माएँ।' : isArabic ? ' لم يتم العثور على نتائج. جرّب كلمة أو عامل تصفية آخر.' : isChinese ? ' 未找到结果。请尝试其他关键词或筛选条件。' : ' No results found. Try another keyword or filter.';
     archiveResults.dataset.empty = visible === 0 ? 'true' : 'false';
+    const sort = archiveSort.value;
+    const ordered = [...archiveItems].sort((a, b) => {
+      if (sort === 'newest' || sort === 'number-desc') return numberFor(b) - numberFor(a);
+      if (sort === 'alphabetical') return titleFor(a).localeCompare(titleFor(b));
+      if (sort === 'documents') return Number(hasDocument(b)) - Number(hasDocument(a)) || numberFor(a) - numberFor(b);
+      return numberFor(a) - numberFor(b);
+    });
+    ordered.forEach((item) => archiveList.appendChild(item));
   }
-  [archiveSearch, archiveCategory, archiveMonth].forEach((control) => {
+  [archiveSearch, archiveCategory, archiveMonth, archiveEra, archiveEvidence, archiveSort].forEach((control) => {
     control.addEventListener('input', filterArchive);
     control.addEventListener('change', filterArchive);
   });
   archiveReset.addEventListener('click', () => {
-    archiveSearch.value = '';
-    archiveCategory.value = 'all';
-    archiveMonth.value = 'all';
-    filterArchive();
-    archiveSearch.focus();
+    archiveSearch.value = ''; archiveCategory.value = 'all'; archiveMonth.value = 'all';
+    archiveEra.value = 'all'; archiveEvidence.value = 'all'; archiveSort.value = 'oldest';
+    filterArchive(); archiveSearch.focus();
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
+      event.preventDefault(); archiveSearch.focus();
+    }
+  });
+  filterArchive();
 </script>
 <style>
 .archive-intro{max-width:850px;margin:-4px 0 24px;color:var(--muted);font-size:14px;line-height:1.85}
@@ -318,6 +387,14 @@ const zh = locale === 'zh';
 .archive-reset:hover{border-color:var(--gold);color:var(--text)}
 .archive-results{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);color:var(--dim);font-size:9px;letter-spacing:.04em}
 .archive-results[data-empty="true"]{color:var(--gold-light)}
+.archive-advanced{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding-top:10px}
+.archive-advanced>summary{width:max-content;max-width:100%;cursor:pointer;color:var(--gold-light);font-size:9px;font-weight:900;letter-spacing:.12em;list-style:none}
+.archive-advanced>summary::-webkit-details-marker{display:none}
+.archive-advanced>summary:after{content:"＋";display:inline-block;margin-left:9px;transition:transform .2s ease}
+.archive-advanced[open]>summary:after{transform:rotate(45deg)}
+.archive-advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+@media(max-width:560px){.archive-advanced-grid{grid-template-columns:minmax(0,1fr)}}
+
 .timeline-item[hidden]{display:none!important}
 @media(max-width:760px){.archive-tools{grid-template-columns:1fr 1fr}.archive-search-wrap{grid-column:1/-1}.archive-reset{width:100%}}
 @media(max-width:420px){.archive-tools{grid-template-columns:1fr}.archive-search-wrap{grid-column:auto}.archive-reset{width:100%}}
