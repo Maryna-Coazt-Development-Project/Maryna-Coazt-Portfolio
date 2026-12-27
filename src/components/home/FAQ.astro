@@ -5,24 +5,30 @@ const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
 const zh = locale === 'zh';
+
 const title = ms ? 'SOALAN LAZIM' : hi ? 'अक्सर पूछे जाने वाले प्रश्न' : ar ? 'الأسئلة الشائعة' : zh ? '常见问题' : 'FREQUENTLY ASKED QUESTIONS';
-const intro = ms ? 'Jawapan ringkas tentang organisasi, prinsip dan projek kami.' : hi ? 'हमारे संगठन, सिद्धांतों और परियोजनाओं के बारे में संक्षिप्त उत्तर।' : ar ? 'إجابات موجزة حول منظمتنا ومبادئنا ومشاريعنا.' : zh ? '关于我们的组织、原则和项目的简要解答。' : 'Clear answers about our organization, principles and projects.';
+const intro = ms ? 'Kenali identiti, tujuan, struktur dan sejarah Maryna Coazt.' : hi ? 'Maryna Coazt की पहचान, उद्देश्य, संरचना और इतिहास को जानें।' : ar ? 'تعرّف على هوية Maryna Coazt وهدفها وهيكلها وتاريخها.' : zh ? '了解 Maryna Coazt 的身份、宗旨、组织架构与发展历程。' : 'Get to know Maryna Coazt, its purpose, organization and history.';
+
 const questions = [
   {
-    question: ms ? 'Apakah tujuan Majlis?' : hi ? 'परिषद का उद्देश्य क्या है?' : ar ? 'ما الغرض من المجلس؟' : zh ? '理事会的职责是什么？' : 'What is the Council for?',
-    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+    question: ms ? 'Apakah Maryna Coazt?' : hi ? 'Maryna Coazt क्या है?' : ar ? 'ما هي Maryna Coazt؟' : zh ? '什么是 Maryna Coazt？' : 'What is Maryna Coazt?',
+    answer: ms ? 'Maryna Coazt ialah komuniti sokongan bagi projek di bawah Maryna Coazt Development Project (MCDP), yang turut beroperasi sebagai organisasi GitHub.' : hi ? 'Maryna Coazt, Maryna Coazt Development Project (MCDP) के अंतर्गत आने वाली परियोजनाओं का सहायता समुदाय है। MCDP एक GitHub संगठन के रूप में भी कार्य करता है।' : ar ? 'Maryna Coazt هو مجتمع دعم للمشاريع التابعة لـ Maryna Coazt Development Project (MCDP)، الذي يعمل أيضًا كمنظمة على GitHub.' : zh ? 'Maryna Coazt 是 Maryna Coazt Development Project（MCDP）旗下项目的支持社区；MCDP 同时也以 GitHub 组织的形式运作。' : 'Maryna Coazt is the support community for projects under Maryna Coazt Development Project (MCDP), which also operates as a GitHub organization.'
   },
   {
-    question: ms ? 'Apakah Prinsip Tadbir Urus?' : hi ? 'शासन सिद्धांत क्या हैं？' : ar ? 'ما المبادئ الحاكمة؟' : zh ? '什么是治理原则？' : 'What are the Governing Principles?',
-    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+    question: ms ? 'Apakah tujuan projek ini?' : hi ? 'इस परियोजना का उद्देश्य क्या है?' : ar ? 'ما الغرض من هذا المشروع؟' : zh ? '这个项目的宗旨是什么？' : 'What is the purpose of this project?',
+    answer: ms ? 'Untuk mendokumentasikan, menyusun dan memaparkan pembangunan, kemajuan serta perkembangan Maryna Coazt.' : hi ? 'Maryna Coazt के विकास, प्रगति और बदलावों का दस्तावेज़ीकरण, संगठन और प्रदर्शन करना।' : ar ? 'توثيق وتنظيم وعرض تطوير Maryna Coazt وتقدّمها وتطوّرها.' : zh ? '记录、整理并展示 Maryna Coazt 的建设过程、进展与演变。' : 'To document, organize and showcase the development, progress and evolution of Maryna Coazt.'
   },
   {
-    question: ms ? 'Apakah jenis projek yang kami hasilkan?' : hi ? 'हम किस प्रकार की परियोजनाएँ बनाते हैं?' : ar ? 'ما أنواع المشاريع التي ننفذها؟' : zh ? '我们开展哪些类型的项目？' : 'What kind of projects do we do?',
-    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+    question: ms ? 'Bagaimanakah Maryna Coazt disusun?' : hi ? 'Maryna Coazt की संगठनात्मक संरचना कैसी है?' : ar ? 'كيف يتم تنظيم Maryna Coazt؟' : zh ? 'Maryna Coazt 如何组织运作？' : 'How is Maryna Coazt organized?',
+    answer: ms ? 'Melalui bahagian khusus, pasukan dan hierarki yang ditetapkan untuk menjelaskan tanggungjawab serta mengekalkan struktur organisasi.' : hi ? 'समर्पित विभागों, टीमों और एक निर्धारित पदानुक्रम के माध्यम से, जो जिम्मेदारियों को स्पष्ट करते हैं और संगठनात्मक व्यवस्था बनाए रखते हैं।' : ar ? 'من خلال أقسام وفرق مخصصة وتسلسل إداري واضح يحدد المسؤوليات ويحافظ على الهيكل التنظيمي.' : zh ? '通过专门的部门、团队和明确的层级体系来划分职责并维持组织架构。' : 'Through dedicated divisions, teams and a defined hierarchy that establish responsibilities and maintain an organized structure.'
   },
   {
-    question: ms ? 'Siapakah sasaran audiens kami dan mengapa?' : hi ? 'हमारे लक्षित दर्शक कौन हैं और क्यों?' : ar ? 'من هم جمهورنا المستهدف ولماذا؟' : zh ? '我们的目标受众是谁？为什么？' : 'Who is our target audience, and why?',
-    answer: ms ? 'Tiada buat masa ini.' : hi ? '目前暂无。' : ar ? 'لا يوجد شيء في الوقت الحالي.' : zh ? '目前暂无内容。' : 'None for now.'
+    question: ms ? 'Di manakah saya boleh melihat sejarah dan rekod pembangunan projek?' : hi ? 'मुझे परियोजना का इतिहास और विकास रिकॉर्ड कहाँ मिल सकता है?' : ar ? 'أين يمكنني الاطلاع على تاريخ المشروع وسجلات تطويره؟' : zh ? '在哪里可以查看项目历史与发展记录？' : "Where can I find the project's history and development records?",
+    answer: ms ? 'Lawati halaman History untuk meneroka pencapaian, rekod sejarah dan bukti sokongan berkaitan pembangunan projek.' : hi ? 'History पृष्ठ पर जाकर परियोजना के विकास से जुड़े पड़ावों, ऐतिहासिक रिकॉर्ड और सहायक साक्ष्यों को देखें।' : ar ? 'زر صفحة History لاستكشاف المحطات الرئيسية والسجلات التاريخية والأدلة الداعمة لتطوير المشروع.' : zh ? '访问 History 页面，查看项目发展里程碑、历史记录及相关佐证资料。' : 'Visit the History page to explore milestones, historical records and supporting evidence of the project’s development.'
+  },
+  {
+    question: ms ? 'Bagaimanakah saya boleh mengetahui lebih lanjut atau turut serta?' : hi ? 'मैं और जानकारी कैसे प्राप्त कर सकता हूँ या इसमें कैसे शामिल हो सकता हूँ?' : ar ? 'كيف يمكنني معرفة المزيد أو المشاركة؟' : zh ? '如何进一步了解或参与其中？' : 'How can I learn more or get involved?',
+    answer: ms ? 'Terokai halaman khusus di laman web ini dan platform komuniti yang tersedia untuk mengetahui lebih lanjut tentang Maryna Coazt serta aktivitinya.' : hi ? 'Maryna Coazt और उसकी गतिविधियों के बारे में अधिक जानने के लिए वेबसाइट के संबंधित पृष्ठों और उपलब्ध समुदाय प्लेटफ़ॉर्म देखें।' : ar ? 'استكشف الصفحات المخصصة على هذا الموقع ومنصات المجتمع المتاحة لمعرفة المزيد عن Maryna Coazt وأنشطتها.' : zh ? '浏览网站中的专属页面及相关社区平台，进一步了解 Maryna Coazt 及其活动。' : 'Explore the website’s dedicated pages and available community platforms to learn more about Maryna Coazt and its activities.'
   }
 ];
 ---
