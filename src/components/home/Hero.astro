@@ -6,28 +6,45 @@ const hi = locale === 'hi';
 const ar = locale === 'ar';
 const zh = locale === 'zh';
 const languageLabel = ms ? 'BAHASA' : hi ? 'भाषा' : ar ? 'اللغة' : zh ? '语言' : 'LANGUAGES';
-const divisionLabel = ms ? 'BAHAGIAN' : hi ? 'विभाग' : ar ? 'الأقسام' : zh ? '部门' : 'DIVISION';
+const divisionLabel = ms ? 'BAHAGIAN' : hi ? 'विभाग' : ar ? 'الأقسام' : zh ? '部门' : 'DIVISIONS';
 const historyLabel = ms ? 'SEJARAH' : hi ? 'इतिहास' : ar ? 'التاريخ' : zh ? '历史' : 'HISTORY';
+const eyebrow = ms ? 'ORGANISASI PEMBANGUNAN BEBAS' : hi ? 'स्वतंत्र विकास संगठन' : ar ? 'منظمة تطوير مستقلة' : zh ? '独立开发组织' : 'INDEPENDENT DEVELOPMENT ORGANIZATION';
+const description = ms ? 'Membina projek, menghubungkan komuniti dan membangunkan pengalaman digital melalui tiga bahagian khusus.' : hi ? 'तीन समर्पित विभागों के माध्यम से परियोजनाएँ बनाना, समुदायों को जोड़ना और डिजिटल अनुभव विकसित करना।' : ar ? 'نبني المشاريع ونربط المجتمعات ونطوّر التجارب الرقمية من خلال ثلاثة أقسام متخصصة.' : zh ? '通过三个专业部门构建项目、连接社区并开发数字体验。' : 'Building projects, connecting communities and developing digital experiences through three dedicated divisions.';
+const explore = ms ? 'TEROKAI ORGANISASI' : hi ? 'संगठन को जानें' : ar ? 'اكتشف المنظمة' : zh ? '探索组织' : 'EXPLORE THE ORGANIZATION';
+const established = ms ? 'DITUBUHKAN' : hi ? 'स्थापना' : ar ? 'تأسست' : zh ? '成立于' : 'ESTABLISHED';
+const scrollLabel = ms ? 'TEROKAI MCDP' : hi ? 'MCDP देखें' : ar ? 'استكشف MCDP' : zh ? '探索 MCDP' : 'DISCOVER MCDP';
 ---
-<section class="hero home-hero home-hero-redesign">
-  <div class="hero-content home-hero-copy">
-    <span class="hero-welcome">MARYNA COAZT DEVELOPMENT PROJECT</span>
-    <h1 class="home-brand-heading">
-      <span class="home-main-title">Maryna Coazt</span>
-      <span class="home-sub-title">Maryna Coazt Development Project</span>
-    </h1>
-    <p>{ms ? 'Sebuah organisasi pembangunan yang menghubungkan komuniti, idea dan projek melalui tiga bahagian khusus.' : hi ? 'एक विकास संगठन जो समुदायों, विचारों और परियोजनाओं को तीन विशेष विभागों के माध्यम से जोड़ता है।' : ar ? 'منظمة تطوير تربط المجتمع والأفكار والمشاريع من خلال ثلاثة أقسام متخصصة.' : zh ? '一个通过三个专业部门连接社区、创意与项目的开发组织。' : 'A development organization connecting community, ideas and projects through three dedicated divisions.'}</p>
+<section class="hero home-hero home-hero-redesign" aria-labelledby="home-hero-title">
+  <div class="home-hero-grid" aria-hidden="true"></div>
+  <div class="home-hero-inner">
+    <div class="hero-content home-hero-copy">
+      <div class="home-hero-kicker"><span class="home-kicker-rule"></span><span>{eyebrow}</span></div>
+      <h1 id="home-hero-title" class="home-brand-heading">
+        <span class="home-main-title">Maryna Coazt</span>
+        <span class="home-sub-title">Maryna Coazt Development Project</span>
+      </h1>
+      <p class="home-hero-description">{description}</p>
+      <div class="home-hero-actions">
+        <a class="home-hero-primary" href="#home-overview"><span>{explore}</span><b aria-hidden="true">↗</b></a>
+        <a class="home-hero-secondary" href="#home-divisions">{divisionLabel}<span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="home-hero-index"><span>01</span><i></i><span>{ms ? 'IDENTITI · PEMBANGUNAN · KOMUNITI' : hi ? 'पहचान · विकास · समुदाय' : ar ? 'الهوية · التطوير · المجتمع' : zh ? '身份 · 开发 · 社区' : 'IDENTITY · DEVELOPMENT · COMMUNITY'}</span></div>
+    </div>
+    <aside class="home-hero-identity" aria-label={ms ? 'Identiti rasmi MCDP' : hi ? 'MCDP की आधिकारिक पहचान' : ar ? 'الهوية الرسمية لـ MCDP' : zh ? 'MCDP 官方标识' : 'Official MCDP identity'}>
+      <div class="home-identity-top"><span>MCDP</span><span>01 / 03</span></div>
+      <div class="home-identity-emblem">
+        <span class="home-identity-orbit home-identity-orbit-one"></span>
+        <span class="home-identity-orbit home-identity-orbit-two"></span>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt={ms ? 'Lambang rasmi MCDP' : hi ? 'MCDP का आधिकारिक प्रतीक' : ar ? 'الشعار الرسمي لـ MCDP' : zh ? 'MCDP 官方徽标' : 'Official MCDP emblem'} width="164" height="164" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="home-identity-caption"><span>{established} · 2026</span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></div>
+      <div class="home-identity-bottom"><span>ORGANIZATION PROFILE</span><span>MC / 2026</span></div>
+    </aside>
   </div>
-  <div class="hero-emblem home-brand-emblem" aria-label={ms ? 'Logo Maryna Coazt Development Project' : hi ? 'Maryna Coazt Development Project का लोगो' : ar ? 'شعار Maryna Coazt Development Project' : zh ? 'Maryna Coazt Development Project 标志' : 'Maryna Coazt Development Project logo'}>
-    <span class="home-emblem-ring home-emblem-ring-outer" aria-hidden="true"></span>
-    <span class="home-emblem-ring home-emblem-ring-inner" aria-hidden="true"></span>
-    <img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt={ms ? 'Lambang MCDP' : hi ? 'MCDP प्रतीक' : ar ? 'شعار MCDP' : zh ? 'MCDP 标志' : 'MCDP emblem'} width="148" height="148" fetchpriority="high" />
-    <span class="hero-emblem-caption">{ms ? 'DITUBUHKAN 2026' : hi ? 'स्थापना 2026' : ar ? 'تأسس عام 2026' : zh ? '成立于 2026 年' : 'EST. 2026'}</span>
-  </div>
-  <nav class="hero-actions home-primary-actions" aria-label={ms ? 'Navigasi utama' : hi ? 'मुख्य नेविगेशन' : ar ? 'التنقل الرئيسي' : zh ? '主导航' : 'Main navigation'}>
-    <a class="button button-primary" href={`${import.meta.env.BASE_URL}settings/language/`}><span class="home-action-index">01</span><span class="home-action-label">{languageLabel}</span><span class="home-action-arrow" aria-hidden="true">↗</span></a>
-    <a class="button button-quiet" href={`${import.meta.env.BASE_URL}about.html`}><span class="home-action-index">02</span><span class="home-action-label">{divisionLabel}</span><span class="home-action-arrow" aria-hidden="true">↗</span></a>
-    <a class="button button-quiet" href={`${import.meta.env.BASE_URL}history.html`}><span class="home-action-index">03</span><span class="home-action-label">{historyLabel}</span><span class="home-action-arrow" aria-hidden="true">↗</span></a>
-  </nav>
-  <div class="hero-bottom"><span>{ms ? 'KOMUNITI · PEMBANGUNAN · KERJASAMA' : hi ? 'समुदाय · विकास · सहयोग' : ar ? 'المجتمع · التطوير · التعاون' : zh ? '社区 · 开发 · 合作' : 'COMMUNITY · DEVELOPMENT · COLLABORATION'}</span><a href="#home-overview">{ms ? 'TEROKAI LAMAN ↓' : hi ? 'नीचे स्क्रॉल करें ↓' : ar ? 'مرّر لاستكشاف المزيد ↓' : zh ? '向下滚动以探索 ↓' : 'SCROLL TO EXPLORE ↓'}</a></div>
+  <div class="home-hero-footer"><span>MARYNA COAZT DEVELOPMENT PROJECT</span><a href="#home-overview">{scrollLabel} <b aria-hidden="true">↓</b></a></div>
 </section>
+<nav class="home-hero-quicknav" aria-label={ms ? 'Pautan utama' : hi ? 'मुख्य लिंक' : ar ? 'روابط رئيسية' : zh ? '主要链接' : 'Key destinations'}>
+  <a href={`${import.meta.env.BASE_URL}settings/language/`}><span>01</span><strong>{languageLabel}</strong><small>{ms ? 'Pilih bahasa pilihan anda' : hi ? 'अपनी पसंदीदा भाषा चुनें' : ar ? 'اختر لغتك المفضلة' : zh ? '选择您的首选语言' : 'Choose your preferred language'}</small><b aria-hidden="true">↗</b></a>
+  <a href={`${import.meta.env.BASE_URL}about.html`}><span>02</span><strong>{divisionLabel}</strong><small>{ms ? 'Kenali struktur organisasi' : hi ? 'हमारी संरचना जानें' : ar ? 'تعرّف على هيكلنا' : zh ? '了解我们的组织架构' : 'Explore our organization'}</small><b aria-hidden="true">↗</b></a>
+  <a href={`${import.meta.env.BASE_URL}history.html`}><span>03</span><strong>{historyLabel}</strong><small>{ms ? 'Jejak perjalanan kami' : hi ? 'हमारी यात्रा के पड़ाव' : ar ? 'محطات رحلتنا' : zh ? '回顾我们的发展历程' : 'Trace our journey'}</small><b aria-hidden="true">↗</b></a>
+</nav>
