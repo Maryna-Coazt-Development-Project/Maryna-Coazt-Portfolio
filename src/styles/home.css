@@ -291,3 +291,108 @@
 @media(max-width:700px){.home-page .faq-item summary{grid-template-columns:30px minmax(0,1fr) 32px;gap:11px;min-height:70px;padding:14px 15px}.home-page .faq-answer-inner p{margin-inline-start:56px;margin-inline-end:18px;padding-bottom:19px}}
 @media(max-width:420px){.home-page .faq-item summary{grid-template-columns:25px minmax(0,1fr) 30px;gap:9px;padding-inline:12px}.home-page .faq-answer-inner p{margin-inline-start:46px;margin-inline-end:14px}}
 @media(prefers-reduced-motion:reduce){.home-page .faq-item,.home-page .faq-toggle,.home-page .faq-toggle span+span,.home-page .faq-answer-clip,.home-page .faq-answer-inner p{transition:none}}
+
+/* Interactive homepage emblem: a tactile seal that opens into its identity. */
+.home-page .home-hero-logo {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  cursor: default;
+  transition: width .55s cubic-bezier(.2,.8,.2,1);
+}
+.home-page .home-hero-logo summary {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(218,188,119,.72);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 44%,rgba(207,171,99,.13),transparent 54%),radial-gradient(circle,#17283d 0%,#101d30 66%,#0b1422 100%);
+  box-shadow: 0 0 0 7px rgba(218,188,119,.055),0 0 0 8px rgba(218,188,119,.25),0 22px 60px rgba(0,0,0,.28),inset 0 0 35px rgba(0,0,0,.32);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.home-page .home-hero-logo summary::-webkit-details-marker { display:none; }
+.home-page .home-hero-logo summary img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 67%;
+  height: 67%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(218,188,119,.35);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 30px rgba(0,0,0,.32);
+  transition: transform .75s cubic-bezier(.2,.8,.2,1),filter .5s ease;
+}
+.home-page .home-hero-logo-orbit {
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(218,188,119,.48);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+.home-page .home-hero-logo-orbit::before,
+.home-page .home-hero-logo-orbit::after {
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#dabc77;
+  box-shadow:0 0 12px rgba(218,188,119,.7);
+}
+.home-page .home-hero-logo-orbit::before { top:12%; left:18%; }
+.home-page .home-hero-logo-orbit::after { right:12%; bottom:20%; }
+.home-page .home-hero-logo-hint {
+  position:absolute;
+  z-index:2;
+  bottom:13%;
+  padding:5px 10px;
+  border:1px solid rgba(218,188,119,.45);
+  border-radius:30px;
+  background:rgba(7,19,35,.88);
+  color:#f0d58a;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.18em;
+  opacity:.0;
+  transform:translateY(5px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.home-page .home-hero-logo summary:hover .home-hero-logo-hint,
+.home-page .home-hero-logo summary:focus-visible .home-hero-logo-hint { opacity:1; transform:translateY(0); }
+.home-page .home-hero-logo summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:7px; }
+.home-page .home-hero-logo[open] summary img { transform:rotate(8deg) scale(.91); filter:drop-shadow(0 0 12px rgba(218,188,119,.28)); }
+.home-page .home-hero-logo[open] .home-hero-logo-orbit { transform:rotate(115deg) scale(1.035); }
+.home-page .home-hero-logo-reveal {
+  display:grid;
+  justify-items:center;
+  gap:5px;
+  padding:17px 10px 0;
+  text-align:center;
+  animation:home-emblem-reveal .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.home-page .home-hero-logo-kicker { color:var(--gold-light); font-size:8px; font-weight:800; letter-spacing:.2em; }
+.home-page .home-hero-logo-reveal strong { color:var(--text); font:800 16px 'Manrope',sans-serif; }
+.home-page .home-hero-logo-reveal > span:last-child { color:var(--muted); font-size:10px; letter-spacing:.06em; }
+@keyframes home-emblem-reveal {
+  from { opacity:0; transform:translateY(-9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (hover:hover) {
+  .home-page .home-hero-logo summary:hover img { transform:scale(1.035); }
+}
+@media (max-width:700px) {
+  .home-page .home-hero-logo { width:210px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-page .home-hero-logo,.home-page .home-hero-logo summary img,.home-page .home-hero-logo-orbit,.home-page .home-hero-logo-hint,.home-page .home-hero-logo-reveal { transition:none; animation:none; }
+}
