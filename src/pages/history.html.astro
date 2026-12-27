@@ -196,6 +196,25 @@ const zh = locale === 'zh';
   const titleFor = (item) => item.querySelector('h3')?.textContent.trim() || '';
   const hasDocument = (item) => Boolean(item.querySelector('.timeline-document-badge'));
   const searchableText = (item) => (item.textContent + ' ' + (aliases[item.id] || '')).toLocaleLowerCase();
+  const editDistance = (a, b) => {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const current = [i];
+      for (let j = 1; j <= b.length; j++) {
+        current[j] = Math.min(current[j - 1] + 1, previous[j] + 1, previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      previous = current;
+    }
+    return previous[b.length];
+  };
+  const matchesQuery = (text, query) => {
+    if (!query) return true;
+    const words = text.split(/[^\\p{L}\\p{N}]+/u).filter(Boolean);
+    return query.split(/\\s+/).filter(Boolean).every((term) =>
+      text.includes(term) || (term.length >= 5 && words.some((word) => Math.abs(word.length - term.length) <= 1 && editDistance(word, term) <= 1))
+    );
+  };
   function filterArchive() {
     const query = archiveSearch.value.trim().toLocaleLowerCase();
     const category = archiveCategory.value, month = archiveMonth.value, era = archiveEra.value, evidence = archiveEvidence.value;
@@ -206,7 +225,7 @@ const zh = locale === 'zh';
       const categoryMatch = category === 'all' || categoryTerms[category].test(text);
       const eraMatch = era === 'all' || eraFor(item) === era;
       const evidenceMatch = evidence === 'all' || (evidence === 'with' ? hasDocument(item) : !hasDocument(item));
-      const queryMatch = !query || text.includes(query);
+      const queryMatch = matchesQuery(text, query);
       const show = monthMatch && categoryMatch && eraMatch && evidenceMatch && queryMatch;
       item.hidden = !show;
       if (show) visible++;
