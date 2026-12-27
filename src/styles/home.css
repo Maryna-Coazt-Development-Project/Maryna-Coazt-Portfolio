@@ -522,3 +522,17 @@
 @media(prefers-reduced-motion:reduce) {
   .home-page .alti-member .member-flag-art svg { transform:translateY(-50%); }
 }
+
+
+/* Give the flag a gentle fabric ripple while preserving the card layout. */
+.home-page .alti-member .member-flag-art {
+  opacity:.2;
+}
+.home-page .alti-member .member-flag-art svg {
+  filter:saturate(.9) drop-shadow(0 5px 12px rgba(0,0,0,.12));
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-page .alti-member .member-flag-art svg feTurbulence animate {
+    display:none;
+  }
+}
