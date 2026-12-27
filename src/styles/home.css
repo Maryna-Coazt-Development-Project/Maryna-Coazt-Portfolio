@@ -267,3 +267,27 @@
 @media (prefers-reduced-motion: reduce) {
   .home-page .division-card, .home-page .home-hero-quicknav a { transition: none; }
 }
+/* Homepage FAQ — layered accordion with a restrained gold reveal. */
+.home-page .home-faq .section-heading{margin-bottom:26px}
+.home-page .faq-list{display:grid;gap:11px;max-width:920px}
+.home-page .faq-item{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(218,188,119,.2);border-radius:13px;background:linear-gradient(112deg,rgba(218,188,119,.035),transparent 38%),var(--panel);box-shadow:0 8px 26px rgba(0,0,0,.09);transition:border-color .35s ease,box-shadow .35s ease,transform .35s ease}
+.home-page .faq-item:hover{border-color:rgba(218,188,119,.48);transform:translateY(-1px)}
+.home-page .faq-item[open]{border-color:rgba(218,188,119,.68);box-shadow:0 15px 42px rgba(0,0,0,.18),0 0 28px rgba(218,188,119,.055)}
+.home-page .faq-item summary{position:relative;z-index:1;display:grid;grid-template-columns:42px minmax(0,1fr) 34px;align-items:center;gap:15px;min-height:78px;padding:16px 22px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home-page .faq-item summary::-webkit-details-marker{display:none}
+.home-page .faq-number{color:var(--gold-light);font:800 11px 'Manrope',sans-serif;letter-spacing:.1em}
+.home-page .faq-question{min-width:0;color:var(--text);font-size:clamp(14px,1.5vw,17px);line-height:1.55;font-weight:700}
+.home-page .faq-toggle{position:relative;width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(218,188,119,.42);border-radius:50%;color:var(--gold-light);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .35s ease,border-color .35s ease}
+.home-page .faq-toggle span{position:absolute;width:11px;height:1.5px;border-radius:2px;background:currentColor}
+.home-page .faq-toggle span+span{transform:rotate(90deg);transition:transform .35s ease}
+.home-page .faq-item[open] .faq-toggle{transform:rotate(180deg);border-color:var(--gold-light);background:rgba(218,188,119,.1)}
+.home-page .faq-item[open] .faq-toggle span+span{transform:rotate(0)}
+.home-page .faq-answer-clip{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .48s cubic-bezier(.2,.75,.25,1),opacity .35s ease}
+.home-page .faq-item[open] .faq-answer-clip{grid-template-rows:1fr;opacity:1}
+.home-page .faq-answer-inner{min-height:0;overflow:hidden}
+.home-page .faq-answer-inner p{position:relative;margin:0 22px 0 79px;padding:0 0 22px;color:var(--muted);font-size:13px;line-height:1.85;transform:translateY(-8px);transition:transform .48s cubic-bezier(.2,.75,.25,1)}
+.home-page .faq-item[open] .faq-answer-inner p{transform:translateY(0)}
+.home-page .faq-answer-inner p:before{content:"";position:absolute;top:0;bottom:22px;inset-inline-start:-16px;width:1px;background:linear-gradient(transparent,rgba(218,188,119,.65),transparent)}
+@media(max-width:700px){.home-page .faq-item summary{grid-template-columns:30px minmax(0,1fr) 32px;gap:11px;min-height:70px;padding:14px 15px}.home-page .faq-answer-inner p{margin-inline-start:56px;margin-inline-end:18px;padding-bottom:19px}}
+@media(max-width:420px){.home-page .faq-item summary{grid-template-columns:25px minmax(0,1fr) 30px;gap:9px;padding-inline:12px}.home-page .faq-answer-inner p{margin-inline-start:46px;margin-inline-end:14px}}
+@media(prefers-reduced-motion:reduce){.home-page .faq-item,.home-page .faq-toggle,.home-page .faq-toggle span+span,.home-page .faq-answer-clip,.home-page .faq-answer-inner p{transition:none}}
