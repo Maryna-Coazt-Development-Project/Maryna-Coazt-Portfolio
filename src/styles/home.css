@@ -504,8 +504,10 @@
   max-height:none;
   overflow:hidden;
   opacity:.58;
-  transform:none;
-  filter:saturate(1.08);
+  transform:rotate(-2deg) scale(1.08);
+  transform-origin:50% 50%;
+  mix-blend-mode:soft-light;
+  filter:saturate(.88) contrast(.96);
 }
 .home-page .alti-member > img,
 .home-page .alti-member .member-identity,
