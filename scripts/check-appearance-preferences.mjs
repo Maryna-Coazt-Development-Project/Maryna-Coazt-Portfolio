@@ -45,7 +45,7 @@ function balanced(source, open, close, label) {
   }
   assert.equal(depth, 0, `Unbalanced ${label} delimiters.`);
 }
-const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(['"])(?:\\.|(?!\\1)[^\\])*?\\1/g, '');
+const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '');
 balanced(cssWithoutComments, '{', '}', 'CSS brace');
 balanced(cssWithoutComments, '(', ')', 'CSS parenthesis');
 
