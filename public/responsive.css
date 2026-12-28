@@ -816,3 +816,43 @@ html[dir="rtl"] .home-page .home-hero-quicknav a:last-child {
     border-right: 0;
   }
 }
+
+
+/* Wide-screen navigation: present destinations as clear, individual controls. */
+@media (min-width: 1101px) {
+  .site-header {
+    gap: clamp(18px, 2vw, 32px);
+  }
+  .main-nav {
+    gap: 8px;
+  }
+  .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--panel) 52%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .main-nav a:hover {
+    color: var(--gold-light);
+    border-color: color-mix(in srgb, var(--gold) 48%, var(--line));
+    background: color-mix(in srgb, var(--gold) 12%, var(--panel));
+    transform: translateY(-1px);
+  }
+  .main-nav a.active {
+    color: var(--gold-light);
+    border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+    background: color-mix(in srgb, var(--gold) 14%, var(--panel));
+  }
+}
+@media (min-width: 1101px) and (prefers-reduced-motion: reduce) {
+  .main-nav a { transition: none; }
+}
