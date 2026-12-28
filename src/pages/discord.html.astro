@@ -84,7 +84,32 @@ const zh = locale === 'zh';
       </div>
     </article>
     <article class="discord-content-card"><span>02</span><h3>Policy</h3></article>
-    <article class="discord-content-card"><span>03</span><h3>Guideline</h3></article>
+    <article class="discord-content-card discord-guidelines-card">
+      <span>REGULATIONS / GUIDELINES</span>
+      <h3>Posting Guidelines</h3>
+      <div class="discord-guideline-groups">
+        <section class="discord-guideline-group">
+          <h4>Suggestion Post Guidelines</h4>
+          <ol>
+            <li><strong>No hate speech</strong><p>No hate speech, slurs, discriminatory language, or content that targets or demeans individuals or groups.</p></li>
+            <li><strong>Tags &amp; One Post</strong><p>All suggestions must include appropriate tags and submit only one suggestion per post.</p></li>
+            <li><strong>Clear Explanation</strong><p>Every suggestion must have a detailed explanation with benefits and examples to support your idea.</p></li>
+            <li><strong>No Plagiarism</strong><p>Do not copy or claim other members' suggestions as your own; plagiarism will result in removal.</p></li>
+            <li><strong>Constructive &amp; Rules</strong><p>Suggestions must be helpful, realistic, comply with server rules, and avoid jokes or spam.</p></li>
+          </ol>
+        </section>
+        <section class="discord-guideline-group">
+          <h4>Art Gallery Post Guidelines</h4>
+          <ol>
+            <li><strong>No Inappropriate Content</strong><p>No NSFW, gore, excessive violence, offensive, or disturbing artwork allowed in the gallery.</p></li>
+            <li><strong>Credit &amp; Artist Info</strong><p>Always credit the original artist and include their name or social media. Clearly state if it's your own work, fan art, commission, or repost with permission.</p></li>
+            <li><strong>No Art Theft or Plagiarism</strong><p>Do not repost, edit, or claim any artwork without the original artist's permission. Provide proof of permission if reposting.</p></li>
+            <li><strong>Use Art-Specific Tags</strong><p>Tag your artwork correctly (e.g., painting, sketch, fanart) for proper organization.</p></li>
+            <li><strong>Constructive Feedback &amp; Respect</strong><p>Give helpful, respectful feedback on artwork. No harsh criticism, spam, or off-topic comments in gallery posts.</p></li>
+          </ol>
+        </section>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -301,4 +326,18 @@ main,.section,.page-hero{min-width:0}
 @media(max-width:480px) { .discord-page .discord-content-grid--three,.discord-page .discord-content-grid--two { grid-template-columns:1fr; } .discord-page .discord-content-grid { gap:12px; margin-top:22px; } .discord-page .discord-content-card { min-height:104px; } }
 @media(prefers-reduced-motion:reduce) { .discord-page .discord-content-card { transition:none; } }
 
+
+/* Posting guidelines: clear, readable two-column guidance panels. */
+.discord-page .discord-guidelines-card { grid-column:1 / -1; justify-content:flex-start; }
+.discord-page .discord-guideline-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.discord-page .discord-guideline-group { min-width:0; padding:18px; border:1px solid rgba(218,188,119,.16); border-radius:13px; background:rgba(5,13,24,.28); }
+.discord-page .discord-guideline-group h4 { margin:0 0 13px; color:var(--gold-light); font:750 14px/1.45 'Manrope',sans-serif; }
+.discord-page .discord-guideline-group ol { display:grid; gap:12px; margin:0; padding-left:22px; color:var(--muted); font-size:12px; line-height:1.7; }
+.discord-page .discord-guideline-group li { padding-left:3px; }
+.discord-page .discord-guideline-group li::marker { color:var(--gold-light); font-weight:800; }
+.discord-page .discord-guideline-group li strong { color:var(--text); }
+.discord-page .discord-guideline-group li p { margin:3px 0 0; color:var(--muted); font-size:12px; line-height:1.7; }
+@media(max-width:620px) { .discord-page .discord-guideline-groups { grid-template-columns:1fr; } .discord-page .discord-guideline-group { padding:14px; } }
+
 </style>
+
