@@ -36,11 +36,11 @@ const zh = locale === 'zh';
     <h2>Governing <span>Policies.</span></h2>
   </div>
   <div class="discord-content-grid">
-    <article class="discord-content-card"><span>01</span><h3>Council Supremacy</h3></article>
-    <article class="discord-content-card"><span>02</span><h3>Regulatory Compliance</h3></article>
-    <article class="discord-content-card"><span>03</span><h3>Division Preservation</h3></article>
-    <article class="discord-content-card"><span>04</span><h3>Amendment Establishment</h3></article>
-    <article class="discord-content-card"><span>05</span><h3>Superior Executions</h3></article>
+    <article class="discord-content-card"><span>I</span><h3>Council Supremacy</h3><p>All major matters concerning the server, including structural changes, organisational decisions, and significant amendments, must undergo the established Council procedures and approval processes.</p></article>
+    <article class="discord-content-card"><span>II</span><h3>Regulatory Compliance</h3><p>All members, departments, and organisational bodies must comply with the Rules, Policies, and Guidelines established under the Maryna Coazt Development Project (MCDP) Discord server.</p></article>
+    <article class="discord-content-card"><span>III</span><h3>Division Preservation</h3><p>The established department (Management and Moderation) and development (MCIP, MCWO, and MCDA) structures, including their respective hierarchies and positions, must be preserved. Any restructuring or alteration must be supported by legitimate justification and proper authorisation.</p></article>
+    <article class="discord-content-card"><span>IV</span><h3>Amendment Establishment</h3><p>Any proposed changes that conflict with, or are not adequately addressed by, the existing Regulations must be evaluated to determine whether a formal amendment is necessary. Amendments should only be established when genuinely required and must follow the appropriate approval procedures.</p></article>
+    <article class="discord-content-card"><span>V</span><h3>Superior Executions</h3><p>Only the Founder, Owner, and Co-Owner are authorised to issue and execute the Last Ruling Order (TLRO), Internal Security Order (ISO), and Council Decision Order (CDO) without prior Council approval. However, such orders may be disputed and reviewed by the Council after their execution.</p></article>
   </div>
 </section>
 
@@ -251,6 +251,9 @@ main,.section,.page-hero{min-width:0}
 .discord-page .discord-content-card:before { content:""; position:absolute; top:0; left:24px; width:42px; height:2px; background:linear-gradient(90deg,#dabc77,transparent); }
 .discord-page .discord-content-card>span { color:var(--gold-light); font-size:10px; font-weight:800; letter-spacing:.2em; }
 .discord-page .discord-content-card h3 { margin:14px 0 0; color:var(--text); font-size:clamp(16px,2vw,20px); line-height:1.35; font-weight:750; }
+.discord-page .discord-content-card p { margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.75; overflow-wrap:anywhere; }
+.discord-page #governing-policies .discord-content-card { justify-content:flex-start; min-height:100%; }
+
 @media(hover:hover) { .discord-page .discord-content-card:hover { transform:translateY(-4px); border-color:rgba(218,188,119,.48); background:linear-gradient(145deg,rgba(218,188,119,.12),rgba(18,31,48,.82) 52%,rgba(10,19,31,.94)); } }
 @media(max-width:760px) { .discord-page .discord-content-grid--three { grid-template-columns:repeat(2,minmax(0,1fr)); } .discord-page .discord-content-card { min-height:126px; padding:21px 19px; } }
 @media(max-width:480px) { .discord-page .discord-content-grid--three,.discord-page .discord-content-grid--two { grid-template-columns:1fr; } .discord-page .discord-content-grid { gap:12px; margin-top:22px; } .discord-page .discord-content-card { min-height:104px; } }
