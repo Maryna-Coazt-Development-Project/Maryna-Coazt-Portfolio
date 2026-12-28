@@ -6,6 +6,36 @@ const ms = locale === 'ms';
 const hi = locale === 'hi';
 const ar = locale === 'ar';
 const zh = locale === 'zh';
+const tr = (key: keyof typeof discordTranslations) => discordTranslations[key][locale] ?? discordTranslations[key].en;
+const discordTranslations = {
+  p1: {"en":"Governing Principles","ms":"Prinsip Tadbir Urus","hi":"शासन के सिद्धांत","ar":"مبادئ الحوكمة","zh":"治理原则"},
+  p2: {"en":"{tr('p2')}","ms":"Menetapkan prinsip teras yang membimbing tadbir urus, kuasa dan proses membuat keputusan.","hi":"शासन, अधिकार और निर्णय लेने की प्रक्रिया का मार्गदर्शन करने वाले मूल सिद्धांत स्थापित करता है।","ar":"تحدد المبادئ الأساسية التي توجه الحوكمة والصلاحيات واتخاذ القرارات.","zh":"确立指导治理、权限和决策的核心原则。"},
+  p3: {"en":"Regulations","ms":"Peraturan","hi":"नियम-विनियम","ar":"اللوائح","zh":"规章制度"},
+  p4: {"en":"{tr('p4')}","ms":"Menetapkan peraturan, dasar dan garis panduan untuk mengekalkan ketertiban serta tingkah laku yang baik.","hi":"व्यवस्था और उचित आचरण बनाए रखने के लिए नियम, नीतियाँ और दिशानिर्देश निर्धारित करता है।","ar":"تحدد القواعد والسياسات والإرشادات التي تحافظ على النظام والسلوك السليم.","zh":"制定规则、政策和指南，以维护秩序与恰当行为。"},
+  p5: {"en":"Organization Structure","ms":"Struktur Organisasi","hi":"संगठनात्मक संरचना","ar":"الهيكل التنظيمي","zh":"组织架构"},
+  p6: {"en":"{tr('p6')}","ms":"Menjelaskan peranan jabatan, tanggungjawab dan hierarki pentadbiran.","hi":"विभागीय भूमिकाओं, जिम्मेदारियों और प्रशासनिक पदानुक्रम को परिभाषित करता है।","ar":"يحدد أدوار الأقسام ومسؤولياتها والتسلسل الإداري.","zh":"明确各部门的角色、职责和行政层级。"},
+  council: {"en":"{tr('council')}","ms":"Keutamaan Majlis","hi":"परिषद की सर्वोच्चता","ar":"سيادة المجلس","zh":"理事会至上"},
+  reg: {"en":"{tr('reg')}","ms":"Pematuhan Peraturan","hi":"नियमों का अनुपालन","ar":"الامتثال للوائح","zh":"遵守规章"},
+  division: {"en":"{tr('division')}","ms":"Pemeliharaan Bahagian","hi":"विभागीय संरचना का संरक्षण","ar":"الحفاظ على الأقسام","zh":"维护部门架构"},
+  amend: {"en":"{tr('amend')}","ms":"Penetapan Pindaan","hi":"संशोधन की स्थापना","ar":"إقرار التعديلات","zh":"修订制度"},
+  exec: {"en":"{tr('exec')}","ms":"Pelaksanaan Arahan Tertinggi","hi":"सर्वोच्च आदेशों का निष्पादन","ar":"تنفيذ الأوامر العليا","zh":"最高命令的执行"},
+  rules: {"en":"{tr('rules')}","ms":"Peraturan Komuniti","hi":"समुदाय के नियम","ar":"قواعد المجتمع","zh":"社区规则"},
+  policy: {"en":"Policy","ms":"Dasar","hi":"नीति","ar":"السياسة","zh":"政策"},
+  guides: {"en":"{tr('guides')}","ms":"Garis Panduan Penyiaran","hi":"पोस्ट करने के दिशानिर्देश","ar":"إرشادات النشر","zh":"发帖指南"},
+  dept: {"en":"Department","ms":"Jabatan","hi":"विभाग","ar":"القسم","zh":"部门"},
+  management: {"en":"Management","ms":"Pengurusan","hi":"प्रबंधन","ar":"الإدارة","zh":"管理"},
+  moderation: {"en":"Moderation","ms":"Moderasi","hi":"मॉडरेशन","ar":"الإشراف","zh":"版务管理"},
+  development: {"en":"Development","ms":"Pembangunan","hi":"विकास","ar":"التطوير","zh":"开发"},
+  respect: {"en":"{tr('respect')}","ms":"Bersikap Sopan dan Hormat","hi":"सभ्य और सम्मानजनक रहें","ar":"تحلّوا باللباقة والاحترام","zh":"保持文明与尊重"},
+  controversial: {"en":"{tr('controversial')}","ms":"Kandungan Kontroversi","hi":"विवादास्पद सामग्री","ar":"المحتوى المثير للجدل","zh":"争议性内容"},
+  sensitivity: {"en":"{tr('sensitivity')}","ms":"Kandungan Sensitif","hi":"संवेदनशील सामग्री","ar":"المحتوى الحساس","zh":"敏感内容"},
+  argument: {"en":"{tr('argument')}","ms":"Pengendalian Pertikaian","hi":"विवाद में हस्तक्षेप","ar":"التدخل في النزاعات","zh":"争议处理"},
+  conduct: {"en":"{tr('conduct')}","ms":"Kod Tatakelakuan","hi":"आचार संहिता","ar":"مدونة السلوك","zh":"行为准则"},
+  advert: {"en":"{tr('advert')}","ms":"Kawalan Pengiklanan","hi":"विज्ञापन नियंत्रण","ar":"ضوابط الإعلانات","zh":"广告管理"},
+  enroll: {"en":"{tr('enroll')}","ms":"Penyertaan Majlis","hi":"परिषद में नामांकन","ar":"الالتحاق بالمجلس","zh":"理事会登记"},
+  suggest: {"en":"{tr('suggest')}","ms":"Garis Panduan Cadangan","hi":"सुझाव पोस्ट दिशानिर्देश","ar":"إرشادات نشر الاقتراحات","zh":"建议帖指南"},
+  gallery: {"en":"{tr('gallery')}","ms":"Garis Panduan Galeri Seni","hi":"आर्ट गैलरी पोस्ट दिशानिर्देश","ar":"إرشادات منشورات معرض الفن","zh":"艺术画廊发帖指南"}
+};
 ---
 
 <SiteLayout title={ms ? "Pelayan Discord | MCDP" : hi ? "Discord सर्वर | MCDP" : ar ? "خادم Discord | MCDP" : zh ? "Discord 服务器 | MCDP" : "Discord Server | MCDP"} description={ms ? "Sertai Maryna Coazt, komuniti sokongan rasmi bagi setiap projek di bawah Maryna Coazt Development Project (MCDP). Baca piawaian komuniti dan terokai bahagian kami." : hi ? "Maryna Coazt से जुड़ें, जो Maryna Coazt Development Project (MCDP) की सभी परियोजनाओं का आधिकारिक सहायता समुदाय है। सामुदायिक नियम पढ़ें और विभागों को जानें।" : ar ? "انضم إلى Maryna Coazt، مجتمع الدعم الرسمي لجميع المشاريع التابعة لـ Maryna Coazt Development Project (MCDP). اطّلع على معايير المجتمع واستكشف أقسامنا." : zh ? "加入 Maryna Coazt——Maryna Coazt Development Project (MCDP) 旗下所有项目的官方支持社区。阅读社区规范并了解我们的部门。" : "Join Maryna Coazt, the official support community for every project under Maryna Coazt Development Project (MCDP). Read our community standards and explore our divisions."} activePage="discord" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
@@ -32,52 +62,52 @@ const zh = locale === 'zh';
 
 <section class="section discord-content-section" id="governing-policies">
   <div class="section-heading">
-    <span class="eyebrow">01 / GOVERNING PRINCIPLES</span>
-    <h2>Governing <span>Principles.</span></h2>
-    <p class="discord-section-description">Establishes the core principles that guide governance, authority, and decision-making.</p>
+    <span class="eyebrow">01 / tr('p1').toUpperCase()</span>
+    <h2>{tr('p1')}.</h2>
+    <p class="discord-section-description">{tr('p2')}</p>
   </div>
   <div class="discord-content-grid">
-    <article class="discord-content-card"><span>I</span><h3>Council Supremacy</h3><p>All major matters concerning the server, including structural changes, organisational decisions, and significant amendments, must undergo the established Council procedures and approval processes.</p></article>
-    <article class="discord-content-card"><span>II</span><h3>Regulatory Compliance</h3><p>All members, departments, and organisational bodies must comply with the Rules, Policies, and Guidelines established under the Maryna Coazt Development Project (MCDP) Discord server.</p></article>
-    <article class="discord-content-card"><span>III</span><h3>Division Preservation</h3><p>The established department (Management and Moderation) and development (MCIP, MCWO, and MCDA) structures, including their respective hierarchies and positions, must be preserved. Any restructuring or alteration must be supported by legitimate justification and proper authorisation.</p></article>
-    <article class="discord-content-card"><span>IV</span><h3>Amendment Establishment</h3><p>Any proposed changes that conflict with, or are not adequately addressed by, the existing Regulations must be evaluated to determine whether a formal amendment is necessary. Amendments should only be established when genuinely required and must follow the appropriate approval procedures.</p></article>
-    <article class="discord-content-card"><span>V</span><h3>Superior Executions</h3><p>Only the Founder, Owner, and Co-Owner are authorised to issue and execute the Last Ruling Order (TLRO), Internal Security Order (ISO), and Council Decision Order (CDO) without prior Council approval. However, such orders may be disputed and reviewed by the Council after their execution.</p></article>
+    <article class="discord-content-card"><span>I</span><h3>{tr('council')}</h3><p>All major matters concerning the server, including structural changes, organisational decisions, and significant amendments, must undergo the established Council procedures and approval processes.</p></article>
+    <article class="discord-content-card"><span>II</span><h3>{tr('reg')}</h3><p>All members, departments, and organisational bodies must comply with the Rules, Policies, and Guidelines established under the Maryna Coazt Development Project (MCDP) Discord server.</p></article>
+    <article class="discord-content-card"><span>III</span><h3>{tr('division')}</h3><p>The established department (Management and Moderation) and development (MCIP, MCWO, and MCDA) structures, including their respective hierarchies and positions, must be preserved. Any restructuring or alteration must be supported by legitimate justification and proper authorisation.</p></article>
+    <article class="discord-content-card"><span>IV</span><h3>{tr('amend')}</h3><p>Any proposed changes that conflict with, or are not adequately addressed by, the existing Regulations must be evaluated to determine whether a formal amendment is necessary. Amendments should only be established when genuinely required and must follow the appropriate approval procedures.</p></article>
+    <article class="discord-content-card"><span>V</span><h3>{tr('exec')}</h3><p>Only the Founder, Owner, and Co-Owner are authorised to issue and execute the Last Ruling Order (TLRO), Internal Security Order (ISO), and Council Decision Order (CDO) without prior Council approval. However, such orders may be disputed and reviewed by the Council after their execution.</p></article>
   </div>
 </section>
 
 <section class="section discord-content-section" id="regulations">
   <div class="section-heading">
-    <span class="eyebrow">02 / REGULATIONS (R.P.G)</span>
-    <h2>Regulations <span>(R.P.G).</span></h2>
-    <p class="discord-section-description">Defines the rules, policies, and guidelines that maintain order and proper conduct.</p>
+    <span class="eyebrow">02 / {tr('p3').toUpperCase()} + ' (R.P.G)'</span>
+    <h2>{tr('p3')} (R.P.G).</h2>
+    <p class="discord-section-description">{tr('p4')}</p>
   </div>
   <div class="discord-content-grid discord-content-grid--three">
     <article class="discord-content-card discord-rules-card">
       <span>REGULATIONS / RULES</span>
-      <h3>Community Rules</h3>
+      <h3>{tr('rules')}</h3>
       <div class="discord-rule-list">
         <section class="discord-rule-item">
-          <h4>Be Civil And Respectful</h4>
+          <h4>{tr('respect')}</h4>
           <ul>
             <li>Disagree respectfully. Argue with the idea, not the person.</li>
             <li>No harassment, hate speech, or threats, in text, voice, or DMs.</li>
           </ul>
         </section>
         <section class="discord-rule-item">
-          <h4>Controversial Content</h4>
+          <h4>{tr('controversial')}</h4>
           <ul>
             <li>No religious, beliefs, or faith talks and actions in this server.</li>
             <li>No political, protest, or activist talks and actions in this server.</li>
           </ul>
         </section>
         <section class="discord-rule-item">
-          <h4>Sensitivity Content</h4>
+          <h4>{tr('sensitivity')}</h4>
           <ul>
             <li>Zero tolerance for any user associated with NSFW content sharing in any way.</li>
           </ul>
         </section>
         <section class="discord-rule-item">
-          <h4>Argument Intervention</h4>
+          <h4>{tr('argument')}</h4>
           <ul>
             <li>Report problems through <strong>Report Centre</strong> ticket instead of arguing in public.</li>
             <li>Follow moderator directions. If you disagree with a decision, make a <strong>Staff Complaint</strong> through a ticket privately.</li>
@@ -89,26 +119,26 @@ const zh = locale === 'zh';
       <span>02 / POLICY</span>
       <h3>Policy</h3>
       <section class="discord-policy-topic">
-        <h4>Council Enrollment</h4>
+        <h4>{tr('enroll')}</h4>
         <div class="discord-policy-rule">
-          <h5>Code of Conduct</h5>
+          <h5>{tr('conduct')}</h5>
           <ul>
             <li>Talk about the issue, not the person. No personal attacks, and don't pressure anyone to share more than they want to.</li>
             <li>Don't repost anything within this category elsewhere without the member's written permission.</li>
           </ul>
         </div>
         <div class="discord-policy-rule">
-          <h5>Advertisement Control</h5>
+          <h5>{tr('advert')}</h5>
           <p>Explain your advice. Say why you're suggesting something, link your source if you have one, and say so if you have a professional or financial connection to what you recommend.</p>
         </div>
       </section>
     </article>
     <article class="discord-content-card discord-guidelines-card">
       <span>REGULATIONS / GUIDELINES</span>
-      <h3>Posting Guidelines</h3>
+      <h3>{tr('guides')}</h3>
       <div class="discord-guideline-groups">
         <section class="discord-guideline-group">
-          <h4>Suggestion Post Guidelines</h4>
+          <h4>{tr('suggest')}</h4>
           <ol>
             <li><strong>No hate speech</strong><p>No hate speech, slurs, discriminatory language, or content that targets or demeans individuals or groups.</p></li>
             <li><strong>Tags &amp; One Post</strong><p>All suggestions must include appropriate tags and submit only one suggestion per post.</p></li>
@@ -118,7 +148,7 @@ const zh = locale === 'zh';
           </ol>
         </section>
         <section class="discord-guideline-group">
-          <h4>Art Gallery Post Guidelines</h4>
+          <h4>{tr('gallery')}</h4>
           <ol>
             <li><strong>No Inappropriate Content</strong><p>No NSFW, gore, excessive violence, offensive, or disturbing artwork allowed in the gallery.</p></li>
             <li><strong>Credit &amp; Artist Info</strong><p>Always credit the original artist and include their name or social media. Clearly state if it's your own work, fan art, commission, or repost with permission.</p></li>
@@ -134,17 +164,17 @@ const zh = locale === 'zh';
 
 <section class="section discord-content-section" id="organization-structure">
   <div class="section-heading">
-    <span class="eyebrow">03 / ORGANIZATION STRUCTURE</span>
-    <h2>Organization <span>Structure.</span></h2>
-    <p class="discord-section-description">Defines departmental roles, responsibilities, and administrative hierarchy.</p>
+    <span class="eyebrow">03 / {tr('p5').toUpperCase()}</span>
+    <h2>{tr('p5')}.</h2>
+    <p class="discord-section-description">{tr('p6')}</p>
   </div>
   <div class="discord-content-grid discord-content-grid--two">
     <article class="discord-content-card discord-department-structure-card">
       <span>01 / DEPARTMENT</span>
-      <h3>Department</h3>
+      <h3>{tr('dept')}</h3>
       <div class="discord-department-groups">
         <section class="discord-department-group">
-          <h4>Management</h4>
+          <h4>{tr('management')}</h4>
           <ol>
             <li>Founder</li>
             <li>Owner</li>
@@ -154,7 +184,7 @@ const zh = locale === 'zh';
           </ol>
         </section>
         <section class="discord-department-group">
-          <h4>Moderation</h4>
+          <h4>{tr('moderation')}</h4>
           <ol>
             <li>Head Mod</li>
             <li>Senior Mod</li>
@@ -164,7 +194,7 @@ const zh = locale === 'zh';
         </section>
       </div>
     </article>
-    <article class="discord-content-card"><span>02</span><h3>Development</h3></article>
+    <article class="discord-content-card"><span>02</span><h3>{tr('development')}</h3></article>
   </div>
 </section>
 </main>
@@ -397,7 +427,7 @@ main,.section,.page-hero{min-width:0}
 @media(max-width:620px) { .discord-page .discord-department-groups { grid-template-columns:1fr; } .discord-page .discord-department-group { padding:14px; } }
 
 
-/* Policy section — Council Enrollment. */
+/* Policy section — {tr('enroll')}. */
 .discord-page .discord-policy-card { grid-column:1 / -1; justify-content:flex-start; }
 .discord-page .discord-policy-topic { margin-top:18px; padding:18px; border:1px solid rgba(218,188,119,.16); border-radius:13px; background:rgba(5,13,24,.28); }
 .discord-page .discord-policy-topic>h4 { margin:0 0 15px; color:var(--gold-light); font:750 15px/1.45 'Manrope',sans-serif; }
