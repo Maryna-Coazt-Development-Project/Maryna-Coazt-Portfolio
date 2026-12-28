@@ -9,7 +9,6 @@ const routes = [
   ['history', 'history.html/index.html'],
   ['discord', 'discord.html/index.html'],
   ['development', 'github.html/index.html'],
-  ['members', 'member.html/index.html'],
   ['forbidden', '403.html/index.html'],
   ['not-found', '404.html/index.html'],
   ['maintenance', 'maintenance.html/index.html'],
