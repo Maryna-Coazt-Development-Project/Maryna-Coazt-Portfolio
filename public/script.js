@@ -11,39 +11,67 @@ if (!window.__mcdpLanguageControlBound) {
   });
 }
 
-/* Global theme controller: works on every page and after Astro client navigation. */
+/* Global appearance preference controller: restore, validate and sync across tabs. */
 (function(){
-  const read=()=>{try{return localStorage.getItem('mcdp-theme')||'dark';}catch{return 'dark';}};
-  const save=value=>{try{localStorage.setItem('mcdp-theme',value);}catch{}};
+  const themeKey='mcdp-theme';
+  const backgroundKey='mcdp-background-style';
+  const readTheme=()=>{try{return localStorage.getItem(themeKey)==='light'?'light':'dark';}catch{return 'dark';}};
+  const readBackground=()=>{try{const value=localStorage.getItem(backgroundKey);return ['midnight','daylight','evergreen','amethyst'].includes(value)?value:'midnight';}catch{return 'midnight';}};
+  const save=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
+  function updateThemeColor(){
+    const theme=document.documentElement.dataset.theme==='light'?'light':'dark';
+    const style=document.documentElement.dataset.backgroundStyle||'midnight';
+    const colors={
+      midnight:{light:'#f4f6f9',dark:'#10151e'},
+      daylight:{light:'#f3f6fb',dark:'#111d2d'},
+      evergreen:{light:'#eff6f1',dark:'#0d1b18'},
+      amethyst:{light:'#f5f1fa',dark:'#171326'}
+    };
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=(colors[style]||colors.midnight)[theme];
+  }
   function syncTheme(value){
     const theme=value==='light'?'light':'dark';
     document.documentElement.dataset.theme=theme;
-    if(document.body) document.body.classList.toggle('light',theme==='light');
+    if(document.body)document.body.classList.toggle('light',theme==='light');
     const themeSwitch=document.querySelector('#theme-switch');
-    if(themeSwitch){themeSwitch.checked=theme==='light';themeSwitch.setAttribute('aria-checked',String(theme==='light'));const lang=document.documentElement.lang;const labels={ms:theme==='light'?'Tukar ke tema gelap':'Tukar ke tema cerah',hi:theme==='light'?'डार्क थीम पर स्विच करें':'लाइट थीम पर स्विच करें',ar:theme==='light'?'التبديل إلى المظهر الداكن':'التبديل إلى المظهر الفاتح',zh:theme==='light'?'切换到深色主题':'切换到浅色主题'};themeSwitch.setAttribute('aria-label',labels[lang]||(theme==='light'?'Switch to dark theme':'Switch to light theme'));}
+    if(themeSwitch){
+      themeSwitch.checked=theme==='light';
+      themeSwitch.setAttribute('aria-checked',String(theme==='light'));
+      const lang=document.documentElement.lang;
+      const labels={ms:theme==='light'?'Tukar ke tema gelap':'Tukar ke tema cerah',hi:theme==='light'?'डार्क थीम पर स्विच करें':'लाइट थीम पर स्विच करें',ar:theme==='light'?'التبديل إلى المظهر الداكن':'التبديل إلى المظهر الفاتح',zh:theme==='light'?'切换到深色主题':'切换到浅色主题'};
+      themeSwitch.setAttribute('aria-label',labels[lang]||(theme==='light'?'Switch to dark theme':'Switch to light theme'));
+    }
     document.querySelectorAll('[data-theme-choice]').forEach(button=>{
       const active=button.dataset.themeChoice===theme;
       button.classList.toggle('selected',active);
       button.setAttribute('aria-pressed',String(active));
     });
-    const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.content=theme==='light'?'#f4f6f9':'#10151e';
+    updateThemeColor();
   }
   document.addEventListener('change',event=>{
     if(event.target?.id!=='theme-switch')return;
-    const next=event.target.checked?'light':'dark';save(next);syncTheme(next);
+    const next=event.target.checked?'light':'dark';
+    save(themeKey,next);syncTheme(next);
   });
   document.addEventListener('click',event=>{
     const button=event.target.closest('[data-theme-choice]');
     if(!button)return;
     event.preventDefault();
     const next=button.dataset.themeChoice==='light'?'light':'dark';
-    save(next);syncTheme(next);
+    save(themeKey,next);syncTheme(next);
   });
-  document.addEventListener('astro:page-load',()=>syncTheme(read()));
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>syncTheme(read()),{once:true});
-  else syncTheme(read());
-})();
+  window.addEventListener('storage',event=>{
+    if(event.key===themeKey)syncTheme(readTheme());
+    if(event.key===backgroundKey)syncTheme(readTheme());
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden){syncTheme(readTheme());}
+  });
+  document.addEventListener('astro:page-load',()=>syncTheme(readTheme()));
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>syncTheme(readTheme()),{once:true});
+  else syncTheme(readTheme());
+})(); 
 
 function initializeSite() {
   const pageRoot = document.querySelector('main') || document.body;
@@ -1275,44 +1303,33 @@ initializeMcdpAtmosphere();
 
 
 /* MCDP background-style controller — independent from the light/dark theme. */
-(function () {
-  const allowed = new Set(['midnight', 'daylight', 'evergreen', 'amethyst']);
-  const storageKey = 'mcdp-background-style';
-  const readPreference = () => {
-    try {
-      const saved = window.localStorage.getItem(storageKey);
-      return allowed.has(saved) ? saved : 'midnight';
-    } catch {
-      return 'midnight';
-    }
-  };
-  const syncBackgroundStyle = value => {
-    const selected = allowed.has(value) ? value : 'midnight';
-    document.documentElement.dataset.backgroundStyle = selected;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      const light = document.body?.classList.contains('light');
-      const colors = {
-        midnight: light ? '#f4f6f9' : '#10151e',
-        daylight: light ? '#f3f6fb' : '#111d2d',
-        evergreen: light ? '#eff6f1' : '#0d1b18',
-        amethyst: light ? '#f5f1fa' : '#171326'
-      };
-      meta.content = colors[selected];
-    }
+(function(){
+  const allowed=new Set(['midnight','daylight','evergreen','amethyst']);
+  const storageKey='mcdp-background-style';
+  const read=()=>{try{const value=localStorage.getItem(storageKey);return allowed.has(value)?value:'midnight';}catch{return 'midnight';}};
+  const sync=value=>{
+    const selected=allowed.has(value)?value:'midnight';
+    document.documentElement.dataset.backgroundStyle=selected;
+    const theme=document.documentElement.dataset.theme==='light'?'light':'dark';
+    const colors={
+      midnight:{light:'#f4f6f9',dark:'#10151e'},
+      daylight:{light:'#f3f6fb',dark:'#111d2d'},
+      evergreen:{light:'#eff6f1',dark:'#0d1b18'},
+      amethyst:{light:'#f5f1fa',dark:'#171326'}
+    };
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=colors[selected][theme];
     return selected;
   };
-  window.mcdpApplyBackgroundStyle = value => {
-    const selected = allowed.has(value) ? value : 'midnight';
-    try {
-      window.localStorage.setItem(storageKey, selected);
-    } catch {
-      /* The current page can still apply the selection if storage is unavailable. */
-    }
-    return syncBackgroundStyle(selected);
+  window.mcdpApplyBackgroundStyle=value=>{
+    const selected=allowed.has(value)?value:'midnight';
+    try{localStorage.setItem(storageKey,selected);}catch{}
+    return sync(selected);
   };
-  const restore = () => syncBackgroundStyle(readPreference());
-  document.addEventListener('astro:page-load', restore);
-  document.addEventListener('DOMContentLoaded', restore, { once: true });
+  const restore=()=>sync(read());
+  window.addEventListener('storage',event=>{if(event.key===storageKey)restore();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore();});
+  document.addEventListener('astro:page-load',restore);
+  document.addEventListener('DOMContentLoaded',restore,{once:true});
   restore();
 })();
