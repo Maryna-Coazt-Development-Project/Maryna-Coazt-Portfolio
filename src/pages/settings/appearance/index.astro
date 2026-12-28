@@ -91,24 +91,20 @@ const styles = [
 <script is:inline>
 (() => {
   const allowed = ['midnight', 'daylight', 'evergreen', 'amethyst'];
-  const buttons = [...document.querySelectorAll('[data-background-choice]')];
-  if (!buttons.length || document.documentElement.dataset.backgroundChoicesBound === 'true') return;
+  if (document.documentElement.dataset.backgroundChoicesBound === 'true') return;
   document.documentElement.dataset.backgroundChoicesBound = 'true';
-  const feedback = document.getElementById('background-style-feedback');
   const sync = () => {
     const current = allowed.includes(document.documentElement.dataset.backgroundStyle)
       ? document.documentElement.dataset.backgroundStyle : 'midnight';
-    buttons.forEach(button => {
+    document.querySelectorAll('[data-background-choice]').forEach(button => {
       const selected = button.dataset.backgroundChoice === current;
       button.setAttribute('aria-pressed', String(selected));
-      button.querySelector('.selected-mark')?.setAttribute('aria-label', selected ? 'Selected' : '');
     });
   };
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-background-choice]');
-    if (!button || !buttons.includes(button)) return;
+    if (!button || !allowed.includes(button.dataset.backgroundChoice)) return;
     const value = button.dataset.backgroundChoice;
-    if (!allowed.includes(value)) return;
     if (typeof window.mcdpApplyBackgroundStyle === 'function') {
       window.mcdpApplyBackgroundStyle(value);
     } else {
@@ -116,6 +112,7 @@ const styles = [
       try { localStorage.setItem('mcdp-background-style', value); } catch {}
     }
     sync();
+    const feedback = document.getElementById('background-style-feedback');
     if (feedback) feedback.textContent = button.querySelector('strong')?.textContent || '';
   });
   document.addEventListener('astro:page-load', sync);
