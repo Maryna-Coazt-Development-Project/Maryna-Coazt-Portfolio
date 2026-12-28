@@ -710,3 +710,27 @@
     margin-bottom: 36px;
   }
 }
+
+
+/* An open <details> must stop inheriting the emblem's square aspect ratio.
+   Otherwise its reveal can overflow the fixed square while the headline
+   only moves by the square's height. Let the open element size to both rows. */
+.home-page .home-hero-logo[open] {
+  aspect-ratio: auto;
+  height: auto;
+  min-height: max-content;
+  display: block;
+}
+.home-page .home-hero-logo[open] > summary {
+  display: grid;
+  aspect-ratio: 1;
+  flex: none;
+}
+.home-page .home-hero-logo[open] > .home-hero-logo-reveal {
+  position: static;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin-top: 17px;
+  overflow: visible;
+}
