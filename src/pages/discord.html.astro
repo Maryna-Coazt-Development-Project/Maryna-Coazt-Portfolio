@@ -24,7 +24,7 @@ const zh = locale === 'zh';
     </div>
   </details>
 <span class="eyebrow">{ms ? "MCDP / KOMUNITI" : hi ? "MCDP / समुदाय" : ar ? "MCDP / المجتمع" : zh ? "MCDP / 社区" : "MCDP / COMMUNITY"}</span>
-<h1>Maryna Coazt <span>{ms ? "komuniti." : hi ? "समुदाय।" : ar ? "المجتمع." : zh ? "社区。" : "community."}</span></h1>
+<h1 class="discord-hero-title"><span class="discord-hero-title-main">Discord</span><span class="discord-hero-title-accent">server.</span></h1>
 <p>{ms ? "Pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project — tempat untuk interaksi komuniti, permainan dan sokongan pembangunan." : hi ? "Maryna Coazt Development Project की प्रत्येक परियोजना का सहायता सर्वर — सामुदायिक मेलजोल, गेमिंग और विकास सहायता का स्थान।" : ar ? "خادم الدعم لجميع المشاريع التابعة لـ Maryna Coazt Development Project، وهو مساحة للتواصل المجتمعي والألعاب ودعم التطوير." : zh ? "这是 Maryna Coazt Development Project 旗下所有项目的支持服务器，也是社区交流、游戏活动和开发支持的空间。" : "The support server for every project under Maryna Coazt Development Project — a place for community interaction, gaming and development support."}</p>
 <a class="button button-primary" href="https://discord.gg/GTWtabuEwF" target="_blank" rel="noopener noreferrer">{ms ? "Sertai Discord kami ↗" : hi ? "हमारे Discord से जुड़ें ↗" : ar ? "انضم إلى Discord الخاص بنا ↗" : zh ? "加入我们的 Discord ↗" : "Join our Discord ↗"}</a>
 </section>
@@ -408,6 +408,26 @@ main,.section,.page-hero{min-width:0}
 .discord-page .discord-policy-rule li+li { margin-top:6px; }
 @media(max-width:620px) { .discord-page .discord-policy-topic { padding:14px; } }
 
+
+/* Hero title: keep Discord and server. aligned side by side. */
+.discord-page .page-hero .discord-hero-title {
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:.22em;
+  width:max-content;
+  max-width:100%;
+  margin-inline:auto;
+  white-space:nowrap;
+  font-size:clamp(25px,6.8vw,54px);
+  line-height:1.12;
+}
+.discord-page .page-hero .discord-hero-title-main,
+.discord-page .page-hero .discord-hero-title-accent { display:inline; }
+@media(max-width:360px) {
+  .discord-page .page-hero .discord-hero-title { font-size:clamp(23px,7.2vw,27px); gap:.18em; }
+}
 
 /* Cross-device layout hardening for the Discord page. */
 .discord-page,
