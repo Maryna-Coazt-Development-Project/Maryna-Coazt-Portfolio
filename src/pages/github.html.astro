@@ -39,47 +39,72 @@ const zh = locale === 'zh';
       </div>
       <a class="coaztguard-division-link" href="#mcip">{ms ? 'Lihat pasukan MCIP' : hi ? 'MCIP टीम देखें' : ar ? 'عرض فريق MCIP' : zh ? '查看 MCIP 团队' : 'Meet the MCIP team'} <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="coaztguard-gallery" aria-label={ms ? 'Tangkapan skrin pembangunan CoaztGuard' : hi ? 'CoaztGuard विकास स्क्रीनशॉट' : ar ? 'لقطات من تطوير CoaztGuard' : zh ? 'CoaztGuard 开发截图' : 'CoaztGuard development screenshots'}>
-      <a class="coaztguard-shot coaztguard-shot-feature" href={`${import.meta.env.BASE_URL}assets/profiles/mcip01.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip01.png`} alt={ms ? 'Pintu masuk utama pulau Coast Guard' : hi ? 'Coast Guard द्वीप का मुख्य प्रवेश द्वार' : ar ? 'المدخل الرئيسي لجزيرة خفر السواحل' : zh ? '海岸警卫队岛屿主入口' : 'Main entrance to the Coast Guard island'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>{ms ? 'Pintu masuk pulau' : hi ? 'द्वीप का प्रवेश द्वार' : ar ? 'مدخل الجزيرة' : zh ? '岛屿入口' : 'Island entrance'}</b><small>{ms ? 'Pemandangan utama kawasan' : hi ? '区域主视图' : ar ? 'منظر رئيسي للموقع' : zh ? '区域主视图' : 'Main location overview'}</small></span>
+    <div class="coaztguard-gallery-shell" data-coaztguard-carousel>
+      <div class="coaztguard-gallery-topline">
+        <span class="coaztguard-gallery-label">PROJECT GALLERY / SCREENSHOTS</span>
+        <span class="coaztguard-gallery-count" aria-live="polite"><b data-current-slide>01</b><span> / 10</span></span>
+      </div>
+      <div class="coaztguard-gallery-viewport" tabindex="0" aria-label={ms ? 'Galeri tangkapan skrin CoaztGuard, leret untuk menavigasi' : hi ? 'CoaztGuard स्क्रीनशॉट गैलरी, नेविगेट करने के लिए स्वाइप करें' : ar ? 'معرض لقطات CoaztGuard، اسحب للتنقل' : zh ? 'CoaztGuard 截图画廊，滑动浏览' : 'CoaztGuard screenshot gallery, swipe to navigate'}>
+      <a class="coaztguard-slide is-featured" href={`${import.meta.env.BASE_URL}assets/profiles/mcip01.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Island entrance screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip01.png`} alt={"Main entrance to the Coast Guard island"} loading="eager" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Island entrance</b><small>Main location overview</small></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip02.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip02.png`} alt={ms ? 'Ruang kelas latihan' : hi ? 'प्रशिक्षण कक्षा' : ar ? 'قاعة التدريب' : zh ? '训练教室' : 'Training classroom'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>{ms ? 'Ruang latihan' : hi ? 'प्रशिक्षण कक्ष' : ar ? 'قاعة التدريب' : zh ? '训练教室' : 'Training classroom'}</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip02.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Training classroom screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip02.png`} alt={"Training classroom"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Training classroom</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip03.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip03.png`} alt={ms ? 'Susun atur Parade Square' : hi ? 'परेड स्क्वायर का लेआउट' : ar ? 'مخطط ساحة العرض' : zh ? '阅兵广场布局' : 'Parade Square layout'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>{ms ? 'Parade Square' : hi ? 'परेड स्क्वायर' : ar ? 'ساحة العرض' : zh ? '阅兵广场' : 'Parade Square'}</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip03.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Parade Square screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip03.png`} alt={"Parade Square layout"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Parade Square</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip04.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip04.png`} alt={ms ? 'Bangunan CoaztGuard Academy' : hi ? 'CoaztGuard Academy भवन' : ar ? 'مبنى أكاديمية CoaztGuard' : zh ? 'CoaztGuard 学院建筑' : 'CoaztGuard Academy building'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>{ms ? 'CoaztGuard Academy' : hi ? 'CoaztGuard अकादमी' : ar ? 'أكاديمية CoaztGuard' : zh ? 'CoaztGuard 学院' : 'CoaztGuard Academy'}</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip04.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open CoaztGuard Academy screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip04.png`} alt={"CoaztGuard Academy building"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>CoaztGuard Academy</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip05.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip05.png`} alt={ms ? 'Jeti dan kemudahan bot' : hi ? 'घाट और नाव की सुविधाएँ' : ar ? 'رصيف ومرافق القوارب' : zh ? '码头及船只设施' : 'Dock and boat facilities'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>{ms ? 'Kemudahan jeti' : hi ? '码头设施' : ar ? 'مرافق الرصيف' : zh ? '码头设施' : 'Dock facilities'}</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip05.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Dock facilities screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip05.png`} alt={"Dock and boat facilities"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Dock facilities</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip06.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip06.png`} alt={ms ? 'Tangkapan skrin pembangunan CoaztGuard '+6 : hi ? 'CoaztGuard विकास स्क्रीनशॉट '+6 : ar ? 'لقطة تطوير CoaztGuard '+6 : zh ? 'CoaztGuard 开发截图 '+6 : 'CoaztGuard development screenshot 6'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>Development view 06</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip06.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Development view 06 screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip06.png`} alt={"CoaztGuard development screenshot 6"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Development view 06</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip07.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip07.png`} alt={ms ? 'Tangkapan skrin pembangunan CoaztGuard '+7 : hi ? 'CoaztGuard विकास स्क्रीनशॉट '+7 : ar ? 'لقطة تطوير CoaztGuard '+7 : zh ? 'CoaztGuard 开发截图 '+7 : 'CoaztGuard development screenshot 7'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>Development view 07</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip07.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Development view 07 screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip07.png`} alt={"CoaztGuard development screenshot 7"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Development view 07</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip08.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip08.png`} alt={ms ? 'Tangkapan skrin pembangunan CoaztGuard '+8 : hi ? 'CoaztGuard विकास स्क्रीनशॉट '+8 : ar ? 'لقطة تطوير CoaztGuard '+8 : zh ? 'CoaztGuard 开发截图 '+8 : 'CoaztGuard development screenshot 8'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>Development view 08</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip08.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Development view 08 screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip08.png`} alt={"CoaztGuard development screenshot 8"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Development view 08</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip09.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip09.png`} alt={ms ? 'Tangkapan skrin pembangunan CoaztGuard '+9 : hi ? 'CoaztGuard विकास स्क्रीनशॉट '+9 : ar ? 'لقطة تطوير CoaztGuard '+9 : zh ? 'CoaztGuard 开发截图 '+9 : 'CoaztGuard development screenshot 9'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>Development view 09</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip09.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Development view 09 screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip09.png`} alt={"CoaztGuard development screenshot 9"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Development view 09</b></span>
       </a>
-      <a class="coaztguard-shot" href={`${import.meta.env.BASE_URL}assets/profiles/mcip10.png`} target="_blank" rel="noopener noreferrer">
-        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip10.png`} alt={ms ? 'Tangkapan skrin pembangunan CoaztGuard '+10 : hi ? 'CoaztGuard विकास स्क्रीनशॉट '+10 : ar ? 'لقطة تطوير CoaztGuard '+10 : zh ? 'CoaztGuard 开发截图 '+10 : 'CoaztGuard development screenshot 10'} loading="lazy" decoding="async">
-        <span class="coaztguard-shot-caption"><b>Development view 10</b></span>
+      <a class="coaztguard-slide" href={`${import.meta.env.BASE_URL}assets/profiles/mcip10.png`} target="_blank" rel="noopener noreferrer" aria-label={"Open Development view 10 screenshot in full size"}>
+        <img src={`${import.meta.env.BASE_URL}assets/profiles/mcip10.png`} alt={"CoaztGuard development screenshot 10"} loading="lazy" decoding="async">
+        <span class="coaztguard-slide-caption"><b>Development view 10</b></span>
       </a>
+      </div>
+      <div class="coaztguard-gallery-controls">
+        <div class="coaztguard-gallery-dots" aria-label="Choose a screenshot">
+        <button class="coaztguard-dot is-active" type="button" data-slide="0" aria-label={"Go to screenshot 1"} aria-current="true"></button>
+        <button class="coaztguard-dot" type="button" data-slide="1" aria-label={"Go to screenshot 2"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="2" aria-label={"Go to screenshot 3"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="3" aria-label={"Go to screenshot 4"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="4" aria-label={"Go to screenshot 5"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="5" aria-label={"Go to screenshot 6"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="6" aria-label={"Go to screenshot 7"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="7" aria-label={"Go to screenshot 8"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="8" aria-label={"Go to screenshot 9"} aria-current="false"></button>
+        <button class="coaztguard-dot" type="button" data-slide="9" aria-label={"Go to screenshot 10"} aria-current="false"></button>
+        </div>
+        <div class="coaztguard-gallery-arrows">
+          <button class="coaztguard-arrow" type="button" data-carousel-prev aria-label={ms ? 'Imej sebelumnya' : hi ? 'पिछली छवि' : ar ? 'الصورة السابقة' : zh ? '上一张图片' : 'Previous image'}><span aria-hidden="true">←</span></button>
+          <button class="coaztguard-arrow" type="button" data-carousel-next aria-label={ms ? 'Imej seterusnya' : hi ? 'अगली छवि' : ar ? 'الصورة التالية' : zh ? '下一张图片' : 'Next image'}><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p class="coaztguard-gallery-hint">{ms ? 'Leret atau gunakan anak panah untuk meneroka. Pilih imej untuk melihat saiz penuh.' : hi ? 'स्क्रीनशॉट देखने के लिए स्वाइप करें या तीरों का उपयोग करें। पूर्ण आकार के लिए छवि चुनें।' : ar ? 'اسحب أو استخدم الأسهم لاستكشاف الصور. اختر صورة لعرضها بالحجم الكامل.' : zh ? '滑动或使用箭头浏览截图。点击图片可查看原尺寸。' : 'Swipe or use the arrows to explore. Select any image to view it full size.'}</p>
     </div>
     <p class="coaztguard-gallery-note">{ms ? 'Pilih mana-mana imej untuk melihat tangkapan skrin bersaiz penuh.' : hi ? 'पूर्ण आकार में देखने के लिए किसी भी छवि को चुनें।' : ar ? 'اختر أي صورة لعرضها بالحجم الكامل.' : zh ? '选择任意图片以查看原尺寸截图。' : 'Select any image to view the full-size screenshot.'}</p>
   </article>
@@ -110,23 +135,49 @@ const zh = locale === 'zh';
   .coaztguard-project-top p { max-width: 610px; margin: 0; color: var(--muted); font-size: 14px; }
   .coaztguard-division-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 9px; color: var(--gold-light); font-size: 12px; font-weight: 700; transition: background .2s, border-color .2s, transform .2s; }
   .coaztguard-division-link:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--gold) 55%,var(--line)); background: color-mix(in srgb,var(--gold) 9%,transparent); }
-  .coaztguard-gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: clamp(145px,17vw,220px); gap: 10px; padding: 0 clamp(12px,2vw,22px); }
-  .coaztguard-shot { position: relative; display: block; min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 13px; background: #101923; isolation: isolate; }
-  .coaztguard-shot-feature { grid-column: span 2; grid-row: span 2; }
-  .coaztguard-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s; }
-  .coaztguard-shot:hover img { transform: scale(1.045); filter: saturate(1.08); }
-  .coaztguard-shot:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-  .coaztguard-shot:after { content: ''; position: absolute; z-index: 0; inset: 35% 0 0; background: linear-gradient(transparent,rgba(5,10,17,.88)); pointer-events: none; }
-  .coaztguard-shot-caption { position: absolute; z-index: 1; right: 14px; bottom: 13px; left: 14px; display: flex; flex-direction: column; gap: 2px; color: white; text-shadow: 0 1px 8px #0009; }
-  .coaztguard-shot-caption b { font: 700 13px 'Manrope',sans-serif; }
-  .coaztguard-shot-caption small { color: rgba(255,255,255,.76); font-size: 10px; }
-  .coaztguard-gallery-note { margin: 0; padding: 13px clamp(18px,3vw,30px) 20px; color: var(--dim); font-size: 11px; }
-  @media (max-width: 700px) {
-    .coaztguard-project-top { align-items: flex-start; flex-direction: column; }
-    .coaztguard-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: clamp(125px,34vw,190px); }
-    .coaztguard-shot-feature { grid-column: span 2; grid-row: span 1; }
+  .coaztguard-gallery-shell { padding: 0 clamp(12px,2vw,22px); }
+  .coaztguard-gallery-topline,.coaztguard-gallery-controls { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+  .coaztguard-gallery-topline { padding: 0 3px 12px; }
+  .coaztguard-gallery-label { color:var(--dim); font-size:9px; font-weight:800; letter-spacing:.17em; }
+  .coaztguard-gallery-count { color:var(--dim); font:700 11px 'Manrope',sans-serif; font-variant-numeric:tabular-nums; }
+  .coaztguard-gallery-count b { color:var(--gold-light); font-size:15px; }
+  .coaztguard-gallery-viewport { display:flex; gap:14px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; padding: 0 0 7px; outline:none; }
+  .coaztguard-gallery-viewport::-webkit-scrollbar { display:none; }
+  .coaztguard-slide { position:relative; display:block; flex:0 0 84%; aspect-ratio:16/9; min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.13); border-radius:15px; background:#101923; isolation:isolate; scroll-snap-align:center; }
+  .coaztguard-slide:first-child { margin-left:8%; }
+  .coaztguard-slide:last-child { margin-right:8%; }
+  .coaztguard-slide img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s; }
+  .coaztguard-slide:hover img { transform:scale(1.035); filter:saturate(1.08); }
+  .coaztguard-slide:after { content:''; position:absolute; z-index:0; inset:45% 0 0; background:linear-gradient(transparent,rgba(5,10,17,.88)); pointer-events:none; }
+  .coaztguard-slide-caption { position:absolute; z-index:1; right:clamp(16px,3vw,28px); bottom:clamp(15px,2.5vw,24px); left:clamp(16px,3vw,28px); display:flex; flex-direction:column; gap:4px; color:#fff; text-shadow:0 1px 8px #0009; }
+  .coaztguard-slide-caption b { font:800 clamp(17px,2.3vw,25px)/1.2 'Manrope',sans-serif; letter-spacing:-.025em; }
+  .coaztguard-slide-caption small { color:rgba(255,255,255,.78); font-size:11px; }
+  .coaztguard-gallery-controls { padding:16px 2px 0; }
+  .coaztguard-gallery-dots { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+  .coaztguard-dot { width:7px; height:7px; padding:0; border:0; border-radius:99px; background:color-mix(in srgb,var(--muted) 55%,transparent); cursor:pointer; transition:width .25s,background .25s,transform .25s; }
+  .coaztguard-dot:hover { transform:scale(1.25); }
+  .coaztguard-dot.is-active { width:24px; background:var(--gold-light); }
+  .coaztguard-dot:focus-visible,.coaztguard-arrow:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+  .coaztguard-gallery-arrows { display:flex; gap:8px; }
+  .coaztguard-arrow { display:grid; place-items:center; width:39px; height:39px; border:1px solid var(--line); border-radius:50%; background:color-mix(in srgb,var(--panel) 80%,transparent); color:var(--text); font-size:17px; cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+  .coaztguard-arrow:hover { transform:translateY(-2px); border-color:var(--gold); background:color-mix(in srgb,var(--gold) 10%,var(--panel)); }
+  .coaztguard-arrow:disabled { opacity:.35; cursor:not-allowed; transform:none; }
+  .coaztguard-gallery-hint { margin:0; padding:12px 2px 20px; color:var(--dim); font-size:11px; }
+  @media(min-width:1000px) { .coaztguard-slide { flex-basis:78%; } .coaztguard-slide:first-child { margin-left:11%; } .coaztguard-slide:last-child { margin-right:11%; } }
+  @media(max-width:700px) {
+    .coaztguard-project-top { align-items:flex-start; flex-direction:column; }
+    .coaztguard-gallery-shell { padding:0 12px; }
+    .coaztguard-gallery-viewport { gap:9px; }
+    .coaztguard-slide { flex-basis:91%; aspect-ratio:4/3; border-radius:12px; }
+    .coaztguard-slide:first-child { margin-left:4.5%; }
+    .coaztguard-slide:last-child { margin-right:4.5%; }
+    .coaztguard-gallery-controls { align-items:flex-start; }
+    .coaztguard-gallery-dots { max-width:calc(100% - 100px); gap:6px; }
+    .coaztguard-dot { width:6px; height:6px; }
+    .coaztguard-dot.is-active { width:19px; }
+    .coaztguard-arrow { width:36px; height:36px; }
   }
-  @media (prefers-reduced-motion: reduce) { .coaztguard-shot img, .coaztguard-division-link { transition: none; } }
+  @media(prefers-reduced-motion:reduce) { .coaztguard-gallery-viewport { scroll-behavior:auto; } .coaztguard-slide img,.coaztguard-dot,.coaztguard-arrow { transition:none; } }
 
   /* Development division cards — editorial, department-led presentation */
   .development-page .division-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: stretch; }
@@ -248,6 +299,52 @@ const zh = locale === 'zh';
     .development-page .page-hero,.development-page .dev-hero-logo summary img,.development-page .dev-hero-logo-orbit,.development-page .dev-hero-logo-hint,.development-page .dev-hero-logo-reveal { transition:none; animation:none; }
   }
 </style>
+<script>
+  const gallery = document.querySelector('[data-coaztguard-carousel]');
+  if (gallery) {
+    const viewport = gallery.querySelector('.coaztguard-gallery-viewport');
+    const slides = [...gallery.querySelectorAll('.coaztguard-slide')];
+    const dots = [...gallery.querySelectorAll('.coaztguard-dot')];
+    const current = gallery.querySelector('[data-current-slide]');
+    const prev = gallery.querySelector('[data-carousel-prev]');
+    const next = gallery.querySelector('[data-carousel-next]');
+    let active = 0;
+    let ticking = false;
+    const setActive = (index) => {
+      active = Math.max(0, Math.min(index, slides.length - 1));
+      dots.forEach((dot, i) => {
+        const selected = i === active;
+        dot.classList.toggle('is-active', selected);
+        dot.setAttribute('aria-current', selected ? 'true' : 'false');
+      });
+      current.textContent = String(active + 1).padStart(2, '0');
+      prev.disabled = active === 0;
+      next.disabled = active === slides.length - 1;
+    };
+    const goTo = (index) => slides[Math.max(0, Math.min(index, slides.length - 1))].scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    prev.addEventListener('click', () => goTo(active - 1));
+    next.addEventListener('click', () => goTo(active + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+    viewport.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+        let nearest = 0;
+        let distance = Infinity;
+        slides.forEach((slide, i) => {
+          const rect = slide.getBoundingClientRect();
+          const d = Math.abs(rect.left + rect.width / 2 - center);
+          if (d < distance) { distance = d; nearest = i; }
+        });
+        setActive(nearest);
+        ticking = false;
+      });
+    }, { passive: true });
+    setActive(0);
+  }
+</script>
+
 </main>
 </SiteLayout>
 
