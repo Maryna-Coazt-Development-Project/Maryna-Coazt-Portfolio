@@ -643,6 +643,7 @@
   display: block;
   flex: 0 0 auto;
   width: 190px;
+  aspect-ratio: auto;
   min-height: 0;
   margin: 0 auto 28px;
   padding: 0;
