@@ -699,3 +699,17 @@
     flex-basis: 170px;
   }
 }
+
+
+/* The decorative rings belong to the fixed circular summary, never the expanding details wrapper. */
+.home-page .home-hero-logo::before,
+.home-page .home-hero-logo::after {
+  content: none;
+  display: none;
+}
+.home-page .home-hero-logo {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
