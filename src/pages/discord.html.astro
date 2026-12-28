@@ -32,8 +32,9 @@ const zh = locale === 'zh';
 
 <section class="section discord-content-section" id="governing-policies">
   <div class="section-heading">
-    <span class="eyebrow">01 / GOVERNING POLICIES</span>
-    <h2>Governing <span>Policies.</span></h2>
+    <span class="eyebrow">01 / GOVERNING PRINCIPLES</span>
+    <h2>Governing <span>Principles.</span></h2>
+    <p class="discord-section-description">Establishes the core principles that guide governance, authority, and decision-making.</p>
   </div>
   <div class="discord-content-grid">
     <article class="discord-content-card"><span>I</span><h3>Council Supremacy</h3><p>All major matters concerning the server, including structural changes, organisational decisions, and significant amendments, must undergo the established Council procedures and approval processes.</p></article>
@@ -48,6 +49,7 @@ const zh = locale === 'zh';
   <div class="section-heading">
     <span class="eyebrow">02 / REGULATIONS (R.P.G)</span>
     <h2>Regulations <span>(R.P.G).</span></h2>
+    <p class="discord-section-description">Defines the rules, policies, and guidelines that maintain order and proper conduct.</p>
   </div>
   <div class="discord-content-grid discord-content-grid--three">
     <article class="discord-content-card discord-rules-card">
@@ -132,8 +134,9 @@ const zh = locale === 'zh';
 
 <section class="section discord-content-section" id="organization-structure">
   <div class="section-heading">
-    <span class="eyebrow">02 / ORGANIZATION STRUCTURE</span>
+    <span class="eyebrow">03 / ORGANIZATION STRUCTURE</span>
     <h2>Organization <span>Structure.</span></h2>
+    <p class="discord-section-description">Defines departmental roles, responsibilities, and administrative hierarchy.</p>
   </div>
   <div class="discord-content-grid discord-content-grid--two">
     <article class="discord-content-card discord-department-structure-card">
@@ -341,6 +344,8 @@ main,.section,.page-hero{min-width:0}
 
 
 /* Simplified Discord information sections. */
+.discord-page .discord-section-description { max-width:760px; margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.7; }
+
 .discord-page .discord-content-section { position:relative; }
 .discord-page .discord-content-grid { display:grid; grid-template-columns:repeat( auto-fit, minmax(min(100%, 230px), 1fr)); gap:16px; margin-top:30px; }
 .discord-page .discord-content-grid--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
