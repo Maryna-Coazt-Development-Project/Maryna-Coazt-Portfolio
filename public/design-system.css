@@ -939,3 +939,21 @@ html[data-background-style="evergreen"] body.light :is(.hero h1,.page-hero h1,.h
 html[data-background-style="amethyst"] body.light :is(.hero h1,.page-hero h1,.history-hero h1) {
   color: var(--text, #202b3a);
 }
+
+
+/* Keep official development identity cards and member/profile artwork on their
+   established brand accents even when the surrounding site palette changes. */
+html[data-background-style="daylight"] .development-page .division-card,
+html[data-background-style="evergreen"] .development-page .division-card,
+html[data-background-style="amethyst"] .development-page .division-card {
+  --mcdp-teal: #63d6cf;
+  --mcdp-blue: #8aaeff;
+  --mcdp-gold: #e4c77f;
+  --mcdp-border: rgba(164, 190, 218, .16);
+  --mcdp-shadow: 0 22px 60px rgba(0, 0, 0, .22);
+}
+html[data-background-style="daylight"] .development-page .dev-member,
+html[data-background-style="evergreen"] .development-page .dev-member,
+html[data-background-style="amethyst"] .development-page .dev-member {
+  --mcdp-border: rgba(164, 190, 218, .16);
+}
