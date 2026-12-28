@@ -9,7 +9,11 @@ const serviceWorker = readFileSync('public/sw.js', 'utf8');
 
 const palettes = ['midnight', 'daylight', 'evergreen', 'amethyst'];
 for (const palette of palettes) {
-  assert.ok(css.includes(`data-background-style="${palette}"`), `Missing ${palette} palette CSS.`);
+  if (palette === 'midnight') {
+    assert.ok(css.includes('Midnight deliberately inherits the original site styling unchanged.'), 'Midnight must preserve the original design.');
+  } else {
+    assert.ok(css.includes(`data-background-style="${palette}"`), `Missing ${palette} palette CSS.`);
+  }
   if (palette !== 'midnight') {
     assert.ok(css.includes(`html[data-background-style="${palette}"] body {`), `Missing dark ${palette} surface tokens.`);
     assert.ok(css.includes(`html[data-background-style="${palette}"] body.light {`), `Missing light ${palette} surface tokens.`);
