@@ -96,6 +96,17 @@ const navItems = [
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script is:inline>
+      (() => {
+        const allowed = ['midnight', 'daylight', 'evergreen', 'amethyst'];
+        try {
+          const saved = localStorage.getItem('mcdp-background-style');
+          document.documentElement.dataset.backgroundStyle = allowed.includes(saved) ? saved : 'midnight';
+        } catch {
+          document.documentElement.dataset.backgroundStyle = 'midnight';
+        }
+      })();
+    </script>
     <link rel="stylesheet" href={`${basePath}style.css`} />
     <link rel="stylesheet" href={`${basePath}responsive.css?v=nav-20261228-2`} />
     <link rel="stylesheet" href={`${basePath}design-system.css`} />
