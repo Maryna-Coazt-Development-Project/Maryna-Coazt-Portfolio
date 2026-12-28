@@ -1,6 +1,6 @@
 /* MCDP offline/repeat-visit cache. Scoped to the GitHub Pages project path. */
 const CACHE_PREFIX = 'mcdp-site-';
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const CORE_ASSETS = [BASE_PATH, BASE_PATH + 'index.html', BASE_PATH + 'style.css', BASE_PATH + 'responsive.css', BASE_PATH + 'design-system.css', BASE_PATH + 'script.js'];
