@@ -801,3 +801,141 @@ html[data-background-style="amethyst"] body.light .page-hero p {
   color: #53657a;
 }
 /* The four project identity cards and official artwork are intentionally not targeted. */
+
+
+/* MCDP Background Style — Phase 5 cross-page component integration.
+   These tokens are scoped to the shared SiteLayout body so every route,
+   including localized routes, receives the same palette. Official division,
+   identity and profile cards are deliberately excluded from surface overrides. */
+html[data-background-style="daylight"] body {
+  --mcdp-surface: rgba(24, 43, 65, .86);
+  --mcdp-surface-strong: #1b3048;
+  --mcdp-border: rgba(151, 190, 226, .22);
+  --mcdp-teal: #8dbbe8;
+  --mcdp-blue: #a6c9ed;
+  --mcdp-gold: #d8c28e;
+  --mcdp-shadow: 0 22px 60px rgba(4, 14, 28, .28);
+  --mcdp-card-start: rgba(30, 51, 75, .96);
+  --mcdp-card-end: rgba(18, 34, 53, .96);
+  --mcdp-control-surface: rgba(8, 20, 34, .42);
+}
+html[data-background-style="daylight"] body.light {
+  --mcdp-surface: rgba(255, 255, 255, .88);
+  --mcdp-surface-strong: #eaf1f8;
+  --mcdp-border: rgba(75, 111, 151, .19);
+  --mcdp-teal: #4f78a8;
+  --mcdp-blue: #557fae;
+  --mcdp-gold: #987b4b;
+  --mcdp-shadow: 0 18px 48px rgba(49, 76, 108, .11);
+  --mcdp-card-start: rgba(255, 255, 255, .96);
+  --mcdp-card-end: rgba(232, 240, 249, .96);
+  --mcdp-control-surface: rgba(225, 235, 246, .82);
+}
+html[data-background-style="evergreen"] body {
+  --mcdp-surface: rgba(23, 48, 39, .88);
+  --mcdp-surface-strong: #1c3a2f;
+  --mcdp-border: rgba(132, 194, 158, .21);
+  --mcdp-teal: #78c9a0;
+  --mcdp-blue: #91c7b1;
+  --mcdp-gold: #c8d69c;
+  --mcdp-shadow: 0 22px 60px rgba(2, 15, 10, .3);
+  --mcdp-card-start: rgba(27, 57, 45, .96);
+  --mcdp-card-end: rgba(14, 35, 29, .96);
+  --mcdp-control-surface: rgba(5, 21, 15, .42);
+}
+html[data-background-style="evergreen"] body.light {
+  --mcdp-surface: rgba(255, 255, 255, .9);
+  --mcdp-surface-strong: #e7f1e9;
+  --mcdp-border: rgba(67, 119, 88, .2);
+  --mcdp-teal: #347d5b;
+  --mcdp-blue: #527f70;
+  --mcdp-gold: #7d8c4e;
+  --mcdp-shadow: 0 18px 48px rgba(38, 83, 58, .1);
+  --mcdp-card-start: rgba(255, 255, 255, .97);
+  --mcdp-card-end: rgba(232, 243, 234, .97);
+  --mcdp-control-surface: rgba(224, 238, 226, .84);
+}
+html[data-background-style="amethyst"] body {
+  --mcdp-surface: rgba(43, 34, 62, .88);
+  --mcdp-surface-strong: #342747;
+  --mcdp-border: rgba(185, 157, 220, .22);
+  --mcdp-teal: #c3a0ee;
+  --mcdp-blue: #b5a9ed;
+  --mcdp-gold: #d6b6e8;
+  --mcdp-shadow: 0 22px 60px rgba(11, 7, 22, .32);
+  --mcdp-card-start: rgba(51, 40, 72, .96);
+  --mcdp-card-end: rgba(29, 23, 46, .96);
+  --mcdp-control-surface: rgba(16, 11, 29, .44);
+}
+html[data-background-style="amethyst"] body.light {
+  --mcdp-surface: rgba(255, 255, 255, .9);
+  --mcdp-surface-strong: #eee8f7;
+  --mcdp-border: rgba(125, 98, 162, .2);
+  --mcdp-teal: #7855a8;
+  --mcdp-blue: #7468ae;
+  --mcdp-gold: #9062a3;
+  --mcdp-shadow: 0 18px 48px rgba(82, 58, 116, .11);
+  --mcdp-card-start: rgba(255, 255, 255, .97);
+  --mcdp-card-end: rgba(241, 235, 249, .97);
+  --mcdp-control-surface: rgba(235, 227, 245, .84);
+}
+
+/* Shared, non-branded surfaces adapt without recolouring official project art. */
+html[data-background-style="daylight"] :is(.member,.destination-card,.game-panel,.role-card,.setting-card,.governance-card,.milestone-preview,.announcement-state,.timeline-item,.archive-tools,.archive-card,.future-panel,.changelog-entry,.discord-department,.discord-info-block,.discord-position,.preference-card,.background-section,.style-card,.language-option,.contact-panel,.org-node-panel),
+html[data-background-style="evergreen"] :is(.member,.destination-card,.game-panel,.role-card,.setting-card,.governance-card,.milestone-preview,.announcement-state,.timeline-item,.archive-tools,.archive-card,.future-panel,.changelog-entry,.discord-department,.discord-info-block,.discord-position,.preference-card,.background-section,.style-card,.language-option,.contact-panel,.org-node-panel),
+html[data-background-style="amethyst"] :is(.member,.destination-card,.game-panel,.role-card,.setting-card,.governance-card,.milestone-preview,.announcement-state,.timeline-item,.archive-tools,.archive-card,.future-panel,.changelog-entry,.discord-department,.discord-info-block,.discord-position,.preference-card,.background-section,.style-card,.language-option,.contact-panel,.org-node-panel) {
+  background: linear-gradient(145deg, var(--mcdp-card-start), var(--mcdp-card-end));
+  border-color: var(--mcdp-border);
+  box-shadow: var(--mcdp-shadow);
+}
+html[data-background-style="daylight"] :is(.archive-search-wrap input,.archive-filter-wrap select,.org-tree-search,.org-tree-action,.theme-switch-control,.theme-switch-track,.settings-list .theme-segmented,.setting-card .theme-segmented,.setting-card .language-segmented),
+html[data-background-style="evergreen"] :is(.archive-search-wrap input,.archive-filter-wrap select,.org-tree-search,.org-tree-action,.theme-switch-control,.theme-switch-track,.settings-list .theme-segmented,.setting-card .theme-segmented,.setting-card .language-segmented),
+html[data-background-style="amethyst"] :is(.archive-search-wrap input,.archive-filter-wrap select,.org-tree-search,.org-tree-action,.theme-switch-control,.theme-switch-track,.settings-list .theme-segmented,.setting-card .theme-segmented,.setting-card .language-segmented) {
+  background-color: var(--mcdp-control-surface);
+  border-color: var(--mcdp-border);
+}
+html[data-background-style="daylight"] .history-hero,
+html[data-background-style="evergreen"] .history-hero,
+html[data-background-style="amethyst"] .history-hero {
+  background:
+    radial-gradient(ellipse at 78% 42%, var(--mcdp-glow-one), transparent 38%),
+    radial-gradient(ellipse at 12% 90%, var(--mcdp-glow-two), transparent 36%),
+    linear-gradient(135deg, var(--mcdp-card-start), var(--mcdp-card-end));
+  border-color: var(--mcdp-border);
+}
+html[data-background-style="daylight"] .history-hero-orbit,
+html[data-background-style="evergreen"] .history-hero-orbit,
+html[data-background-style="amethyst"] .history-hero-orbit {
+  border-color: var(--mcdp-border);
+}
+html[data-background-style="daylight"] :is(.timeline-item h3,.governance-card h3,.archive-card h3,.discord-info-block h3,.discord-position h3,.org-node-copy strong),
+html[data-background-style="evergreen"] :is(.timeline-item h3,.governance-card h3,.archive-card h3,.discord-info-block h3,.discord-position h3,.org-node-copy strong),
+html[data-background-style="amethyst"] :is(.timeline-item h3,.governance-card h3,.archive-card h3,.discord-info-block h3,.discord-position h3,.org-node-copy strong) {
+  color: var(--mcdp-gold);
+}
+html[data-background-style="daylight"] :is(.timeline-kicker,.archive-search-wrap label,.archive-filter-wrap label,.discord-department>h2,.discord-department-intro h2),
+html[data-background-style="evergreen"] :is(.timeline-kicker,.archive-search-wrap label,.archive-filter-wrap label,.discord-department>h2,.discord-department-intro h2),
+html[data-background-style="amethyst"] :is(.timeline-kicker,.archive-search-wrap label,.archive-filter-wrap label,.discord-department>h2,.discord-department-intro h2) {
+  color: var(--mcdp-teal);
+}
+html[data-background-style="daylight"] .main-nav a:hover,
+html[data-background-style="daylight"] .main-nav a.active,
+html[data-background-style="evergreen"] .main-nav a:hover,
+html[data-background-style="evergreen"] .main-nav a.active,
+html[data-background-style="amethyst"] .main-nav a:hover,
+html[data-background-style="amethyst"] .main-nav a.active {
+  color: var(--mcdp-teal);
+  background: color-mix(in srgb, var(--mcdp-teal) 11%, transparent);
+  border-color: color-mix(in srgb, var(--mcdp-teal) 24%, transparent);
+}
+html[data-background-style="daylight"] .site-footer,
+html[data-background-style="evergreen"] .site-footer,
+html[data-background-style="amethyst"] .site-footer {
+  background: color-mix(in srgb, var(--mcdp-surface-strong) 70%, transparent);
+  border-top-color: var(--mcdp-border);
+}
+html[data-background-style="daylight"] body.light :is(.hero h1,.page-hero h1,.history-hero h1),
+html[data-background-style="evergreen"] body.light :is(.hero h1,.page-hero h1,.history-hero h1),
+html[data-background-style="amethyst"] body.light :is(.hero h1,.page-hero h1,.history-hero h1) {
+  color: var(--text, #202b3a);
+}
