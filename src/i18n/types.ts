@@ -35,4 +35,17 @@ export interface CoreMessages {
   notConfigured?: string;
   backToPreferences?: string;
   settingsAriaLabel?: string;
+  backgroundStyle?: string;
+  backgroundStyleDescription?: string;
+  backgroundStyleHint?: string;
+  midnight?: string;
+  midnightDescription?: string;
+  daylight?: string;
+  daylightDescription?: string;
+  evergreen?: string;
+  evergreenDescription?: string;
+  amethyst?: string;
+  amethystDescription?: string;
+  selected?: string;
+  applyBackgroundStyle?: string;
 }
