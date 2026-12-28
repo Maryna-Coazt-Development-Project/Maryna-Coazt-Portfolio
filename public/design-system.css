@@ -670,3 +670,134 @@ body.light .changelog-entry { background: linear-gradient(145deg,#fff,#eff5fa); 
 .mcdp-loading-progress.is-moving span{width:82%}
 .mcdp-loading-progress.is-complete{opacity:0;transition:opacity .28s ease .08s}
 @media(prefers-reduced-motion:reduce){.mcdp-loading-progress,.mcdp-loading-progress span{transition:none}}
+
+
+/* MCDP Background Style system — Phase 2. */
+/* Background Style controls the page atmosphere; the existing Light/Dark
+   preference continues to control the contrast mode and component surfaces.
+   Midnight deliberately inherits the original site styling unchanged. */
+html[data-background-style="daylight"] body,
+html[data-background-style="evergreen"] body,
+html[data-background-style="amethyst"] body {
+  background-color: var(--mcdp-page-base);
+  background-image:
+    radial-gradient(ellipse at 12% -8%, var(--mcdp-glow-one), transparent 42%),
+    radial-gradient(ellipse at 94% 24%, var(--mcdp-glow-two), transparent 36%),
+    radial-gradient(ellipse at 52% 110%, var(--mcdp-glow-three), transparent 44%),
+    linear-gradient(var(--mcdp-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mcdp-grid-line) 1px, transparent 1px);
+  background-size: auto, auto, auto, 52px 52px, 52px 52px;
+}
+html[data-background-style="daylight"] body {
+  --mcdp-page-base: #111d2d;
+  --mcdp-glow-one: rgba(94, 145, 213, .24);
+  --mcdp-glow-two: rgba(94, 184, 211, .13);
+  --mcdp-glow-three: rgba(116, 158, 205, .09);
+  --mcdp-grid-line: rgba(168, 197, 228, .026);
+  --mcdp-pointer-glow: rgba(118, 177, 226, .10);
+  --mcdp-header-surface: rgba(17, 29, 45, .82);
+  --mcdp-hero-start: rgba(30, 53, 79, .98);
+  --mcdp-hero-end: rgba(15, 27, 43, .97);
+}
+html[data-background-style="daylight"] body.light {
+  --mcdp-page-base: #f3f6fb;
+  --mcdp-glow-one: rgba(91, 143, 207, .14);
+  --mcdp-glow-two: rgba(91, 177, 197, .09);
+  --mcdp-glow-three: rgba(124, 154, 198, .06);
+  --mcdp-grid-line: rgba(76, 105, 139, .035);
+  --mcdp-pointer-glow: rgba(84, 145, 205, .07);
+  --mcdp-header-surface: rgba(248, 251, 255, .86);
+  --mcdp-hero-start: #f8fbff;
+  --mcdp-hero-end: #eaf1f8;
+}
+html[data-background-style="evergreen"] body {
+  --mcdp-page-base: #0d1b18;
+  --mcdp-glow-one: rgba(52, 151, 112, .22);
+  --mcdp-glow-two: rgba(66, 183, 139, .13);
+  --mcdp-glow-three: rgba(95, 139, 104, .08);
+  --mcdp-grid-line: rgba(150, 204, 177, .025);
+  --mcdp-pointer-glow: rgba(81, 192, 145, .10);
+  --mcdp-header-surface: rgba(13, 27, 24, .84);
+  --mcdp-hero-start: rgba(20, 55, 43, .98);
+  --mcdp-hero-end: rgba(10, 29, 25, .97);
+}
+html[data-background-style="evergreen"] body.light {
+  --mcdp-page-base: #eff6f1;
+  --mcdp-glow-one: rgba(65, 151, 111, .13);
+  --mcdp-glow-two: rgba(92, 177, 133, .08);
+  --mcdp-glow-three: rgba(117, 157, 119, .06);
+  --mcdp-grid-line: rgba(63, 111, 82, .035);
+  --mcdp-pointer-glow: rgba(66, 155, 111, .07);
+  --mcdp-header-surface: rgba(247, 252, 248, .88);
+  --mcdp-hero-start: #f5fbf6;
+  --mcdp-hero-end: #e8f2eb;
+}
+html[data-background-style="amethyst"] body {
+  --mcdp-page-base: #171326;
+  --mcdp-glow-one: rgba(132, 99, 196, .23);
+  --mcdp-glow-two: rgba(153, 112, 202, .14);
+  --mcdp-glow-three: rgba(105, 91, 163, .09);
+  --mcdp-grid-line: rgba(195, 174, 225, .026);
+  --mcdp-pointer-glow: rgba(165, 130, 221, .10);
+  --mcdp-header-surface: rgba(23, 19, 38, .84);
+  --mcdp-hero-start: rgba(48, 37, 72, .98);
+  --mcdp-hero-end: rgba(22, 18, 39, .97);
+}
+html[data-background-style="amethyst"] body.light {
+  --mcdp-page-base: #f5f1fa;
+  --mcdp-glow-one: rgba(139, 108, 190, .14);
+  --mcdp-glow-two: rgba(165, 126, 196, .09);
+  --mcdp-glow-three: rgba(126, 111, 174, .06);
+  --mcdp-grid-line: rgba(100, 78, 139, .035);
+  --mcdp-pointer-glow: rgba(137, 103, 190, .08);
+  --mcdp-header-surface: rgba(251, 248, 255, .88);
+  --mcdp-hero-start: #faf7ff;
+  --mcdp-hero-end: #eee8f7;
+}
+html[data-background-style="daylight"] body::before,
+html[data-background-style="evergreen"] body::before,
+html[data-background-style="amethyst"] body::before {
+  background:
+    radial-gradient(ellipse at 18% 22%, var(--mcdp-glow-one), transparent 36%),
+    radial-gradient(ellipse at 78% 34%, var(--mcdp-glow-two), transparent 34%),
+    radial-gradient(ellipse at 55% 86%, var(--mcdp-glow-three), transparent 36%);
+}
+html[data-background-style="daylight"] body::after,
+html[data-background-style="evergreen"] body::after,
+html[data-background-style="amethyst"] body::after {
+  background: radial-gradient(560px circle at var(--pointer-x, 50%) var(--pointer-y, 35%), var(--mcdp-pointer-glow), transparent 70%);
+}
+html[data-background-style="daylight"] .site-header,
+html[data-background-style="evergreen"] .site-header,
+html[data-background-style="amethyst"] .site-header {
+  background: color-mix(in srgb, var(--mcdp-header-surface) 88%, transparent);
+  border-bottom-color: var(--mcdp-border);
+}
+html[data-background-style="daylight"] .hero,
+html[data-background-style="daylight"] .page-hero,
+html[data-background-style="evergreen"] .hero,
+html[data-background-style="evergreen"] .page-hero,
+html[data-background-style="amethyst"] .hero,
+html[data-background-style="amethyst"] .page-hero {
+  background:
+    radial-gradient(ellipse at 78% 32%, var(--mcdp-glow-one), transparent 42%),
+    radial-gradient(ellipse at 12% 100%, var(--mcdp-glow-two), transparent 38%),
+    linear-gradient(135deg, var(--mcdp-hero-start), var(--mcdp-hero-end));
+}
+html[data-background-style="daylight"] body.light .hero h1,
+html[data-background-style="daylight"] body.light .page-hero h1,
+html[data-background-style="evergreen"] body.light .hero h1,
+html[data-background-style="evergreen"] body.light .page-hero h1,
+html[data-background-style="amethyst"] body.light .hero h1,
+html[data-background-style="amethyst"] body.light .page-hero h1 {
+  color: #1c2c40;
+}
+html[data-background-style="daylight"] body.light .hero-content > p,
+html[data-background-style="daylight"] body.light .page-hero p,
+html[data-background-style="evergreen"] body.light .hero-content > p,
+html[data-background-style="evergreen"] body.light .page-hero p,
+html[data-background-style="amethyst"] body.light .hero-content > p,
+html[data-background-style="amethyst"] body.light .page-hero p {
+  color: #53657a;
+}
+/* The four project identity cards and official artwork are intentionally not targeted. */
