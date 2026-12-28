@@ -126,6 +126,50 @@ const zh = locale === 'zh';
   .development-page #mcip { --division-accent:#68bce8; }
   .development-page #mcwo { --division-accent:#70c9aa; }
   .development-page #mcda { --division-accent:#b39ae9; }
+
+  /* Individual division atmospheres: blueprint, operations interface and automation network. */
+  .development-page #mcip {
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(72,174,230,.19),transparent 48%),
+      repeating-linear-gradient(0deg,transparent 0 27px,rgba(104,188,232,.045) 28px 29px),
+      repeating-linear-gradient(90deg,transparent 0 27px,rgba(104,188,232,.045) 28px 29px),
+      linear-gradient(145deg,#14283a 0%,color-mix(in srgb,var(--panel) 94%,#16466a) 52%,var(--panel) 100%);
+  }
+  .development-page #mcip:before {
+    width:230px;height:230px;right:-86px;top:-88px;border-radius:28px;
+    background:linear-gradient(135deg,rgba(104,188,232,.12),transparent 68%);
+    transform:rotate(18deg);
+    box-shadow:inset 0 0 0 1px rgba(104,188,232,.08);
+  }
+  .development-page #mcwo {
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(85,194,157,.17),transparent 48%),
+      linear-gradient(90deg,transparent 0 72%,rgba(112,201,170,.035) 72% 72.5%,transparent 72.5%),
+      linear-gradient(180deg,rgba(112,201,170,.055),transparent 42%),
+      linear-gradient(145deg,#142d2c 0%,color-mix(in srgb,var(--panel) 94%,#164a42) 52%,var(--panel) 100%);
+  }
+  .development-page #mcwo:before {
+    width:210px;height:150px;right:-65px;top:-55px;border-radius:18px;
+    background:repeating-linear-gradient(0deg,rgba(112,201,170,.08) 0 1px,transparent 1px 18px);
+    border:1px solid rgba(112,201,170,.12);
+    transform:rotate(-12deg);
+  }
+  .development-page #mcda {
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(179,154,233,.2),transparent 50%),
+      radial-gradient(circle at 78% 23%,rgba(179,154,233,.11) 0 2px,transparent 3px),
+      radial-gradient(circle at 88% 38%,rgba(179,154,233,.10) 0 2px,transparent 3px),
+      linear-gradient(145deg,#27213b 0%,color-mix(in srgb,var(--panel) 94%,#42345f) 52%,var(--panel) 100%);
+    background-size:auto,38px 38px,38px 38px,auto;
+  }
+  .development-page #mcda:before {
+    width:230px;height:190px;right:-80px;top:-70px;border-radius:50%;
+    background:
+      radial-gradient(circle at 25% 35%,rgba(179,154,233,.28) 0 3px,transparent 4px),
+      radial-gradient(circle at 70% 28%,rgba(179,154,233,.24) 0 3px,transparent 4px),
+      radial-gradient(circle at 55% 75%,rgba(179,154,233,.2) 0 3px,transparent 4px),
+      linear-gradient(28deg,transparent 24%,rgba(179,154,233,.12) 24.5% 25%,transparent 25.5% 64%,rgba(179,154,233,.1) 64.5% 65%,transparent 65.5%);
+  }
   .development-page .division-card-heading { display:flex; align-items:center; gap:11px; margin-bottom:0; }
   .development-page .division-heading-icon { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; color:var(--division-accent); }
   .development-page .division-heading-icon svg { display:block; width:100%; height:100%; }
