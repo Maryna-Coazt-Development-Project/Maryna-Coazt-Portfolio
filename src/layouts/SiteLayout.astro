@@ -73,7 +73,7 @@ const navItems = [
 ];
 ---
 <!doctype html>
-<html lang={locale} dir={localeMeta.dir}>
+<html lang={locale} dir={localeMeta.dir} data-base-path={basePath}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,13 +98,40 @@ const navItems = [
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <script is:inline>
       (() => {
-        const allowed = ['midnight', 'daylight', 'evergreen', 'amethyst'];
+        const root = document.documentElement;
+        const base = root.dataset.basePath || '/Maryna-Coazt-Portfolio/';
+        const locales = ['en', 'ms', 'hi', 'ar', 'zh'];
+        const styles = ['midnight', 'daylight', 'evergreen', 'amethyst'];
         try {
-          const saved = localStorage.getItem('mcdp-background-style');
-          document.documentElement.dataset.backgroundStyle = allowed.includes(saved) ? saved : 'midnight';
+          const theme = localStorage.getItem('mcdp-theme');
+          const style = localStorage.getItem('mcdp-background-style');
+          root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+          root.dataset.backgroundStyle = styles.includes(style) ? style : 'midnight';
+
+          const relativePath = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname.replace(/^\/+/, '');
+          const firstSegment = relativePath.split('/')[0];
+          if (locales.includes(firstSegment)) {
+            localStorage.setItem('mcdp-language', firstSegment);
+          } else {
+            const preferredLanguage = localStorage.getItem('mcdp-language');
+            if (locales.includes(preferredLanguage) && preferredLanguage !== 'en') {
+              const suffix = relativePath ? relativePath : '';
+              location.replace(base + preferredLanguage + '/' + suffix + location.search + location.hash);
+              return;
+            }
+          }
         } catch {
-          document.documentElement.dataset.backgroundStyle = 'midnight';
+          root.dataset.theme = 'dark';
+          root.dataset.backgroundStyle = 'midnight';
         }
+        const colors = {
+          midnight: { light: '#f4f6f9', dark: '#10151e' },
+          daylight: { light: '#f3f6fb', dark: '#111d2d' },
+          evergreen: { light: '#eff6f1', dark: '#0d1b18' },
+          amethyst: { light: '#f5f1fa', dark: '#171326' }
+        };
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = colors[root.dataset.backgroundStyle][root.dataset.theme];
       })();
     </script>
     <link rel="stylesheet" href={`${basePath}style.css`} />
@@ -128,6 +155,7 @@ const navItems = [
     </script>
   </head>
   <body>
+    <script is:inline>document.body.classList.toggle('light', document.documentElement.dataset.theme === 'light');</script>
     <div class="mcdp-loading-progress" role="progressbar" aria-label={messages.loadingPage} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <header class="site-header">
       <a class="brand" href={localizePath(basePath, locale, basePath)}>
