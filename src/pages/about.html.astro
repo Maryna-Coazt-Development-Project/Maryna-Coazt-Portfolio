@@ -10,18 +10,21 @@ const zh = locale === 'zh';
 <SiteLayout title={ms ? "Tentang Kami | MCDP" : hi ? "हमारे बारे में | MCDP" : ar ? "من نحن | MCDP" : zh ? "关于我们 | MCDP" : "About Us | MCDP"} description={ms ? "Terokai penyenaraian pelayan Discord, standard dan prinsip, kerjasama serta pertumbuhan komuniti Maryna Coazt." : hi ? "Maryna Coazt की Discord सर्वर सूची, मानकों और सिद्धांतों, सहयोग तथा समुदाय की वृद्धि के बारे में जानें।" : ar ? "استكشف قوائم خوادم Discord ومعايير Maryna Coazt ومبادئها وتعاوناتها ونمو مجتمعها." : zh ? "了解 Maryna Coazt 的 Discord 服务器列表、标准与原则、协作伙伴关系及社区成长。" : "Explore Maryna Coazt's Discord server listings, standards and principles, collaborations, partnerships and community growth."} activePage="about">
 <main class="about-page">
 <section class="page-hero">
-  <details class="about-hero-logo">
+  <details class="dev-hero-logo">
     <summary aria-label={ms ? 'Terokai lambang Maryna Coazt' : hi ? 'Maryna Coazt प्रतीक देखें' : ar ? 'استكشف شعار Maryna Coazt' : zh ? '探索 Maryna Coazt 标识' : 'Explore the Maryna Coazt emblem'}>
-      <span class="about-hero-logo-orbit" aria-hidden="true"></span>
+      <span class="dev-hero-logo-orbit" aria-hidden="true"></span>
       <img src={`${import.meta.env.BASE_URL}assets/profiles/maryna.webp`} alt={ms ? 'Lambang Maryna Coazt' : hi ? 'Maryna Coazt प्रतीक' : ar ? 'شعار Maryna Coazt' : zh ? 'Maryna Coazt 标识' : 'Maryna Coazt emblem'} width="176" height="176" loading="eager" decoding="async">
-      <span class="about-hero-logo-hint" aria-hidden="true">{ms ? 'TEROKAI' : hi ? 'खोलें' : ar ? 'اكتشف' : zh ? '探索' : 'EXPLORE'}</span>
+      <span class="dev-hero-logo-hint" aria-hidden="true">{ms ? 'TEROKAI' : hi ? 'खोलें' : ar ? 'اكتشف' : zh ? '探索' : 'EXPLORE'}</span>
     </summary>
-    <div class="about-hero-logo-reveal">
-      <span class="about-hero-logo-kicker">{ms ? 'IDENTITI ORGANISASI' : hi ? 'संगठन की पहचान' : ar ? 'هوية المنظمة' : zh ? '组织身份' : 'ORGANIZATION IDENTITY'}</span>
+    <div class="dev-hero-logo-reveal">
+      <span class="dev-hero-logo-kicker">{ms ? 'IDENTITI ORGANISASI' : hi ? 'संगठन की पहचान' : ar ? 'هوية المنظمة' : zh ? '组织身份' : 'ORGANIZATION IDENTITY'}</span>
       <strong>Maryna Coazt</strong>
       <span>Community · Development Project</span>
     </div>
   </details>
+  <span class="eyebrow">MCDP / {ms ? 'TENTANG KAMI' : hi ? 'हमारे बारे में' : ar ? 'من نحن' : zh ? '关于我们' : 'ABOUT US'}</span>
+  <h1>{ms ? <>Mengenali <span>komuniti kami.</span></> : hi ? <>हमारे <span>समुदाय को जानें।</span></> : ar ? <>تعرّف على <span>مجتمعنا.</span></> : zh ? <>了解我们的<span>社区。</span></> : <>More about <span>our community.</span></>}</h1>
+  <p>{ms ? 'Terokai direktori pelayan Discord, visi dan misi kami, prinsip organisasi, peluang kerjasama serta perjalanan pertumbuhan komuniti Maryna Coazt.' : hi ? 'हमारी Discord सर्वर निर्देशिका, दृष्टि और मिशन, संगठनात्मक सिद्धांतों, सहयोग के अवसरों और Maryna Coazt समुदाय की विकास यात्रा को जानें।' : ar ? 'استكشف دليل خوادم Discord ورؤيتنا ورسالتنا ومبادئنا التنظيمية وفرص التعاون ورحلة نمو مجتمع Maryna Coazt.' : zh ? '了解我们的 Discord 服务器目录、愿景与使命、组织原则、合作机会，以及 Maryna Coazt 社区的成长历程。' : 'Explore our Discord server directory, vision and mission, organizational principles, collaboration opportunities, and the growth of the Maryna Coazt community.'}</p>
 </section>
 <section class="section about-content-section" id="discord-listing">
   <div class="section-heading"><span class="eyebrow">01 / {ms ? 'SENARAI PELAYAN DISCORD' : hi ? 'DISCORD सर्वर सूची' : ar ? 'قائمة خوادم DISCORD' : zh ? 'DISCORD 服务器列表' : 'DISCORD SERVER LISTING'}</span><h2>{ms ? <>Direktori <span>komuniti kami.</span></> : hi ? <>हमारी <span>कम्युनिटी निर्देशिका।</span></> : ar ? <>دليل <span>مجتمعنا.</span></> : zh ? <>我们的<span>社区目录。</span></> : <>Our community <span>directory.</span></>}</h2></div>
@@ -78,6 +81,34 @@ const zh = locale === 'zh';
 .about-page .about-principle-card { min-height:120px; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px; padding:20px; }
 @media(max-width:680px) { .about-page .about-listing-grid,.about-page .about-feature-grid { grid-template-columns:1fr; } .about-page .about-principles-grid { grid-template-columns:1fr; } .about-page .about-listing-card,.about-page .about-feature-card,.about-page .about-principle-card { padding:19px 20px; } .about-page .about-principles-block { padding:19px; } }
 @media(prefers-reduced-motion:reduce) { .about-page .about-listing-card,.about-page .about-feature-card,.about-page .about-principle-card { transition:none; } }
+
+
+/* About page emblem and hero: keep the same expandable seal and heading system as Development. */
+.about-page .page-hero { padding-right:5vw; display:flex; flex-direction:column; align-items:center; text-align:center; transition:min-height .45s ease; }
+.about-page .page-hero:has(.dev-hero-logo[open]) { min-height:0; }
+.about-page .dev-hero-logo { position:relative; z-index:2; display:block; width:190px; margin:0 auto 28px; isolation:isolate; overflow:visible; border:0; background:transparent; box-shadow:none; }
+.about-page .dev-hero-logo summary { position:relative; isolation:isolate; width:100%; aspect-ratio:1; display:grid; place-items:center; padding:0; border:1px solid rgba(218,188,119,.72); border-radius:50%; background:radial-gradient(circle at 50% 44%,rgba(207,171,99,.13),transparent 54%),radial-gradient(circle,#17283d 0%,#101d30 66%,#0b1422 100%); box-shadow:0 0 0 7px rgba(218,188,119,.055),0 0 0 8px rgba(218,188,119,.25),0 22px 60px rgba(0,0,0,.28),inset 0 0 35px rgba(0,0,0,.32); cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; }
+.about-page .dev-hero-logo summary::-webkit-details-marker { display:none; }
+.about-page .dev-hero-logo summary img { position:relative; z-index:1; display:block; width:67%; height:67%; aspect-ratio:1; border:1px solid rgba(218,188,119,.35); border-radius:50%; object-fit:cover; box-shadow:0 8px 30px rgba(0,0,0,.32); transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .5s ease; }
+.about-page .dev-hero-logo-orbit { position:absolute; inset:8px; border:1px dashed rgba(218,188,119,.48); border-radius:50%; pointer-events:none; transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+.about-page .dev-hero-logo-orbit:before,.about-page .dev-hero-logo-orbit:after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:#dabc77; box-shadow:0 0 12px rgba(218,188,119,.7); }
+.about-page .dev-hero-logo-orbit:before { top:12%; left:18%; }
+.about-page .dev-hero-logo-orbit:after { right:12%; bottom:20%; }
+.about-page .dev-hero-logo-hint { position:absolute; z-index:2; bottom:13%; padding:5px 10px; border:1px solid rgba(218,188,119,.45); border-radius:30px; background:rgba(7,19,35,.88); color:#f0d58a; font-size:8px; font-weight:800; letter-spacing:.18em; opacity:0; transform:translateY(5px); transition:opacity .3s ease,transform .3s ease; }
+.about-page .dev-hero-logo summary:hover .dev-hero-logo-hint,.about-page .dev-hero-logo summary:focus-visible .dev-hero-logo-hint { opacity:1; transform:translateY(0); }
+.about-page .dev-hero-logo summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:7px; }
+.about-page .dev-hero-logo[open] summary img { transform:rotate(8deg) scale(.91); filter:drop-shadow(0 0 12px rgba(218,188,119,.28)); }
+.about-page .dev-hero-logo[open] .dev-hero-logo-orbit { transform:rotate(115deg) scale(1.035); }
+.about-page .dev-hero-logo-reveal { display:grid; justify-items:center; gap:5px; padding:14px 8px 0; text-align:center; animation:about-emblem-reveal .55s cubic-bezier(.2,.8,.2,1) both; }
+.about-page .dev-hero-logo-kicker { color:var(--gold-light); font-size:8px; font-weight:800; letter-spacing:.2em; }
+.about-page .dev-hero-logo-reveal strong { color:var(--text); font:800 15px 'Manrope',sans-serif; }
+.about-page .dev-hero-logo-reveal>span:last-child { color:var(--muted); font-size:10px; letter-spacing:.04em; }
+.about-page .page-hero h1 { max-width:100%; }
+.about-page .page-hero>p { max-width:760px; margin:12px auto 0; color:var(--muted); font-size:14px; line-height:1.75; }
+@keyframes about-emblem-reveal { from { opacity:0; transform:translateY(-9px); } to { opacity:1; transform:translateY(0); } }
+@media(hover:hover) { .about-page .dev-hero-logo summary:hover img { transform:scale(1.035); } }
+@media(max-width:760px) { .about-page .page-hero { padding-right:5vw; padding-bottom:45px; } .about-page .dev-hero-logo { width:170px; margin-bottom:24px; } .about-page .page-hero>p { font-size:13px; } }
+@media(prefers-reduced-motion:reduce) { .about-page .page-hero,.about-page .dev-hero-logo summary img,.about-page .dev-hero-logo-orbit,.about-page .dev-hero-logo-hint,.about-page .dev-hero-logo-reveal { transition:none; animation:none; } }
 
 </style>
 </SiteLayout>
