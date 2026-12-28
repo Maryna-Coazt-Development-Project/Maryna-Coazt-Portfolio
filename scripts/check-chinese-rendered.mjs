@@ -11,7 +11,7 @@ const pages = [
   { route: 'member.html/index.html', label: 'member profile', title: '成员资料 | MCDP', description: '由成员本人在 Maryna Coazt Development Project 发布', required: ['正在加载成员资料', '成员资料', '暂不可用', '由 Maryna Coazt Development Project 的成员发布'], forbidden: ['Loading member profile', 'Profile unavailable.', 'This profile is private, has been unpublished, or the link is invalid.', 'Return to MCDP', 'Visit website'] },
   { route: 'settings/index.html', label: 'settings', title: '设置 | MCDP', description: '管理 MCDP 网站的常规偏好设置', required: ['设置', '常规偏好设置', '外观', '无障碍'] },
   { route: 'settings/language/index.html', label: 'language settings', title: '语言 | MCDP', description: '选择 MCDP 网站各页面使用的语言', required: ['选择您的首选语言'], requiredAttributes: ['aria-label="可用语言"'] },
-  { route: 'settings/appearance/index.html', label: 'appearance settings', title: '外观 | MCDP', description: '自定义 MCDP 网站在此设备上的显示方式', required: ['外观', '背景风格'] },
+  { route: 'settings/appearance/index.html', label: 'appearance settings', title: '外观 | MCDP', description: '自定义 MCDP 网站在此设备上的显示方式', required: ['外观', '背景风格', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', title: '无障碍 | MCDP', description: '查看让 MCDP 网站更易于使用的无障碍选项', required: ['无障碍', '尚未配置'] },
 ];
 
