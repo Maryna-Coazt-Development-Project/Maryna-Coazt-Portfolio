@@ -11,7 +11,7 @@ const pages = [
   { route: 'member.html/index.html', label: 'member profile', title: 'الملف الشخصي للعضو | MCDP', description: 'ملف شخصي ينشره صاحبه', required: ['جارٍ تحميل الملف الشخصي للعضو', 'الملف الشخصي', 'غير متاح.', 'نشره أحد أعضاء'], forbidden: ['Loading member profile', 'Profile unavailable.', 'This profile is private, has been unpublished, or the link is invalid.', 'Return to MCDP', 'Visit website'] },
   { route: 'settings/index.html', label: 'settings', title: 'الإعدادات', description: 'إدارة التفضيلات العامة', required: ['الإعدادات', 'التفضيلات العامة', 'المظهر', 'إمكانية الوصول'] },
   { route: 'settings/language/index.html', label: 'language settings', title: 'اللغة', description: 'اختر اللغة المستخدمة', required: ['اختر لغتك المفضلة'], requiredAttributes: ['aria-label="اللغات المتاحة"'] },
-  { route: 'settings/appearance/index.html', label: 'appearance settings', title: 'المظهر', description: 'خصّص مظهر موقع MCDP', required: ['المظهر', 'نمط الخلفية'] },
+  { route: 'settings/appearance/index.html', label: 'appearance settings', title: 'المظهر', description: 'خصّص مظهر موقع MCDP', required: ['المظهر', 'نمط الخلفية', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', title: 'إمكانية الوصول', description: 'استكشف خيارات إمكانية الوصول', required: ['إمكانية الوصول', 'لم يتم الإعداد بعد'] },
 ];
 
