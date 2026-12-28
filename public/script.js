@@ -1272,3 +1272,47 @@ function initializeMcdpAtmosphere() {
 }
 document.addEventListener('astro:page-load', initializeMcdpAtmosphere);
 initializeMcdpAtmosphere();
+
+
+/* MCDP background-style controller — independent from the light/dark theme. */
+(function () {
+  const allowed = new Set(['midnight', 'daylight', 'evergreen', 'amethyst']);
+  const storageKey = 'mcdp-background-style';
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      return allowed.has(saved) ? saved : 'midnight';
+    } catch {
+      return 'midnight';
+    }
+  };
+  const syncBackgroundStyle = value => {
+    const selected = allowed.has(value) ? value : 'midnight';
+    document.documentElement.dataset.backgroundStyle = selected;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      const light = document.body?.classList.contains('light');
+      const colors = {
+        midnight: light ? '#f4f6f9' : '#10151e',
+        daylight: light ? '#f3f6fb' : '#111d2d',
+        evergreen: light ? '#eff6f1' : '#0d1b18',
+        amethyst: light ? '#f5f1fa' : '#171326'
+      };
+      meta.content = colors[selected];
+    }
+    return selected;
+  };
+  window.mcdpApplyBackgroundStyle = value => {
+    const selected = allowed.has(value) ? value : 'midnight';
+    try {
+      window.localStorage.setItem(storageKey, selected);
+    } catch {
+      /* The current page can still apply the selection if storage is unavailable. */
+    }
+    return syncBackgroundStyle(selected);
+  };
+  const restore = () => syncBackgroundStyle(readPreference());
+  document.addEventListener('astro:page-load', restore);
+  document.addEventListener('DOMContentLoaded', restore, { once: true });
+  restore();
+})();
