@@ -83,7 +83,24 @@ const zh = locale === 'zh';
         </section>
       </div>
     </article>
-    <article class="discord-content-card"><span>02</span><h3>Policy</h3></article>
+    <article class="discord-content-card discord-policy-card">
+      <span>02 / POLICY</span>
+      <h3>Policy</h3>
+      <section class="discord-policy-topic">
+        <h4>Council Enrollment</h4>
+        <div class="discord-policy-rule">
+          <h5>Code of Conduct</h5>
+          <ul>
+            <li>Talk about the issue, not the person. No personal attacks, and don't pressure anyone to share more than they want to.</li>
+            <li>Don't repost anything within this category elsewhere without the member's written permission.</li>
+          </ul>
+        </div>
+        <div class="discord-policy-rule">
+          <h5>Advertisement Control</h5>
+          <p>Explain your advice. Say why you're suggesting something, link your source if you have one, and say so if you have a professional or financial connection to what you recommend.</p>
+        </div>
+      </section>
+    </article>
     <article class="discord-content-card discord-guidelines-card">
       <span>REGULATIONS / GUIDELINES</span>
       <h3>Posting Guidelines</h3>
@@ -373,6 +390,18 @@ main,.section,.page-hero{min-width:0}
 .discord-page .discord-department-group li { padding-left:3px; }
 .discord-page .discord-department-group li::marker { color:var(--gold-light); font-weight:800; }
 @media(max-width:620px) { .discord-page .discord-department-groups { grid-template-columns:1fr; } .discord-page .discord-department-group { padding:14px; } }
+
+
+/* Policy section — Council Enrollment. */
+.discord-page .discord-policy-card { grid-column:1 / -1; justify-content:flex-start; }
+.discord-page .discord-policy-topic { margin-top:18px; padding:18px; border:1px solid rgba(218,188,119,.16); border-radius:13px; background:rgba(5,13,24,.28); }
+.discord-page .discord-policy-topic>h4 { margin:0 0 15px; color:var(--gold-light); font:750 15px/1.45 'Manrope',sans-serif; }
+.discord-page .discord-policy-rule+.discord-policy-rule { margin-top:16px; padding-top:15px; border-top:1px solid rgba(218,188,119,.13); }
+.discord-page .discord-policy-rule h5 { margin:0 0 8px; color:var(--text); font:750 13px/1.45 'Manrope',sans-serif; }
+.discord-page .discord-policy-rule p,.discord-page .discord-policy-rule ul { margin:0; color:var(--muted); font-size:12px; line-height:1.75; }
+.discord-page .discord-policy-rule ul { padding-left:19px; }
+.discord-page .discord-policy-rule li+li { margin-top:6px; }
+@media(max-width:620px) { .discord-page .discord-policy-topic { padding:14px; } }
 
 </style>
 
