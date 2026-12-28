@@ -6,8 +6,8 @@ const hi = locale === 'hi';
 const ar = locale === 'ar';
 const zh = locale === 'zh';
 const languageLabel = ms ? 'BAHASA' : hi ? 'भाषा' : ar ? 'اللغة' : zh ? '语言' : 'LANGUAGES';
-const divisionLabel = ms ? 'BAHAGIAN' : hi ? 'विभाग' : ar ? 'الأقسام' : zh ? '部门' : 'DIVISIONS';
-const historyLabel = ms ? 'SEJARAH' : hi ? 'इतिहास' : ar ? 'التاريخ' : zh ? '历史' : 'HISTORY';
+const appearanceLabel = ms ? 'PENAMPILAN' : hi ? 'रूप-रंग' : ar ? 'المظهر' : zh ? '外观' : 'APPEARANCE';
+const informationLabel = ms ? 'MAKLUMAT' : hi ? 'जानकारी' : ar ? 'المعلومات' : zh ? '信息' : 'INFORMATION';
 const description = ms ? 'Membangunkan projek, menghubungkan komuniti dan mencipta pengalaman digital.' : hi ? 'परियोजनाओं का निर्माण, समुदायों को जोड़ना और डिजिटल अनुभव विकसित करना।' : ar ? 'تطوير المشاريع وربط المجتمعات وإنشاء تجارب رقمية.' : zh ? '开发项目、连接社区并创造数字体验。' : 'Developing projects, connecting communities and creating digital experiences.';
 ---
 <section class="home-hero" aria-labelledby="home-hero-title">
@@ -31,6 +31,6 @@ const description = ms ? 'Membangunkan projek, menghubungkan komuniti dan mencip
 </section>
 <nav class="home-hero-quicknav" aria-label={ms ? 'Pautan utama' : hi ? 'मुख्य लिंक' : ar ? 'روابط رئيسية' : zh ? '主要链接' : 'Key destinations'}>
   <a href={`${import.meta.env.BASE_URL}settings/language/`}><span>01</span><strong>{languageLabel}</strong><b aria-hidden="true">↗</b></a>
-  <a href={`${import.meta.env.BASE_URL}about.html`}><span>02</span><strong>{divisionLabel}</strong><b aria-hidden="true">↗</b></a>
-  <a href={`${import.meta.env.BASE_URL}history.html`}><span>03</span><strong>{historyLabel}</strong><b aria-hidden="true">↗</b></a>
+  <a href={`${import.meta.env.BASE_URL}settings/appearance/`}><span>02</span><strong>{appearanceLabel}</strong><b aria-hidden="true">↗</b></a>
+  <a href={`${import.meta.env.BASE_URL}discord.html`}><span>03</span><strong>{informationLabel}</strong><b aria-hidden="true">↗</b></a>
 </nav>
