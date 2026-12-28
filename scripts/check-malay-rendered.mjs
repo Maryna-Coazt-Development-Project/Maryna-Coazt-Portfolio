@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const pages = [
-  { route: 'index.html', label: 'homepage', required: ['Sebuah komuniti.', 'Tiga bahagian.', 'PENGASAS', 'PEMILIK', 'PENYELIA', 'PENGURUS SUMBER MANUSIA', 'Terokai MCDP'] },
+  { route: 'index.html', label: 'homepage', required: ['Membangunkan projek,', 'Tiga bahagian.', 'PENGASAS', 'PEMILIK', 'PENYELIA', 'PENGURUS SUMBER MANUSIA', 'Terokai MCDP'] },
   { route: 'about.html/index.html', label: 'about', required: ['Lebih daripada sebuah', 'komuniti.', 'TENTANG KAMI', 'PENGHASILAN INTERAKTIF', 'AUTOMASI DISCORD'] },
   { route: 'history.html/index.html', label: 'history', required: ['Sejarah', 'Maryna Coazt.', 'REKOD PERKEMBANGAN KAMI', 'Akhir 2026 – Kini', 'DITUBUHKAN 2026'] },
   { route: 'discord.html/index.html', label: 'Discord', required: ['komuniti.', 'TENTANG PELAYAN', 'PENGURUSAN', 'PENGASAS', 'PEMILIK BERSAMA'], requiredAttributes: ['placeholder="Cari jawatan, jabatan atau individu..."'] },
@@ -11,7 +11,7 @@ const pages = [
   { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
   { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
   { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda'], requiredAttributes: ['aria-label="Bahasa yang tersedia"'] },
-  { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Belum dikonfigurasikan'] },
+  { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Gaya latar belakang'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
 ];
 const forbiddenEnglish = [
