@@ -5,14 +5,121 @@ const locale = getLocaleFromPath(Astro.url.pathname, import.meta.env.BASE_URL);
 const messages = getMessages(locale);
 const base = import.meta.env.BASE_URL;
 const title = messages.appearance ?? 'Appearance';
-const description = messages.appearanceDescription ?? 'Customize the visual presentation of the MCDP website when these settings are defined.';
+const description = messages.appearanceDescription ?? 'Customize the way the MCDP website looks on your device.';
+const styles = [
+  { key: 'midnight', name: messages.midnight ?? 'Midnight', description: messages.midnightDescription ?? 'The original MCDP dark appearance.' },
+  { key: 'daylight', name: messages.daylight ?? 'Daylight', description: messages.daylightDescription ?? 'A calm blend of cool white, soft grey and pale blue.' },
+  { key: 'evergreen', name: messages.evergreen ?? 'Evergreen', description: messages.evergreenDescription ?? 'A deep forest palette with muted emerald accents.' },
+  { key: 'amethyst', name: messages.amethyst ?? 'Amethyst', description: messages.amethystDescription ?? 'A rich plum palette with refined violet accents.' },
+];
 ---
 <SiteLayout title={title} description={description} activePage="settings">
-<main class="placeholder-page">
-<a href={localizePath(base + 'settings/', locale, base)}>← {messages.backToPreferences ?? 'General Preferences'}</a>
-<span class="eyebrow">MCDP / {messages.generalPreferences.toUpperCase()}</span>
-<h1>{title}</h1><p>{description}</p>
-<section><strong>{messages.notConfigured ?? 'Not configured yet'}</strong><span>{messages.settingsReserved ?? 'This section is reserved for future settings. No inactive controls are displayed.'}</span></section>
+<main class="appearance-page">
+  <a class="back-link" href={localizePath(base + 'settings/', locale, base)}>← {messages.backToPreferences ?? 'General Preferences'}</a>
+  <header class="appearance-heading">
+    <span class="eyebrow">MCDP / {messages.generalPreferences.toUpperCase()}</span>
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </header>
+
+  <section class="background-section" aria-labelledby="background-style-title">
+    <div class="section-heading">
+      <div>
+        <span class="section-kicker">01 / {messages.appearance ?? 'Appearance'}</span>
+        <h2 id="background-style-title">{messages.backgroundStyle ?? 'Background style'}</h2>
+        <p>{messages.backgroundStyleDescription ?? 'Choose the atmosphere and colour palette used across the website.'}</p>
+      </div>
+    </div>
+    <div class="style-grid" role="group" aria-label={messages.backgroundStyle ?? 'Background style'}>
+      {styles.map((style) => (
+        <button type="button" class="style-card" data-background-choice={style.key} aria-pressed="false">
+          <span class={`style-preview preview-${style.key}`} aria-hidden="true">
+            <span class="preview-orb"></span>
+            <span class="preview-panel"><i></i><i></i><i></i></span>
+            <span class="preview-accent"></span>
+          </span>
+          <span class="style-card-copy">
+            <span class="style-title-row"><strong>{style.name}</strong><span class="selected-mark" aria-hidden="true">✓</span></span>
+            <span class="style-description">{style.description}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+    <p class="style-hint"><span aria-hidden="true">ⓘ</span>{messages.backgroundStyleHint ?? 'This setting is independent from Light and Dark mode. Your choice is saved on this device.'}</p>
+    <p class="style-feedback" id="background-style-feedback" role="status" aria-live="polite"></p>
+  </section>
 </main>
-<style>.placeholder-page{width:min(820px,calc(100% - 36px));margin:0 auto;padding:42px 0 100px;min-height:60vh}.placeholder-page>a{display:inline-block;color:var(--muted);margin-bottom:38px}.placeholder-page h1{font-size:clamp(2.3rem,6vw,3.7rem);margin:12px 0}.placeholder-page>p{color:var(--muted);line-height:1.7}.placeholder-page section{display:grid;gap:7px;margin-top:28px;padding:22px;border:1px solid var(--mcdp-border);border-radius:14px;background:var(--mcdp-surface)}.placeholder-page section span{color:var(--muted);line-height:1.6}</style>
+<style>
+.appearance-page{width:min(900px,calc(100% - 36px));margin:0 auto;padding:42px 0 100px;min-height:60vh}
+.back-link{display:inline-block;color:var(--muted);margin-bottom:34px;text-decoration:none}
+.back-link:hover{color:var(--text)}
+.appearance-heading{max-width:720px;margin-bottom:34px}
+.appearance-heading h1{font-size:clamp(2.3rem,6vw,3.7rem);line-height:1.08;margin:12px 0}
+.appearance-heading>p,.section-heading p{color:var(--muted);line-height:1.7;margin:0}
+.background-section{padding:clamp(19px,3vw,28px);border:1px solid var(--mcdp-border);border-radius:20px;background:var(--mcdp-surface)}
+.section-heading{display:flex;justify-content:space-between;gap:18px;margin-bottom:22px}
+.section-kicker{font-size:.7rem;letter-spacing:.14em;color:var(--mcdp-teal);font-weight:800}
+.section-heading h2{font-size:clamp(1.35rem,3vw,1.75rem);margin:8px 0}
+.section-heading p{max-width:620px;font-size:.94rem}
+.style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.style-card{min-width:0;padding:0;overflow:hidden;text-align:start;color:var(--text);background:var(--mcdp-surface);border:1px solid var(--mcdp-border);border-radius:15px;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.style-card:hover{transform:translateY(-2px);border-color:var(--mcdp-teal)}
+.style-card:focus-visible{outline:3px solid var(--mcdp-teal);outline-offset:3px}
+.style-card[aria-pressed=true]{border-color:var(--mcdp-teal);box-shadow:0 0 0 1px var(--mcdp-teal),0 10px 28px rgba(0,0,0,.1)}
+.style-preview{height:126px;display:block;position:relative;overflow:hidden;background:#111d2d}
+.preview-midnight{background:radial-gradient(ellipse at 78% 12%,rgba(56,166,161,.34),transparent 44%),linear-gradient(135deg,#0b1422,#17283b)}
+.preview-daylight{background:radial-gradient(ellipse at 78% 12%,rgba(112,173,221,.35),transparent 46%),linear-gradient(135deg,#e8eef6,#cbd9e9)}
+.preview-evergreen{background:radial-gradient(ellipse at 78% 12%,rgba(80,170,128,.3),transparent 46%),linear-gradient(135deg,#0b1915,#1c3b30)}
+.preview-amethyst{background:radial-gradient(ellipse at 78% 12%,rgba(165,119,211,.32),transparent 46%),linear-gradient(135deg,#171326,#342345)}
+.preview-orb{position:absolute;width:90px;height:90px;border-radius:50%;right:12%;top:-34px;background:rgba(255,255,255,.12);filter:blur(1px)}
+.preview-panel{position:absolute;left:10%;bottom:15px;width:57%;height:65px;padding:12px 11px;border:1px solid rgba(255,255,255,.19);border-radius:9px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);display:grid;align-content:center;gap:6px}
+.preview-panel i{height:5px;border-radius:9px;background:rgba(255,255,255,.65);width:74%}
+.preview-panel i:nth-child(2){width:48%;opacity:.65}.preview-panel i:nth-child(3){width:60%;opacity:.4}
+.preview-accent{position:absolute;right:12%;bottom:22px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28)}
+.style-card-copy{display:grid;gap:7px;padding:15px 16px 17px}
+.style-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.style-title-row strong{font-size:1rem}
+.selected-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--mcdp-teal);color:#071b20;font-size:.8rem;font-weight:900;opacity:0;transform:scale(.8);transition:opacity .16s,transform .16s}
+.style-card[aria-pressed=true] .selected-mark{opacity:1;transform:scale(1)}
+.style-description{font-size:.84rem;line-height:1.55;color:var(--muted)}
+.style-hint{display:flex;align-items:flex-start;gap:9px;margin:19px 0 0;color:var(--muted);font-size:.84rem;line-height:1.6}
+.style-hint span{color:var(--mcdp-teal);font-size:1rem;flex:0 0 auto}
+.style-feedback{min-height:1.2em;margin:9px 0 0;color:var(--mcdp-teal);font-size:.84rem}
+@media(max-width:620px){.appearance-page{padding-top:30px}.style-grid{grid-template-columns:1fr}.style-preview{height:112px}.background-section{padding:17px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.style-card,.selected-mark{transition:none}.style-card:hover{transform:none}}
+</style>
+<script is:inline>
+(() => {
+  const allowed = ['midnight', 'daylight', 'evergreen', 'amethyst'];
+  const buttons = [...document.querySelectorAll('[data-background-choice]')];
+  if (!buttons.length || document.documentElement.dataset.backgroundChoicesBound === 'true') return;
+  document.documentElement.dataset.backgroundChoicesBound = 'true';
+  const feedback = document.getElementById('background-style-feedback');
+  const sync = () => {
+    const current = allowed.includes(document.documentElement.dataset.backgroundStyle)
+      ? document.documentElement.dataset.backgroundStyle : 'midnight';
+    buttons.forEach(button => {
+      const selected = button.dataset.backgroundChoice === current;
+      button.setAttribute('aria-pressed', String(selected));
+      button.querySelector('.selected-mark')?.setAttribute('aria-label', selected ? 'Selected' : '');
+    });
+  };
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-background-choice]');
+    if (!button || !buttons.includes(button)) return;
+    const value = button.dataset.backgroundChoice;
+    if (!allowed.includes(value)) return;
+    if (typeof window.mcdpApplyBackgroundStyle === 'function') {
+      window.mcdpApplyBackgroundStyle(value);
+    } else {
+      document.documentElement.dataset.backgroundStyle = value;
+      try { localStorage.setItem('mcdp-background-style', value); } catch {}
+    }
+    sync();
+    if (feedback) feedback.textContent = button.querySelector('strong')?.textContent || '';
+  });
+  document.addEventListener('astro:page-load', sync);
+  sync();
+})();
+</script>
 </SiteLayout>
