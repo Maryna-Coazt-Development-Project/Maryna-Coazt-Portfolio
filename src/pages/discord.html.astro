@@ -9,8 +9,20 @@ const zh = locale === 'zh';
 ---
 
 <SiteLayout title={ms ? "Pelayan Discord | MCDP" : hi ? "Discord सर्वर | MCDP" : ar ? "خادم Discord | MCDP" : zh ? "Discord 服务器 | MCDP" : "Discord Server | MCDP"} description={ms ? "Sertai Maryna Coazt, komuniti sokongan rasmi bagi setiap projek di bawah Maryna Coazt Development Project (MCDP). Baca piawaian komuniti dan terokai bahagian kami." : hi ? "Maryna Coazt से जुड़ें, जो Maryna Coazt Development Project (MCDP) की सभी परियोजनाओं का आधिकारिक सहायता समुदाय है। सामुदायिक नियम पढ़ें और विभागों को जानें।" : ar ? "انضم إلى Maryna Coazt، مجتمع الدعم الرسمي لجميع المشاريع التابعة لـ Maryna Coazt Development Project (MCDP). اطّلع على معايير المجتمع واستكشف أقسامنا." : zh ? "加入 Maryna Coazt——Maryna Coazt Development Project (MCDP) 旗下所有项目的官方支持社区。阅读社区规范并了解我们的部门。" : "Join Maryna Coazt, the official support community for every project under Maryna Coazt Development Project (MCDP). Read our community standards and explore our divisions."} activePage="discord" footerLabel="MARYNA COAZT DEVELOPMENT PROJECT" footerCopyright="© Maryna Coazt Development Project">
-<main>
+<main class="discord-page">
 <section class="page-hero">
+  <details class="dev-hero-logo">
+    <summary aria-label={ms ? 'Terokai lambang Discord' : hi ? 'Discord प्रतीक देखें' : ar ? 'استكشف شعار Discord' : zh ? '探索 Discord 标识' : 'Explore the Discord emblem'}>
+      <span class="dev-hero-logo-orbit" aria-hidden="true"></span>
+      <img src={`${import.meta.env.BASE_URL}assets/profiles/discord.webp`} alt={ms ? 'Lambang Discord' : hi ? 'Discord का प्रतीक' : ar ? 'شعار Discord' : zh ? 'Discord 标识' : 'Discord emblem'} width="176" height="176" loading="eager" decoding="async">
+      <span class="dev-hero-logo-hint" aria-hidden="true">{ms ? 'TEROKAI' : hi ? 'खोलें' : ar ? 'اكتشف' : zh ? '探索' : 'EXPLORE'}</span>
+    </summary>
+    <div class="dev-hero-logo-reveal">
+      <span class="dev-hero-logo-kicker">{ms ? 'KOMUNITI RASMI' : hi ? 'आधिकारिक समुदाय' : ar ? 'المجتمع الرسمي' : zh ? '官方社区' : 'OFFICIAL COMMUNITY'}</span>
+      <strong>Maryna Coazt</strong>
+      <span>Discord · Community Server</span>
+    </div>
+  </details>
 <span class="eyebrow">{ms ? "MCDP / KOMUNITI" : hi ? "MCDP / समुदाय" : ar ? "MCDP / المجتمع" : zh ? "MCDP / 社区" : "MCDP / COMMUNITY"}</span>
 <h1>Maryna Coazt <span>{ms ? "komuniti." : hi ? "समुदाय।" : ar ? "المجتمع." : zh ? "社区。" : "community."}</span></h1>
 <p>{ms ? "Pelayan sokongan untuk setiap projek di bawah Maryna Coazt Development Project — tempat untuk interaksi komuniti, permainan dan sokongan pembangunan." : hi ? "Maryna Coazt Development Project की प्रत्येक परियोजना का सहायता सर्वर — सामुदायिक मेलजोल, गेमिंग और विकास सहायता का स्थान।" : ar ? "خادم الدعم لجميع المشاريع التابعة لـ Maryna Coazt Development Project، وهو مساحة للتواصل المجتمعي والألعاب ودعم التطوير." : zh ? "这是 Maryna Coazt Development Project 旗下所有项目的支持服务器，也是社区交流、游戏活动和开发支持的空间。" : "The support server for every project under Maryna Coazt Development Project — a place for community interaction, gaming and development support."}</p>
@@ -330,5 +342,36 @@ main,.section,.page-hero{min-width:0}
 .discord-member .member-role-badge{white-space:normal}
 @media(max-width:480px){.member-role-badge{font-size:9px;padding:6px 9px;margin-left:7px;letter-spacing:.1em;border-radius:11px}}
 @media(max-width:360px){.member-role-badge{font-size:8px;padding:5px 7px;letter-spacing:.07em}}
+
+
+/* Interactive Discord emblem — mirrors the development page's expandable seal. */
+.discord-page .page-hero { padding-right:5vw; display:flex; flex-direction:column; align-items:center; text-align:center; transition:min-height .45s ease; }
+.discord-page .page-hero:has(.dev-hero-logo[open]) { min-height:0; }
+.discord-page .dev-hero-logo { position:relative; z-index:2; display:block; width:190px; margin:0 auto 28px; isolation:isolate; overflow:visible; border:0; background:transparent; box-shadow:none; }
+.discord-page .dev-hero-logo summary { position:relative; isolation:isolate; width:100%; aspect-ratio:1; display:grid; place-items:center; padding:0; border:1px solid rgba(218,188,119,.72); border-radius:50%; background:radial-gradient(circle at 50% 44%,rgba(207,171,99,.13),transparent 54%),radial-gradient(circle,#17283d 0%,#101d30 66%,#0b1422 100%); box-shadow:0 0 0 7px rgba(218,188,119,.055),0 0 0 8px rgba(218,188,119,.25),0 22px 60px rgba(0,0,0,.28),inset 0 0 35px rgba(0,0,0,.32); cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; }
+.discord-page .dev-hero-logo summary::-webkit-details-marker { display:none; }
+.discord-page .dev-hero-logo summary img { position:relative; z-index:1; display:block; width:67%; height:67%; aspect-ratio:1; border:1px solid rgba(218,188,119,.35); border-radius:50%; object-fit:cover; box-shadow:0 8px 30px rgba(0,0,0,.32); transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .5s ease; }
+.discord-page .dev-hero-logo-orbit { position:absolute; inset:8px; border:1px dashed rgba(218,188,119,.48); border-radius:50%; pointer-events:none; transition:transform 1s cubic-bezier(.2,.8,.2,1); }
+.discord-page .dev-hero-logo-orbit:before,.discord-page .dev-hero-logo-orbit:after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:#dabc77; box-shadow:0 0 12px rgba(218,188,119,.7); }
+.discord-page .dev-hero-logo-orbit:before { top:12%; left:18%; }
+.discord-page .dev-hero-logo-orbit:after { right:12%; bottom:20%; }
+.discord-page .dev-hero-logo-hint { position:absolute; z-index:2; bottom:13%; padding:5px 10px; border:1px solid rgba(218,188,119,.45); border-radius:30px; background:rgba(7,19,35,.88); color:#f0d58a; font-size:8px; font-weight:800; letter-spacing:.18em; opacity:0; transform:translateY(5px); transition:opacity .3s ease,transform .3s ease; }
+.discord-page .dev-hero-logo summary:hover .dev-hero-logo-hint,.discord-page .dev-hero-logo summary:focus-visible .dev-hero-logo-hint { opacity:1; transform:translateY(0); }
+.discord-page .dev-hero-logo summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:7px; }
+.discord-page .dev-hero-logo[open] summary img { transform:rotate(8deg) scale(.91); filter:drop-shadow(0 0 12px rgba(218,188,119,.28)); }
+.discord-page .dev-hero-logo[open] .dev-hero-logo-orbit { transform:rotate(115deg) scale(1.035); }
+.discord-page .dev-hero-logo-reveal { display:grid; justify-items:center; gap:5px; padding:14px 8px 0; text-align:center; animation:discord-emblem-reveal .55s cubic-bezier(.2,.8,.2,1) both; }
+.discord-page .dev-hero-logo-kicker { color:var(--gold-light); font-size:8px; font-weight:800; letter-spacing:.2em; }
+.discord-page .dev-hero-logo-reveal strong { color:var(--text); font:800 15px 'Manrope',sans-serif; }
+.discord-page .dev-hero-logo-reveal>span:last-child { color:var(--muted); font-size:10px; letter-spacing:.04em; }
+@keyframes discord-emblem-reveal { from { opacity:0; transform:translateY(-9px); } to { opacity:1; transform:translateY(0); } }
+@media(hover:hover) { .discord-page .dev-hero-logo summary:hover img { transform:scale(1.035); } }
+@media(max-width:760px) {
+  .discord-page .page-hero { padding-right:5vw; padding-bottom:45px; }
+  .discord-page .dev-hero-logo { width:170px; margin-bottom:24px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .discord-page .page-hero,.discord-page .dev-hero-logo summary img,.discord-page .dev-hero-logo-orbit,.discord-page .dev-hero-logo-hint,.discord-page .dev-hero-logo-reveal { transition:none; animation:none; }
+}
 
 </style>
