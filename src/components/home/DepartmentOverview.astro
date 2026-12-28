@@ -43,3 +43,53 @@ const explore = ms ? 'Terokai bahagian' : hi ? 'विभाग देखें'
     </a>
   </div>
 </section>
+
+<style>
+  /* Match the division-specific visual atmospheres used on the Development page. */
+  .home-divisions .division-card-mcip {
+    --home-division-accent:#68bce8;
+    border-color:rgba(104,188,232,.3);
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(72,174,230,.19),transparent 48%),
+      repeating-linear-gradient(0deg,transparent 0 27px,rgba(104,188,232,.045) 28px 29px),
+      repeating-linear-gradient(90deg,transparent 0 27px,rgba(104,188,232,.045) 28px 29px),
+      linear-gradient(145deg,#14283a 0%,#18364a 52%,#111e2b 100%);
+  }
+  .home-divisions .division-card-mcwo {
+    --home-division-accent:#70c9aa;
+    border-color:rgba(112,201,170,.3);
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(85,194,157,.17),transparent 48%),
+      linear-gradient(90deg,transparent 0 72%,rgba(112,201,170,.035) 72% 72.5%,transparent 72.5%),
+      linear-gradient(180deg,rgba(112,201,170,.055),transparent 42%),
+      linear-gradient(145deg,#142d2c 0%,#19423b 52%,#111f20 100%);
+  }
+  .home-divisions .division-card-mcda {
+    --home-division-accent:#b39ae9;
+    border-color:rgba(179,154,233,.3);
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(179,154,233,.2),transparent 50%),
+      radial-gradient(circle at 78% 23%,rgba(179,154,233,.11) 0 2px,transparent 3px),
+      radial-gradient(circle at 88% 38%,rgba(179,154,233,.10) 0 2px,transparent 3px),
+      linear-gradient(145deg,#27213b 0%,#3a2e53 52%,#191727 100%);
+    background-size:auto,38px 38px,38px 38px,auto;
+  }
+  .home-divisions .division-card-mcip .division-visual,
+  .home-divisions .division-card-mcip .division-code,
+  .home-divisions .division-card-mcip .role-label { color:#68bce8; }
+  .home-divisions .division-card-mcwo .division-visual,
+  .home-divisions .division-card-mcwo .division-code,
+  .home-divisions .division-card-mcwo .role-label { color:#70c9aa; }
+  .home-divisions .division-card-mcda .division-visual,
+  .home-divisions .division-card-mcda .division-code,
+  .home-divisions .division-card-mcda .role-label { color:#b39ae9; }
+  .home-divisions .division-card-mcip .division-code { border-color:rgba(104,188,232,.4);background:rgba(104,188,232,.1); }
+  .home-divisions .division-card-mcwo .division-code { border-color:rgba(112,201,170,.4);background:rgba(112,201,170,.1); }
+  .home-divisions .division-card-mcda .division-code { border-color:rgba(179,154,233,.4);background:rgba(179,154,233,.1); }
+  .home-divisions .division-card-mcip:hover { border-color:rgba(104,188,232,.65); }
+  .home-divisions .division-card-mcwo:hover { border-color:rgba(112,201,170,.65); }
+  .home-divisions .division-card-mcda:hover { border-color:rgba(179,154,233,.65); }
+  @media(prefers-reduced-motion:reduce) {
+    .home-divisions .division-card { transition:none; }
+  }
+</style>
