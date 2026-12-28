@@ -682,3 +682,31 @@
     font-size: clamp(42px, 10vw, 64px);
   }
 }
+
+
+/* Keep the expanded homepage emblem in normal document flow so it
+   pushes the hero headline down instead of covering it. */
+.home-page .home-hero-logo[open] {
+  height: auto;
+  min-height: 0;
+  margin-bottom: 42px;
+}
+.home-page .home-hero-logo[open] .home-hero-logo-reveal {
+  position: relative;
+  inset: auto;
+  z-index: 3;
+  display: grid;
+  width: 100%;
+  min-height: max-content;
+  overflow: visible;
+}
+.home-page .home-hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  .home-page .home-hero-logo[open] {
+    margin-bottom: 36px;
+  }
+}
