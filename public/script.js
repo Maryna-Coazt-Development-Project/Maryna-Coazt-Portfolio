@@ -939,7 +939,7 @@ function initializeSite() {
       b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
     });
     window.mcdpApplyLanguage = applyLanguage;
-    // Keep late-arriving presence, profile and community data localized after page load.
+    // Keep late-arriving community data localized after page load.
     if (!window.__mcdpLocalizationObserver && 'MutationObserver' in window) {
       window.__mcdpLocalizationObserver = new MutationObserver(records => {
         const locale = document.documentElement.lang || 'en';
