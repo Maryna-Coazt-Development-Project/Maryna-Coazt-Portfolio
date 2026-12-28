@@ -408,5 +408,92 @@ main,.section,.page-hero{min-width:0}
 .discord-page .discord-policy-rule li+li { margin-top:6px; }
 @media(max-width:620px) { .discord-page .discord-policy-topic { padding:14px; } }
 
+
+/* Cross-device layout hardening for the Discord page. */
+.discord-page,
+.discord-page * { min-width:0; }
+.discord-page { width:100%; max-width:100%; overflow-x:clip; }
+.discord-page .section,
+.discord-page .page-hero { width:100%; max-width:100%; }
+.discord-page .section-heading { max-width:100%; }
+.discord-page .section-heading h2 { overflow-wrap:anywhere; line-height:1.2; }
+.discord-page .section-heading .eyebrow { overflow-wrap:anywhere; }
+.discord-page .discord-section-description { width:100%; max-width:760px; overflow-wrap:anywhere; }
+.discord-page .discord-content-grid,
+.discord-page .discord-rule-list,
+.discord-page .discord-guideline-groups,
+.discord-page .discord-department-groups { width:100%; }
+.discord-page .discord-content-card,
+.discord-page .discord-rule-item,
+.discord-page .discord-guideline-group,
+.discord-page .discord-department-group,
+.discord-page .discord-policy-topic { min-width:0; overflow-wrap:anywhere; }
+.discord-page .discord-content-card h3,
+.discord-page .discord-content-card h4,
+.discord-page .discord-content-card h5,
+.discord-page .discord-content-card p,
+.discord-page .discord-content-card li { overflow-wrap:anywhere; }
+.discord-page .discord-content-card img,
+.discord-page .dev-hero-logo img { max-width:100%; }
+.discord-page .discord-content-card ul,
+.discord-page .discord-content-card ol { padding-inline-start:clamp(17px,3vw,22px); }
+.discord-page .discord-policy-rule ul { padding-inline-start:19px; }
+.discord-page .dev-hero-logo { max-width:calc(100vw - 48px); }
+.discord-page a,
+.discord-page button,
+.discord-page input { max-width:100%; }
+
+@media (min-width:761px) {
+  .discord-page .discord-content-grid--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .discord-page .discord-content-grid--two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .discord-page .discord-content-grid--three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .discord-page .discord-content-grid--two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .discord-page .discord-content-card { padding:clamp(16px,3vw,21px); }
+}
+@media (max-width:620px) {
+  .discord-page .discord-content-grid--three,
+  .discord-page .discord-content-grid--two,
+  .discord-page .discord-rule-list,
+  .discord-page .discord-guideline-groups,
+  .discord-page .discord-department-groups { grid-template-columns:minmax(0,1fr); }
+  .discord-page .discord-content-grid { gap:12px; margin-top:22px; }
+  .discord-page .discord-content-card { padding:16px; border-radius:15px; }
+  .discord-page .discord-content-card h3 { font-size:17px; }
+  .discord-page .discord-content-card p,
+  .discord-page .discord-rule-item ul,
+  .discord-page .discord-guideline-group ol,
+  .discord-page .discord-guideline-group li p,
+  .discord-page .discord-department-group ol,
+  .discord-page .discord-policy-rule p,
+  .discord-page .discord-policy-rule ul { font-size:12px; line-height:1.7; }
+  .discord-page .discord-rule-item,
+  .discord-page .discord-guideline-group,
+  .discord-page .discord-department-group,
+  .discord-page .discord-policy-topic { padding:14px; }
+}
+@media (max-width:380px) {
+  .discord-page .page-hero { padding-inline:16px; }
+  .discord-page .section { padding-inline:16px; }
+  .discord-page .section-heading h2 { font-size:clamp(23px,8vw,30px); }
+  .discord-page .discord-content-card { padding:14px; }
+  .discord-page .discord-content-card>span { font-size:9px; letter-spacing:.14em; }
+  .discord-page .discord-content-card p { font-size:11.5px; }
+  .discord-page .discord-rule-item,
+  .discord-page .discord-guideline-group,
+  .discord-page .discord-department-group,
+  .discord-page .discord-policy-topic { padding:12px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .discord-page .dev-hero-logo { width:132px; margin-bottom:18px; }
+  .discord-page .page-hero { padding-bottom:28px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .discord-page *,
+  .discord-page *::before,
+  .discord-page *::after { scroll-behavior:auto !important; }
+}
+
 </style>
 
