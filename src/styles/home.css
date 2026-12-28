@@ -298,8 +298,6 @@
   background: transparent;
   box-shadow: none;
   overflow: visible;
-  cursor: default;
-  transition: width .55s cubic-bezier(.2,.8,.2,1);
 }
 .home-page .home-hero-logo summary {
   position: relative;
@@ -363,7 +361,7 @@
   font-size:8px;
   font-weight:800;
   letter-spacing:.18em;
-  opacity:.0;
+  opacity:0;
   transform:translateY(5px);
   transition:opacity .3s ease,transform .3s ease;
 }
@@ -390,8 +388,8 @@
 @media (hover:hover) {
   .home-page .home-hero-logo summary:hover img { transform:scale(1.035); }
 }
-@media (max-width:700px) {
-  .home-page .home-hero-logo { width:210px; }
+@media (max-width:760px) {
+  .home-page .home-hero-logo { width:170px; margin-bottom:24px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .home-page .home-hero-logo,.home-page .home-hero-logo summary img,.home-page .home-hero-logo-orbit,.home-page .home-hero-logo-hint,.home-page .home-hero-logo-reveal { transition:none; animation:none; }
@@ -681,56 +679,4 @@
   .home-page .home-hero h1 {
     font-size: clamp(42px, 10vw, 64px);
   }
-}
-
-
-/* Keep the expanded homepage emblem in normal document flow so it
-   pushes the hero headline down instead of covering it. */
-.home-page .home-hero-logo[open] {
-  height: auto;
-  min-height: 0;
-  margin-bottom: 42px;
-}
-.home-page .home-hero-logo[open] .home-hero-logo-reveal {
-  position: relative;
-  inset: auto;
-  z-index: 3;
-  display: grid;
-  width: 100%;
-  min-height: max-content;
-  overflow: visible;
-}
-.home-page .home-hero-copy {
-  position: relative;
-  z-index: 1;
-  flex: 0 0 auto;
-}
-@media (max-width: 700px) {
-  .home-page .home-hero-logo[open] {
-    margin-bottom: 36px;
-  }
-}
-
-
-/* An open <details> must stop inheriting the emblem's square aspect ratio.
-   Otherwise its reveal can overflow the fixed square while the headline
-   only moves by the square's height. Let the open element size to both rows. */
-.home-page .home-hero-logo[open] {
-  aspect-ratio: auto;
-  height: auto;
-  min-height: max-content;
-  display: block;
-}
-.home-page .home-hero-logo[open] > summary {
-  display: grid;
-  aspect-ratio: 1;
-  flex: none;
-}
-.home-page .home-hero-logo[open] > .home-hero-logo-reveal {
-  position: static;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin-top: 17px;
-  overflow: visible;
 }
