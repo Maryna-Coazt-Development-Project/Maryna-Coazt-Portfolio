@@ -5,7 +5,7 @@ function initializeNavigation() {
   if (!menuButton || !navigation || menuButton.dataset.navigationReady === 'true') return;
   menuButton.dataset.navigationReady = 'true';
 
-  const isCompact = () => window.matchMedia('(max-width: 900px)').matches;
+  const isCompact = () => window.matchMedia('(max-width: 760px)').matches;
   const isMalay = document.documentElement.lang === 'ms';
   const isHindi = document.documentElement.lang === 'hi';
   const isArabic = document.documentElement.lang === 'ar';
