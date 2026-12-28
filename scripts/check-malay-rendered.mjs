@@ -11,7 +11,7 @@ const pages = [
   { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
   { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
   { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda'], requiredAttributes: ['aria-label="Bahasa yang tersedia"'] },
-  { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Gaya latar belakang'] },
+  { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Gaya latar belakang', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
 ];
 const forbiddenEnglish = [
