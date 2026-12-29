@@ -8,7 +8,6 @@ const pages = [
   { route: 'history.html/index.html', label: 'history', required: ['MCDP / ARKIB SEJARAH', 'REKOD PERKEMBANGAN KAMI', 'Satu komuniti. Pelbagai identiti.', 'Terokai garis masa', 'DITUBUHKAN 2026'] },
   { route: 'discord.html/index.html', label: 'Discord', required: ['MCDP / KOMUNITI', 'KOMUNITI RASMI', 'Pelayan sokongan untuk setiap projek', 'Sertai Komuniti Discord Kami'] },
   { route: 'github.html/index.html', label: 'development', required: ['PEMBANGUNAN', 'PENGHASILAN INTERAKTIF', 'PENGENDALIAN LAMAN WEB', 'Lawati Organisasi GitHub'] },
-  { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
   { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
   { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda'], requiredAttributes: ['aria-label="Bahasa yang tersedia"'] },
   { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Gaya latar belakang', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
