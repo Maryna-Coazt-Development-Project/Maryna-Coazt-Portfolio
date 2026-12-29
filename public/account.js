@@ -46,6 +46,8 @@ function loadTurnstileApi() {
 }
 function initializeCaptcha() {
   document.querySelectorAll('[data-account-captcha]').forEach(async container => {
+    const containingDialog = container.closest('dialog');
+    if (containingDialog && !containingDialog.open) return;
     if (container.dataset.widgetId || container.dataset.loading === 'true') return;
     container.dataset.loading = 'true';
     try {
@@ -185,7 +187,10 @@ function initializeAccountWidget() {
   const openManage = $('[data-account-manage-open]', widget);
   openManage?.addEventListener('click', () => {
     close();
-    if (manageDialog && typeof manageDialog.showModal === 'function') manageDialog.showModal();
+    if (manageDialog && typeof manageDialog.showModal === 'function') {
+      manageDialog.showModal();
+      initializeCaptcha();
+    }
   });
   $('[data-manage-close]')?.addEventListener('click', () => manageDialog?.close());
   manageDialog?.addEventListener('click', event => {
