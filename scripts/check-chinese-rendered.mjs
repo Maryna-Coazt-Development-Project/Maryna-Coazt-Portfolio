@@ -13,6 +13,12 @@ const pages = [
   { route: 'settings/language/index.html', label: 'language settings', title: '语言 | MCDP', description: '选择 MCDP 网站各页面使用的语言', required: ['选择您的首选语言'], requiredAttributes: ['aria-label="可用语言"'] },
   { route: 'settings/appearance/index.html', label: 'appearance settings', title: '外观 | MCDP', description: '自定义 MCDP 网站在此设备上的显示方式', required: ['外观', '背景风格', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', title: '无障碍 | MCDP', description: '查看让 MCDP 网站更易于使用的无障碍选项', required: ['无障碍', '尚未配置'] },
+
+  { route: 'account/index.html', label: 'account management', required: ['账户管理', '显示名称', '电子邮箱', '安全'] },
+  { route: 'account/sign-in/index.html', label: 'account sign-in', required: ['登录', '电子邮箱', '密码', '忘记密码？'] },
+  { route: 'account/sign-up/index.html', label: 'account sign-up', required: ['创建账户', '显示名称', '确认密码'] },
+  { route: 'account/forgot-password/index.html', label: 'account recovery', required: ['重置密码', '发送恢复链接'] },
+  { route: 'account/reset-password/index.html', label: 'account password reset', required: ['设置新密码', '新密码'] },
 ];
 
 const forbiddenEnglish = [
