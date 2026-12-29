@@ -34,6 +34,12 @@ const accountUrl = (path: string) => accountBase + path;
         <label>{copy.password}<input name="password" type="password" autocomplete="current-password" required /></label>
         <div class="account-captcha" data-account-captcha></div>
         <button class="button button-primary" type="submit">{copy.signIn}</button>
+        <button class="button button-quiet" type="button" data-passkey-signin>Sign in with a passkey</button>
+        <div class="account-mfa-challenge" data-signin-mfa hidden>
+          <label>Authenticator code<input name="mfa_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" /></label>
+          <button class="button button-primary" type="button" data-signin-mfa-verify>Verify code</button>
+          <p class="account-message" data-signin-mfa-message role="status" aria-live="polite"></p>
+        </div>
         <p><a href={accountUrl('forgot-password/')}>{copy.forgotLink}</a></p>
         <p><a href={accountUrl('sign-up/')}>{copy.createLink}</a></p>
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
