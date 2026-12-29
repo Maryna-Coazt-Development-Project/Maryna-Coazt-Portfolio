@@ -63,40 +63,70 @@ const accountUrl = (path: string) => accountBase + path;
       </form>}
 
       {view === 'manage' && <div class="account-management" data-account-management hidden>
-        <section class="account-subpanel">
-          <h2>{copy.profile}</h2>
-          <div class="account-avatar-editor">
-            <img data-profile-avatar alt="Profile avatar" width="88" height="88" />
-            <div><strong data-profile-name>Member</strong><small data-profile-email></small></div>
+        <div class="account-profile-cover" data-profile-cover>
+          <img data-profile-banner alt="" hidden />
+          <div class="account-profile-identity">
+            <div class="account-profile-avatar"><img data-profile-avatar alt="Profile picture" /><span data-profile-avatar-fallback>M</span></div>
+            <div class="account-profile-names">
+              <h2 data-profile-name>Member</h2>
+              <p data-profile-username>@username</p>
+            </div>
           </div>
-          <form class="account-form" data-account-form="avatar">
-            <label>{copy.upload}<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" /></label>
-            <small>{copy.avatarHelp}</small>
-            <button class="button button-quiet" type="submit">{copy.upload}</button>
-            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-          </form>
-          <form class="account-form" data-account-form="profile">
-            <label>{copy.displayName}<input name="display_name" type="text" required minlength="1" maxlength="50" /></label>
-            <button class="button button-primary" type="submit">{copy.save}</button>
-            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-          </form>
+        </div>
+        <div class="account-profile-actions">
+          <span class="account-profile-label">MCDP MEMBER</span>
+          <button class="button button-primary" type="button" data-profile-edit-toggle aria-expanded="false">✎ Edit Profile</button>
+        </div>
+        <nav class="account-tabs" aria-label="Account sections" role="tablist">
+          <button type="button" class="account-tab is-active" id="account-tab-main" role="tab" aria-selected="true" aria-controls="account-panel-main" data-account-tab="main">Main</button>
+          <button type="button" class="account-tab" id="account-tab-security" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security">Security</button>
+        </nav>
+        <section class="account-tab-panel account-main-panel" id="account-panel-main" role="tabpanel" aria-labelledby="account-tab-main" data-account-panel="main">
+          <article class="account-info-card">
+            <h3>About Me</h3>
+            <p data-profile-bio class="account-profile-bio">No biography added yet.</p>
+          </article>
+          <article class="account-info-card account-member-card">
+            <h3>Member Since</h3>
+            <p><span class="account-member-icon" aria-hidden="true">✦</span><time data-profile-member-since>—</time></p>
+          </article>
+          <section class="account-subpanel account-profile-editor" data-profile-editor hidden>
+            <div class="account-editor-heading"><div><h3>Edit Profile</h3><p>Update the details shown on your profile.</p></div><button type="button" class="account-editor-close" data-profile-edit-close aria-label="Close profile editor">×</button></div>
+            <div class="account-avatar-editor">
+              <img data-profile-avatar-preview alt="Profile picture preview" width="76" height="76" />
+              <div><strong data-profile-editor-name>Member</strong><small data-profile-email></small></div>
+            </div>
+            <form class="account-form" data-account-form="avatar">
+              <label>{copy.upload}<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+              <small>{copy.avatarHelp}</small>
+              <button class="button button-quiet" type="submit">{copy.upload}</button>
+              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            </form>
+            <form class="account-form" data-account-form="profile">
+              <label>{copy.displayName}<input name="display_name" type="text" required minlength="1" maxlength="50" /></label>
+              <button class="button button-primary" type="submit">{copy.save}</button>
+              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            </form>
+          </section>
         </section>
-        <section class="account-subpanel">
-          <h2>{copy.security}</h2>
-          <form class="account-form" data-account-form="email">
-            <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-            <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
-                <small>{copy.emailNote}</small>
-            <button class="button button-quiet" type="submit">{copy.updateEmail}</button>
-            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-          </form>
-          <form class="account-form" data-account-form="password">
-            <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
-            <label>{copy.newPassword}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
-            <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
-                <button class="button button-quiet" type="submit">{copy.changePassword}</button>
-            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-          </form>
+        <section class="account-tab-panel account-security-panel" id="account-panel-security" role="tabpanel" aria-labelledby="account-tab-security" data-account-panel="security" hidden>
+          <section class="account-subpanel">
+            <h2>{copy.security}</h2>
+            <form class="account-form" data-account-form="email">
+              <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+              <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
+              <small>{copy.emailNote}</small>
+              <button class="button button-quiet" type="submit">{copy.updateEmail}</button>
+              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            </form>
+            <form class="account-form" data-account-form="password">
+              <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
+              <label>{copy.newPassword}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
+              <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
+              <button class="button button-quiet" type="submit">{copy.changePassword}</button>
+              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            </form>
+          </section>
         </section>
         <button class="button button-quiet account-signout" type="button" data-account-page-signout>{copy.signOut}</button>
       </div>}
