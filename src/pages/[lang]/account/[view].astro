@@ -2,7 +2,7 @@
 import AccountPage from '../../../components/AccountPage.astro';
 import { LOCALES } from '../../../i18n';
 export function getStaticPaths() {
-  const views = ['sign-in', 'sign-up', 'forgot-password', 'reset-password'] as const;
+  const views = ['sign-in', 'sign-up', 'forgot-password', 'reset-password', 'edit-profile'] as const;
   return LOCALES.flatMap((lang) => views.map((view) => ({ params: { lang, view }, props: { view } })));
 }
 const { view } = Astro.props;
