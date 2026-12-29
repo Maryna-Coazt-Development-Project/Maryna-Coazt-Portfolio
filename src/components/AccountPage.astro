@@ -32,7 +32,6 @@ const accountUrl = (path: string) => accountBase + path;
       {view === 'sign-in' && <form class="account-form" data-account-form="sign-in">
         <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
         <label>{copy.password}<input name="password" type="password" autocomplete="current-password" required /></label>
-        <div class="account-captcha" data-account-captcha></div>
         <button class="button button-primary" type="submit">{copy.signIn}</button>
         <p><a href={accountUrl('forgot-password/')}>{copy.forgotLink}</a></p>
         <p><a href={accountUrl('sign-up/')}>{copy.createLink}</a></p>
@@ -44,7 +43,6 @@ const accountUrl = (path: string) => accountBase + path;
         <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
         <label>{copy.password}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
         <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
-        <div class="account-captcha" data-account-captcha></div>
         <button class="button button-primary" type="submit">{copy.signUp}</button>
         <p><a href={accountUrl('sign-in/')}>{copy.signInLink}</a></p>
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
@@ -52,7 +50,6 @@ const accountUrl = (path: string) => accountBase + path;
 
       {view === 'forgot-password' && <form class="account-form" data-account-form="forgot-password">
         <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-        <div class="account-captcha" data-account-captcha></div>
         <button class="button button-primary" type="submit">{copy.sendReset}</button>
         <p><a href={accountUrl('sign-in/')}>{copy.back}</a></p>
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
@@ -89,8 +86,7 @@ const accountUrl = (path: string) => accountBase + path;
           <form class="account-form" data-account-form="email">
             <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
             <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
-            <div class="account-captcha" data-account-captcha></div>
-            <small>{copy.emailNote}</small>
+                <small>{copy.emailNote}</small>
             <button class="button button-quiet" type="submit">{copy.updateEmail}</button>
             <p class="account-message" data-account-message role="status" aria-live="polite"></p>
           </form>
@@ -98,8 +94,7 @@ const accountUrl = (path: string) => accountBase + path;
             <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
             <label>{copy.newPassword}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
             <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
-            <div class="account-captcha" data-account-captcha></div>
-            <button class="button button-quiet" type="submit">{copy.changePassword}</button>
+                <button class="button button-quiet" type="submit">{copy.changePassword}</button>
             <p class="account-message" data-account-message role="status" aria-live="polite"></p>
           </form>
         </section>
