@@ -223,7 +223,7 @@ function bindForms() {
         if (kind === 'sign-in') {
           const captchaToken = getCaptchaToken(form);
           if (!captchaToken) throw new Error(t.captchaRequired);
-          const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password }, { captchaToken });
+          const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password, options: { captchaToken } });
           if (error) throw error;
           window.location.assign(accountUrl());
           return;
@@ -285,9 +285,12 @@ function bindForms() {
           const { data: sessionData } = await supabase.auth.getSession();
           const user = sessionData.session?.user;
           if (!user?.email) throw new Error('Please sign in again.');
+          const captchaToken = getCaptchaToken(form);
+          if (!captchaToken) throw new Error(t.captchaRequired);
           const { error: reauthError } = await supabase.auth.signInWithPassword({
             email: user.email,
-            password: values.current_password
+            password: values.current_password,
+            options: { captchaToken }
           });
           if (reauthError) throw new Error('Your current password is incorrect.');
           if (kind === 'email') {
@@ -333,7 +336,7 @@ function bindForms() {
       } catch (error) {
         setMessage(form, error instanceof Error ? error.message : t.generic, false);
       } finally {
-        if (['sign-in', 'sign-up', 'forgot-password'].includes(kind)) resetCaptcha(form);
+        if (['sign-in', 'sign-up', 'forgot-password', 'email', 'password'].includes(kind)) resetCaptcha(form);
         setBusy(form, false);
       }
     });
