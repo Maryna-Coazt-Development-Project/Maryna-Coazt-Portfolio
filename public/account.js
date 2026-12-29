@@ -187,18 +187,32 @@ function bindAccountTabs() {
   const tabs = [...document.querySelectorAll('[data-account-tab]')];
   const panels = [...document.querySelectorAll('[data-account-panel]')];
   if (!tabs.length) return;
-  tabs.forEach(tab => {
+  const activateTab = tab => {
+    const selected = tab.dataset.accountTab;
+    tabs.forEach(item => {
+      const active = item === tab;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.accountPanel !== selected; });
+  };
+  tabs.forEach((tab, index) => {
     if (tab.dataset.ready === 'true') return;
     tab.dataset.ready = 'true';
-    tab.addEventListener('click', () => {
-      const selected = tab.dataset.accountTab;
-      tabs.forEach(item => {
-        const active = item === tab;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-selected', String(active));
-        item.tabIndex = active ? 0 : -1;
-      });
-      panels.forEach(panel => { panel.hidden = panel.dataset.accountPanel !== selected; });
+    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', event => {
+      const rtl = document.documentElement.dir === 'rtl';
+      let nextIndex = null;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (event.key === 'ArrowRight') nextIndex = (index + (rtl ? -1 : 1) + tabs.length) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index + (rtl ? 1 : -1) + tabs.length) % tabs.length;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activateTab(tabs[nextIndex]);
     });
   });
 }
