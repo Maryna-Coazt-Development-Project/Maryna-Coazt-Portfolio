@@ -310,7 +310,32 @@ const navItems = [
                   <button type="button" class="manage-back" data-manage-back>← Back to settings</button>
                   <h3 data-manage-detail-title></h3>
                   <p data-manage-detail-description></p>
-                  <p class="manage-detail-note">This setting will be configured in the next account implementation phase. No account changes are made from this preview.</p>
+                  <div class="manage-edit-form" data-manage-edit="username" hidden>
+                    <form class="account-form" data-manage-form="username">
+                      <label for="manage-username">Username<input id="manage-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" autocapitalize="off" spellcheck="false" required /></label>
+                      <small>3–24 characters. Start with a lowercase letter; use lowercase letters, numbers or underscores.</small>
+                      <button class="button button-primary" type="submit">Save username</button>
+                      <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
+                  <div class="manage-edit-form" data-manage-edit="display-name" hidden>
+                    <form class="account-form" data-manage-form="display-name">
+                      <label for="manage-display-name">Display Name<input id="manage-display-name" name="display_name" type="text" autocomplete="nickname" minlength="1" maxlength="50" required /></label>
+                      <small>Your display name can contain spaces and may be changed later.</small>
+                      <button class="button button-primary" type="submit">Save display name</button>
+                      <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
+                  <div class="manage-edit-form" data-manage-edit="email" hidden>
+                    <form class="account-form" data-manage-form="email">
+                      <label for="manage-email">New email address<input id="manage-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+                      <label for="manage-email-password">Current password<input id="manage-email-password" name="current_password" type="password" autocomplete="current-password" required /></label>
+                      <div class="account-captcha" data-account-captcha></div>
+                      <small>A confirmation link will be sent according to your Supabase email-change security settings. Your current email remains active until confirmation.</small>
+                      <button class="button button-primary" type="submit">Continue email change</button>
+                      <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
                 </section>
               </div>
             </div>
