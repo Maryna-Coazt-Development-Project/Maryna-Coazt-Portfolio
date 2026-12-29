@@ -13,7 +13,8 @@ const pages = [
   { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Gaya latar belakang', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
 
-  { route: 'account/index.html', label: 'account management', required: ['Pengurusan akaun', 'Nama paparan', 'Alamat e-mel', 'Keselamatan'] },
+  { route: 'account/index.html', label: 'account management', required: ['Pengurusan akaun', 'Main', 'Security', 'About Me', 'Member Since', 'Edit Profile', 'Alamat e-mel', 'Keselamatan'] },
+  { route: 'account/edit-profile/index.html', label: 'account profile editor', required: ['Edit Profile', 'Nama paparan', 'Username', 'About Me', 'Save changes', 'Upload picture', 'Upload banner'] },
   { route: 'account/sign-in/index.html', label: 'account sign-in', required: ['Log masuk', 'Alamat e-mel', 'Kata laluan', 'Lupa kata laluan?'] },
   { route: 'account/sign-up/index.html', label: 'account sign-up', required: ['Cipta akaun', 'Nama paparan', 'Sahkan kata laluan'] },
   { route: 'account/forgot-password/index.html', label: 'account recovery', required: ['Tetapkan semula kata laluan', 'Hantar pautan pemulihan'] },
