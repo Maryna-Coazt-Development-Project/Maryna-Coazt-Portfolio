@@ -1,7 +1,7 @@
 ---
 import AccountPage from '../../components/AccountPage.astro';
 export function getStaticPaths() {
-  const views = ['sign-in', 'sign-up', 'forgot-password', 'reset-password'] as const;
+  const views = ['sign-in', 'sign-up', 'forgot-password', 'reset-password', 'edit-profile'] as const;
   return views.map((view) => ({ params: { view }, props: { view } }));
 }
 const { view } = Astro.props;
