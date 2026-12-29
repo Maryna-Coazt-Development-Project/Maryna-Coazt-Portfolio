@@ -450,10 +450,6 @@ function initializeAccountWidget() {
       if (!/[a-z]/.test(values.password) || !/[A-Z]/.test(values.password) || !/[0-9]/.test(values.password) || !/[^A-Za-z0-9]/.test(values.password)) {
         throw new Error('Password must include lowercase, uppercase, a number and a symbol.');
       }
-      const captchaToken = getCaptchaToken(form);
-      if (!captchaToken) throw new Error(t.captchaRequired);
-      const { error: reauthError } = await supabase.auth.signInWithPassword({ email: user.email, password: values.current_password, options: { captchaToken } });
-      if (reauthError) throw new Error('Your current password is incorrect.');
       const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       if (assurance.error) throw assurance.error;
       if (assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
@@ -468,10 +464,12 @@ function initializeAccountWidget() {
         const verified = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: challenge.data.id, code });
         if (verified.error) throw verified.error;
       }
-      const { error } = await supabase.auth.updateUser({ password: values.password });
+      const { error } = await supabase.auth.updateUser({
+        password: values.password,
+        current_password: values.current_password
+      });
       if (error) throw error;
       form.reset();
-      resetCaptcha(form);
       setMessage(form, 'Password updated successfully.', true);
     } catch (error) {
       setMessage(form, error instanceof Error ? error.message : t.generic);
@@ -567,14 +565,6 @@ function initializeAccountWidget() {
           const newEmail = String(values.email || '').trim().toLowerCase();
           if (!newEmail || newEmail.length > 254) throw new Error('Enter a valid email address.');
           if (newEmail === String(session.user.email || '').toLowerCase()) throw new Error('Enter an email address different from your current one.');
-          const captchaToken = getCaptchaToken(form);
-          if (!captchaToken) throw new Error(t.captchaRequired);
-          const { error: reauthError } = await supabase.auth.signInWithPassword({
-            email: session.user.email,
-            password: values.current_password,
-            options: { captchaToken }
-          });
-          if (reauthError) throw new Error('Your current password is incorrect.');
           const { error } = await supabase.auth.updateUser({ email: newEmail });
           if (error) throw error;
           setMessage(form, t.emailSent, true);
@@ -583,7 +573,7 @@ function initializeAccountWidget() {
       } catch (error) {
         setMessage(form, error instanceof Error ? error.message : t.generic, false);
       } finally {
-        if (kind === 'email' || kind === 'disable-account' || kind === 'delete-account') resetCaptcha(form);
+        if (kind === 'disable-account' || kind === 'delete-account') resetCaptcha(form);
         setBusy(form, false);
       }
     });
@@ -780,14 +770,6 @@ function bindForms() {
           const { data: sessionData } = await supabase.auth.getSession();
           const user = sessionData.session?.user;
           if (!user?.email) throw new Error('Please sign in again.');
-          const captchaToken = getCaptchaToken(form);
-          if (!captchaToken) throw new Error(t.captchaRequired);
-          const { error: reauthError } = await supabase.auth.signInWithPassword({
-            email: user.email,
-            password: values.current_password,
-            options: { captchaToken }
-          });
-          if (reauthError) throw new Error('Your current password is incorrect.');
           if (kind === 'email') {
             const { error } = await supabase.auth.updateUser({ email: values.email });
             if (error) throw error;
@@ -796,7 +778,10 @@ function bindForms() {
           }
           if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
           if (values.password.length < 8) throw new Error(t.passwordShort);
-          const { error } = await supabase.auth.updateUser({ password: values.password });
+          const { error } = await supabase.auth.updateUser({
+            password: values.password,
+            current_password: values.current_password
+          });
           if (error) throw error;
           form.reset();
           setMessage(form, t.saved, true);
@@ -831,7 +816,7 @@ function bindForms() {
       } catch (error) {
         setMessage(form, error instanceof Error ? error.message : t.generic, false);
       } finally {
-        if (['sign-in', 'sign-up', 'forgot-password', 'email', 'password'].includes(kind)) resetCaptcha(form);
+        if (['sign-in', 'sign-up', 'forgot-password'].includes(kind)) resetCaptcha(form);
         setBusy(form, false);
       }
     });
