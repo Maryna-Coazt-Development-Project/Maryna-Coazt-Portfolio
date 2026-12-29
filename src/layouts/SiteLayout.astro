@@ -329,8 +329,6 @@ const navItems = [
                   <div class="manage-edit-form" data-manage-edit="email" hidden>
                     <form class="account-form" data-manage-form="email">
                       <label for="manage-email">New email address<input id="manage-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-                      <label for="manage-email-password">Current password<input id="manage-email-password" name="current_password" type="password" autocomplete="current-password" required /></label>
-                      <div class="account-captcha" data-account-captcha></div>
                       <small>A confirmation link will be sent according to your Supabase email-change security settings. Your current email remains active until confirmation.</small>
                       <button class="button button-primary" type="submit">Continue email change</button>
                       <p class="account-message" data-account-message role="status" aria-live="polite"></p>
@@ -339,7 +337,6 @@ const navItems = [
                   <div class="manage-edit-form" data-manage-edit="password" hidden>
                     <form class="account-form" data-manage-form="password">
                       <label for="manage-current-password">Current password<input id="manage-current-password" name="current_password" type="password" autocomplete="current-password" required /></label>
-                      <div class="account-captcha" data-account-captcha></div>
                       <label for="manage-new-password">New password<input id="manage-new-password" name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
                       <label for="manage-confirm-password">Confirm new password<input id="manage-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required /></label>
                       <small>Use at least 8 characters, including lowercase and uppercase letters, a number and a symbol.</small>
