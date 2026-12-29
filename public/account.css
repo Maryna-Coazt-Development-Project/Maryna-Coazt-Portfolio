@@ -96,3 +96,10 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 html[dir="rtl"] .manage-nav button,html[dir="rtl"] .manage-row{text-align:right}
 html[dir="rtl"] .manage-back{padding-left:12px;padding-right:0}
 @media(prefers-reduced-motion:reduce){.manage-dialog[open]{animation:none}}
+
+.manage-edit-form{margin-top:18px}
+.manage-edit-form[hidden]{display:none}
+.manage-edit-form .account-form{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.manage-edit-form .account-form small{line-height:1.55}
+.manage-edit-form .account-form button:disabled{opacity:.65;cursor:wait}
+.manage-edit-form .account-message{margin-top:2px}
