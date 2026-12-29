@@ -521,6 +521,46 @@ function initializeAccountWidget() {
           setMessage(form, t.saved, true);
           return;
         }
+        if (kind === 'disable-account' || kind === 'delete-account') {
+          const action = kind === 'disable-account' ? 'disable' : 'delete';
+          const expectedConfirmation = action === 'disable' ? 'DISABLE' : 'DELETE';
+          if (String(values.confirmation || '').trim() !== expectedConfirmation) {
+            throw new Error(`Type ${expectedConfirmation} exactly to confirm this action.`);
+          }
+          const captchaToken = getCaptchaToken(form);
+          if (!captchaToken) throw new Error(t.captchaRequired);
+          const { error: reauthError } = await supabase.auth.signInWithPassword({
+            email: session.user.email,
+            password: values.current_password,
+            options: { captchaToken }
+          });
+          if (reauthError) throw new Error('Your current password is incorrect.');
+          const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+          if (assurance.error) throw assurance.error;
+          if (assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
+            const factors = await supabase.auth.mfa.listFactors();
+            if (factors.error) throw factors.error;
+            const factor = factors.data.totp.find(item => item.status === 'verified');
+            if (!factor) throw new Error('Complete additional account verification before continuing.');
+            const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
+            if (challenge.error) throw challenge.error;
+            const code = window.prompt('Enter the 6-digit code from your authenticator app to confirm this action:');
+            if (!code || !/^[0-9]{6}$/.test(code)) throw new Error('A valid authenticator code is required.');
+            const verified = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: challenge.data.id, code });
+            if (verified.error) throw verified.error;
+          }
+          const { data: actionData, error: actionError } = await supabase.functions.invoke('mcdp-account-lifecycle', {
+            body: { action, confirmation: expectedConfirmation }
+          });
+          if (actionError) throw actionError;
+          if (!actionData?.success) throw new Error(actionData?.error || 'The account action could not be completed.');
+          setMessage(form, action === 'disable'
+            ? 'Your account has been disabled. An administrator must restore access.'
+            : 'Your account has been permanently deleted.', true);
+          await supabase.auth.signOut({ scope: 'local' });
+          window.setTimeout(() => window.location.assign(basePath + (root.lang === 'en' ? '' : root.lang + '/')), 900);
+          return;
+        }
         if (kind === 'email') {
           const newEmail = String(values.email || '').trim().toLowerCase();
           if (!newEmail || newEmail.length > 254) throw new Error('Enter a valid email address.');
@@ -541,7 +581,7 @@ function initializeAccountWidget() {
       } catch (error) {
         setMessage(form, error instanceof Error ? error.message : t.generic, false);
       } finally {
-        if (kind === 'email') resetCaptcha(form);
+        if (kind === 'email' || kind === 'disable-account' || kind === 'delete-account') resetCaptcha(form);
         setBusy(form, false);
       }
     });
