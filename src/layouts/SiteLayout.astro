@@ -154,10 +154,12 @@ const navItems = [
     <link rel="stylesheet" href={`${basePath}style.css`} />
     <link rel="stylesheet" href={`${basePath}responsive.css?v=nav-20261228-2`} />
     <link rel="stylesheet" href={`${basePath}design-system.css`} />
+    <link rel="stylesheet" href={`${basePath}account.css`} />
     <link rel="preload" as="image" href={`${basePath}assets/profiles/mcdp.webp`} />
     <script>import '../scripts/navigation.ts';</script>
     <script>import '../scripts/locale-links.ts';</script>
     <script src={`${basePath}script.js`} defer></script>
+    <script is:inline type="module" src={`${basePath}account.js`}></script>
     <script is:inline>
       (() => {
         if (!('serviceWorker' in navigator)) return;
@@ -250,6 +252,21 @@ const navItems = [
           <a href={item.href} data-i18n={item.key} aria-current={activePage === item.key ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
+      <div class="account-widget" data-account-widget>
+        <button class="account-trigger" type="button" data-account-trigger aria-label={isMalay ? 'Akaun' : isHindi ? 'खाता' : isArabic ? 'الحساب' : isChinese ? '账户' : 'Account'} aria-controls="mcdp-account-menu" aria-expanded="false">
+          <span class="account-avatar" data-account-avatar aria-hidden="true">M</span>
+        </button>
+        <div class="account-menu" id="mcdp-account-menu" data-account-menu hidden>
+          <div class="account-menu-user" data-account-user hidden>
+            <strong data-account-name>Member</strong>
+            <small data-account-email></small>
+          </div>
+          <a data-account-signed-out href={localizePath(`${basePath}account/sign-in/`, locale, basePath)}>{isMalay ? 'Log masuk' : isHindi ? 'साइन इन' : isArabic ? 'تسجيل الدخول' : isChinese ? '登录' : 'Sign In'}</a>
+          <a data-account-signed-out href={localizePath(`${basePath}account/sign-up/`, locale, basePath)}>{isMalay ? 'Daftar' : isHindi ? 'खाता बनाएँ' : isArabic ? 'إنشاء حساب' : isChinese ? '创建账户' : 'Sign Up'}</a>
+          <a data-account-signed-in href={localizePath(`${basePath}account/`, locale, basePath)} hidden>{isMalay ? 'Pengurusan akaun' : isHindi ? 'खाता प्रबंधन' : isArabic ? 'إدارة الحساب' : isChinese ? '账户管理' : 'Account Management'}</a>
+          <button type="button" data-account-signout data-account-signed-in hidden>{isMalay ? 'Log keluar' : isHindi ? 'साइन आउट' : isArabic ? 'تسجيل الخروج' : isChinese ? '退出登录' : 'Sign Out'}</button>
+        </div>
+      </div>
     </header>
     <div id="site-content"><slot /></div>
     <footer class="site-footer" aria-label={locale === 'ms' ? 'Pengaki rasmi MCDP' : isHindi ? 'MCDP का आधिकारिक फ़ुटर' : isArabic ? 'تذييل MCDP الرسمي' : isChinese ? 'MCDP 官方页脚' : 'Official MCDP footer'}>
