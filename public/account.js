@@ -104,7 +104,7 @@ function getAvatarUrl(path) {
 }
 async function getProfile(user) {
   const { data, error } = await supabase.from('profiles')
-    .select('display_name, avatar_path')
+    .select('username, display_name, avatar_path')
     .eq('id', user.id)
     .maybeSingle();
   if (error) throw error;
@@ -127,9 +127,22 @@ async function renderHeader(session) {
     return;
   }
   if (email) email.textContent = session.user.email || '';
+  const manageEmail = $('[data-manage-account-email]');
+  if (manageEmail) manageEmail.textContent = session.user.email || '';
+  const manageDialog = $('[data-manage-dialog]');
+  manageDialog?.querySelectorAll('[data-manage-section]').forEach(button => button.classList.toggle('is-active', button.dataset.manageSection === 'information'));
+  manageDialog?.querySelectorAll('[data-manage-panel]').forEach(panel => { panel.hidden = panel.dataset.managePanel !== 'information'; });
+  const manageDetail = $('[data-manage-detail]');
+  if (manageDetail) manageDetail.hidden = true;
   try {
     const profile = await getProfile(session.user);
     if (name) name.textContent = profile.display_name;
+    const usernameValue = $('[data-manage-value="username"]');
+    const displayValue = $('[data-manage-value="display-name"]');
+    const emailValue = $('[data-manage-value="email"]');
+    if (usernameValue) usernameValue.textContent = profile.username || 'Not set';
+    if (displayValue) displayValue.textContent = profile.display_name || 'Member';
+    if (emailValue) emailValue.textContent = session.user.email || '—';
     if (avatar) {
       const url = await getAvatarUrl(profile.avatar_path);
       avatar.innerHTML = '';
@@ -165,6 +178,46 @@ function initializeAccountWidget() {
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') close();
+  });
+  const manageDialog = $('[data-manage-dialog]');
+  const openManage = $('[data-account-manage-open]', widget);
+  openManage?.addEventListener('click', () => {
+    close();
+    if (manageDialog && typeof manageDialog.showModal === 'function') manageDialog.showModal();
+  });
+  $('[data-manage-close]')?.addEventListener('click', () => manageDialog?.close());
+  manageDialog?.addEventListener('click', event => {
+    if (event.target === manageDialog) manageDialog.close();
+  });
+  const detailPanel = $('[data-manage-detail]', manageDialog);
+  const showSection = section => {
+    manageDialog?.querySelectorAll('[data-manage-panel]').forEach(panel => { panel.hidden = panel.dataset.managePanel !== section; });
+    if (detailPanel) detailPanel.hidden = true;
+    manageDialog?.querySelectorAll('[data-manage-section]').forEach(button => button.classList.toggle('is-active', button.dataset.manageSection === section));
+  };
+  manageDialog?.querySelectorAll('[data-manage-section]').forEach(button => button.addEventListener('click', () => showSection(button.dataset.manageSection)));
+  const details = {
+    username: ['Username','Choose a unique username using 3–24 lowercase letters, numbers or underscores.'],
+    'display-name': ['Display Name','Change the name displayed on your MCDP profile.'],
+    email: ['Email','Update the email address associated with your account. A confirmation step is required.'],
+    password: ['Password','Change your password after confirming your current password.'],
+    passkey: ['Passkey','Passkeys are not enabled in this account interface yet. Availability must be verified before setup.'],
+    authentication: ['Authentication','Review additional sign-in verification methods and multi-factor authentication.'],
+    'disable-account': ['Disable Account','Temporarily deactivate your account. This is separate from permanent deletion.'],
+    'delete-account': ['Delete Account','Permanently delete your account after identity verification and explicit confirmation.']
+  };
+  manageDialog?.querySelectorAll('[data-manage-setting]').forEach(button => button.addEventListener('click', () => {
+    const detail = details[button.dataset.manageSetting];
+    if (!detail || !detailPanel) return;
+    $('[data-manage-detail-title]', detailPanel).textContent = detail[0];
+    $('[data-manage-detail-description]', detailPanel).textContent = detail[1];
+    manageDialog.querySelectorAll('[data-manage-panel]').forEach(panel => { panel.hidden = true; });
+    detailPanel.hidden = false;
+    manageDialog.querySelectorAll('[data-manage-section]').forEach(nav => nav.classList.remove('is-active'));
+  }));
+  $('[data-manage-back]', manageDialog)?.addEventListener('click', () => {
+    const active = manageDialog.querySelector('[data-manage-section].is-active')?.dataset.manageSection || 'information';
+    showSection(active);
   });
   $('[data-account-signout]', widget)?.addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
