@@ -1,0 +1,283 @@
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
+
+const SUPABASE_URL = 'https://cobuiispbwqilatkukbp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9pGk6MRO_UjN3kwrpyXdcA_xQE-snTQ';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+const root = document.documentElement;
+const basePath = root.dataset.basePath || '/Maryna-Coazt-Portfolio/';
+const locale = root.lang || 'en';
+const accountBase = basePath + (locale === 'en' ? '' : locale + '/') + 'account/';
+const accountUrl = (view = '') => accountBase + (view ? view + '/' : '');
+const $ = (selector, scope = document) => scope.querySelector(selector);
+
+const messages = {
+  en: { generic:'Something went wrong. Please try again.', checkEmail:'Check your inbox for the confirmation link. You can sign in after confirming your email.', resetSent:'If an account exists for that email, a recovery link will be sent.', passwordMismatch:'The passwords do not match.', passwordShort:'Use at least 8 characters.', saved:'Your changes have been saved.', emailSent:'A confirmation link has been sent to your new email address.', avatarInvalid:'Choose a PNG, JPG or WebP image no larger than 2 MB.', signedOut:'You have been signed out.' },
+  ms: { generic:'Ralat berlaku. Sila cuba lagi.', checkEmail:'Semak peti masuk anda untuk pautan pengesahan. Anda boleh log masuk selepas mengesahkan e-mel.', resetSent:'Jika akaun wujud untuk e-mel tersebut, pautan pemulihan akan dihantar.', passwordMismatch:'Kata laluan tidak sepadan.', passwordShort:'Gunakan sekurang-kurangnya 8 aksara.', saved:'Perubahan anda telah disimpan.', emailSent:'Pautan pengesahan telah dihantar ke alamat e-mel baharu anda.', avatarInvalid:'Pilih imej PNG, JPG atau WebP yang tidak melebihi 2 MB.', signedOut:'Anda telah log keluar.' },
+  hi: { generic:'कुछ गलत हुआ। कृपया फिर से प्रयास करें।', checkEmail:'पुष्टि लिंक के लिए अपना इनबॉक्स देखें। ईमेल की पुष्टि के बाद आप साइन इन कर सकते हैं।', resetSent:'यदि उस ईमेल के लिए खाता मौजूद है, तो रिकवरी लिंक भेजा जाएगा।', passwordMismatch:'पासवर्ड मेल नहीं खाते।', passwordShort:'कम से कम 8 अक्षरों का उपयोग करें।', saved:'आपके परिवर्तन सहेज लिए गए हैं।', emailSent:'आपके नए ईमेल पते पर पुष्टि लिंक भेज दिया गया है।', avatarInvalid:'2 MB से छोटी PNG, JPG या WebP छवि चुनें।', signedOut:'आप साइन आउट हो गए हैं।' },
+  ar: { generic:'حدث خطأ. يرجى المحاولة مرة أخرى.', checkEmail:'تحقق من بريدك الوارد للحصول على رابط التأكيد. يمكنك تسجيل الدخول بعد تأكيد بريدك الإلكتروني.', resetSent:'إذا كان هناك حساب بهذا البريد، فسيتم إرسال رابط الاسترداد.', passwordMismatch:'كلمتا المرور غير متطابقتين.', passwordShort:'استخدم 8 أحرف على الأقل.', saved:'تم حفظ التغييرات.', emailSent:'تم إرسال رابط تأكيد إلى بريدك الإلكتروني الجديد.', avatarInvalid:'اختر صورة PNG أو JPG أو WebP لا يتجاوز حجمها 2 ميغابايت.', signedOut:'تم تسجيل خروجك.' },
+  zh: { generic:'发生错误，请重试。', checkEmail:'请检查收件箱中的确认链接。确认邮箱后即可登录。', resetSent:'如果该邮箱存在账户，系统将发送恢复链接。', passwordMismatch:'两次输入的密码不一致。', passwordShort:'请至少使用 8 个字符。', saved:'更改已保存。', emailSent:'确认链接已发送到你的新邮箱。', avatarInvalid:'请选择不超过 2 MB 的 PNG、JPG 或 WebP 图片。', signedOut:'你已退出登录。' }
+};
+const t = messages[locale] || messages.en;
+
+function setMessage(form, message, success = false) {
+  const target = $('[data-account-message]', form);
+  if (!target) return;
+  target.textContent = message || '';
+  target.dataset.state = success ? 'success' : 'error';
+}
+function setPageMessage(message, success = false) {
+  const target = $('[data-account-page-message]');
+  if (!target) return;
+  target.hidden = !message;
+  target.textContent = message || '';
+  target.dataset.state = success ? 'success' : 'error';
+}
+function setBusy(form, busy) {
+  const button = $('button[type="submit"]', form);
+  if (!button) return;
+  if (!button.dataset.label) button.dataset.label = button.textContent || 'Submit';
+  button.disabled = busy;
+  button.textContent = busy ? 'Please wait…' : button.dataset.label;
+}
+function getFormValues(form) {
+  return Object.fromEntries(new FormData(form).entries());
+}
+function getAvatarUrl(path) {
+  if (!path) return Promise.resolve(null);
+  return supabase.storage.from('avatars').createSignedUrl(path, 3600)
+    .then(({ data, error }) => error ? null : data?.signedUrl || null);
+}
+async function getProfile(user) {
+  const { data, error } = await supabase.from('profiles')
+    .select('display_name, avatar_path')
+    .eq('id', user.id)
+    .maybeSingle();
+  if (error) throw error;
+  return data || { display_name: user.user_metadata?.display_name || 'Member', avatar_path: null };
+}
+async function renderHeader(session) {
+  const widget = $('[data-account-widget]');
+  if (!widget) return;
+  const signedOutLinks = widget.querySelectorAll('[data-account-signed-out]');
+  const signedInLinks = widget.querySelectorAll('[data-account-signed-in]');
+  const userPanel = $('[data-account-user]', widget);
+  const name = $('[data-account-name]', widget);
+  const email = $('[data-account-email]', widget);
+  const avatar = $('[data-account-avatar]', widget);
+  signedOutLinks.forEach(el => { el.hidden = Boolean(session); });
+  signedInLinks.forEach(el => { el.hidden = !session; });
+  if (userPanel) userPanel.hidden = !session;
+  if (!session) {
+    if (avatar) avatar.textContent = 'M';
+    return;
+  }
+  if (email) email.textContent = session.user.email || '';
+  try {
+    const profile = await getProfile(session.user);
+    if (name) name.textContent = profile.display_name;
+    if (avatar) {
+      const url = await getAvatarUrl(profile.avatar_path);
+      avatar.innerHTML = '';
+      if (url) {
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = '';
+        avatar.append(image);
+      } else avatar.textContent = (profile.display_name || 'M').trim().charAt(0).toUpperCase();
+    }
+  } catch {
+    if (name) name.textContent = session.user.email || 'Member';
+  }
+}
+function initializeAccountWidget() {
+  const widget = $('[data-account-widget]');
+  if (!widget || widget.dataset.ready === 'true') return;
+  widget.dataset.ready = 'true';
+  const trigger = $('[data-account-trigger]', widget);
+  const menu = $('[data-account-menu]', widget);
+  const close = () => {
+    if (!trigger || !menu) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+  };
+  trigger?.addEventListener('click', () => {
+    const open = trigger.getAttribute('aria-expanded') !== 'true';
+    trigger.setAttribute('aria-expanded', String(open));
+    if (menu) menu.hidden = !open;
+  });
+  document.addEventListener('pointerdown', event => {
+    if (menu && !widget.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') close();
+  });
+  $('[data-account-signout]', widget)?.addEventListener('click', async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) return;
+    window.location.assign(basePath);
+  });
+}
+async function loadManagementPage(session) {
+  const panel = $('[data-account-management]');
+  if (!panel) return;
+  if (!session) {
+    window.location.replace(accountUrl('sign-in'));
+    return;
+  }
+  panel.hidden = false;
+  const user = session.user;
+  const profile = await getProfile(user);
+  const nameInput = $('[data-account-form="profile"] [name="display_name"]');
+  if (nameInput) nameInput.value = profile.display_name || '';
+  const emailInput = $('[data-account-form="email"] [name="email"]');
+  if (emailInput) emailInput.value = user.email || '';
+  const profileName = $('[data-profile-name]');
+  const profileEmail = $('[data-profile-email]');
+  if (profileName) profileName.textContent = profile.display_name || 'Member';
+  if (profileEmail) profileEmail.textContent = user.email || '';
+  const avatar = $('[data-profile-avatar]');
+  const avatarUrl = await getAvatarUrl(profile.avatar_path);
+  if (avatar && avatarUrl) avatar.src = avatarUrl;
+  else if (avatar) avatar.removeAttribute('src');
+}
+function bindForms() {
+  document.querySelectorAll('form[data-account-form]').forEach(form => {
+    if (form.dataset.ready === 'true') return;
+    form.dataset.ready = 'true';
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      setMessage(form, '');
+      setBusy(form, true);
+      const values = getFormValues(form);
+      try {
+        const kind = form.dataset.accountForm;
+        if (kind === 'sign-in') {
+          const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password });
+          if (error) throw error;
+          window.location.assign(accountUrl());
+          return;
+        }
+        if (kind === 'sign-up') {
+          if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
+          if (values.password.length < 8) throw new Error(t.passwordShort);
+          const { error } = await supabase.auth.signUp({
+            email: values.email,
+            password: values.password,
+            options: {
+              data: { display_name: values.display_name.trim() },
+              emailRedirectTo: window.location.origin + accountUrl()
+            }
+          });
+          if (error) throw error;
+          setMessage(form, t.checkEmail, true);
+          return;
+        }
+        if (kind === 'forgot-password') {
+          const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
+            redirectTo: window.location.origin + accountUrl('reset-password')
+          });
+          if (error) throw error;
+          setMessage(form, t.resetSent, true);
+          return;
+        }
+        if (kind === 'reset-password') {
+          if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
+          if (values.password.length < 8) throw new Error(t.passwordShort);
+          const { data: sessionData } = await supabase.auth.getSession();
+          if (!sessionData.session) throw new Error('Open the password recovery link from your email first.');
+          const { error } = await supabase.auth.updateUser({ password: values.password });
+          if (error) throw error;
+          setMessage(form, t.saved, true);
+          window.setTimeout(() => window.location.assign(accountUrl('sign-in')), 1300);
+          return;
+        }
+        if (kind === 'profile') {
+          const { data: sessionData } = await supabase.auth.getSession();
+          if (!sessionData.session) throw new Error('Please sign in again.');
+          const displayName = values.display_name.trim();
+          const { error } = await supabase.from('profiles').update({ display_name: displayName })
+            .eq('id', sessionData.session.user.id);
+          if (error) throw error;
+          const { data: refreshed } = await supabase.auth.getUser();
+          await renderHeader(sessionData.session);
+          const profileName = $('[data-profile-name]');
+          if (profileName) profileName.textContent = displayName;
+          setMessage(form, t.saved, true);
+          return;
+        }
+        if (kind === 'email' || kind === 'password') {
+          const { data: sessionData } = await supabase.auth.getSession();
+          const user = sessionData.session?.user;
+          if (!user?.email) throw new Error('Please sign in again.');
+          const { error: reauthError } = await supabase.auth.signInWithPassword({
+            email: user.email,
+            password: values.current_password
+          });
+          if (reauthError) throw new Error('Your current password is incorrect.');
+          if (kind === 'email') {
+            const { error } = await supabase.auth.updateUser({ email: values.email });
+            if (error) throw error;
+            setMessage(form, t.emailSent, true);
+            return;
+          }
+          if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
+          if (values.password.length < 8) throw new Error(t.passwordShort);
+          const { error } = await supabase.auth.updateUser({ password: values.password });
+          if (error) throw error;
+          form.reset();
+          setMessage(form, t.saved, true);
+          return;
+        }
+        if (kind === 'avatar') {
+          const file = values.avatar;
+          if (!(file instanceof File) || !file.size) throw new Error('Choose an image to upload.');
+          if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) throw new Error(t.avatarInvalid);
+          const { data: sessionData } = await supabase.auth.getSession();
+          const user = sessionData.session?.user;
+          if (!user) throw new Error('Please sign in again.');
+          const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+          const path = user.id + '/' + crypto.randomUUID() + '.' + extension;
+          const { error: uploadError } = await supabase.storage.from('avatars').upload(path, file, {
+            contentType: file.type,
+            upsert: false
+          });
+          if (uploadError) throw uploadError;
+          const { error: profileError } = await supabase.from('profiles').update({ avatar_path: path }).eq('id', user.id);
+          if (profileError) {
+            await supabase.storage.from('avatars').remove([path]);
+            throw profileError;
+          }
+          const url = await getAvatarUrl(path);
+          const avatar = $('[data-profile-avatar]');
+          if (avatar && url) avatar.src = url;
+          await renderHeader(sessionData.session);
+          form.reset();
+          setMessage(form, t.saved, true);
+        }
+      } catch (error) {
+        setMessage(form, error instanceof Error ? error.message : t.generic, false);
+      } finally {
+        setBusy(form, false);
+      }
+    });
+  });
+}
+async function initializeAccount() {
+  initializeAccountWidget();
+  bindForms();
+  const { data } = await supabase.auth.getSession();
+  await renderHeader(data.session);
+  await loadManagementPage(data.session);
+  supabase.auth.onAuthStateChange((_event, session) => {
+    renderHeader(session);
+    if (!session && $('[data-account-management]')) {
+      window.location.replace(accountUrl('sign-in'));
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', initializeAccount, { once: true });
+document.addEventListener('astro:page-load', initializeAccount);
+if (document.readyState !== 'loading') initializeAccount();
