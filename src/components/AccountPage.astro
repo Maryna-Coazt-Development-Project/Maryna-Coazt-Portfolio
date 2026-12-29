@@ -103,7 +103,7 @@ const accountUrl = (path: string) => accountBase + path;
             <div class="account-profile-avatar"><img data-profile-avatar alt="Profile picture" /><span data-profile-avatar-fallback>M</span></div>
             <div class="account-profile-names">
               <h2 data-profile-name>Member</h2>
-              <p data-profile-username>@username</p>
+              <p data-profile-username>{copy.usernameNotSet}</p>
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ const accountUrl = (path: string) => accountBase + path;
         </div>
         <nav class="account-tabs" aria-label={copy.profile} role="tablist">
           <button type="button" class="account-tab is-active" id="account-tab-main" role="tab" aria-selected="true" aria-controls="account-panel-main" data-account-tab="main">{copy.main}</button>
-          <button type="button" class="account-tab" id="account-tab-security" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security">Security</button>
+          <button type="button" class="account-tab" id="account-tab-security" role="tab" aria-selected="false" aria-controls="account-panel-security" data-account-tab="security">{copy.security}</button>
         </nav>
         <section class="account-tab-panel account-main-panel" id="account-panel-main" role="tabpanel" aria-labelledby="account-tab-main" data-account-panel="main">
           <article class="account-info-card">
