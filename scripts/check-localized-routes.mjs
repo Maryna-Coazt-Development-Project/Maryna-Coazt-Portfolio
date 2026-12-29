@@ -17,6 +17,7 @@ const routes = [
   ['appearance settings', 'settings/appearance/index.html'],
   ['accessibility settings', 'settings/accessibility/index.html'],
   ['account management', 'account/index.html'],
+  ['account profile editor', 'account/edit-profile/index.html'],
   ['account sign-in', 'account/sign-in/index.html'],
   ['account sign-up', 'account/sign-up/index.html'],
   ['account password recovery', 'account/forgot-password/index.html'],
