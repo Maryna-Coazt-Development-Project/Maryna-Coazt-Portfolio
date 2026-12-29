@@ -210,8 +210,8 @@ function initializeAccountWidget() {
     'display-name': ['Display Name','Change the name displayed on your MCDP profile.'],
     email: ['Email','Update the email address associated with your account. A confirmation step is required.'],
     password: ['Password','Change your password after confirming your current password.'],
-    passkey: ['Passkey','Passkeys are not enabled in this account interface yet. Availability must be verified before setup.'],
-    authentication: ['Authentication','Review additional sign-in verification methods and multi-factor authentication.'],
+    passkey: ['Passkey','Register, review and remove passkeys for this account. Supabase project-level WebAuthn configuration is required.'],
+    authentication: ['Authentication','Set up or remove an authenticator app and use its time-based codes for additional sign-in verification.'],
     'disable-account': ['Disable Account','Temporarily deactivate your account. This is separate from permanent deletion.'],
     'delete-account': ['Delete Account','Permanently delete your account after identity verification and explicit confirmation.']
   };
@@ -271,6 +271,8 @@ function initializeAccountWidget() {
     try {
       const { data, error } = await supabase.auth.passkey.list();
       if (error) throw error;
+      const passkeyValue = $('[data-manage-value="passkey"]');
+      if (passkeyValue) passkeyValue.textContent = data?.length ? String(data.length) + (data.length === 1 ? ' passkey' : ' passkeys') : 'Not configured';
       if (!data?.length) {
         list.textContent = 'No passkeys registered for this account.';
         return;
