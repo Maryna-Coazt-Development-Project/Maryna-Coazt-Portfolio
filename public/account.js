@@ -56,6 +56,7 @@ function initializeCaptcha() {
       const widgetId = api.render(container, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'auto',
+        appearance: 'interaction-only',
         callback: token => { container.dataset.token = token; },
         'expired-callback': () => { container.dataset.token = ''; },
         'error-callback': () => { container.dataset.token = ''; }
