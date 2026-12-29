@@ -29,7 +29,7 @@ function loadTurnstileApi() {
   if (window.turnstile) return Promise.resolve(window.turnstile);
   if (turnstilePromise) return turnstilePromise;
   turnstilePromise = new Promise((resolve, reject) => {
-    let script = document.querySelector('script[data-mcdp-account-turnstile]');
+    let script = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
     if (!script) {
       script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
