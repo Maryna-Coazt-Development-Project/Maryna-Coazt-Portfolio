@@ -53,11 +53,11 @@ function getAvatarUrl(path) {
 }
 async function getProfile(user) {
   const { data, error } = await supabase.from('profiles')
-    .select('display_name, avatar_path')
+    .select('display_name, username, bio, avatar_path, banner_path, created_at')
     .eq('id', user.id)
     .maybeSingle();
   if (error) throw error;
-  return data || { display_name: user.user_metadata?.display_name || 'Member', avatar_path: null };
+  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, avatar_path: null, banner_path: null, created_at: user.created_at };
 }
 async function renderHeader(session) {
   const widget = $('[data-account-widget]');
@@ -136,13 +136,70 @@ async function loadManagementPage(session) {
   const emailInput = $('[data-account-form="email"] [name="email"]');
   if (emailInput) emailInput.value = user.email || '';
   const profileName = $('[data-profile-name]');
+  const editorName = $('[data-profile-editor-name]');
   const profileEmail = $('[data-profile-email]');
+  const username = $('[data-profile-username]');
+  const bio = $('[data-profile-bio]');
+  const memberSince = $('[data-profile-member-since]');
   if (profileName) profileName.textContent = profile.display_name || 'Member';
+  if (editorName) editorName.textContent = profile.display_name || 'Member';
   if (profileEmail) profileEmail.textContent = user.email || '';
-  const avatar = $('[data-profile-avatar]');
+  if (username) username.textContent = profile.username ? '@' + profile.username : '@username not set';
+  if (bio) bio.textContent = profile.bio || 'No biography added yet.';
+  if (memberSince) {
+    const joined = profile.created_at || user.created_at;
+    if (joined) {
+      const date = new Date(joined);
+      memberSince.dateTime = date.toISOString();
+      memberSince.textContent = new Intl.DateTimeFormat(locale, { day:'numeric', month:'short', year:'numeric' }).format(date);
+    }
+  }
   const avatarUrl = await getAvatarUrl(profile.avatar_path);
-  if (avatar && avatarUrl) avatar.src = avatarUrl;
-  else if (avatar) avatar.removeAttribute('src');
+  document.querySelectorAll('[data-profile-avatar], [data-profile-avatar-preview]').forEach(avatar => {
+    if (avatarUrl) { avatar.src = avatarUrl; avatar.hidden = false; }
+    else { avatar.removeAttribute('src'); avatar.hidden = true; }
+  });
+  const fallback = $('[data-profile-avatar-fallback]');
+  if (fallback) fallback.textContent = (profile.display_name || 'M').trim().charAt(0).toUpperCase();
+  const banner = $('[data-profile-banner]');
+  const bannerUrl = await getAvatarUrl(profile.banner_path);
+  if (banner) {
+    if (bannerUrl) { banner.src = bannerUrl; banner.hidden = false; }
+    else { banner.removeAttribute('src'); banner.hidden = true; }
+  }
+}
+function bindAccountTabs() {
+  const tabs = [...document.querySelectorAll('[data-account-tab]')];
+  const panels = [...document.querySelectorAll('[data-account-panel]')];
+  if (!tabs.length) return;
+  tabs.forEach(tab => {
+    if (tab.dataset.ready === 'true') return;
+    tab.dataset.ready = 'true';
+    tab.addEventListener('click', () => {
+      const selected = tab.dataset.accountTab;
+      tabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(panel => { panel.hidden = panel.dataset.accountPanel !== selected; });
+    });
+  });
+}
+function bindProfileEditor() {
+  const editor = $('[data-profile-editor]');
+  const open = $('[data-profile-edit-toggle]');
+  const close = $('[data-profile-edit-close]');
+  if (!editor || !open || open.dataset.ready === 'true') return;
+  open.dataset.ready = 'true';
+  const setOpen = value => {
+    editor.hidden = !value;
+    open.setAttribute('aria-expanded', String(value));
+    if (value) editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  open.addEventListener('click', () => setOpen(editor.hidden));
+  close?.addEventListener('click', () => setOpen(false));
 }
 function bindPageSignOut() {
   const button = $('[data-account-page-signout]');
@@ -219,7 +276,9 @@ function bindForms() {
           if (error) throw error;
           await renderHeader(sessionData.session);
           const profileName = $('[data-profile-name]');
+          const editorName = $('[data-profile-editor-name]');
           if (profileName) profileName.textContent = displayName;
+          if (editorName) editorName.textContent = displayName;
           setMessage(form, t.saved, true);
           return;
         }
@@ -266,8 +325,9 @@ function bindForms() {
             throw profileError;
           }
           const url = await getAvatarUrl(path);
-          const avatar = $('[data-profile-avatar]');
-          if (avatar && url) avatar.src = url;
+          document.querySelectorAll('[data-profile-avatar], [data-profile-avatar-preview]').forEach(avatar => { if (url) { avatar.src = url; avatar.hidden = false; } });
+          const fallback = $('[data-profile-avatar-fallback]');
+          if (fallback) fallback.hidden = Boolean(url);
           await renderHeader(sessionData.session);
           form.reset();
           setMessage(form, t.saved, true);
@@ -283,6 +343,8 @@ function bindForms() {
 async function initializeAccount() {
   initializeAccountWidget();
   bindPageSignOut();
+  bindAccountTabs();
+  bindProfileEditor();
   bindForms();
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
