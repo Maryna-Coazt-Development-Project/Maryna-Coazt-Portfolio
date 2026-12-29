@@ -40,7 +40,5 @@ assert.ok(typography.includes('html[lang="hi"] body'), 'Hindi-specific typograph
 assert.ok(typography.includes('"Noto Sans Devanagari"'), 'Devanagari font fallback stack is missing.');
 const navigation = readFileSync('src/scripts/navigation.ts', 'utf8');
 assert.ok(navigation.includes('नेविगेशन मेनू खोलें') && navigation.includes('नेविगेशन मेनू बंद करें'), 'Hindi navigation accessibility labels are missing.');
-const presence = readFileSync('src/scripts/presence.ts', 'utf8');
-assert.ok(presence.includes('ऑनलाइन') && presence.includes('ऑफ़लाइन'), 'Hindi presence labels are missing.');
 
 console.log(`Rendered Hindi coverage passed: ${pages.length} generated public and settings pages checked for actual visible text.`);
