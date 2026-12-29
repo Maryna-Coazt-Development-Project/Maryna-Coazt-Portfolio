@@ -5,9 +5,9 @@ import { join } from 'node:path';
 const pages = [
   { route: 'index.html', label: 'homepage', required: ['Membangunkan projek,', 'Tiga bahagian.', 'Individu di sebalik', 'Alti', 'Unbreakilo', 'Sameer', 'RayGaming', '1ts_alticraft', 'unbreakilo', 'ng.whoknowsme', 'raygaming0729', 'Terokai MCDP'] },
   { route: 'about.html/index.html', label: 'about', required: ['Terokai direktori pelayan Discord', 'TENTANG KAMI', 'STANDARD & PRINSIP KAMI', 'Visi Kami', 'Misi Kami'] },
-  { route: 'history.html/index.html', label: 'history', required: ['Sejarah', 'Maryna Coazt.', 'REKOD PERKEMBANGAN KAMI', 'Akhir 2026 – Kini', 'DITUBUHKAN 2026'] },
-  { route: 'discord.html/index.html', label: 'Discord', required: ['komuniti.', 'TENTANG PELAYAN', 'PENGURUSAN', 'PENGASAS', 'PEMILIK BERSAMA'], requiredAttributes: ['placeholder="Cari jawatan, jabatan atau individu..."'] },
-  { route: 'github.html/index.html', label: 'development', required: ['Idea menjadi', 'projek.', 'BAHAGIAN PEMBANGUNAN', 'PENGENDALIAN LAMAN WEB'] },
+  { route: 'history.html/index.html', label: 'history', required: ['MCDP / ARKIB SEJARAH', 'REKOD PERKEMBANGAN KAMI', 'Satu komuniti. Pelbagai identiti.', 'Terokai garis masa', 'DITUBUHKAN 2026'] },
+  { route: 'discord.html/index.html', label: 'Discord', required: ['MCDP / KOMUNITI', 'KOMUNITI RASMI', 'Pelayan sokongan untuk setiap projek', 'Sertai Komuniti Discord Kami'] },
+  { route: 'github.html/index.html', label: 'development', required: ['PEMBANGUNAN', 'PENGHASILAN INTERAKTIF', 'PENGENDALIAN LAMAN WEB', 'Lawati Organisasi GitHub'] },
   { route: 'member.html/index.html', label: 'member profile', required: ['Memuatkan profil ahli', 'PROFIL AHLI', 'Profil', 'tidak tersedia.', 'Diterbitkan oleh ahli'] },
   { route: 'settings/index.html', label: 'settings', required: ['Tetapan', 'Keutamaan Umum', 'Penampilan', 'Kebolehcapaian'] },
   { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda'], requiredAttributes: ['aria-label="Bahasa yang tersedia"'] },
