@@ -109,7 +109,6 @@ const navItems = [
     <script is:inline>
       (() => {
         const verificationKey = 'mcdp-turnstile-verified-until';
-        const verificationDuration = 60 * 60 * 1000;
         try {
           const verifiedUntil = Number(localStorage.getItem(verificationKey) || 0);
           if (!Number.isFinite(verifiedUntil) || verifiedUntil <= Date.now()) {
