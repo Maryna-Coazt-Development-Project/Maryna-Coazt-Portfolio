@@ -16,6 +16,11 @@ const msMetadata: Record<string, PageMetadata> = {
   '/settings/language/': { title: 'Bahasa | MCDP', description: 'Pilih bahasa yang digunakan di seluruh laman web MCDP.' },
   '/settings/appearance/': { title: 'Penampilan | MCDP', description: 'Sesuaikan rupa laman web MCDP pada peranti anda.' },
   '/settings/accessibility/': { title: 'Kebolehcapaian | MCDP', description: 'Terokai pilihan kebolehcapaian untuk menjadikan laman web MCDP lebih mudah digunakan.' },
+  '/account/': { title: 'Pengurusan akaun | MCDP', description: 'Urus akaun dan profil MCDP anda.' },
+  '/account/sign-in/': { title: 'Log masuk | MCDP', description: 'Urus akaun dan profil MCDP anda.' },
+  '/account/sign-up/': { title: 'Cipta akaun | MCDP', description: 'Urus akaun dan profil MCDP anda.' },
+  '/account/forgot-password/': { title: 'Tetapkan semula kata laluan | MCDP', description: 'Urus akaun dan profil MCDP anda.' },
+  '/account/reset-password/': { title: 'Pilih kata laluan baharu | MCDP', description: 'Urus akaun dan profil MCDP anda.' },
 };
 
 const hiMetadata: Record<string, PageMetadata> = {
@@ -32,6 +37,11 @@ const hiMetadata: Record<string, PageMetadata> = {
   '/settings/language/': { title: 'भाषा | MCDP', description: 'MCDP वेबसाइट के सभी पृष्ठों में उपयोग की जाने वाली भाषा चुनें।' },
   '/settings/appearance/': { title: 'रूप-रंग | MCDP', description: 'अपने डिवाइस पर MCDP वेबसाइट का रूप अनुकूलित करें।' },
   '/settings/accessibility/': { title: 'सुगम्यता | MCDP', description: 'MCDP वेबसाइट को उपयोग में आसान बनाने वाले सुगम्यता विकल्प देखें।' },
+  '/account/': { title: 'खाता प्रबंधन | MCDP', description: 'अपने MCDP खाते और प्रोफ़ाइल का प्रबंधन करें।' },
+  '/account/sign-in/': { title: 'साइन इन | MCDP', description: 'अपने MCDP खाते और प्रोफ़ाइल का प्रबंधन करें।' },
+  '/account/sign-up/': { title: 'खाता बनाएँ | MCDP', description: 'अपने MCDP खाते और प्रोफ़ाइल का प्रबंधन करें।' },
+  '/account/forgot-password/': { title: 'पासवर्ड रीसेट करें | MCDP', description: 'अपने MCDP खाते और प्रोफ़ाइल का प्रबंधन करें।' },
+  '/account/reset-password/': { title: 'नया पासवर्ड चुनें | MCDP', description: 'अपने MCDP खाते और प्रोफ़ाइल का प्रबंधन करें।' },
 };
 
 const arMetadata: Record<string, PageMetadata> = {
@@ -48,6 +58,11 @@ const arMetadata: Record<string, PageMetadata> = {
   '/settings/language/': { title: 'اللغة | MCDP', description: 'اختر اللغة المستخدمة في جميع صفحات موقع MCDP.' },
   '/settings/appearance/': { title: 'المظهر | MCDP', description: 'خصّص مظهر موقع MCDP على جهازك.' },
   '/settings/accessibility/': { title: 'إمكانية الوصول | MCDP', description: 'استكشف خيارات إمكانية الوصول لتسهيل استخدام موقع MCDP.' },
+  '/account/': { title: 'إدارة الحساب | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.' },
+  '/account/sign-in/': { title: 'تسجيل الدخول | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.' },
+  '/account/sign-up/': { title: 'إنشاء حساب | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.' },
+  '/account/forgot-password/': { title: 'إعادة تعيين كلمة المرور | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.' },
+  '/account/reset-password/': { title: 'اختر كلمة مرور جديدة | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.' },
 };
 
 const zhMetadata: Record<string, PageMetadata> = {
@@ -64,6 +79,11 @@ const zhMetadata: Record<string, PageMetadata> = {
   '/settings/language/': { title: '语言 | MCDP', description: '选择 MCDP 网站各页面使用的语言。' },
   '/settings/appearance/': { title: '外观 | MCDP', description: '自定义 MCDP 网站在此设备上的显示方式。' },
   '/settings/accessibility/': { title: '无障碍 | MCDP', description: '查看让 MCDP 网站更易于使用的无障碍选项。' },
+  '/account/': { title: '账户管理 | MCDP', description: '管理你的 MCDP 账户和个人资料。' },
+  '/account/sign-in/': { title: '登录 | MCDP', description: '管理你的 MCDP 账户和个人资料。' },
+  '/account/sign-up/': { title: '创建账户 | MCDP', description: '管理你的 MCDP 账户和个人资料。' },
+  '/account/forgot-password/': { title: '重置密码 | MCDP', description: '管理你的 MCDP 账户和个人资料。' },
+  '/account/reset-password/': { title: '设置新密码 | MCDP', description: '管理你的 MCDP 账户和个人资料。' },
 };
 
 export function getPageMetadata(locale: Locale, pathname: string, fallback: PageMetadata): PageMetadata {
