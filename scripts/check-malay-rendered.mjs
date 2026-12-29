@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const pages = [
   { route: 'index.html', label: 'homepage', required: ['Membangunkan projek,', 'Tiga bahagian.', 'Individu di sebalik', 'Alti', 'Unbreakilo', 'Sameer', 'RayGaming', '1ts_alticraft', 'unbreakilo', 'ng.whoknowsme', 'raygaming0729', 'Terokai MCDP'] },
-  { route: 'about.html/index.html', label: 'about', required: ['Lebih daripada sebuah', 'komuniti.', 'TENTANG KAMI', 'PENGHASILAN INTERAKTIF', 'AUTOMASI DISCORD'] },
+  { route: 'about.html/index.html', label: 'about', required: ['Terokai direktori pelayan Discord', 'TENTANG KAMI', 'STANDARD & PRINSIP KAMI', 'Visi Kami', 'Misi Kami'] },
   { route: 'history.html/index.html', label: 'history', required: ['Sejarah', 'Maryna Coazt.', 'REKOD PERKEMBANGAN KAMI', 'Akhir 2026 – Kini', 'DITUBUHKAN 2026'] },
   { route: 'discord.html/index.html', label: 'Discord', required: ['komuniti.', 'TENTANG PELAYAN', 'PENGURUSAN', 'PENGASAS', 'PEMILIK BERSAMA'], requiredAttributes: ['placeholder="Cari jawatan, jabatan atau individu..."'] },
   { route: 'github.html/index.html', label: 'development', required: ['Idea menjadi', 'projek.', 'BAHAGIAN PEMBANGUNAN', 'PENGENDALIAN LAMAN WEB'] },
