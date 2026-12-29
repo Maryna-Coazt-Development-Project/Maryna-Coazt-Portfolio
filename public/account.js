@@ -134,6 +134,8 @@ async function renderHeader(session) {
   manageDialog?.querySelectorAll('[data-manage-panel]').forEach(panel => { panel.hidden = panel.dataset.managePanel !== 'information'; });
   const manageDetail = $('[data-manage-detail]');
   if (manageDetail) manageDetail.hidden = true;
+  manageDialog?.querySelectorAll('[data-manage-edit]').forEach(panel => { panel.hidden = true; });
+
   try {
     const profile = await getProfile(session.user);
     if (name) name.textContent = profile.display_name;
@@ -219,6 +221,103 @@ function initializeAccountWidget() {
   }));
   $('[data-manage-back]', manageDialog)?.addEventListener('click', () => {
     showSection(activeManageSection);
+  });
+  const manageValues = {
+    username: $('[data-manage-value="username"]'),
+    displayName: $('[data-manage-value="display-name"]'),
+    email: $('[data-manage-value="email"]')
+  };
+  const setManageFormValues = async session => {
+    if (!session) return;
+    try {
+      const profile = await getProfile(session.user);
+      const usernameInput = $('[data-manage-form="username"] [name="username"]');
+      const displayInput = $('[data-manage-form="display-name"] [name="display_name"]');
+      const emailInput = $('[data-manage-form="email"] [name="email"]');
+      if (usernameInput) usernameInput.value = profile.username || '';
+      if (displayInput) displayInput.value = profile.display_name || '';
+      if (emailInput) emailInput.value = session.user.email || '';
+      if (manageValues.username) manageValues.username.textContent = profile.username || 'Not set';
+      if (manageValues.displayName) manageValues.displayName.textContent = profile.display_name || 'Member';
+      if (manageValues.email) manageValues.email.textContent = session.user.email || '—';
+    } catch (error) {
+      console.error('Unable to load account information.', error);
+    }
+  };
+  manageDialog?.querySelectorAll('[data-manage-setting]').forEach(button => button.addEventListener('click', async () => {
+    const key = button.dataset.manageSetting;
+    manageDialog.querySelectorAll('[data-manage-edit]').forEach(panel => { panel.hidden = panel.dataset.manageEdit !== key; });
+    if (['username', 'display-name', 'email'].includes(key)) {
+      const { data } = await supabase.auth.getSession();
+      await setManageFormValues(data.session);
+    }
+  }));
+  manageDialog?.querySelectorAll('[data-manage-form]').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      setMessage(form, '');
+      setBusy(form, true);
+      const values = getFormValues(form);
+      const kind = form.dataset.manageForm;
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        const session = sessionData.session;
+        if (!session?.user) throw new Error('Please sign in again.');
+        if (kind === 'username') {
+          const username = String(values.username || '').trim().toLowerCase();
+          if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) {
+            throw new Error('Use 3–24 characters: start with a lowercase letter and use only lowercase letters, numbers or underscores.');
+          }
+          const { error } = await supabase.from('profiles').update({ username }).eq('id', session.user.id);
+          if (error) {
+            if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
+            if (error.code === '23514') throw new Error('That username does not meet the required format.');
+            throw error;
+          }
+          if (manageValues.username) manageValues.username.textContent = username;
+          setMessage(form, 'Username saved successfully.', true);
+          return;
+        }
+        if (kind === 'display-name') {
+          const displayName = String(values.display_name || '').trim();
+          if (!displayName || displayName.length > 50) throw new Error('Display name must contain 1–50 characters.');
+          const { error } = await supabase.from('profiles').update({ display_name: displayName }).eq('id', session.user.id);
+          if (error) throw error;
+          if (manageValues.displayName) manageValues.displayName.textContent = displayName;
+          const headerName = $('[data-account-name]');
+          if (headerName) headerName.textContent = displayName;
+          const avatar = $('[data-account-avatar]');
+          if (avatar && !avatar.querySelector('img')) avatar.textContent = displayName.charAt(0).toUpperCase();
+          const legacyName = $('[data-profile-name]');
+          if (legacyName) legacyName.textContent = displayName;
+          setMessage(form, t.saved, true);
+          return;
+        }
+        if (kind === 'email') {
+          const newEmail = String(values.email || '').trim().toLowerCase();
+          if (!newEmail || newEmail.length > 254) throw new Error('Enter a valid email address.');
+          if (newEmail === String(session.user.email || '').toLowerCase()) throw new Error('Enter an email address different from your current one.');
+          const captchaToken = getCaptchaToken(form);
+          if (!captchaToken) throw new Error(t.captchaRequired);
+          const { error: reauthError } = await supabase.auth.signInWithPassword({
+            email: session.user.email,
+            password: values.current_password,
+            options: { captchaToken }
+          });
+          if (reauthError) throw new Error('Your current password is incorrect.');
+          const { error } = await supabase.auth.updateUser({ email: newEmail });
+          if (error) throw error;
+          setMessage(form, t.emailSent, true);
+          return;
+        }
+      } catch (error) {
+        setMessage(form, error instanceof Error ? error.message : t.generic, false);
+      } finally {
+        if (kind === 'email') resetCaptcha(form);
+        setBusy(form, false);
+      }
+    });
   });
   $('[data-account-signout]', widget)?.addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
