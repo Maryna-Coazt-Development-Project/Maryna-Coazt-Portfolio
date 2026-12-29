@@ -122,7 +122,7 @@ function initializeAccountWidget() {
   });
 }
 async function loadManagementPage(session) {
-  const panel = $('[data-account-management]');
+  const panel = $('[data-account-management]') || $('[data-account-edit-page]');
   if (!panel) return;
   if (!session) {
     window.location.replace(accountUrl('sign-in'));
@@ -135,6 +135,12 @@ async function loadManagementPage(session) {
   if (nameInput) nameInput.value = profile.display_name || '';
   const emailInput = $('[data-account-form="email"] [name="email"]');
   if (emailInput) emailInput.value = user.email || '';
+  const editName = $('[data-account-form="profile-details"] [name="display_name"]');
+  const editUsername = $('[data-account-form="profile-details"] [name="username"]');
+  const editBio = $('[data-account-form="profile-details"] [name="bio"]');
+  if (editName) editName.value = profile.display_name || '';
+  if (editUsername) editUsername.value = profile.username || '';
+  if (editBio) editBio.value = profile.bio || '';
   const profileName = $('[data-profile-name]');
   const editorName = $('[data-profile-editor-name]');
   const profileEmail = $('[data-profile-email]');
@@ -161,12 +167,21 @@ async function loadManagementPage(session) {
   });
   const fallback = $('[data-profile-avatar-fallback]');
   if (fallback) fallback.textContent = (profile.display_name || 'M').trim().charAt(0).toUpperCase();
+  const editAvatar = $('[data-edit-avatar-preview]');
+  const editFallback = $('[data-edit-avatar-fallback]');
+  if (editAvatar) { editAvatar.src = avatarUrl || ''; editAvatar.hidden = !avatarUrl; }
+  if (editFallback) editFallback.hidden = Boolean(avatarUrl);
   const banner = $('[data-profile-banner]');
   const bannerUrl = await getAvatarUrl(profile.banner_path);
   if (banner) {
     if (bannerUrl) { banner.src = bannerUrl; banner.hidden = false; }
     else { banner.removeAttribute('src'); banner.hidden = true; }
   }
+  const editBanner = $('[data-edit-banner-preview]');
+  if (editBanner) { editBanner.src = bannerUrl || ''; editBanner.hidden = !bannerUrl; }
+  const bioCount = $('[data-bio-count]');
+  const bioInput = $('[data-account-form="profile-details"] [name="bio"]');
+  if (bioCount && bioInput) bioCount.textContent = String(bioInput.value.length);
 }
 function bindAccountTabs() {
   const tabs = [...document.querySelectorAll('[data-account-tab]')];
@@ -267,6 +282,25 @@ function bindForms() {
           window.setTimeout(() => window.location.assign(accountUrl('sign-in')), 1300);
           return;
         }
+        if (kind === 'profile-details') {
+          const { data: sessionData } = await supabase.auth.getSession();
+          const user = sessionData.session?.user;
+          if (!user) throw new Error('Please sign in again.');
+          const displayName = values.display_name.trim();
+          const username = values.username.trim().toLowerCase();
+          const bio = values.bio.trim();
+          if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Username must be 3–24 characters, start with a lowercase letter, and contain only lowercase letters, numbers or underscores.');
+          if (bio.length > 500) throw new Error('Biography must be 500 characters or fewer.');
+          const { error } = await supabase.from('profiles').update({ display_name: displayName, username, bio: bio || null }).eq('id', user.id);
+          if (error) {
+            if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
+            throw error;
+          }
+          await loadManagementPage(sessionData.session);
+          await renderHeader(sessionData.session);
+          setMessage(form, t.saved, true);
+          return;
+        }
         if (kind === 'profile') {
           const { data: sessionData } = await supabase.auth.getSession();
           if (!sessionData.session) throw new Error('Please sign in again.');
@@ -305,8 +339,8 @@ function bindForms() {
           setMessage(form, t.saved, true);
           return;
         }
-        if (kind === 'avatar') {
-          const file = values.avatar;
+        if (kind === 'avatar' || kind === 'banner') {
+          const file = kind === 'banner' ? values.banner : values.avatar;
           if (!(file instanceof File) || !file.size) throw new Error('Choose an image to upload.');
           if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) throw new Error(t.avatarInvalid);
           const { data: sessionData } = await supabase.auth.getSession();
@@ -319,15 +353,19 @@ function bindForms() {
             upsert: false
           });
           if (uploadError) throw uploadError;
-          const { error: profileError } = await supabase.from('profiles').update({ avatar_path: path }).eq('id', user.id);
+          const field = kind === 'banner' ? 'banner_path' : 'avatar_path';
+          const { error: profileError } = await supabase.from('profiles').update({ [field]: path }).eq('id', user.id);
           if (profileError) {
             await supabase.storage.from('avatars').remove([path]);
             throw profileError;
           }
           const url = await getAvatarUrl(path);
-          document.querySelectorAll('[data-profile-avatar], [data-profile-avatar-preview]').forEach(avatar => { if (url) { avatar.src = url; avatar.hidden = false; } });
+          if (kind === 'avatar') document.querySelectorAll('[data-profile-avatar], [data-profile-avatar-preview], [data-edit-avatar-preview]').forEach(avatar => { if (url) { avatar.src = url; avatar.hidden = false; } });
+          if (kind === 'banner') document.querySelectorAll('[data-profile-banner], [data-edit-banner-preview]').forEach(image => { if (url) { image.src = url; image.hidden = false; } });
           const fallback = $('[data-profile-avatar-fallback]');
-          if (fallback) fallback.hidden = Boolean(url);
+          if (fallback && kind === 'avatar') fallback.hidden = Boolean(url);
+          const editFallback = $('[data-edit-avatar-fallback]');
+          if (editFallback && kind === 'avatar') editFallback.hidden = Boolean(url);
           await renderHeader(sessionData.session);
           form.reset();
           setMessage(form, t.saved, true);
@@ -346,6 +384,8 @@ async function initializeAccount() {
   bindAccountTabs();
   bindProfileEditor();
   bindForms();
+  const bioField = $('[data-account-form="profile-details"] [name="bio"]');
+  bioField?.addEventListener('input', () => { const count = $('[data-bio-count]'); if (count) count.textContent = String(bioField.value.length); });
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
   await loadManagementPage(data.session);
