@@ -30,16 +30,17 @@ function loadTurnstileApi() {
   if (turnstilePromise) return turnstilePromise;
   turnstilePromise = new Promise((resolve, reject) => {
     let script = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
+    const created = !script;
     if (!script) {
       script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
       script.defer = true;
       script.dataset.mcdpAccountTurnstile = 'true';
-      document.head.append(script);
     }
     script.addEventListener('load', () => window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile did not initialize.')), { once: true });
     script.addEventListener('error', () => reject(new Error('Turnstile could not be loaded.')), { once: true });
+    if (created) document.head.append(script);
   });
   return turnstilePromise;
 }
