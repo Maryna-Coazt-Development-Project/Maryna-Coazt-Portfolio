@@ -4,20 +4,20 @@ import { join } from 'node:path';
 
 const pages = [
   { route: 'index.html', label: 'homepage', title: 'Maryna Coazt Development Project | الموقع الرسمي', description: 'تعرّف على Maryna Coazt Development Project (MCDP)', required: ['تطوير المشاريع', 'مشروع واحد.', 'إمكانات متعددة.', 'من نحن', 'ثلاثة أقسام.', 'منظمة واحدة.', 'مجتمعنا', 'Alti', 'Unbreakilo', 'Sameer', 'RayGaming', '1ts_alticraft', 'unbreakilo', 'ng.whoknowsme', 'raygaming0729'] },
-  { route: 'about.html/index.html', label: 'about', title: 'من نحن | MCDP', description: 'تعرّف على Maryna Coazt Development Project', required: ['استكشف دليل خوادم Discord', 'من نحن', 'معاييرنا ومبادئنا', 'رؤيتنا', 'مهمتنا'] },
-  { route: 'history.html/index.html', label: 'history', title: 'تاريخنا | MCDP', description: 'السجل التاريخي الموثق', required: ['MCDP / الأرشيف التاريخي','سجل تطورنا','مجتمع واحد. هويات متعددة.','استكشف الخط الزمني','تأسس عام 2026'] },
-  { route: 'discord.html/index.html', label: 'Discord', title: 'مجتمع Discord | MCDP', description: 'تعرّف على مجتمع Maryna Coazt الرسمي', required: ['MCDP / المجتمع', 'المجتمع الرسمي', 'خادم الدعم لجميع المشاريع', 'انضم إلى مجتمع Discord الخاص بنا'] },
-  { route: 'github.html/index.html', label: 'development', title: 'التطوير | MCDP', description: 'استكشف أعمال التطوير الرقمي', required: ['منظمة الشيفرة', 'إنتاج التفاعلات', 'تشغيل الموقع', 'أتمتة Discord'] },
+  { route: 'about.html/index.html', label: 'about', title: 'من نحن | MCDP', description: 'استكشف قوائم خوادم Discord ومعايير Maryna Coazt ومبادئها وتعاوناتها ونمو مجتمعها.', required: ['استكشف دليل خوادم Discord', 'من نحن', 'معاييرنا ومبادئنا', 'رؤيتنا', 'مهمتنا'] },
+  { route: 'history.html/index.html', label: 'history', title: 'تاريخنا | MCDP', description: 'تاريخ Maryna Coazt وMaryna Coazt Development Project، من بدايات المجتمع في عام 2026 مرورًا بحقبة ChillHub وإعادة هيكلة MCDP.', required: ['MCDP / الأرشيف التاريخي','سجل تطورنا','مجتمع واحد. هويات متعددة.','استكشف الخط الزمني','تأسس عام 2026'] },
+  { route: 'discord.html/index.html', label: 'Discord', title: 'خادم Discord | MCDP', description: 'انضم إلى Maryna Coazt، مجتمع الدعم الرسمي لجميع المشاريع التابعة لـ Maryna Coazt Development Project (MCDP). اطّلع على معايير المجتمع واستكشف أقسامنا.', required: ['MCDP / المجتمع', 'المجتمع الرسمي', 'خادم الدعم لجميع المشاريع', 'انضم إلى مجتمع Discord الخاص بنا'] },
+  { route: 'github.html/index.html', label: 'development', title: 'التطوير | MCDP', description: 'استكشف أعمال التطوير الرقمي في Maryna Coazt Development Project (MCDP)، بما في ذلك تطوير المواقع ومشاريع الألعاب وتطوير الروبوتات.', required: ['منظمة الشيفرة', 'إنتاج التفاعلات', 'تشغيل الموقع', 'أتمتة Discord'] },
   { route: 'settings/index.html', label: 'settings', title: 'الإعدادات', description: 'إدارة التفضيلات العامة', required: ['الإعدادات', 'التفضيلات العامة', 'المظهر', 'إمكانية الوصول'] },
   { route: 'settings/language/index.html', label: 'language settings', title: 'اللغة', description: 'اختر اللغة المستخدمة', required: ['اختر لغتك المفضلة'], requiredAttributes: ['aria-label="اللغات المتاحة"'] },
   { route: 'settings/appearance/index.html', label: 'appearance settings', title: 'المظهر', description: 'خصّص مظهر موقع MCDP', required: ['المظهر', 'نمط الخلفية', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', title: 'إمكانية الوصول', description: 'استكشف خيارات إمكانية الوصول', required: ['إمكانية الوصول', 'لم يتم الإعداد بعد'] },
 
-  { route: 'account/index.html', label: 'account management', required: ['إدارة الحساب', 'اسم العرض', 'عنوان البريد الإلكتروني', 'الأمان'] },
-  { route: 'account/sign-in/index.html', label: 'account sign-in', required: ['تسجيل الدخول', 'عنوان البريد الإلكتروني', 'كلمة المرور'] },
-  { route: 'account/sign-up/index.html', label: 'account sign-up', required: ['إنشاء حساب', 'اسم العرض', 'تأكيد كلمة المرور'] },
-  { route: 'account/forgot-password/index.html', label: 'account recovery', required: ['إعادة تعيين كلمة المرور', 'إرسال رابط الاسترداد'] },
-  { route: 'account/reset-password/index.html', label: 'account password reset', required: ['اختر كلمة مرور جديدة', 'كلمة المرور الجديدة'] },
+  { route: 'account/index.html', label: 'account management', title: 'إدارة الحساب | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.', required: ['إدارة الحساب', 'اسم العرض', 'عنوان البريد الإلكتروني', 'الأمان'] },
+  { route: 'account/sign-in/index.html', label: 'account sign-in', title: 'تسجيل الدخول | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.', required: ['تسجيل الدخول', 'عنوان البريد الإلكتروني', 'كلمة المرور'] },
+  { route: 'account/sign-up/index.html', label: 'account sign-up', title: 'إنشاء حساب | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.', required: ['إنشاء حساب', 'اسم العرض', 'تأكيد كلمة المرور'] },
+  { route: 'account/forgot-password/index.html', label: 'account recovery', title: 'إعادة تعيين كلمة المرور | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.', required: ['إعادة تعيين كلمة المرور', 'إرسال رابط الاسترداد'] },
+  { route: 'account/reset-password/index.html', label: 'account password reset', title: 'اختر كلمة مرور جديدة | MCDP', description: 'إدارة حساب MCDP وملفك الشخصي.', required: ['اختر كلمة مرور جديدة', 'كلمة المرور الجديدة'] },
 ];
 
 const forbiddenEnglish = [
