@@ -96,30 +96,8 @@ const navItems = [
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    <style is:inline>
-      #mcdp-turnstile-gate { display:none; position:fixed; inset:0; z-index:2147483000; place-items:center; padding:24px; background:rgba(5,12,22,.96); color:#f5f7fb; font-family:inherit; }
-      html[data-turnstile-required="true"] #mcdp-turnstile-gate { display:grid; }
-      #mcdp-turnstile-panel { width:min(100%,440px); padding:32px 26px; border:1px solid rgba(255,255,255,.16); border-radius:20px; background:#111d2d; box-shadow:0 24px 80px rgba(0,0,0,.45); text-align:center; }
-      #mcdp-turnstile-panel h1 { margin:0 0 10px; font-size:clamp(1.35rem,4vw,1.8rem); }
-      #mcdp-turnstile-panel p { margin:0 0 22px; color:#c4cfdd; line-height:1.6; }
-      #mcdp-turnstile-widget { display:flex; justify-content:center; min-height:65px; }
-      #mcdp-turnstile-status { min-height:24px; margin:14px 0 0; color:#ffd28a; font-size:.9rem; }
-      html[data-turnstile-required="true"] body { overflow:hidden; }
-    </style>
-    <script is:inline>
-      (() => {
-        const verificationKey = 'mcdp-turnstile-verified-until';
-        try {
-          const verifiedUntil = Number(localStorage.getItem(verificationKey) || 0);
-          if (!Number.isFinite(verifiedUntil) || verifiedUntil <= Date.now()) {
-            localStorage.removeItem(verificationKey);
-            document.documentElement.dataset.turnstileRequired = 'true';
-          }
-        } catch {
-          document.documentElement.dataset.turnstileRequired = 'true';
-        }
-      })();
-    </script>
+
+
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -180,72 +158,7 @@ const navItems = [
     </script>
   </head>
   <body>
-    <section id="mcdp-turnstile-gate" role="dialog" aria-modal="true" aria-labelledby="mcdp-turnstile-title" aria-describedby="mcdp-turnstile-description">
-      <div id="mcdp-turnstile-panel">
-        <h1 id="mcdp-turnstile-title">Verify that you're human</h1>
-        <p id="mcdp-turnstile-description">Complete the security check to continue to the Maryna Coazt website.</p>
-        <div id="mcdp-turnstile-widget"></div>
-        <p id="mcdp-turnstile-status" role="status" aria-live="polite">Loading verification…</p>
-      </div>
-    </section>
-    <script is:inline>
-      (() => {
-        const siteKey = '0x4AAAAAAHGzHbBeHSjmO4q_';
-        const verifyUrl = 'https://cobuiispbwqilatkukbp.supabase.co/functions/v1/mcdp-turnstile-verify';
-        const publicKey = 'sb_publishable_9pGk6MRO_UjN3kwrpyXdcA_xQE-snTQ';
-        const root = document.documentElement;
-        const gate = document.getElementById('mcdp-turnstile-gate');
-        if (!gate || root.dataset.turnstileRequired !== 'true') return;
-        const status = document.getElementById('mcdp-turnstile-status');
-        const locale = (root.lang || 'en').toLowerCase();
-        const messages = {
-          en: ["Verify that you're human","Complete the security check to continue to the Maryna Coazt website.","Loading verification…","Verification failed. Please try again.","Verification service is temporarily unavailable. Please try again later."],
-          ms: ["Sahkan bahawa anda manusia","Lengkapkan pemeriksaan keselamatan untuk meneruskan ke laman web Maryna Coazt.","Memuatkan pengesahan…","Pengesahan gagal. Sila cuba lagi.","Perkhidmatan pengesahan tidak tersedia buat sementara waktu. Sila cuba lagi kemudian."],
-          hi: ["पुष्टि करें कि आप इंसान हैं","Maryna Coazt वेबसाइट पर आगे बढ़ने के लिए सुरक्षा जाँच पूरी करें।","सत्यापन लोड हो रहा है…","सत्यापन विफल हुआ। कृपया फिर से प्रयास करें।","सत्यापन सेवा अभी उपलब्ध नहीं है। कृपया बाद में प्रयास करें।"],
-          ar: ["تحقق من أنك إنسان","أكمل الفحص الأمني للمتابعة إلى موقع Maryna Coazt.","جارٍ تحميل التحقق…","فشل التحقق. يرجى المحاولة مرة أخرى.","خدمة التحقق غير متاحة مؤقتًا. يرجى المحاولة لاحقًا."],
-          zh: ["请确认您是真人","完成安全验证后即可继续访问 Maryna Coazt 网站。","正在加载验证…","验证失败，请重试。","验证服务暂时不可用，请稍后重试。"]
-        };
-        const text = messages[locale] || messages.en;
-        document.getElementById('mcdp-turnstile-title').textContent = text[0];
-        document.getElementById('mcdp-turnstile-description').textContent = text[1];
-        status.textContent = text[2];
-        const loadWidget = () => {
-          if (!window.turnstile) { status.textContent = text[4]; return; }
-          window.turnstile.render('#mcdp-turnstile-widget', {
-            sitekey: siteKey,
-            theme: 'dark',
-            callback: async (token) => {
-              status.textContent = text[2];
-              try {
-                const response = await fetch(verifyUrl, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json', 'apikey': publicKey },
-                  body: JSON.stringify({ token })
-                });
-                const result = await response.json().catch(() => ({}));
-                if (!response.ok || result.success !== true) throw new Error('Verification rejected');
-                localStorage.setItem('mcdp-turnstile-verified-until', String(Date.now() + 60 * 60 * 1000));
-                root.removeAttribute('data-turnstile-required');
-                gate.remove();
-                document.body.style.overflow = '';
-              } catch {
-                status.textContent = text[3];
-                if (window.turnstile) window.turnstile.reset();
-              }
-            },
-            'expired-callback': () => { status.textContent = text[3]; },
-            'error-callback': () => { status.textContent = text[4]; return true; }
-          });
-        };
-        const script = document.createElement('script');
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.async = true;
-        script.defer = true;
-        script.onload = loadWidget;
-        script.onerror = () => { status.textContent = text[4]; };
-        document.head.appendChild(script);
-      })();
-    </script>
+
     <script is:inline>document.body.classList.toggle('light', document.documentElement.dataset.theme === 'light');</script>
     <div class="mcdp-loading-progress" role="progressbar" aria-label={messages.loadingPage} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <header class="site-header">
