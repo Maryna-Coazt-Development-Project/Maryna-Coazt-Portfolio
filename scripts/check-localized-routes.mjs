@@ -16,6 +16,11 @@ const routes = [
   ['language settings', 'settings/language/index.html'],
   ['appearance settings', 'settings/appearance/index.html'],
   ['accessibility settings', 'settings/accessibility/index.html'],
+  ['account management', 'account/index.html'],
+  ['account sign-in', 'account/sign-in/index.html'],
+  ['account sign-up', 'account/sign-up/index.html'],
+  ['account password recovery', 'account/forgot-password/index.html'],
+  ['account password reset', 'account/reset-password/index.html'],
 ];
 
 for (const locale of locales) {
