@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getLocaleFromPath, localizePath } from '../i18n';
 
-interface Props { view: 'manage' | 'sign-in' | 'sign-up' | 'forgot-password' | 'reset-password'; }
+interface Props { view: 'manage' | 'edit-profile' | 'sign-in' | 'sign-up' | 'forgot-password' | 'reset-password'; }
 const { view } = Astro.props;
 const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const locale = getLocaleFromPath(Astro.url.pathname, basePath);
@@ -16,7 +16,7 @@ const copy = {
 }[locale] ?? {
   manage:'Account management', signIn:'Sign in', signUp:'Create an account', forgot:'Reset your password', reset:'Choose a new password', intro:'Manage your MCDP account and profile.', email:'Email address', password:'Password', displayName:'Display name', confirmPassword:'Confirm password', currentPassword:'Current password', newPassword:'New password', save:'Save changes', updateEmail:'Update email', changePassword:'Change password', upload:'Upload avatar', signOut:'Sign out', forgotLink:'Forgot password?', createLink:'Create an account', signInLink:'Already have an account? Sign in', sendReset:'Send recovery link', resetPassword:'Update password', back:'Back to sign in', avatarHelp:'PNG, JPG or WebP · maximum 2 MB', profile:'Profile', security:'Security', emailNote:'A confirmation link will be sent to your new email address.', passwordNote:'Use at least 8 characters.', signedOut:'You are signed out. Sign in to continue.'
 };
-const title = ({ manage: copy.manage, 'sign-in': copy.signIn, 'sign-up': copy.signUp, 'forgot-password': copy.forgot, 'reset-password': copy.reset })[view];
+const title = ({ manage: copy.manage, 'edit-profile': 'Edit Profile', 'sign-in': copy.signIn, 'sign-up': copy.signUp, 'forgot-password': copy.forgot, 'reset-password': copy.reset })[view];
 const accountUrl = (path: string) => accountBase + path;
 ---
 <SiteLayout title={title + ' | MCDP'} description={copy.intro}>
@@ -62,6 +62,40 @@ const accountUrl = (path: string) => accountBase + path;
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
       </form>}
 
+
+      {view === 'edit-profile' && <div class="account-management account-edit-page" data-account-edit-page hidden>
+        <div class="account-editor-top"><a class="account-back-link" href={accountUrl('')}>← Back to profile</a><p>PERSONALISE YOUR MCDP PROFILE</p></div>
+        <section class="account-edit-card">
+          <div class="account-editor-heading"><div><h2>Edit Profile</h2><p>Make your profile yours.</p></div></div>
+          <div class="account-edit-previews">
+            <div class="account-edit-avatar-preview"><img data-edit-avatar-preview alt="Current profile picture" hidden /><span data-edit-avatar-fallback>M</span></div>
+            <div class="account-edit-banner-preview"><img data-edit-banner-preview alt="Current profile banner" hidden /><span>PROFILE BANNER</span></div>
+          </div>
+          <div class="account-edit-upload-grid">
+            <form class="account-form" data-account-form="avatar">
+              <label>Profile picture<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" required /></label>
+              <small>PNG, JPG or WebP · maximum 2 MB</small>
+              <button class="button button-quiet" type="submit">Upload picture</button>
+              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            </form>
+            <form class="account-form" data-account-form="banner">
+              <label>Upload banner<input name="banner" type="file" accept="image/png,image/jpeg,image/webp" required /></label>
+              <small>PNG, JPG or WebP · maximum 2 MB</small>
+              <button class="button button-quiet" type="submit">Upload banner</button>
+              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <form class="account-form account-edit-details" data-account-form="profile-details">
+            <label>{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
+            <label>Username<span class="account-input-prefix"><span>@</span><input name="username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" /></span></label>
+            <small class="account-username-help">3–24 characters. Start with a lowercase letter; use lowercase letters, numbers or underscores. Uniqueness is checked when saved.</small>
+            <label>About Me<textarea name="bio" rows="4" maxlength="500" placeholder="Tell people a little about yourself…"></textarea></label>
+            <div class="account-bio-footer"><small>Up to 500 characters.</small><small><span data-bio-count>0</span>/500</small></div>
+            <div class="account-edit-actions"><a class="button button-quiet" href={accountUrl('')}>Cancel</a><button class="button button-primary" type="submit">{copy.save}</button></div>
+            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>}
       {view === 'manage' && <div class="account-management" data-account-management hidden>
         <div class="account-profile-cover" data-profile-cover>
           <img data-profile-banner alt="" hidden />
@@ -75,7 +109,7 @@ const accountUrl = (path: string) => accountBase + path;
         </div>
         <div class="account-profile-actions">
           <span class="account-profile-label">MCDP MEMBER</span>
-          <button class="button button-primary" type="button" data-profile-edit-toggle aria-expanded="false">✎ Edit Profile</button>
+          <a class="button button-primary" href={accountUrl("edit-profile/")}>✎ Edit Profile</a>
         </div>
         <nav class="account-tabs" aria-label="Account sections" role="tablist">
           <button type="button" class="account-tab is-active" id="account-tab-main" role="tab" aria-selected="true" aria-controls="account-panel-main" data-account-tab="main">Main</button>
@@ -90,24 +124,7 @@ const accountUrl = (path: string) => accountBase + path;
             <h3>Member Since</h3>
             <p><span class="account-member-icon" aria-hidden="true">✦</span><time data-profile-member-since>—</time></p>
           </article>
-          <section class="account-subpanel account-profile-editor" data-profile-editor hidden>
-            <div class="account-editor-heading"><div><h3>Edit Profile</h3><p>Update the details shown on your profile.</p></div><button type="button" class="account-editor-close" data-profile-edit-close aria-label="Close profile editor">×</button></div>
-            <div class="account-avatar-editor">
-              <img data-profile-avatar-preview alt="Profile picture preview" width="76" height="76" />
-              <div><strong data-profile-editor-name>Member</strong><small data-profile-email></small></div>
-            </div>
-            <form class="account-form" data-account-form="avatar">
-              <label>{copy.upload}<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" /></label>
-              <small>{copy.avatarHelp}</small>
-              <button class="button button-quiet" type="submit">{copy.upload}</button>
-              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-            </form>
-            <form class="account-form" data-account-form="profile">
-              <label>{copy.displayName}<input name="display_name" type="text" required minlength="1" maxlength="50" /></label>
-              <button class="button button-primary" type="submit">{copy.save}</button>
-              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-            </form>
-          </section>
+
         </section>
         <section class="account-tab-panel account-security-panel" id="account-panel-security" role="tabpanel" aria-labelledby="account-tab-security" data-account-panel="security" hidden>
           <section class="account-subpanel">
