@@ -1,0 +1,8 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+import { LOCALES } from '../../../i18n';
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+---
+<AccountPage view="manage" />
