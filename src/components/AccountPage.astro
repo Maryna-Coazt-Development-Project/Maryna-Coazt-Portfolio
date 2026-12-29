@@ -34,7 +34,7 @@ const accountUrl = (path: string) => accountBase + path;
         <label>{copy.password}<input name="password" type="password" autocomplete="current-password" required /></label>
         <button class="button button-primary" type="submit">{copy.signIn}</button>
         <p><a href={accountUrl('forgot-password/')}>{copy.forgotLink}</a></p>
-        <p>{copy.createLink}? <a href={accountUrl('sign-up/')}>{copy.createLink}</a></p>
+        <p><a href={accountUrl('sign-up/')}>{copy.createLink}</a></p>
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
       </form>}
 
@@ -44,7 +44,7 @@ const accountUrl = (path: string) => accountBase + path;
         <label>{copy.password}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
         <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
         <button class="button button-primary" type="submit">{copy.signUp}</button>
-        <p>{copy.signInLink.replace('?', '')} <a href={accountUrl('sign-in/')}>{copy.signIn}</a></p>
+        <p><a href={accountUrl('sign-in/')}>{copy.signInLink}</a></p>
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
       </form>}
 
