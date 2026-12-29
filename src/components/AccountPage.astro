@@ -1,0 +1,105 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getLocaleFromPath, localizePath } from '../i18n';
+
+interface Props { view: 'manage' | 'sign-in' | 'sign-up' | 'forgot-password' | 'reset-password'; }
+const { view } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const locale = getLocaleFromPath(Astro.url.pathname, basePath);
+const accountBase = localizePath(basePath + 'account/', locale, basePath);
+const copy = {
+  en: { manage:'Account management', signIn:'Sign in', signUp:'Create an account', forgot:'Reset your password', reset:'Choose a new password', intro:'Manage your MCDP account and profile.', email:'Email address', password:'Password', displayName:'Display name', confirmPassword:'Confirm password', currentPassword:'Current password', newPassword:'New password', save:'Save changes', updateEmail:'Update email', changePassword:'Change password', upload:'Upload avatar', signOut:'Sign out', forgotLink:'Forgot password?', createLink:'Create an account', signInLink:'Already have an account? Sign in', sendReset:'Send recovery link', resetPassword:'Update password', back:'Back to sign in', avatarHelp:'PNG, JPG or WebP · maximum 2 MB', profile:'Profile', security:'Security', emailNote:'A confirmation link will be sent to your new email address.', passwordNote:'Use at least 8 characters.', signedOut:'You are signed out. Sign in to continue.' },
+  ms: { manage:'Pengurusan akaun', signIn:'Log masuk', signUp:'Cipta akaun', forgot:'Tetapkan semula kata laluan', reset:'Pilih kata laluan baharu', intro:'Urus akaun dan profil MCDP anda.', email:'Alamat e-mel', password:'Kata laluan', displayName:'Nama paparan', confirmPassword:'Sahkan kata laluan', currentPassword:'Kata laluan semasa', newPassword:'Kata laluan baharu', save:'Simpan perubahan', updateEmail:'Kemas kini e-mel', changePassword:'Tukar kata laluan', upload:'Muat naik avatar', signOut:'Log keluar', forgotLink:'Lupa kata laluan?', createLink:'Cipta akaun', signInLink:'Sudah mempunyai akaun? Log masuk', sendReset:'Hantar pautan pemulihan', resetPassword:'Kemas kini kata laluan', back:'Kembali ke log masuk', avatarHelp:'PNG, JPG atau WebP · maksimum 2 MB', profile:'Profil', security:'Keselamatan', emailNote:'Pautan pengesahan akan dihantar ke alamat e-mel baharu anda.', passwordNote:'Gunakan sekurang-kurangnya 8 aksara.', signedOut:'Anda telah log keluar. Log masuk untuk meneruskan.' },
+  hi: { manage:'खाता प्रबंधन', signIn:'साइन इन', signUp:'खाता बनाएँ', forgot:'पासवर्ड रीसेट करें', reset:'नया पासवर्ड चुनें', intro:'अपने MCDP खाते और प्रोफ़ाइल का प्रबंधन करें।', email:'ईमेल पता', password:'पासवर्ड', displayName:'प्रदर्शित नाम', confirmPassword:'पासवर्ड की पुष्टि करें', currentPassword:'वर्तमान पासवर्ड', newPassword:'नया पासवर्ड', save:'परिवर्तन सहेजें', updateEmail:'ईमेल अपडेट करें', changePassword:'पासवर्ड बदलें', upload:'अवतार अपलोड करें', signOut:'साइन आउट', forgotLink:'पासवर्ड भूल गए?', createLink:'खाता बनाएँ', signInLink:'पहले से खाता है? साइन इन करें', sendReset:'रिकवरी लिंक भेजें', resetPassword:'पासवर्ड अपडेट करें', back:'साइन इन पर वापस जाएँ', avatarHelp:'PNG, JPG या WebP · अधिकतम 2 MB', profile:'प्रोफ़ाइल', security:'सुरक्षा', emailNote:'आपके नए ईमेल पते पर पुष्टि लिंक भेजा जाएगा।', passwordNote:'कम से कम 8 अक्षरों का उपयोग करें।', signedOut:'आप साइन आउट हैं। आगे बढ़ने के लिए साइन इन करें।' },
+  ar: { manage:'إدارة الحساب', signIn:'تسجيل الدخول', signUp:'إنشاء حساب', forgot:'إعادة تعيين كلمة المرور', reset:'اختر كلمة مرور جديدة', intro:'إدارة حساب MCDP وملفك الشخصي.', email:'عنوان البريد الإلكتروني', password:'كلمة المرور', displayName:'اسم العرض', confirmPassword:'تأكيد كلمة المرور', currentPassword:'كلمة المرور الحالية', newPassword:'كلمة المرور الجديدة', save:'حفظ التغييرات', updateEmail:'تحديث البريد الإلكتروني', changePassword:'تغيير كلمة المرور', upload:'رفع الصورة الشخصية', signOut:'تسجيل الخروج', forgotLink:'هل نسيت كلمة المرور؟', createLink:'إنشاء حساب', signInLink:'لديك حساب بالفعل؟ تسجيل الدخول', sendReset:'إرسال رابط الاسترداد', resetPassword:'تحديث كلمة المرور', back:'العودة إلى تسجيل الدخول', avatarHelp:'PNG أو JPG أو WebP · بحد أقصى 2 ميغابايت', profile:'الملف الشخصي', security:'الأمان', emailNote:'سيتم إرسال رابط تأكيد إلى بريدك الإلكتروني الجديد.', passwordNote:'استخدم 8 أحرف على الأقل.', signedOut:'تم تسجيل خروجك. سجّل الدخول للمتابعة.' },
+  zh: { manage:'账户管理', signIn:'登录', signUp:'创建账户', forgot:'重置密码', reset:'设置新密码', intro:'管理你的 MCDP 账户和个人资料。', email:'电子邮箱', password:'密码', displayName:'显示名称', confirmPassword:'确认密码', currentPassword:'当前密码', newPassword:'新密码', save:'保存更改', updateEmail:'更新邮箱', changePassword:'更改密码', upload:'上传头像', signOut:'退出登录', forgotLink:'忘记密码？', createLink:'创建账户', signInLink:'已有账户？登录', sendReset:'发送恢复链接', resetPassword:'更新密码', back:'返回登录', avatarHelp:'PNG、JPG 或 WebP · 最大 2 MB', profile:'个人资料', security:'安全', emailNote:'确认链接将发送到你的新邮箱。', passwordNote:'请至少使用 8 个字符。', signedOut:'你已退出登录。请登录以继续。' }
+}[locale] ?? {
+  manage:'Account management', signIn:'Sign in', signUp:'Create an account', forgot:'Reset your password', reset:'Choose a new password', intro:'Manage your MCDP account and profile.', email:'Email address', password:'Password', displayName:'Display name', confirmPassword:'Confirm password', currentPassword:'Current password', newPassword:'New password', save:'Save changes', updateEmail:'Update email', changePassword:'Change password', upload:'Upload avatar', signOut:'Sign out', forgotLink:'Forgot password?', createLink:'Create an account', signInLink:'Already have an account? Sign in', sendReset:'Send recovery link', resetPassword:'Update password', back:'Back to sign in', avatarHelp:'PNG, JPG or WebP · maximum 2 MB', profile:'Profile', security:'Security', emailNote:'A confirmation link will be sent to your new email address.', passwordNote:'Use at least 8 characters.', signedOut:'You are signed out. Sign in to continue.'
+};
+const title = ({ manage: copy.manage, 'sign-in': copy.signIn, 'sign-up': copy.signUp, 'forgot-password': copy.forgot, 'reset-password': copy.reset })[view];
+const accountUrl = (path: string) => accountBase + path;
+---
+<SiteLayout title={title + ' | MCDP'} description={copy.intro}>
+  <main class="account-page" data-account-view={view}>
+    <section class="account-panel">
+      <div class="account-heading">
+        <span class="eyebrow">MCDP / ACCOUNT</span>
+        <h1>{title}</h1>
+        <p>{view === 'manage' ? copy.intro : view === 'reset-password' ? copy.passwordNote : copy.signedOut}</p>
+      </div>
+      <p class="account-message" data-account-page-message role="status" aria-live="polite" hidden></p>
+
+      {view === 'sign-in' && <form class="account-form" data-account-form="sign-in">
+        <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+        <label>{copy.password}<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="button button-primary" type="submit">{copy.signIn}</button>
+        <p><a href={accountUrl('forgot-password/')}>{copy.forgotLink}</a></p>
+        <p>{copy.createLink}? <a href={accountUrl('sign-up/')}>{copy.createLink}</a></p>
+        <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+      </form>}
+
+      {view === 'sign-up' && <form class="account-form" data-account-form="sign-up">
+        <label>{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
+        <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+        <label>{copy.password}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
+        <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
+        <button class="button button-primary" type="submit">{copy.signUp}</button>
+        <p>{copy.signInLink.replace('?', '')} <a href={accountUrl('sign-in/')}>{copy.signIn}</a></p>
+        <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+      </form>}
+
+      {view === 'forgot-password' && <form class="account-form" data-account-form="forgot-password">
+        <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+        <button class="button button-primary" type="submit">{copy.sendReset}</button>
+        <p><a href={accountUrl('sign-in/')}>{copy.back}</a></p>
+        <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+      </form>}
+
+      {view === 'reset-password' && <form class="account-form" data-account-form="reset-password">
+        <label>{copy.newPassword}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
+        <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
+        <button class="button button-primary" type="submit">{copy.resetPassword}</button>
+        <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+      </form>}
+
+      {view === 'manage' && <div class="account-management" data-account-management hidden>
+        <section class="account-subpanel">
+          <h2>{copy.profile}</h2>
+          <div class="account-avatar-editor">
+            <img data-profile-avatar alt="Profile avatar" width="88" height="88" />
+            <div><strong data-profile-name>Member</strong><small data-profile-email></small></div>
+          </div>
+          <form class="account-form" data-account-form="avatar">
+            <label>{copy.upload}<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <small>{copy.avatarHelp}</small>
+            <button class="button button-quiet" type="submit">{copy.upload}</button>
+            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+          </form>
+          <form class="account-form" data-account-form="profile">
+            <label>{copy.displayName}<input name="display_name" type="text" required minlength="1" maxlength="50" /></label>
+            <button class="button button-primary" type="submit">{copy.save}</button>
+            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="account-subpanel">
+          <h2>{copy.security}</h2>
+          <form class="account-form" data-account-form="email">
+            <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+            <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
+            <small>{copy.emailNote}</small>
+            <button class="button button-quiet" type="submit">{copy.updateEmail}</button>
+            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+          </form>
+          <form class="account-form" data-account-form="password">
+            <label>{copy.currentPassword}<input name="current_password" type="password" autocomplete="current-password" required /></label>
+            <label>{copy.newPassword}<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
+            <label>{copy.confirmPassword}<input name="confirm_password" type="password" autocomplete="new-password" required minlength="8" /></label>
+            <button class="button button-quiet" type="submit">{copy.changePassword}</button>
+            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <button class="button button-quiet account-signout" type="button" data-account-page-signout>{copy.signOut}</button>
+      </div>}
+    </section>
+  </main>
+</SiteLayout>
