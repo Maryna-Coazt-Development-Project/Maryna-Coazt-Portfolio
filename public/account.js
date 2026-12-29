@@ -4,7 +4,7 @@ const SUPABASE_URL = 'https://cobuiispbwqilatkukbp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9pGk6MRO_UjN3kwrpyXdcA_xQE-snTQ';
 const TURNSTILE_SITE_KEY = '0x4AAAAAAHGzHbBeHSjmO4q_';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, experimental: { passkey: true } }
 });
 
 const root = document.documentElement;
@@ -257,6 +257,212 @@ function initializeAccountWidget() {
       await setManageFormValues(data.session);
     }
   }));
+  const passkeyMessage = $('[data-passkey-message]', manageDialog);
+  const mfaMessage = $('[data-mfa-message]', manageDialog);
+  const setStatus = (node, message, success=false) => {
+    if (!node) return;
+    node.textContent = message || '';
+    node.dataset.state = success ? 'success' : 'error';
+  };
+  const loadPasskeys = async () => {
+    const list = $('[data-passkey-list]', manageDialog);
+    if (!list) return;
+    list.replaceChildren();
+    try {
+      const { data, error } = await supabase.auth.passkey.list();
+      if (error) throw error;
+      if (!data?.length) {
+        list.textContent = 'No passkeys registered for this account.';
+        return;
+      }
+      data.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'manage-factor-row';
+        const label = document.createElement('span');
+        label.textContent = item.friendly_name || 'Passkey';
+        const date = document.createElement('small');
+        date.textContent = item.created_at ? new Date(item.created_at).toLocaleDateString() : '';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'button button-quiet';
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', async () => {
+          if (!window.confirm('Remove this passkey from your account?')) return;
+          remove.disabled = true;
+          const result = await supabase.auth.passkey.delete({ passkeyId: item.id });
+          if (result.error) {
+            setStatus(passkeyMessage, result.error.message);
+            remove.disabled = false;
+          } else {
+            setStatus(passkeyMessage, 'Passkey removed.', true);
+            await loadPasskeys();
+          }
+        });
+        const meta = document.createElement('div');
+        meta.append(label, date);
+        row.append(meta, remove);
+        list.append(row);
+      });
+    } catch (error) {
+      list.textContent = 'Passkey information is currently unavailable.';
+      setStatus(passkeyMessage, error instanceof Error ? error.message : 'Unable to load passkeys.');
+    }
+  };
+  $('[data-passkey-register]', manageDialog)?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    setStatus(passkeyMessage, '');
+    try {
+      const { data, error } = await supabase.auth.registerPasskey();
+      if (error) throw error;
+      setStatus(passkeyMessage, 'Passkey registered successfully.', true);
+      await loadPasskeys();
+    } catch (error) {
+      setStatus(passkeyMessage, error instanceof Error ? error.message : 'Passkey registration failed.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+  const mfaSetup = $('[data-mfa-setup]', manageDialog);
+  let pendingMfaFactorId = null;
+  const loadMfaFactors = async () => {
+    const list = $('[data-mfa-list]', manageDialog);
+    if (!list) return;
+    list.replaceChildren();
+    try {
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) throw error;
+      const factors = (data?.totp || []).filter(factor => factor.status === 'verified');
+      if (!factors.length) {
+        list.textContent = 'No authenticator app is currently enabled.';
+        return;
+      }
+      factors.forEach(factor => {
+        const row = document.createElement('div');
+        row.className = 'manage-factor-row';
+        const label = document.createElement('span');
+        label.textContent = factor.friendly_name || 'Authenticator app';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'button button-quiet';
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', async () => {
+          const code = window.prompt('Enter a current 6-digit authenticator code to confirm removal:');
+          if (!code || !/^[0-9]{6}$/.test(code)) return;
+          remove.disabled = true;
+          try {
+            const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
+            if (challenge.error) throw challenge.error;
+            const verified = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: challenge.data.id, code });
+            if (verified.error) throw verified.error;
+            const unenrolled = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+            if (unenrolled.error) throw unenrolled.error;
+            await supabase.auth.refreshSession();
+            setStatus(mfaMessage, 'Authenticator removed.', true);
+            await loadMfaFactors();
+          } catch (error) {
+            setStatus(mfaMessage, error instanceof Error ? error.message : 'Unable to remove authenticator.');
+            remove.disabled = false;
+          }
+        });
+        row.append(label, remove);
+        list.append(row);
+      });
+    } catch (error) {
+      setStatus(mfaMessage, error instanceof Error ? error.message : 'Unable to load authenticators.');
+    }
+  };
+  $('[data-mfa-enroll]', manageDialog)?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    setStatus(mfaMessage, '');
+    try {
+      const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'MCDP Authenticator' });
+      if (error) throw error;
+      pendingMfaFactorId = data.id;
+      const qr = $('[data-mfa-qr]', manageDialog);
+      if (qr) qr.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data.totp.qr_code);
+      const secret = $('[data-mfa-secret]', manageDialog);
+      if (secret) secret.textContent = data.totp.secret;
+      if (mfaSetup) mfaSetup.hidden = false;
+      button.hidden = true;
+    } catch (error) {
+      setStatus(mfaMessage, error instanceof Error ? error.message : 'Unable to begin authenticator setup.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $('[data-mfa-cancel]', manageDialog)?.addEventListener('click', async () => {
+    if (pendingMfaFactorId) await supabase.auth.mfa.unenroll({ factorId: pendingMfaFactorId });
+    pendingMfaFactorId = null;
+    if (mfaSetup) mfaSetup.hidden = true;
+    const start = $('[data-mfa-enroll]', manageDialog);
+    if (start) start.hidden = false;
+  });
+  $('[data-mfa-verify]', manageDialog)?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const code = String(new FormData(form).get('code') || '').trim();
+    if (!pendingMfaFactorId || !/^[0-9]{6}$/.test(code)) {
+      setMessage(form, 'Enter the 6-digit code from your authenticator app.');
+      return;
+    }
+    setBusy(form, true);
+    try {
+      const challenge = await supabase.auth.mfa.challenge({ factorId: pendingMfaFactorId });
+      if (challenge.error) throw challenge.error;
+      const verify = await supabase.auth.mfa.verify({ factorId: pendingMfaFactorId, challengeId: challenge.data.id, code });
+      if (verify.error) throw verify.error;
+      await supabase.auth.refreshSession();
+      pendingMfaFactorId = null;
+      if (mfaSetup) mfaSetup.hidden = true;
+      const start = $('[data-mfa-enroll]', manageDialog);
+      if (start) start.hidden = false;
+      form.reset();
+      setStatus(mfaMessage, 'Authenticator successfully enabled.', true);
+      await loadMfaFactors();
+    } catch (error) {
+      setMessage(form, error instanceof Error ? error.message : 'Verification failed.');
+    } finally {
+      setBusy(form, false);
+    }
+  });
+  manageDialog?.querySelectorAll('[data-manage-setting]').forEach(button => button.addEventListener('click', async () => {
+    if (button.dataset.manageSetting === 'passkey') await loadPasskeys();
+    if (button.dataset.manageSetting === 'authentication') await loadMfaFactors();
+  }));
+  manageDialog?.querySelectorAll('[data-manage-form="password"]').forEach(form => form.addEventListener('submit', async event => {
+    event.preventDefault();
+    setMessage(form, '');
+    setBusy(form, true);
+    const values = getFormValues(form);
+    try {
+      const { data, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const user = data.session?.user;
+      if (!user?.email) throw new Error('Please sign in again.');
+      if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
+      if (String(values.password || '').length < 8) throw new Error(t.passwordShort);
+      if (!/[a-z]/.test(values.password) || !/[A-Z]/.test(values.password) || !/[0-9]/.test(values.password) || !/[^A-Za-z0-9]/.test(values.password)) {
+        throw new Error('Password must include lowercase, uppercase, a number and a symbol.');
+      }
+      const captchaToken = getCaptchaToken(form);
+      if (!captchaToken) throw new Error(t.captchaRequired);
+      const { error: reauthError } = await supabase.auth.signInWithPassword({ email: user.email, password: values.current_password, options: { captchaToken } });
+      if (reauthError) throw new Error('Your current password is incorrect.');
+      const { error } = await supabase.auth.updateUser({ password: values.password });
+      if (error) throw error;
+      form.reset();
+      resetCaptcha(form);
+      setMessage(form, 'Password updated successfully.', true);
+    } catch (error) {
+      setMessage(form, error instanceof Error ? error.message : t.generic);
+      resetCaptcha(form);
+    } finally {
+      setBusy(form, false);
+    }
+  }));
+
   manageDialog?.querySelectorAll('[data-manage-form]').forEach(form => {
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -369,6 +575,42 @@ function bindPageSignOut() {
   });
 }
 function bindForms() {
+  $('[data-passkey-signin]')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const form = button.closest('form');
+    button.disabled = true;
+    setMessage(form, '');
+    try {
+      const { error } = await supabase.auth.signInWithPasskey();
+      if (error) throw error;
+      window.location.assign(accountUrl());
+    } catch (error) {
+      setMessage(form, error instanceof Error ? error.message : 'Passkey sign-in failed.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $('[data-signin-mfa-verify]')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const form = button.closest('form');
+    const code = String($('[name="mfa_code"]', form)?.value || '').trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      setMessage(form, 'Enter the 6-digit code from your authenticator app.');
+      return;
+    }
+    button.disabled = true;
+    try {
+      const factorId = form.dataset.pendingMfaFactor;
+      const challengeId = form.dataset.pendingMfaChallenge;
+      const { error } = await supabase.auth.mfa.verify({ factorId, challengeId, code });
+      if (error) throw error;
+      window.location.assign(accountUrl());
+    } catch (error) {
+      setMessage(form, error instanceof Error ? error.message : 'Authenticator verification failed.');
+    } finally {
+      button.disabled = false;
+    }
+  });
   document.querySelectorAll('form[data-account-form]').forEach(form => {
     if (form.dataset.ready === 'true') return;
     form.dataset.ready = 'true';
@@ -384,6 +626,23 @@ function bindForms() {
           if (!captchaToken) throw new Error(t.captchaRequired);
           const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password, options: { captchaToken } });
           if (error) throw error;
+          const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+          if (!assurance.error && assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
+            const factors = await supabase.auth.mfa.listFactors();
+            if (factors.error) throw factors.error;
+            const factor = factors.data.totp.find(item => item.status === 'verified');
+            if (!factor) throw new Error('An additional verification factor is required but none is available.');
+            form.dataset.pendingMfaFactor = factor.id;
+            const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
+            if (challenge.error) throw challenge.error;
+            form.dataset.pendingMfaChallenge = challenge.data.id;
+            const challengePanel = $('[data-signin-mfa]', form);
+            if (challengePanel) challengePanel.hidden = false;
+            const submit = $('button[type="submit"]', form);
+            if (submit) submit.hidden = true;
+            setMessage(form, 'Enter the code from your authenticator app to finish signing in.', true);
+            return;
+          }
           window.location.assign(accountUrl());
           return;
         }
