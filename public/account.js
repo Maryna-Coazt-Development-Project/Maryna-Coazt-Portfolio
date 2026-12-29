@@ -345,12 +345,12 @@ function bindForms() {
 }
 async function initializeAccount() {
   initializeAccountWidget();
-  initializeCaptcha();
   bindPageSignOut();
   bindForms();
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
   await loadManagementPage(data.session);
+  initializeCaptcha();
   if (!authListenerBound) {
     supabase.auth.onAuthStateChange((_event, session) => {
       renderHeader(session);
