@@ -63,7 +63,6 @@ for (const phrase of ['العودة إلى الأعلى','إظهار زر الع
 }
 const navigationScript = readFileSync('src/scripts/navigation.ts', 'utf8');
 assert.ok(navigationScript.includes('إغلاق قائمة التنقل') && navigationScript.includes('فتح قائمة التنقل'), 'Arabic navigation labels are missing.');
-const presenceScript = readFileSync('src/scripts/presence.ts', 'utf8');
 assert.ok(presenceScript.includes('متصل') && presenceScript.includes('غير متصل'), 'Arabic presence labels are missing.');
 
 console.log(`Rendered Arabic coverage passed: ${pages.length} public and settings pages checked for RTL, visible content, metadata and shared controls.`);
