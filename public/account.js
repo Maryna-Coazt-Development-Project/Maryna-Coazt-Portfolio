@@ -450,6 +450,20 @@ function initializeAccountWidget() {
       if (!captchaToken) throw new Error(t.captchaRequired);
       const { error: reauthError } = await supabase.auth.signInWithPassword({ email: user.email, password: values.current_password, options: { captchaToken } });
       if (reauthError) throw new Error('Your current password is incorrect.');
+      const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assurance.error) throw assurance.error;
+      if (assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
+        const factors = await supabase.auth.mfa.listFactors();
+        if (factors.error) throw factors.error;
+        const factor = factors.data.totp.find(item => item.status === 'verified');
+        if (!factor) throw new Error('Complete additional account verification before changing your password.');
+        const code = window.prompt('Enter your current 6-digit authenticator code to confirm this password change:');
+        if (!code || !/^[0-9]{6}$/.test(code)) throw new Error('A valid authenticator code is required.');
+        const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
+        if (challenge.error) throw challenge.error;
+        const verified = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: challenge.data.id, code });
+        if (verified.error) throw verified.error;
+      }
       const { error } = await supabase.auth.updateUser({ password: values.password });
       if (error) throw error;
       form.reset();
@@ -583,6 +597,24 @@ function bindForms() {
     try {
       const { error } = await supabase.auth.signInWithPasskey();
       if (error) throw error;
+      const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assurance.error) throw assurance.error;
+      if (assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
+        const factors = await supabase.auth.mfa.listFactors();
+        if (factors.error) throw factors.error;
+        const factor = factors.data.totp.find(item => item.status === 'verified');
+        if (!factor) throw new Error('An additional verification factor is required but none is available.');
+        form.dataset.pendingMfaFactor = factor.id;
+        const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
+        if (challenge.error) throw challenge.error;
+        form.dataset.pendingMfaChallenge = challenge.data.id;
+        const challengePanel = $('[data-signin-mfa]', form);
+        if (challengePanel) challengePanel.hidden = false;
+        const submit = $('button[type="submit"]', form);
+        if (submit) submit.hidden = true;
+        setMessage(form, 'Enter the code from your authenticator app to finish signing in.', true);
+        return;
+      }
       window.location.assign(accountUrl());
     } catch (error) {
       setMessage(form, error instanceof Error ? error.message : 'Passkey sign-in failed.');
