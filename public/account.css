@@ -118,3 +118,27 @@ html[dir="rtl"] .manage-back{padding-left:12px;padding-right:0}
 .manage-totp-setup code{display:block;overflow-wrap:anywhere;padding:10px;border-radius:8px;background:var(--bg);color:var(--text)}
 .account-mfa-challenge{display:grid;gap:12px;padding:15px;border:1px solid var(--line);border-radius:10px}
 .account-mfa-challenge[hidden]{display:none}
+
+
+/* Account lifecycle confirmation panels */
+.manage-warning {
+  padding: 0.9rem 1rem;
+  margin: 0 0 1rem;
+  border: 1px solid color-mix(in srgb, #d97757 42%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #d97757 9%, transparent);
+  color: var(--text-primary, inherit);
+  line-height: 1.55;
+}
+.button-danger {
+  border-color: #b94b43;
+  background: #a93632;
+  color: #fff;
+}
+.button-danger:hover:not(:disabled) {
+  background: #8f2926;
+}
+.button-danger:focus-visible {
+  outline: 2px solid #d97757;
+  outline-offset: 3px;
+}
