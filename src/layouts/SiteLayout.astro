@@ -108,9 +108,17 @@ const navItems = [
     </style>
     <script is:inline>
       (() => {
+        const verificationKey = 'mcdp-turnstile-verified-until';
+        const verificationDuration = 60 * 60 * 1000;
         try {
-          if (sessionStorage.getItem('mcdp-turnstile-verified') !== '1') document.documentElement.dataset.turnstileRequired = 'true';
-        } catch { document.documentElement.dataset.turnstileRequired = 'true'; }
+          const verifiedUntil = Number(localStorage.getItem(verificationKey) || 0);
+          if (!Number.isFinite(verifiedUntil) || verifiedUntil <= Date.now()) {
+            localStorage.removeItem(verificationKey);
+            document.documentElement.dataset.turnstileRequired = 'true';
+          }
+        } catch {
+          document.documentElement.dataset.turnstileRequired = 'true';
+        }
       })();
     </script>
     <script is:inline>
@@ -217,7 +225,7 @@ const navItems = [
                 });
                 const result = await response.json().catch(() => ({}));
                 if (!response.ok || result.success !== true) throw new Error('Verification rejected');
-                sessionStorage.setItem('mcdp-turnstile-verified', '1');
+                localStorage.setItem('mcdp-turnstile-verified-until', String(Date.now() + 60 * 60 * 1000));
                 root.removeAttribute('data-turnstile-required');
                 gate.remove();
                 document.body.style.overflow = '';
