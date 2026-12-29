@@ -28,6 +28,8 @@ jobs:
 
       - name: Check shared browser script syntax
         run: node --check public/script.js
+      - name: Check account browser script syntax
+        run: node --check public/account.js
       - name: Check service worker syntax
         run: node --check public/sw.js
 
