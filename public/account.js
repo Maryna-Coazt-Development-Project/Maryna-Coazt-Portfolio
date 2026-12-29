@@ -2,7 +2,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const SUPABASE_URL = 'https://cobuiispbwqilatkukbp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9pGk6MRO_UjN3kwrpyXdcA_xQE-snTQ';
-const TURNSTILE_SITE_KEY = '0x4AAAAAAHGzHbBeHSjmO4q_';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 });
@@ -15,65 +14,15 @@ const accountUrl = (view = '') => accountBase + (view ? view + '/' : '');
 const $ = (selector, scope = document) => scope.querySelector(selector);
 
 const messages = {
-  en: { generic:'Something went wrong. Please try again.', checkEmail:'Check your inbox for the confirmation link. You can sign in after confirming your email.', resetSent:'If an account exists for that email, a recovery link will be sent.', passwordMismatch:'The passwords do not match.', passwordShort:'Use at least 8 characters.', saved:'Your changes have been saved.', emailSent:'A confirmation link has been sent to your new email address.', avatarInvalid:'Choose a PNG, JPG or WebP image no larger than 2 MB.', signedOut:'You have been signed out.', captchaRequired:'Complete the security check before continuing.' },
-  ms: { generic:'Ralat berlaku. Sila cuba lagi.', checkEmail:'Semak peti masuk anda untuk pautan pengesahan. Anda boleh log masuk selepas mengesahkan e-mel.', resetSent:'Jika akaun wujud untuk e-mel tersebut, pautan pemulihan akan dihantar.', passwordMismatch:'Kata laluan tidak sepadan.', passwordShort:'Gunakan sekurang-kurangnya 8 aksara.', saved:'Perubahan anda telah disimpan.', emailSent:'Pautan pengesahan telah dihantar ke alamat e-mel baharu anda.', avatarInvalid:'Pilih imej PNG, JPG atau WebP yang tidak melebihi 2 MB.', signedOut:'Anda telah log keluar.', captchaRequired:'Selesaikan pengesahan keselamatan sebelum meneruskan.' },
-  hi: { generic:'कुछ गलत हुआ। कृपया फिर से प्रयास करें।', checkEmail:'पुष्टि लिंक के लिए अपना इनबॉक्स देखें। ईमेल की पुष्टि के बाद आप साइन इन कर सकते हैं।', resetSent:'यदि उस ईमेल के लिए खाता मौजूद है, तो रिकवरी लिंक भेजा जाएगा।', passwordMismatch:'पासवर्ड मेल नहीं खाते।', passwordShort:'कम से कम 8 अक्षरों का उपयोग करें।', saved:'आपके परिवर्तन सहेज लिए गए हैं।', emailSent:'आपके नए ईमेल पते पर पुष्टि लिंक भेज दिया गया है।', avatarInvalid:'2 MB से छोटी PNG, JPG या WebP छवि चुनें।', signedOut:'आप साइन आउट हो गए हैं।', captchaRequired:'आगे बढ़ने से पहले सुरक्षा जाँच पूरी करें।' },
-  ar: { generic:'حدث خطأ. يرجى المحاولة مرة أخرى.', checkEmail:'تحقق من بريدك الوارد للحصول على رابط التأكيد. يمكنك تسجيل الدخول بعد تأكيد بريدك الإلكتروني.', resetSent:'إذا كان هناك حساب بهذا البريد، فسيتم إرسال رابط الاسترداد.', passwordMismatch:'كلمتا المرور غير متطابقتين.', passwordShort:'استخدم 8 أحرف على الأقل.', saved:'تم حفظ التغييرات.', emailSent:'تم إرسال رابط تأكيد إلى بريدك الإلكتروني الجديد.', avatarInvalid:'اختر صورة PNG أو JPG أو WebP لا يتجاوز حجمها 2 ميغابايت.', signedOut:'تم تسجيل خروجك.', captchaRequired:'أكمل التحقق الأمني قبل المتابعة.' },
-  zh: { generic:'发生错误，请重试。', checkEmail:'请检查收件箱中的确认链接。确认邮箱后即可登录。', resetSent:'如果该邮箱存在账户，系统将发送恢复链接。', passwordMismatch:'两次输入的密码不一致。', passwordShort:'请至少使用 8 个字符。', saved:'更改已保存。', emailSent:'确认链接已发送到你的新邮箱。', avatarInvalid:'请选择不超过 2 MB 的 PNG、JPG 或 WebP 图片。', signedOut:'你已退出登录。', captchaRequired:'请先完成安全验证。' }
+  en: { generic:'Something went wrong. Please try again.', checkEmail:'Check your inbox for the confirmation link. You can sign in after confirming your email.', resetSent:'If an account exists for that email, a recovery link will be sent.', passwordMismatch:'The passwords do not match.', passwordShort:'Use at least 8 characters.', saved:'Your changes have been saved.', emailSent:'A confirmation link has been sent to your new email address.', avatarInvalid:'Choose a PNG, JPG or WebP image no larger than 2 MB.', signedOut:'You have been signed out.' },
+  ms: { generic:'Ralat berlaku. Sila cuba lagi.', checkEmail:'Semak peti masuk anda untuk pautan pengesahan. Anda boleh log masuk selepas mengesahkan e-mel.', resetSent:'Jika akaun wujud untuk e-mel tersebut, pautan pemulihan akan dihantar.', passwordMismatch:'Kata laluan tidak sepadan.', passwordShort:'Gunakan sekurang-kurangnya 8 aksara.', saved:'Perubahan anda telah disimpan.', emailSent:'Pautan pengesahan telah dihantar ke alamat e-mel baharu anda.', avatarInvalid:'Pilih imej PNG, JPG atau WebP yang tidak melebihi 2 MB.', signedOut:'Anda telah log keluar.' },
+  hi: { generic:'कुछ गलत हुआ। कृपया फिर से प्रयास करें।', checkEmail:'पुष्टि लिंक के लिए अपना इनबॉक्स देखें। ईमेल की पुष्टि के बाद आप साइन इन कर सकते हैं।', resetSent:'यदि उस ईमेल के लिए खाता मौजूद है, तो रिकवरी लिंक भेजा जाएगा।', passwordMismatch:'पासवर्ड मेल नहीं खाते।', passwordShort:'कम से कम 8 अक्षरों का उपयोग करें।', saved:'आपके परिवर्तन सहेज लिए गए हैं।', emailSent:'आपके नए ईमेल पते पर पुष्टि लिंक भेज दिया गया है।', avatarInvalid:'2 MB से छोटी PNG, JPG या WebP छवि चुनें।', signedOut:'आप साइन आउट हो गए हैं।' },
+  ar: { generic:'حدث خطأ. يرجى المحاولة مرة أخرى.', checkEmail:'تحقق من بريدك الوارد للحصول على رابط التأكيد. يمكنك تسجيل الدخول بعد تأكيد بريدك الإلكتروني.', resetSent:'إذا كان هناك حساب بهذا البريد، فسيتم إرسال رابط الاسترداد.', passwordMismatch:'كلمتا المرور غير متطابقتين.', passwordShort:'استخدم 8 أحرف على الأقل.', saved:'تم حفظ التغييرات.', emailSent:'تم إرسال رابط تأكيد إلى بريدك الإلكتروني الجديد.', avatarInvalid:'اختر صورة PNG أو JPG أو WebP لا يتجاوز حجمها 2 ميغابايت.', signedOut:'تم تسجيل خروجك.' },
+  zh: { generic:'发生错误，请重试。', checkEmail:'请检查收件箱中的确认链接。确认邮箱后即可登录。', resetSent:'如果该邮箱存在账户，系统将发送恢复链接。', passwordMismatch:'两次输入的密码不一致。', passwordShort:'请至少使用 8 个字符。', saved:'更改已保存。', emailSent:'确认链接已发送到你的新邮箱。', avatarInvalid:'请选择不超过 2 MB 的 PNG、JPG 或 WebP 图片。', signedOut:'你已退出登录。' }
 };
 const t = messages[locale] || messages.en;
 let authListenerBound = false;
-let turnstilePromise = null;
 
-function loadTurnstileApi() {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  if (turnstilePromise) return turnstilePromise;
-  turnstilePromise = new Promise((resolve, reject) => {
-    let script = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
-    const created = !script;
-    if (!script) {
-      script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.async = true;
-      script.defer = true;
-      script.dataset.mcdpAccountTurnstile = 'true';
-    }
-    script.addEventListener('load', () => window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile did not initialize.')), { once: true });
-    script.addEventListener('error', () => reject(new Error('Turnstile could not be loaded.')), { once: true });
-    if (created) document.head.append(script);
-  });
-  return turnstilePromise;
-}
-function initializeCaptcha() {
-  document.querySelectorAll('[data-account-captcha]').forEach(async container => {
-    if (container.dataset.widgetId || container.dataset.loading === 'true') return;
-    container.dataset.loading = 'true';
-    try {
-      const api = await loadTurnstileApi();
-      const widgetId = api.render(container, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: 'auto',
-        callback: token => { container.dataset.token = token; },
-        'expired-callback': () => { container.dataset.token = ''; },
-        'error-callback': () => { container.dataset.token = ''; }
-      });
-      container.dataset.widgetId = String(widgetId);
-    } catch {
-      container.dataset.loadError = 'true';
-    } finally {
-      container.dataset.loading = 'false';
-    }
-  });
-}
-function getCaptchaToken(form) {
-  return $('[data-account-captcha]', form)?.dataset.token || '';
-}
-function resetCaptcha(form) {
-  const container = $('[data-account-captcha]', form);
-  if (!container || !container.dataset.widgetId || !window.turnstile) return;
-  container.dataset.token = '';
-  window.turnstile.reset(container.dataset.widgetId);
-}
 function setMessage(form, message, success = false) {
   const target = $('[data-account-message]', form);
   if (!target) return;
@@ -222,9 +171,7 @@ function bindForms() {
       const kind = form.dataset.accountForm;
       try {
         if (kind === 'sign-in') {
-          const captchaToken = getCaptchaToken(form);
-          if (!captchaToken) throw new Error(t.captchaRequired);
-          const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password, options: { captchaToken } });
+          const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password });
           if (error) throw error;
           window.location.assign(accountUrl());
           return;
@@ -232,15 +179,12 @@ function bindForms() {
         if (kind === 'sign-up') {
           if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
           if (values.password.length < 8) throw new Error(t.passwordShort);
-          const captchaToken = getCaptchaToken(form);
-          if (!captchaToken) throw new Error(t.captchaRequired);
           const { error } = await supabase.auth.signUp({
             email: values.email,
             password: values.password,
             options: {
               data: { display_name: values.display_name.trim() },
-              emailRedirectTo: window.location.origin + accountUrl(),
-              captchaToken
+              emailRedirectTo: window.location.origin + accountUrl()
             }
           });
           if (error) throw error;
@@ -248,11 +192,8 @@ function bindForms() {
           return;
         }
         if (kind === 'forgot-password') {
-          const captchaToken = getCaptchaToken(form);
-          if (!captchaToken) throw new Error(t.captchaRequired);
           const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
-            redirectTo: window.location.origin + accountUrl('reset-password'),
-            captchaToken
+            redirectTo: window.location.origin + accountUrl('reset-password')
           });
           if (error) throw error;
           setMessage(form, t.resetSent, true);
@@ -286,12 +227,9 @@ function bindForms() {
           const { data: sessionData } = await supabase.auth.getSession();
           const user = sessionData.session?.user;
           if (!user?.email) throw new Error('Please sign in again.');
-          const captchaToken = getCaptchaToken(form);
-          if (!captchaToken) throw new Error(t.captchaRequired);
           const { error: reauthError } = await supabase.auth.signInWithPassword({
             email: user.email,
             password: values.current_password,
-            options: { captchaToken }
           });
           if (reauthError) throw new Error('Your current password is incorrect.');
           if (kind === 'email') {
@@ -337,7 +275,6 @@ function bindForms() {
       } catch (error) {
         setMessage(form, error instanceof Error ? error.message : t.generic, false);
       } finally {
-        if (['sign-in', 'sign-up', 'forgot-password', 'email', 'password'].includes(kind)) resetCaptcha(form);
         setBusy(form, false);
       }
     });
@@ -350,7 +287,6 @@ async function initializeAccount() {
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
   await loadManagementPage(data.session);
-  initializeCaptcha();
   if (!authListenerBound) {
     supabase.auth.onAuthStateChange((_event, session) => {
       renderHeader(session);
