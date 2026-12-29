@@ -270,9 +270,52 @@ const navItems = [
           </div>
           <a data-account-signed-out href={localizePath(`${basePath}account/sign-in/`, locale, basePath)}>{isMalay ? 'Log masuk' : isHindi ? 'साइन इन' : isArabic ? 'تسجيل الدخول' : isChinese ? '登录' : 'Sign In'}</a>
           <a data-account-signed-out href={localizePath(`${basePath}account/sign-up/`, locale, basePath)}>{isMalay ? 'Daftar' : isHindi ? 'खाता बनाएँ' : isArabic ? 'إنشاء حساب' : isChinese ? '创建账户' : 'Sign Up'}</a>
-          <a data-account-signed-in href={localizePath(`${basePath}account/`, locale, basePath)} hidden>{isMalay ? 'Pengurusan akaun' : isHindi ? 'खाता प्रबंधन' : isArabic ? 'إدارة الحساب' : isChinese ? '账户管理' : 'Account Management'}</a>
+          <button type="button" data-account-manage-open data-account-signed-in hidden>{isMalay ? 'Urus' : isHindi ? 'प्रबंधित करें' : isArabic ? 'إدارة' : isChinese ? '管理' : 'Manage'}</button>
           <button type="button" data-account-signout data-account-signed-in hidden>{isMalay ? 'Log keluar' : isHindi ? 'साइन आउट' : isArabic ? 'تسجيل الخروج' : isChinese ? '退出登录' : 'Sign Out'}</button>
         </div>
+        <dialog class="manage-dialog" data-manage-dialog aria-labelledby="manage-dialog-title">
+          <div class="manage-shell">
+            <header class="manage-header">
+              <div><span class="eyebrow">MCDP / ACCOUNT</span><h2 id="manage-dialog-title">Manage</h2><p data-manage-account-email></p></div>
+              <button class="manage-close" type="button" data-manage-close aria-label="Close">×</button>
+            </header>
+            <div class="manage-layout">
+              <nav class="manage-nav" aria-label="Account settings sections">
+                <button type="button" class="is-active" data-manage-section="information">Account Information</button>
+                <button type="button" data-manage-section="signin">How You Sign Into Your Account</button>
+                <button type="button" data-manage-section="lifecycle">Account Management</button>
+              </nav>
+              <div class="manage-content">
+                <section data-manage-panel="information">
+                  <h3>Account Information</h3>
+                  <p class="manage-description">Your profile details and contact information.</p>
+                  <button class="manage-row" type="button" data-manage-setting="username"><span><strong>Username</strong><small>Choose your unique account username.</small></span><span data-manage-value="username">Not set</span><b>›</b></button>
+                  <button class="manage-row" type="button" data-manage-setting="display-name"><span><strong>Display Name</strong><small>The name shown across MCDP.</small></span><span data-manage-value="display-name">Member</span><b>›</b></button>
+                  <button class="manage-row" type="button" data-manage-setting="email"><span><strong>Email</strong><small>Your account email address.</small></span><span data-manage-value="email">—</span><b>›</b></button>
+                </section>
+                <section data-manage-panel="signin" hidden>
+                  <h3>How You Sign Into Your Account</h3>
+                  <p class="manage-description">Manage your credentials and account verification methods.</p>
+                  <button class="manage-row" type="button" data-manage-setting="password"><span><strong>Password</strong><small>Change your account password.</small></span><span>••••••••</span><b>›</b></button>
+                  <button class="manage-row" type="button" data-manage-setting="passkey"><span><strong>Passkey</strong><small>Sign in using a device passkey.</small></span><span>Not configured</span><b>›</b></button>
+                  <button class="manage-row" type="button" data-manage-setting="authentication"><span><strong>Authentication</strong><small>Additional account verification.</small></span><span>Review</span><b>›</b></button>
+                </section>
+                <section data-manage-panel="lifecycle" hidden>
+                  <h3>Account Management</h3>
+                  <p class="manage-description">Control the availability and permanent status of your account.</p>
+                  <button class="manage-row manage-row-danger" type="button" data-manage-setting="disable-account"><span><strong>Disable Account</strong><small>Temporarily deactivate your account.</small></span><span>Temporary</span><b>›</b></button>
+                  <button class="manage-row manage-row-danger" type="button" data-manage-setting="delete-account"><span><strong>Delete Account</strong><small>Permanently remove your account.</small></span><span>Permanent</span><b>›</b></button>
+                </section>
+                <section class="manage-detail" data-manage-detail hidden>
+                  <button type="button" class="manage-back" data-manage-back>← Back to settings</button>
+                  <h3 data-manage-detail-title></h3>
+                  <p data-manage-detail-description></p>
+                  <p class="manage-detail-note">This setting will be configured in the next account implementation phase. No account changes are made from this preview.</p>
+                </section>
+              </div>
+            </div>
+          </div>
+        </dialog>
       </div>
     </header>
     <div id="site-content"><slot /></div>
