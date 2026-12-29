@@ -119,5 +119,16 @@ Deno.serve(async (req: Request) => {
 
   const { error: deleteError } = await admin.auth.admin.deleteUser(userId, false);
   if (deleteError) return json(500, { success: false, error: "The account could not be deleted. Please contact an administrator." });
+
+  // profiles.id is not backed by an ON DELETE CASCADE foreign key in this project.
+  // Remove the profile explicitly only after Auth confirms the user was deleted.
+  const { error: profileDeleteError } = await admin.from("profiles").delete().eq("id", userId);
+  if (profileDeleteError) {
+    return json(500, {
+      success: false,
+      error: "The Auth account was deleted, but its profile cleanup needs administrator attention.",
+    });
+  }
+
   return json(200, { success: true, status: "deleted", message: "Account permanently deleted." });
 });
