@@ -4,20 +4,20 @@ import { join } from 'node:path';
 
 const pages = [
   { route: 'index.html', label: 'homepage', title: 'Maryna Coazt Development Project | 官方网站', description: '了解 Maryna Coazt Development Project (MCDP)', required: ['开发项目', '一个项目。', '多种可能。', '我们是谁', '三个部门。', '一个组织。', '我们的社区是支持各项工作的空间', 'Alti', 'Unbreakilo', 'Sameer', 'RayGaming', '1ts_alticraft', 'unbreakilo', 'ng.whoknowsme', 'raygaming0729'] },
-  { route: 'about.html/index.html', label: 'about', title: '关于我们 | MCDP', description: '了解 Maryna Coazt Development Project', required: ['了解我们的 Discord 服务器目录', '关于我们', '我们的标准与原则', '我们的愿景', '我们的使命'] },
-  { route: 'history.html/index.html', label: 'history', title: '发展历程 | MCDP', description: 'Maryna Coazt、ChillHub Community、Astryne Odyssey 和 Maryna Coazt Development Project 的历史记录', required: ['MCDP / 历史档案','我们的发展记录','一个社区，多种身份','了解 MCDP','成立于 2026 年'], requiredAttributes: ['placeholder="搜索事件、日期、人物或关键词…"'] },
-  { route: 'discord.html/index.html', label: 'Discord', title: 'Discord 社区 | MCDP', description: '了解 Maryna Coazt 官方 Discord 社区', required: ['MCDP / 社区', '这是 Maryna Coazt Development Project 旗下所有项目的支持服务器', '加入我们的 Discord 社区'] },
-  { route: 'github.html/index.html', label: 'development', title: '开发 | MCDP', description: '探索 Maryna Coazt Development Project 的数字开发工作', required: ['项目展示', 'Roblox 体验。', '开发部门', '互动产品开发', '网站运营', 'Discord 自动化'] },
+  { route: 'about.html/index.html', label: 'about', title: '关于我们 | MCDP', description: '了解 Maryna Coazt 的 Discord 服务器列表、标准与原则、协作伙伴关系及社区成长。', required: ['了解我们的 Discord 服务器目录', '关于我们', '我们的标准与原则', '我们的愿景', '我们的使命'] },
+  { route: 'history.html/index.html', label: 'history', title: '发展历程 | MCDP', description: 'Maryna Coazt 与 Maryna Coazt Development Project 的历史，从 2026 年社区创立、ChillHub 时期到 MCDP 组织重组。', required: ['MCDP / 历史档案','我们的发展记录','一个社区，多种身份','了解 MCDP','成立于 2026 年'], requiredAttributes: ['placeholder="搜索事件、日期、人物或关键词…"'] },
+  { route: 'discord.html/index.html', label: 'Discord', title: 'Discord 服务器 | MCDP', description: '加入 Maryna Coazt——Maryna Coazt Development Project (MCDP) 旗下所有项目的官方支持社区。阅读社区规范并了解我们的部门。', required: ['MCDP / 社区', '这是 Maryna Coazt Development Project 旗下所有项目的支持服务器', '加入我们的 Discord 社区'] },
+  { route: 'github.html/index.html', label: 'development', title: '开发 | MCDP', description: '探索 Maryna Coazt Development Project (MCDP) 的数字开发工作，包括网站开发、游戏项目和机器人开发。', required: ['项目展示', 'Roblox 体验。', '开发部门', '互动产品开发', '网站运营', 'Discord 自动化'] },
   { route: 'settings/index.html', label: 'settings', title: '设置 | MCDP', description: '管理 MCDP 网站的常规偏好设置', required: ['设置', '常规偏好设置', '外观', '无障碍'] },
   { route: 'settings/language/index.html', label: 'language settings', title: '语言 | MCDP', description: '选择 MCDP 网站各页面使用的语言', required: ['选择您的首选语言'], requiredAttributes: ['aria-label="可用语言"'] },
   { route: 'settings/appearance/index.html', label: 'appearance settings', title: '外观 | MCDP', description: '自定义 MCDP 网站在此设备上的显示方式', required: ['外观', '背景风格', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', title: '无障碍 | MCDP', description: '查看让 MCDP 网站更易于使用的无障碍选项', required: ['无障碍', '尚未配置'] },
 
-  { route: 'account/index.html', label: 'account management', required: ['账户管理', '显示名称', '电子邮箱', '安全'] },
-  { route: 'account/sign-in/index.html', label: 'account sign-in', required: ['登录', '电子邮箱', '密码', '忘记密码？'] },
-  { route: 'account/sign-up/index.html', label: 'account sign-up', required: ['创建账户', '显示名称', '确认密码'] },
-  { route: 'account/forgot-password/index.html', label: 'account recovery', required: ['重置密码', '发送恢复链接'] },
-  { route: 'account/reset-password/index.html', label: 'account password reset', required: ['设置新密码', '新密码'] },
+  { route: 'account/index.html', label: 'account management', title: '账户管理 | MCDP', description: '管理你的 MCDP 账户和个人资料。', required: ['账户管理', '显示名称', '电子邮箱', '安全'] },
+  { route: 'account/sign-in/index.html', label: 'account sign-in', title: '登录 | MCDP', description: '管理你的 MCDP 账户和个人资料。', required: ['登录', '电子邮箱', '密码', '忘记密码？'] },
+  { route: 'account/sign-up/index.html', label: 'account sign-up', title: '创建账户 | MCDP', description: '管理你的 MCDP 账户和个人资料。', required: ['创建账户', '显示名称', '确认密码'] },
+  { route: 'account/forgot-password/index.html', label: 'account recovery', title: '重置密码 | MCDP', description: '管理你的 MCDP 账户和个人资料。', required: ['重置密码', '发送恢复链接'] },
+  { route: 'account/reset-password/index.html', label: 'account password reset', title: '设置新密码 | MCDP', description: '管理你的 MCDP 账户和个人资料。', required: ['设置新密码', '新密码'] },
 ];
 
 const forbiddenEnglish = [
