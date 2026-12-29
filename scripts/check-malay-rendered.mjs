@@ -13,6 +13,12 @@ const pages = [
   { route: 'settings/language/index.html', label: 'language settings', required: ['Pilih bahasa pilihan anda'], requiredAttributes: ['aria-label="Bahasa yang tersedia"'] },
   { route: 'settings/appearance/index.html', label: 'appearance settings', required: ['Penampilan', 'Gaya latar belakang', 'Midnight', 'Daylight', 'Evergreen', 'Amethyst'] },
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
+
+  { route: 'account/index.html', label: 'account management', required: ['Pengurusan akaun', 'Nama paparan', 'Alamat e-mel', 'Keselamatan'] },
+  { route: 'account/sign-in/index.html', label: 'account sign-in', required: ['Log masuk', 'Alamat e-mel', 'Kata laluan', 'Lupa kata laluan?'] },
+  { route: 'account/sign-up/index.html', label: 'account sign-up', required: ['Cipta akaun', 'Nama paparan', 'Sahkan kata laluan'] },
+  { route: 'account/forgot-password/index.html', label: 'account recovery', required: ['Tetapkan semula kata laluan', 'Hantar pautan pemulihan'] },
+  { route: 'account/reset-password/index.html', label: 'account password reset', required: ['Pilih kata laluan baharu', 'Kata laluan baharu'] },
 ];
 const forbiddenEnglish = [
   'Official website of Maryna Coazt Development Project', 'Explore MCDP',
