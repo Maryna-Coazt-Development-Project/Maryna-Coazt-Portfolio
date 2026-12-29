@@ -48,6 +48,7 @@ function initializeCaptcha() {
   document.querySelectorAll('[data-account-captcha]').forEach(async container => {
     const containingDialog = container.closest('dialog');
     if (containingDialog && !containingDialog.open) return;
+    if (container.closest('[hidden]')) return;
     if (container.dataset.widgetId || container.dataset.loading === 'true') return;
     container.dataset.loading = 'true';
     try {
@@ -252,6 +253,7 @@ function initializeAccountWidget() {
   manageDialog?.querySelectorAll('[data-manage-setting]').forEach(button => button.addEventListener('click', async () => {
     const key = button.dataset.manageSetting;
     manageDialog.querySelectorAll('[data-manage-edit]').forEach(panel => { panel.hidden = panel.dataset.manageEdit !== key; });
+    initializeCaptcha();
     if (['username', 'display-name', 'email'].includes(key)) {
       const { data } = await supabase.auth.getSession();
       await setManageFormValues(data.session);
