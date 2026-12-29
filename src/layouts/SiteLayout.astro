@@ -376,6 +376,27 @@ const navItems = [
                       <p class="account-message" data-mfa-message role="status" aria-live="polite"></p>
                     </div>
                   </div>
+
+                  <div class="manage-edit-form" data-manage-edit="disable-account" hidden>
+                    <form class="account-form" data-manage-form="disable-account">
+                      <p class="manage-warning">Your account will be suspended indefinitely. You will be signed out, and only an administrator can restore access.</p>
+                      <label for="manage-disable-password">Current password<input id="manage-disable-password" name="current_password" type="password" autocomplete="current-password" required /></label>
+                      <div class="account-captcha" data-account-captcha></div>
+                      <label for="manage-disable-confirm">Type DISABLE to confirm<input id="manage-disable-confirm" name="confirmation" type="text" autocomplete="off" required /></label>
+                      <button class="button button-primary button-danger" type="submit">Disable account</button>
+                      <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
+                  <div class="manage-edit-form" data-manage-edit="delete-account" hidden>
+                    <form class="account-form" data-manage-form="delete-account">
+                      <p class="manage-warning">This permanently deletes your account and its profile. This action cannot be undone.</p>
+                      <label for="manage-delete-password">Current password<input id="manage-delete-password" name="current_password" type="password" autocomplete="current-password" required /></label>
+                      <div class="account-captcha" data-account-captcha></div>
+                      <label for="manage-delete-confirm">Type DELETE to confirm<input id="manage-delete-confirm" name="confirmation" type="text" autocomplete="off" required /></label>
+                      <button class="button button-primary button-danger" type="submit">Permanently delete account</button>
+                      <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
                 </section>
               </div>
             </div>
