@@ -10,8 +10,7 @@ const pages = [
 {route:'settings/index.html',label:'settings',title:'सामान्य प्राथमिकताएँ',description:'इस डिवाइस पर MCDP वेबसाइट की सामान्य प्राथमिकताओं और विकल्पों को प्रबंधित करें।',required:['सेटिंग्स','सामान्य प्राथमिकताएँ','रूप-रंग','सुगम्यता','हिन्दी']},
 {route:'settings/language/index.html',label:'language settings',title:'भाषा',description:'MCDP वेबसाइट के सभी पृष्ठों में उपयोग की जाने वाली भाषा चुनें।',required:['अपनी पसंदीदा भाषा चुनें'],requiredAttributes:['aria-label="उपलब्ध भाषाएँ"']},
 {route:'settings/appearance/index.html',label:'appearance settings',title:'रूप-रंग',description:'अपने डिवाइस पर MCDP वेबसाइट का रूप अनुकूलित करें।',required:['रूप-रंग','पृष्ठभूमि शैली','Midnight','Daylight','Evergreen','Amethyst']},
-{route:'settings/accessibility/index.html',label:'accessibility settings',title:'सुगम्यता',description:'MCDP वेबसाइट को उपयोग में आसान बनाने वाले सुगम्यता विकल्प देखें।',required:['सुगम्यता','अभी कॉन्फ़िगर नहीं किया गया']}
-
+{route:'settings/accessibility/index.html',label:'accessibility settings',title:'सुगम्यता',description:'MCDP वेबसाइट को उपयोग में आसान बनाने वाले सुगम्यता विकल्प देखें।',required:['सुगम्यता','अभी कॉन्फ़िगर नहीं किया गया']},
   {route:'account/index.html',label:'account management',required:['खाता प्रबंधन','प्रदर्शित नाम','ईमेल पता','सुरक्षा']},
   {route:'account/sign-in/index.html',label:'account sign-in',required:['साइन इन','ईमेल पता','पासवर्ड','पासवर्ड भूल गए?']},
   {route:'account/sign-up/index.html',label:'account sign-up',required:['खाता बनाएँ','प्रदर्शित नाम','पासवर्ड की पुष्टि करें']},
