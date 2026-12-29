@@ -21,6 +21,7 @@ const messages = {
   zh: { generic:'发生错误，请重试。', checkEmail:'请检查收件箱中的确认链接。确认邮箱后即可登录。', resetSent:'如果该邮箱存在账户，系统将发送恢复链接。', passwordMismatch:'两次输入的密码不一致。', passwordShort:'请至少使用 8 个字符。', saved:'更改已保存。', emailSent:'确认链接已发送到你的新邮箱。', avatarInvalid:'请选择不超过 2 MB 的 PNG、JPG 或 WebP 图片。', signedOut:'你已退出登录。' }
 };
 const t = messages[locale] || messages.en;
+let authListenerBound = false;
 
 function setMessage(form, message, success = false) {
   const target = $('[data-account-message]', form);
@@ -201,7 +202,6 @@ function bindForms() {
           const { error } = await supabase.from('profiles').update({ display_name: displayName })
             .eq('id', sessionData.session.user.id);
           if (error) throw error;
-          const { data: refreshed } = await supabase.auth.getUser();
           await renderHeader(sessionData.session);
           const profileName = $('[data-profile-name]');
           if (profileName) profileName.textContent = displayName;
@@ -271,12 +271,15 @@ async function initializeAccount() {
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
   await loadManagementPage(data.session);
-  supabase.auth.onAuthStateChange((_event, session) => {
-    renderHeader(session);
-    if (!session && $('[data-account-management]')) {
-      window.location.replace(accountUrl('sign-in'));
-    }
-  });
+  if (!authListenerBound) {
+    supabase.auth.onAuthStateChange((_event, session) => {
+      renderHeader(session);
+      if (!session && $('[data-account-management]')) {
+        window.location.replace(accountUrl('sign-in'));
+      }
+    });
+    authListenerBound = true;
+  }
 }
 document.addEventListener('DOMContentLoaded', initializeAccount, { once: true });
 document.addEventListener('astro:page-load', initializeAccount);
