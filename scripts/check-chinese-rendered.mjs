@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const pages = [
   { route: 'index.html', label: 'homepage', title: 'Maryna Coazt Development Project | 官方网站', description: '了解 Maryna Coazt Development Project (MCDP)', required: ['开发项目', '一个项目。', '多种可能。', '我们是谁', '三个部门。', '一个组织。', '我们的社区是支持各项工作的空间', 'Alti', 'Unbreakilo', 'Sameer', 'RayGaming', '1ts_alticraft', 'unbreakilo', 'ng.whoknowsme', 'raygaming0729'] },
-  { route: 'about.html/index.html', label: 'about', title: '关于我们 | MCDP', description: '了解 Maryna Coazt Development Project', required: ['不只是一个', '社区。', '一个组织。', '连接各个项目。', '三个专业', '部门。', '社区参与', '社区规范', '互动产品开发', '网站运营', 'Discord 自动化'] },
+  { route: 'about.html/index.html', label: 'about', title: '关于我们 | MCDP', description: '了解 Maryna Coazt Development Project', required: ['了解我们的 Discord 服务器目录', '关于我们', '我们的标准与原则', '我们的愿景', '我们的使命'] },
   { route: 'history.html/index.html', label: 'history', title: '发展历程 | MCDP', description: 'Maryna Coazt、ChillHub Community、Astryne Odyssey 和 Maryna Coazt Development Project 的历史记录', required: ['历史档案','我们的发展记录','浏览时间线','三个篇章。','历史焦点','塑造发展历程的重要转折。','搜索档案','档案索引','选择一个节点以查看相关记录','创立'], requiredAttributes: ['placeholder="搜索事件、日期、人物或关键词…"'] },
   { route: 'discord.html/index.html', label: 'Discord', title: 'Discord 社区 | MCDP', description: '了解 Maryna Coazt 官方 Discord 社区', required: ['Discord 服务器', '关于服务器', '组织架构', '创始人', '所有者', '共同所有者', '主管', '人力资源经理', '运营部门', '开发', '社区管理', '娱乐活动', '社区规范', '争议性内容', '敏感内容', '争议处理与举报', '全部展开', '全部折叠'], requiredAttributes: ['placeholder="搜索职位、部门或人员..."'] },
   { route: 'github.html/index.html', label: 'development', title: '开发 | MCDP', description: '探索 Maryna Coazt Development Project 的数字开发工作', required: ['将创意转化为', '开发部门', '互动产品开发', '网站运营', 'Discord 自动化'] },
