@@ -627,7 +627,8 @@ function bindForms() {
           const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password, options: { captchaToken } });
           if (error) throw error;
           const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-          if (!assurance.error && assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
+          if (assurance.error) throw assurance.error;
+          if (assurance.data.nextLevel === 'aal2' && assurance.data.currentLevel !== 'aal2') {
             const factors = await supabase.auth.mfa.listFactors();
             if (factors.error) throw factors.error;
             const factor = factors.data.totp.find(item => item.status === 'verified');
