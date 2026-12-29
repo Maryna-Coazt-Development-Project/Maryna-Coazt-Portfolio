@@ -118,7 +118,7 @@ function initializeAccountWidget() {
   $('[data-account-signout]', widget)?.addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
     if (error) return;
-    window.location.assign(basePath);
+    window.location.assign(basePath + (root.lang === 'en' ? '' : root.lang + '/'));
   });
 }
 async function loadManagementPage(session) {
@@ -143,6 +143,21 @@ async function loadManagementPage(session) {
   const avatarUrl = await getAvatarUrl(profile.avatar_path);
   if (avatar && avatarUrl) avatar.src = avatarUrl;
   else if (avatar) avatar.removeAttribute('src');
+}
+function bindPageSignOut() {
+  const button = $('[data-account-page-signout]');
+  if (!button || button.dataset.ready === 'true') return;
+  button.dataset.ready = 'true';
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      button.disabled = false;
+      setPageMessage(error.message, false);
+      return;
+    }
+    window.location.assign(basePath + (root.lang === 'en' ? '' : root.lang + '/'));
+  });
 }
 function bindForms() {
   document.querySelectorAll('form[data-account-form]').forEach(form => {
@@ -267,6 +282,7 @@ function bindForms() {
 }
 async function initializeAccount() {
   initializeAccountWidget();
+  bindPageSignOut();
   bindForms();
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
