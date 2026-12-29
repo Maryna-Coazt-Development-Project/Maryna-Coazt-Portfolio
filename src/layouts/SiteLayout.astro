@@ -336,6 +336,46 @@ const navItems = [
                       <p class="account-message" data-account-message role="status" aria-live="polite"></p>
                     </form>
                   </div>
+                  <div class="manage-edit-form" data-manage-edit="password" hidden>
+                    <form class="account-form" data-manage-form="password">
+                      <label for="manage-current-password">Current password<input id="manage-current-password" name="current_password" type="password" autocomplete="current-password" required /></label>
+                      <div class="account-captcha" data-account-captcha></div>
+                      <label for="manage-new-password">New password<input id="manage-new-password" name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                      <label for="manage-confirm-password">Confirm new password<input id="manage-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                      <small>Use at least 8 characters, including lowercase and uppercase letters, a number and a symbol.</small>
+                      <button class="button button-primary" type="submit">Update password</button>
+                      <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                    </form>
+                  </div>
+                  <div class="manage-edit-form" data-manage-edit="passkey" hidden>
+                    <div class="manage-security-card">
+                      <p>Register a passkey on this device using its built-in authenticator or a supported password manager.</p>
+                      <button class="button button-primary" type="button" data-passkey-register>Register a passkey</button>
+                      <div class="manage-factor-list" data-passkey-list aria-live="polite"></div>
+                      <p class="account-message" data-passkey-message role="status" aria-live="polite"></p>
+                      <small>Passkeys require activation in Supabase Authentication settings and are currently an experimental Supabase Auth feature.</small>
+                    </div>
+                  </div>
+                  <div class="manage-edit-form" data-manage-edit="authentication" hidden>
+                    <div class="manage-security-card">
+                      <h4>Authenticator app (TOTP)</h4>
+                      <p>Use an authenticator app to generate a time-based verification code when signing in.</p>
+                      <button class="button button-primary" type="button" data-mfa-enroll>Set up authenticator</button>
+                      <div class="manage-totp-setup" data-mfa-setup hidden>
+                        <img data-mfa-qr alt="Authenticator setup QR code" />
+                        <p>Scan this QR code with your authenticator app. If scanning is unavailable, enter this setup key manually:</p>
+                        <code data-mfa-secret></code>
+                        <form class="account-form" data-mfa-verify>
+                          <label for="manage-mfa-code">6-digit verification code<input id="manage-mfa-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required /></label>
+                          <button class="button button-primary" type="submit">Verify and enable</button>
+                          <button class="button button-quiet" type="button" data-mfa-cancel>Cancel setup</button>
+                          <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+                        </form>
+                      </div>
+                      <div class="manage-factor-list" data-mfa-list aria-live="polite"></div>
+                      <p class="account-message" data-mfa-message role="status" aria-live="polite"></p>
+                    </div>
+                  </div>
                 </section>
               </div>
             </div>
