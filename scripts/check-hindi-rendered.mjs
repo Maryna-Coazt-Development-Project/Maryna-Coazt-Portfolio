@@ -12,6 +12,12 @@ const pages = [
 {route:'settings/language/index.html',label:'language settings',title:'भाषा',description:'MCDP वेबसाइट के सभी पृष्ठों में उपयोग की जाने वाली भाषा चुनें।',required:['अपनी पसंदीदा भाषा चुनें'],requiredAttributes:['aria-label="उपलब्ध भाषाएँ"']},
 {route:'settings/appearance/index.html',label:'appearance settings',title:'रूप-रंग',description:'अपने डिवाइस पर MCDP वेबसाइट का रूप अनुकूलित करें।',required:['रूप-रंग','पृष्ठभूमि शैली','Midnight','Daylight','Evergreen','Amethyst']},
 {route:'settings/accessibility/index.html',label:'accessibility settings',title:'सुगम्यता',description:'MCDP वेबसाइट को उपयोग में आसान बनाने वाले सुगम्यता विकल्प देखें।',required:['सुगम्यता','अभी कॉन्फ़िगर नहीं किया गया']}
+
+  {route:'account/index.html',label:'account management',required:['खाता प्रबंधन','प्रदर्शित नाम','ईमेल पता','सुरक्षा']},
+  {route:'account/sign-in/index.html',label:'account sign-in',required:['साइन इन','ईमेल पता','पासवर्ड','पासवर्ड भूल गए?']},
+  {route:'account/sign-up/index.html',label:'account sign-up',required:['खाता बनाएँ','प्रदर्शित नाम','पासवर्ड की पुष्टि करें']},
+  {route:'account/forgot-password/index.html',label:'account recovery',required:['पासवर्ड रीसेट करें','रिकवरी लिंक भेजें']},
+  {route:'account/reset-password/index.html',label:'account password reset',required:['नया पासवर्ड चुनें','नया पासवर्ड']},
 ];
 const forbidden=['Official website of Maryna Coazt Development Project','Explore MCDP','Back to General Preferences','Loading member profile','Profile unavailable.','This profile is private, has been unpublished, or the link is invalid.','Late 2026 – Ongoing','Position currently unassigned.','The community, in motion.','Connect with','Explore the ChillHub era','View transition','Explore this milestone','Download PNG','view evidence','Original cooperation agreement','Open the original The Heavenly Empire cooperation agreement','Main navigation','Official MCDP footer','Back to top','Close navigation menu','Open navigation menu','Search positions, departments or people...','Expand all','Collapse all','Community events','Recruitment & collaboration','Council enrollment'];
 function visibleText(html){return html.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();}
