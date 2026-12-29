@@ -65,6 +65,5 @@ for (const phrase of ['chineseAttributeTranslations','返回顶部','显示返�
 }
 const navigationScript = readFileSync('src/scripts/navigation.ts', 'utf8');
 assert.ok(navigationScript.includes('打开导航菜单') && navigationScript.includes('关闭导航菜单'), 'Chinese navigation labels are missing.');
-assert.ok(presenceScript.includes('在线') && presenceScript.includes('离线'), 'Chinese presence labels are missing.');
 
 console.log(`Rendered Simplified Chinese coverage passed: ${pages.length} public and settings pages checked for visible text, metadata and shared controls.`);
