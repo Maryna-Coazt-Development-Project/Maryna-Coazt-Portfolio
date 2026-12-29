@@ -190,7 +190,9 @@ function initializeAccountWidget() {
     if (event.target === manageDialog) manageDialog.close();
   });
   const detailPanel = $('[data-manage-detail]', manageDialog);
+  let activeManageSection = 'information';
   const showSection = section => {
+    activeManageSection = section;
     manageDialog?.querySelectorAll('[data-manage-panel]').forEach(panel => { panel.hidden = panel.dataset.managePanel !== section; });
     if (detailPanel) detailPanel.hidden = true;
     manageDialog?.querySelectorAll('[data-manage-section]').forEach(button => button.classList.toggle('is-active', button.dataset.manageSection === section));
@@ -216,8 +218,7 @@ function initializeAccountWidget() {
     manageDialog.querySelectorAll('[data-manage-section]').forEach(nav => nav.classList.remove('is-active'));
   }));
   $('[data-manage-back]', manageDialog)?.addEventListener('click', () => {
-    const active = manageDialog.querySelector('[data-manage-section].is-active')?.dataset.manageSection || 'information';
-    showSection(active);
+    showSection(activeManageSection);
   });
   $('[data-account-signout]', widget)?.addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
