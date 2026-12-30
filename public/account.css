@@ -221,3 +221,19 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .account-mfa-challenge p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 .account-mfa-challenge input{width:100%;max-width:300px;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:700 18px 'DM Sans',sans-serif;letter-spacing:.2em}
 @media(max-width:600px){.security-mfa-setup{margin-left:0}.security-mfa-factor{align-items:flex-start;flex-direction:column}}
+
+/* Fresh identity verification dialog for account lifecycle */
+.account-lifecycle-dialog{position:fixed;z-index:500;inset:0;display:grid;place-items:center;padding:18px;background:rgba(5,9,16,.76);backdrop-filter:blur(5px)}
+.account-lifecycle-dialog[hidden]{display:none}
+.account-lifecycle-dialog-panel{position:relative;width:min(100%,460px);max-height:min(90vh,720px);overflow:auto;padding:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 24px 80px rgba(0,0,0,.42)}
+.account-lifecycle-dialog-panel h2{margin:0 38px 8px 0;font:800 22px 'Manrope',sans-serif}
+.account-lifecycle-dialog-panel>p{color:var(--muted);font-size:13px;line-height:1.55}
+.account-lifecycle-dialog-close{position:absolute;top:13px;right:13px;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:22px;cursor:pointer}
+.account-lifecycle-passkey{width:100%;margin-top:14px}
+.account-lifecycle-totp{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.account-lifecycle-totp[hidden]{display:none}
+.account-lifecycle-totp label{font-size:13px;font-weight:700}
+.account-lifecycle-totp select,.account-lifecycle-totp input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}
+.account-lifecycle-dialog-panel .account-form{margin-top:16px}
+.account-lifecycle-dialog-panel .account-message{min-height:20px}
+@media(max-width:560px){.account-lifecycle-dialog{padding:10px;align-items:end}.account-lifecycle-dialog-panel{border-radius:16px 16px 10px 10px;max-height:88vh}}
