@@ -46,6 +46,13 @@ function setBusy(form, busy) {
 function getFormValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
+function validatePasswordPolicy(password) {
+  const allowedSymbols = "!@#$%^&*()_+-=[]{};':\"|<>?,./`~";
+  if (password.length < 8) throw new Error(t.passwordShort);
+  if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || ![...password].some(char => allowedSymbols.includes(char))) {
+    throw new Error('Password must include an uppercase letter, a lowercase letter, a number and a symbol.');
+  }
+}
 function getAvatarUrl(path) {
   if (!path) return Promise.resolve(null);
   return supabase.storage.from('avatars').createSignedUrl(path, 3600)
@@ -287,7 +294,7 @@ function bindForms() {
         }
         if (kind === 'reset-password') {
           if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
-          if (values.password.length < 8) throw new Error(t.passwordShort);
+          validatePasswordPolicy(values.password);
           const { data: sessionData } = await supabase.auth.getSession();
           if (!sessionData.session) throw new Error('Open the password recovery link from your email first.');
           const { error } = await supabase.auth.updateUser({ password: values.password });
@@ -361,7 +368,7 @@ function bindForms() {
             return;
           }
           if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
-          if (values.password.length < 8) throw new Error(t.passwordShort);
+          validatePasswordPolicy(values.password);
           if (values.password === values.current_password) throw new Error('Your new password must be different from your current password.');
           const { data, error } = await supabase.auth.updateUser({
             password: values.password,
