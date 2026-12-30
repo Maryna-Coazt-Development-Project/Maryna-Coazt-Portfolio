@@ -208,7 +208,7 @@ const discordTranslations = {
     <h2>Development.</h2>
     <p class="discord-section-description">Specialized divisions responsible for building and operating MCDP's interactive products, websites, and Discord automation systems.</p>
   </div>
-  <div class="discord-content-grid discord-content-grid--three discord-organization-grid">
+  <div class="discord-content-grid discord-content-grid--three discord-organization-grid discord-development-grid">
     <article class="discord-content-card discord-department-card">
       <span>01 / DEVELOPMENT DIVISION</span>
       <h3>MCIP | Interaction Production</h3>
@@ -598,6 +598,99 @@ main,.section,.page-hero{min-width:0}
   .discord-page *,
   .discord-page *::before,
   .discord-page *::after { scroll-behavior:auto !important; }
+}
+
+
+/* Final responsive alignment pass: organization and development cards. */
+.discord-page,
+.discord-page * { box-sizing:border-box; }
+.discord-page .discord-content-grid--three,
+.discord-page .discord-content-grid--two {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:clamp(14px,1.8vw,22px);
+}
+.discord-page .discord-department-card {
+  height:100%;
+  min-height:0;
+  justify-content:flex-start;
+  align-items:stretch;
+  padding:clamp(18px,2vw,25px);
+}
+.discord-page .discord-department-card h3 {
+  min-height:2.7em;
+  display:flex;
+  align-items:flex-start;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.discord-page .discord-department-card > p {
+  margin-top:10px;
+  max-width:68ch;
+}
+.discord-page .discord-role-list {
+  width:100%;
+  margin-top:18px;
+  padding-inline-start:22px;
+  gap:0;
+}
+.discord-page .discord-role-list li {
+  min-width:0;
+  padding:11px 0 11px 3px;
+  border-top:1px solid rgba(218,188,119,.12);
+}
+.discord-page .discord-role-list li:first-child { border-top:0; padding-top:0; }
+.discord-page .discord-role-list strong,
+.discord-page .discord-role-list p { overflow-wrap:anywhere; word-break:normal; }
+.discord-page .discord-role-list p { max-width:62ch; }
+.discord-page .discord-development-heading { margin-top:clamp(42px,6vw,76px); }
+.discord-page .discord-development-grid { align-items:stretch; }
+.discord-page .discord-development-grid .discord-department-card h3 { min-height:2.7em; }
+.discord-page .page-hero .discord-hero-title {
+  width:100%;
+  max-width:100%;
+  flex-wrap:wrap;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font-size:clamp(2.2rem,7.5vw,5.8rem);
+  line-height:1.04;
+  gap:.08em .22em;
+}
+.discord-page .page-hero { padding-inline:clamp(16px,5vw,64px); }
+.discord-page .section { padding-inline:clamp(16px,4vw,56px); }
+.discord-page .discord-content-card { overflow-wrap:anywhere; }
+.discord-page .discord-content-card > span { max-width:100%; line-height:1.5; }
+.discord-page .discord-content-card h3 { max-width:100%; }
+@media (max-width:1050px) {
+  .discord-page .discord-content-grid--three,
+  .discord-page .discord-content-grid--two {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width:680px) {
+  .discord-page .discord-content-grid--three,
+  .discord-page .discord-content-grid--two,
+  .discord-page .discord-rule-list,
+  .discord-page .discord-guideline-groups,
+  .discord-page .discord-department-groups {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .discord-page .discord-department-card h3 { min-height:0; }
+  .discord-page .discord-department-card { padding:17px; }
+  .discord-page .discord-role-list { margin-top:15px; }
+  .discord-page .discord-role-list li { padding-block:10px; }
+  .discord-page .page-hero .discord-hero-title { font-size:clamp(2rem,11vw,3.5rem); }
+}
+@media (max-width:360px) {
+  .discord-page .page-hero { padding-inline:14px; }
+  .discord-page .section { padding-inline:14px; }
+  .discord-page .discord-department-card { padding:14px; }
+  .discord-page .discord-role-list { padding-inline-start:19px; }
+}
+@media (min-width:1500px) {
+  .discord-page .discord-content-grid--three { gap:24px; }
+  .discord-page .discord-department-card { padding:28px; }
 }
 
 </style>
