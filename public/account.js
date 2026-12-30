@@ -443,7 +443,6 @@ function bindMfaControls() {
   const panel = $('[data-mfa-setup]');
   const qr = $('[data-mfa-qr]');
   const secret = $('[data-mfa-secret]');
-  const nameInput = $('[data-mfa-friendly-name]');
   const codeInput = $('[data-mfa-code]');
   const verify = $('[data-mfa-verify]');
   const cancel = $('[data-mfa-cancel]');
@@ -462,7 +461,10 @@ function bindMfaControls() {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       if (!sessionData.session) throw new Error('Sign in again before setting up an authenticator.');
-      const friendlyName = (nameInput?.value || '').trim() || 'Authenticator app';
+      const enteredName = window.prompt('Name this authenticator:', 'Authenticator app');
+      if (enteredName === null) return;
+      const friendlyName = enteredName.trim();
+      if (!friendlyName || friendlyName.length > 80) throw new Error('Enter a name between 1 and 80 characters.');
       const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName });
       if (error) throw error;
       pendingFactorId = data.id;
