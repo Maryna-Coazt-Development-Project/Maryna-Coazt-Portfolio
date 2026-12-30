@@ -364,7 +364,8 @@ function bindPasskeyControls() {
         const { data, error } = await supabase.auth.signInWithPasskey();
         if (error) throw error;
         if (!data?.session || !data?.user) throw new Error('Passkey sign-in did not return an authenticated session.');
-        window.location.assign(accountUrl());
+        const needsMfa = await completePasswordSignInMfa(form);
+        if (!needsMfa) window.location.assign(accountUrl());
       } catch (error) { setMessage(form, passkeyErrorMessage(error), false); }
       finally { signIn.disabled = false; }
     });
@@ -413,7 +414,7 @@ async function loadMfaFactors() {
         const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
         if (aalError) throw aalError;
         if (factor.status === 'verified' && aal?.currentLevel !== 'aal2') {
-          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
+          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: selectedFactor.id });
           if (challengeError) throw challengeError;
           const code = window.prompt('Enter the current six-digit code from this authenticator to confirm removal:');
           if (code === null) return;
@@ -512,7 +513,7 @@ function bindMfaControls() {
   });
   codeInput?.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6); });
 }
-async function showSignInMfaChallenge(form, factor) {
+async function showSignInMfaChallenge(form, factors) {
   const challengeHost = document.createElement('section');
   challengeHost.className = 'account-mfa-challenge';
   challengeHost.setAttribute('aria-label', 'Two-factor authentication');
@@ -520,6 +521,19 @@ async function showSignInMfaChallenge(form, factor) {
   heading.textContent = 'Two-factor authentication';
   const help = document.createElement('p');
   help.textContent = 'Enter the six-digit code from your authenticator app to finish signing in.';
+  let selectedFactor = factors[0];
+  let factorPicker = null;
+  if (factors.length > 1) {
+    factorPicker = document.createElement('select');
+    factorPicker.setAttribute('aria-label', 'Choose authenticator');
+    factors.forEach(factor => {
+      const option = document.createElement('option');
+      option.value = factor.id;
+      option.textContent = factor.friendly_name || 'Authenticator app';
+      factorPicker.append(option);
+    });
+    factorPicker.addEventListener('change', () => { selectedFactor = factors.find(factor => factor.id === factorPicker.value) || factors[0]; });
+  }
   const input = document.createElement('input');
   input.type = 'text'; input.inputMode = 'numeric'; input.autocomplete = 'one-time-code';
   input.pattern = '[0-9]{6}'; input.maxLength = 6; input.required = true;
@@ -528,6 +542,7 @@ async function showSignInMfaChallenge(form, factor) {
   button.type = 'button'; button.className = 'button button-primary'; button.textContent = 'Verify and sign in';
   const message = document.createElement('p');
   message.className = 'account-message'; message.setAttribute('role', 'status'); message.setAttribute('aria-live', 'polite');
+  if (factorPicker) challengeHost.append(factorPicker);
   challengeHost.append(heading, help, input, button, message);
   form.append(challengeHost);
   input.focus();
@@ -539,7 +554,7 @@ async function showSignInMfaChallenge(form, factor) {
     try {
       const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
       if (challengeError) throw challengeError;
-      const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: challenge.id, code });
+      const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: selectedFactor.id, challengeId: challenge.id, code });
       if (verifyError) throw verifyError;
       window.location.assign(accountUrl());
     } catch (error) {
@@ -555,8 +570,8 @@ async function completePasswordSignInMfa(form) {
   if (assuranceError) throw assuranceError;
   if (assurance?.nextLevel !== 'aal2' || assurance?.currentLevel === 'aal2') return false;
   const factors = (await listTotpFactors()).filter(factor => factor.status === 'verified');
-  if (!factors.length) return false;
-  await showSignInMfaChallenge(form, factors[0]);
+  if (!factors.length) throw new Error('Your account requires an additional verification factor that this sign-in page cannot currently process. Contact support or use another registered authenticator method.');
+  await showSignInMfaChallenge(form, factors);
   return true;
 }
 
