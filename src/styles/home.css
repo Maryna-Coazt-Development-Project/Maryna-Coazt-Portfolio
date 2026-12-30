@@ -434,7 +434,8 @@
 .home-page .leadership-member .member-badge.founder,
 .home-page .leadership-member .member-badge.owner,
 .home-page .leadership-member .member-badge.supervisor,
-.home-page .leadership-member .member-badge.hr {
+.home-page .leadership-member .member-badge.hr,
+.home-page .leadership-member .member-badge.board {
   color:var(--gold-light);
   border-color:rgba(218,188,119,.38);
   background:rgba(218,188,119,.07);
