@@ -237,6 +237,165 @@ function bindProfileEditor() {
   open.addEventListener('click', () => setOpen(editor.hidden));
   close?.addEventListener('click', () => setOpen(false));
 }
+
+function lifecycleVerificationMessage(error) {
+  const code = error?.code || error?.error_code || '';
+  if (error?.name === 'NotAllowedError' || error?.name === 'AbortError' || code === 'ERROR_CEREMONY_ABORTED') return 'The passkey request was cancelled or timed out. Try again.';
+  if (code === 'webauthn_credential_not_found') return 'No registered passkey was found for this account.';
+  if (/invalid|expired|incorrect/i.test(error?.message || '')) return 'The password or authenticator code is incorrect or expired.';
+  return error?.message || t.generic;
+}
+function bindLifecycleVerification() {
+  const trigger = $('[data-lifecycle-verify]');
+  const dialog = $('[data-lifecycle-dialog]');
+  if (!trigger || !dialog || trigger.dataset.ready === 'true') return;
+  trigger.dataset.ready = 'true';
+  const closeButton = $('[data-lifecycle-close]', dialog);
+  const passwordForm = $('[data-lifecycle-password-form]', dialog);
+  const emailInput = $('[data-lifecycle-email]', dialog);
+  const passwordInput = $('[data-lifecycle-password]', dialog);
+  const passkeyButton = $('[data-lifecycle-passkey]', dialog);
+  const totpPanel = $('[data-lifecycle-totp]', dialog);
+  const factorSelect = $('[data-lifecycle-factor]', dialog);
+  const codeInput = $('[data-lifecycle-code]', dialog);
+  const totpButton = $('[data-lifecycle-totp-submit]', dialog);
+  const message = $('[data-lifecycle-dialog-message]', dialog);
+  const verifiedNote = $('[data-lifecycle-verified]', dialog);
+  let expectedUserId = null;
+  let verifiedFactors = [];
+  let selectedFactor = null;
+  let previousFocus = null;
+  const say = (value, success = false) => {
+    message.textContent = value || '';
+    message.dataset.state = success ? 'success' : 'error';
+  };
+  const close = () => {
+    dialog.hidden = true;
+    passwordInput.value = '';
+    codeInput.value = '';
+    say('');
+    previousFocus?.focus();
+  };
+  const open = async () => {
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) throw new Error('Sign in again before verifying your identity.');
+    expectedUserId = data.session.user.id;
+    previousFocus = document.activeElement;
+    verifiedNote.hidden = true;
+    totpPanel.hidden = true;
+    codeInput.value = '';
+    const identities = data.session.user.identities || [];
+    const canUsePassword = Boolean(data.session.user.email && identities.some(identity => identity.provider === 'email'));
+    emailInput.value = data.session.user.email || '';
+    passwordForm.hidden = !canUsePassword;
+    passkeyButton.hidden = true;
+    if (passkeySupportMessage()) {
+      passkeyButton.hidden = true;
+    } else {
+      try {
+        const { data: passkeys, error } = await supabase.auth.passkey.list();
+        if (error) throw error;
+        passkeyButton.hidden = !Array.isArray(passkeys) || passkeys.length === 0;
+      } catch {
+        passkeyButton.hidden = true;
+      }
+    }
+    const factors = await listTotpFactors();
+    verifiedFactors = factors.filter(factor => factor.status === 'verified');
+    if (!canUsePassword && passkeyButton.hidden) throw new Error('This account has no supported registered sign-in method available on this device.');
+    dialog.hidden = false;
+    (canUsePassword ? passwordInput : passkeyButton).focus();
+  };
+  const verifyServerSide = async () => {
+    const { data, error } = await supabase.functions.invoke('mcdp-account-lifecycle', { body: { action: 'verify' } });
+    if (error) throw error;
+    if (!data?.success || data.status !== 'verified') throw new Error(data?.error || 'The server could not verify your identity.');
+    const until = data.verified_until ? new Date(data.verified_until) : null;
+    verifiedNote.textContent = 'Identity verified by the server' + (until && !Number.isNaN(until.getTime()) ? ' until ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(until) : '') + '. This verification expires after five minutes.';
+    verifiedNote.hidden = false;
+    say('Your identity has been verified. Account actions are still disabled until the remaining Phase 7 work is completed.', true);
+    passwordForm.hidden = true;
+    passkeyButton.hidden = true;
+    totpPanel.hidden = true;
+  };
+  const finishFirstFactor = async response => {
+    const user = response?.data?.user || response?.data?.session?.user;
+    if (!user?.id) throw new Error('Sign-in did not return a verified account session.');
+    if (user.id !== expectedUserId) {
+      await supabase.auth.signOut();
+      throw new Error('That sign-in method belongs to a different account. You have been signed out; sign in to the original account and try again.');
+    }
+    if (verifiedFactors.length) {
+      factorSelect.replaceChildren();
+      verifiedFactors.forEach(factor => {
+        const option = document.createElement('option');
+        option.value = factor.id;
+        option.textContent = factor.friendly_name || 'Authenticator app';
+        factorSelect.append(option);
+      });
+      selectedFactor = verifiedFactors[0];
+      factorSelect.hidden = verifiedFactors.length < 2;
+      factorSelect.addEventListener('change', () => {
+        selectedFactor = verifiedFactors.find(factor => factor.id === factorSelect.value) || verifiedFactors[0];
+      }, { once: true });
+      passwordForm.hidden = true;
+      passkeyButton.hidden = true;
+      totpPanel.hidden = false;
+      codeInput.focus();
+      say('First factor accepted. Enter a current six-digit code from your authenticator app.');
+      return;
+    }
+    await verifyServerSide();
+  };
+  passwordForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = passwordInput.value;
+    if (!password) { say('Enter your account password.'); return; }
+    const submit = $('button[type="submit"]', passwordForm);
+    submit.disabled = true;
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: emailInput.value, password });
+      if (error) throw error;
+      await finishFirstFactor({ data });
+    } catch (error) { say(lifecycleVerificationMessage(error)); }
+    finally { submit.disabled = false; }
+  });
+  passkeyButton.addEventListener('click', async () => {
+    passkeyButton.disabled = true;
+    try {
+      const { data, error } = await supabase.auth.signInWithPasskey();
+      if (error) throw error;
+      await finishFirstFactor({ data });
+    } catch (error) { say(lifecycleVerificationMessage(error)); }
+    finally { passkeyButton.disabled = false; }
+  });
+  totpButton.addEventListener('click', async () => {
+    const code = codeInput.value.trim();
+    if (!selectedFactor || !/^\d{6}$/.test(code)) { say('Enter exactly six digits from your authenticator app.'); codeInput.focus(); return; }
+    totpButton.disabled = true;
+    try {
+      const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: selectedFactor.id });
+      if (challengeError) throw challengeError;
+      const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: selectedFactor.id, challengeId: challenge.id, code });
+      if (verifyError) throw verifyError;
+      await supabase.auth.refreshSession();
+      await verifyServerSide();
+    } catch (error) { say(lifecycleVerificationMessage(error)); codeInput.select(); }
+    finally { totpButton.disabled = false; }
+  });
+  codeInput.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6); });
+  trigger.addEventListener('click', async () => {
+    trigger.disabled = true;
+    say('');
+    try { await open(); }
+    catch (error) { setPageMessage(lifecycleVerificationMessage(error)); }
+    finally { trigger.disabled = false; }
+  });
+  closeButton.addEventListener('click', close);
+  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  document.addEventListener('keydown', event => { if (!dialog.hidden && event.key === 'Escape') close(); });
+}
+
 function bindPageSignOut() {
   const button = $('[data-account-page-signout]');
   if (!button || button.dataset.ready === 'true') return;
@@ -749,6 +908,7 @@ function bindForms() {
 async function initializeAccount() {
   initializeAccountWidget();
   bindPageSignOut();
+  bindLifecycleVerification();
   bindAccountTabs();
   bindProfileEditor();
   bindForms();
