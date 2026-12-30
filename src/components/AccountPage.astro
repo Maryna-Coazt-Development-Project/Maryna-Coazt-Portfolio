@@ -75,14 +75,10 @@ const accountUrl = (path: string) => accountBase + path;
 
       {view === 'edit-profile' && <div class="account-management account-edit-page" data-account-edit-page hidden>
         <header class="account-edit-nav">
-          <a class="account-edit-close" href={accountUrl('')} aria-label={copy.backToProfile}>×<span class="account-edit-visually-hidden">{copy.backToProfile}</span></a>
+          <a class="account-edit-close" href={accountUrl('')} aria-label={copy.backToProfile}><span aria-hidden="true">←</span><span class="account-edit-visually-hidden">{copy.backToProfile}</span></a>
           <h1>{copy.profile}</h1>
           <button class="account-edit-save" type="submit" form="account-edit-profile-details">{copy.save}</button>
         </header>
-        <nav class="account-edit-tabs" aria-label="Profile editing sections" role="tablist">
-          <span class="account-edit-tab is-active" aria-current="page">{copy.main} {copy.profile}</span>
-          <span class="account-edit-tab account-edit-tab-muted" aria-disabled="true">Per-server Profiles</span>
-        </nav>
         <section class="account-edit-stage" aria-label="Profile preview">
           <div class="account-edit-banner-preview" data-profile-effect="none" data-banner-background="midnight">
             <img data-edit-banner-preview alt="" hidden />
