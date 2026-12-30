@@ -553,7 +553,7 @@ async function showSignInMfaChallenge(form, factor) {
 async function completePasswordSignInMfa(form) {
   const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (assuranceError) throw assuranceError;
-  if (assurance?.nextLevel !== 'aal2') return false;
+  if (assurance?.nextLevel !== 'aal2' || assurance?.currentLevel === 'aal2') return false;
   const factors = (await listTotpFactors()).filter(factor => factor.status === 'verified');
   if (!factors.length) return false;
   await showSignInMfaChallenge(form, factors[0]);
