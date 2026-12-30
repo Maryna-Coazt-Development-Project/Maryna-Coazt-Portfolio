@@ -126,12 +126,21 @@ function bindProfileDecorationPreview() {
 }
 const PROFILE_PALETTES = ['midnight','daylight','evergreen','amethyst'];
 function applyProfilePalettes(profile = {}) {
-  const avatar = PROFILE_PALETTES.includes(profile.avatar_background) ? profile.avatar_background : 'midnight';
-  const banner = PROFILE_PALETTES.includes(profile.banner_background) ? profile.banner_background : 'midnight';
-  document.querySelectorAll('[data-avatar-background]').forEach(node => { node.dataset.avatarBackground = avatar; });
-  document.querySelectorAll('[data-banner-background]').forEach(node => { node.dataset.bannerBackground = banner; });
-  document.querySelectorAll('[data-palette-picker="avatar"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === avatar)));
-  document.querySelectorAll('[data-palette-picker="banner"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === banner)));
+  const form = $('[data-account-form="profile-details"]');
+  const avatarField = $('[name="avatar_background"]', form || document);
+  const bannerField = $('[name="banner_background"]', form || document);
+  const avatar = PROFILE_PALETTES.includes(profile.avatar_background) ? profile.avatar_background : (avatarField?.value || 'midnight');
+  const banner = PROFILE_PALETTES.includes(profile.banner_background) ? profile.banner_background : (bannerField?.value || 'midnight');
+  if (avatarField) avatarField.value = avatar;
+  if (bannerField) bannerField.value = banner;
+  if (Object.hasOwn(profile, 'avatar_background')) {
+    document.querySelectorAll('[data-avatar-background]').forEach(node => { node.dataset.avatarBackground = avatar; });
+    document.querySelectorAll('[data-palette-picker="avatar"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === avatar)));
+  }
+  if (Object.hasOwn(profile, 'banner_background')) {
+    document.querySelectorAll('[data-banner-background]').forEach(node => { node.dataset.bannerBackground = banner; });
+    document.querySelectorAll('[data-palette-picker="banner"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === banner)));
+  }
 }
 function bindProfilePalettes() {
   document.querySelectorAll('[data-palette-picker]').forEach(picker => {
