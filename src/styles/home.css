@@ -570,16 +570,18 @@
 }
 
 
-/* Sameer's Indian flag: full-card coverage, a gentle tilt and soft-light blend. */
+/* Indian flag backgrounds: full-card coverage, a gentle tilt and soft-light blend. */
 .home-page .sameer-member,
-.home-page .raygaming-member {
+.home-page .raygaming-member,
+.home-page .dark-gotscammed-member {
   position:relative;
   isolation:isolate;
   overflow:hidden;
   background:#101d30;
 }
 .home-page .sameer-member .member-flag-art,
-.home-page .raygaming-member .member-flag-art {
+.home-page .raygaming-member .member-flag-art,
+.home-page .dark-gotscammed-member .member-flag-art {
   position:absolute;
   z-index:0;
   inset:-1px;
@@ -592,7 +594,8 @@
   pointer-events:none;
 }
 .home-page .sameer-member .member-flag-svg,
-.home-page .raygaming-member .member-flag-svg {
+.home-page .raygaming-member .member-flag-svg,
+.home-page .dark-gotscammed-member .member-flag-svg {
   display:block;
   width:100%;
   height:100%;
@@ -606,6 +609,7 @@
 }
 .home-page .sameer-member .member-flag-svg { transform:rotate(-1.5deg) scale(1.08); }
 .home-page .raygaming-member .member-flag-svg { transform:rotate(1.4deg) scale(1.08); }
+.home-page .dark-gotscammed-member .member-flag-svg { transform:rotate(-1.2deg) scale(1.08); }
 .home-page .sameer-member > img,
 .home-page .sameer-member .member-identity,
 .home-page .sameer-member > p,
@@ -613,17 +617,23 @@
 .home-page .raygaming-member > img,
 .home-page .raygaming-member .member-identity,
 .home-page .raygaming-member > p,
-.home-page .raygaming-member .member-presence {
+.home-page .raygaming-member .member-presence,
+.home-page .dark-gotscammed-member > img,
+.home-page .dark-gotscammed-member .member-identity,
+.home-page .dark-gotscammed-member > p,
+.home-page .dark-gotscammed-member .member-presence {
   position:relative;
   z-index:1;
 }
 .home-page .sameer-member > img,
-.home-page .raygaming-member > img {
+.home-page .raygaming-member > img,
+.home-page .dark-gotscammed-member > img {
   box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 0 1px rgba(218,188,119,.22);
 }
 @media(prefers-reduced-motion:reduce) {
   .home-page .sameer-member .member-flag-svg,
-  .home-page .raygaming-member .member-flag-svg { transform:none; }
+  .home-page .raygaming-member .member-flag-svg,
+  .home-page .dark-gotscammed-member .member-flag-svg { transform:none; }
 }
 
 
