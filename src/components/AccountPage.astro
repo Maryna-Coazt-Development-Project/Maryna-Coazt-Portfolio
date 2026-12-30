@@ -74,37 +74,84 @@ const accountUrl = (path: string) => accountBase + path;
 
 
       {view === 'edit-profile' && <div class="account-management account-edit-page" data-account-edit-page hidden>
-        <div class="account-editor-top"><a class="account-back-link" href={accountUrl('')}>← {copy.backToProfile}</a><p>{copy.personalize}</p></div>
-        <section class="account-edit-card">
-          <div class="account-editor-heading"><div><h2>{copy.editProfile}</h2><p>{copy.makeProfileYours}</p></div></div>
-          <div class="account-edit-previews">
-            <div class="account-edit-avatar-preview"><img data-edit-avatar-preview alt={copy.profilePicture} hidden /><span data-edit-avatar-fallback>M</span></div>
-            <div class="account-edit-banner-preview"><img data-edit-banner-preview alt={copy.profileBanner} hidden /><span>{copy.profileBanner}</span></div>
-          </div>
-          <div class="account-edit-upload-grid">
-            <form class="account-form" data-account-form="avatar">
-              <label>{copy.profilePicture}<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" required /></label>
+        <header class="account-edit-nav">
+          <a class="account-edit-close" href={accountUrl('')} aria-label={copy.backToProfile}>×</a>
+          <h1>{copy.profile}</h1>
+          <button class="account-edit-save" type="submit" form="account-edit-profile-details">{copy.save}</button>
+        </header>
+        <nav class="account-edit-tabs" aria-label="Profile editing sections" role="tablist">
+          <span class="account-edit-tab is-active" aria-current="page">{copy.main} {copy.profile}</span>
+          <span class="account-edit-tab account-edit-tab-muted" aria-disabled="true">Per-server Profiles</span>
+        </nav>
+        <section class="account-edit-stage" aria-label="Profile preview">
+          <div class="account-edit-banner-preview">
+            <img data-edit-banner-preview alt="" hidden />
+            <span class="account-edit-banner-fallback" aria-hidden="true"></span>
+            <form class="account-edit-media-form" data-account-form="banner">
+              <label class="account-edit-media-button" title="Edit banner">
+                <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">Choose banner image</span>
+                <input name="banner" type="file" accept="image/png,image/jpeg,image/webp" required />
+              </label>
               <small>PNG, JPG or WebP · maximum 2 MB</small>
-              <button class="button button-quiet" type="submit">{copy.uploadPicture}</button>
+              <button type="submit" hidden>Upload banner</button>
               <p class="account-message" data-account-message role="status" aria-live="polite"></p>
             </form>
-            <form class="account-form" data-account-form="banner">
-              <label>{copy.uploadBanner}<input name="banner" type="file" accept="image/png,image/jpeg,image/webp" required /></label>
-              <small>PNG, JPG or WebP · maximum 2 MB</small>
-              <button class="button button-quiet" type="submit">{copy.uploadBanner}</button>
-              <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-            </form>
           </div>
-          <form class="account-form account-edit-details" data-account-form="profile-details">
-            <label>{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
-            <label>{copy.username}<span class="account-input-prefix"><span>@</span><input name="username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" /></span></label>
-            <small class="account-username-help">{copy.usernameHelp}</small>
-            <label>{copy.aboutMe}<textarea name="bio" rows="4" maxlength="500" placeholder={copy.bioPlaceholder}></textarea></label>
-            <div class="account-bio-footer"><small>{copy.bioLimit}</small><small><span data-bio-count>0</span>/500</small></div>
-            <div class="account-edit-actions"><a class="button button-quiet" href={accountUrl('')}>Cancel</a><button class="button button-primary" type="submit">{copy.save}</button></div>
-            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
-          </form>
+          <div class="account-edit-identity">
+            <div class="account-edit-avatar-preview">
+              <img data-edit-avatar-preview alt={copy.profilePicture} hidden />
+              <span data-edit-avatar-fallback aria-hidden="true">M</span>
+              <form class="account-edit-avatar-form" data-account-form="avatar">
+                <label class="account-edit-media-button" title="Edit profile picture">
+                  <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">Choose profile picture</span>
+                  <input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" required />
+                </label>
+                <small>PNG, JPG or WebP · maximum 2 MB</small>
+                <button type="submit" hidden>Upload picture</button>
+                <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+              </form>
+            </div>
+            <div class="account-edit-identity-copy">
+              <h2 data-profile-editor-name>Member</h2>
+              <p data-profile-editor-handle>@username</p>
+            </div>
+          </div>
         </section>
+        <form class="account-edit-details" id="account-edit-profile-details" data-account-form="profile-details">
+          <section class="account-edit-section">
+            <label class="account-edit-field">{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
+            <label class="account-edit-field">{copy.username}<span class="account-input-prefix"><span>@</span><input name="username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" /></span></label>
+            <small class="account-username-help">{copy.usernameHelp}</small>
+          </section>
+          <section class="account-edit-section">
+            <div class="account-edit-section-heading"><h2>Display Name Styles</h2><span>Coming in Phase 2</span></div>
+            <button class="account-edit-option-preview" type="button" disabled>
+              <span class="account-edit-option-sample" data-edit-name-style-preview>Your Display Name</span>
+              <span class="account-edit-option-meta">Font · Effect · Colour</span>
+              <span class="account-edit-chevron" aria-hidden="true">›</span>
+            </button>
+          </section>
+          <section class="account-edit-section">
+            <label class="account-edit-field">Pronouns<input name="pronouns" type="text" placeholder="e.g. they/them" disabled /></label>
+            <small>Pronoun editing will be connected in a later phase.</small>
+          </section>
+          <section class="account-edit-section">
+            <label class="account-edit-field">{copy.aboutMe}<textarea name="bio" rows="4" maxlength="500" placeholder={copy.bioPlaceholder}></textarea></label>
+            <div class="account-bio-footer"><small>{copy.bioLimit}</small><small><span data-bio-count>0</span>/500</small></div>
+          </section>
+          <section class="account-edit-section">
+            <div class="account-edit-section-heading"><h2>Profile Frame</h2><span>Coming in Phase 3</span></div>
+            <button class="account-edit-option-preview" type="button" disabled><span class="account-edit-option-sample">No frame selected</span><span class="account-edit-option-meta">Choose a decorative profile frame</span><span class="account-edit-chevron" aria-hidden="true">›</span></button>
+          </section>
+          <section class="account-edit-section">
+            <div class="account-edit-section-heading"><h2>Profile Effect</h2><span>Coming in Phase 3</span></div>
+            <button class="account-edit-option-preview" type="button" disabled><span class="account-edit-option-sample">No effect selected</span><span class="account-edit-option-meta">Choose an animated profile effect</span><span class="account-edit-chevron" aria-hidden="true">›</span></button>
+          </section>
+          <div class="account-edit-form-footer">
+            <p class="account-message" data-account-message role="status" aria-live="polite"></p>
+            <button class="button button-primary" type="submit">{copy.save}</button>
+          </div>
+        </form>
       </div>}
       {view === 'manage' && <div class="account-management" data-account-management hidden>
         <div class="account-profile-cover" data-profile-cover>
