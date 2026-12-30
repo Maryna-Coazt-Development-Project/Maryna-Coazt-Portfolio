@@ -14,7 +14,7 @@ const pages = [
   { route: 'settings/accessibility/index.html', label: 'accessibility settings', required: ['Kebolehcapaian', 'Belum dikonfigurasikan'] },
 
   { route: 'account/index.html', label: 'account management', required: ['Pengurusan akaun', 'Utama', 'Keselamatan', 'Tentang Saya', 'Ahli Sejak', 'Edit Profil', 'Alamat e-mel'] },
-  { route: 'account/edit-profile/index.html', label: 'account profile editor', required: ['Edit Profil', 'Kembali ke profil', 'Nama paparan', 'Nama pengguna', 'Tentang Saya', 'Simpan perubahan', 'Muat naik gambar', 'Muat naik banner'] },
+  { route: 'account/edit-profile/index.html', label: 'account profile editor', required: ['Profil', 'Kembali ke profil', 'Nama paparan', 'Tentang Saya', 'Simpan perubahan', 'Muat naik gambar', 'Muat naik banner'] },
   { route: 'account/sign-in/index.html', label: 'account sign-in', required: ['Log masuk', 'Alamat e-mel', 'Kata laluan', 'Lupa kata laluan?'] },
   { route: 'account/sign-up/index.html', label: 'account sign-up', required: ['Cipta akaun', 'Nama paparan', 'Sahkan kata laluan'] },
   { route: 'account/forgot-password/index.html', label: 'account recovery', required: ['Tetapkan semula kata laluan', 'Hantar pautan pemulihan'] },
