@@ -249,10 +249,18 @@ const accountUrl = (path: string) => accountBase + path;
           <section class="security-group" aria-labelledby="security-account-heading">
             <h2 id="security-account-heading">{securityText.accountInformation}</h2>
             <div class="security-card">
-              <div class="security-card-heading"><div><h3>{copy.username} &amp; {copy.displayName}</h3><p>{securityText.profileDescription}</p></div><span class="security-state">{securityText.profileState}</span></div>
-              <form class="account-form security-form" data-account-form="profile-details">
+              <div class="security-card-heading"><div><h3>{copy.username}</h3><p>Changing your username requires fresh identity verification. After a successful change, another change is locked for seven days.</p></div><span class="security-state">7-day cooldown</span></div>
+              <form class="account-form security-form" data-username-change-form>
                 <label>{copy.username}<span class="account-input-prefix"><span>@</span><input name="username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" /></span></label>
                 <small class="account-username-help">{copy.usernameHelp}</small>
+                <small class="security-phase-note" data-username-cooldown aria-live="polite"></small>
+                <button class="button button-primary" type="button" data-username-change-trigger>Verify and change username</button>
+                <p class="account-message" data-username-change-message role="status" aria-live="polite"></p>
+              </form>
+            </div>
+            <div class="security-card">
+              <div class="security-card-heading"><div><h3>{copy.displayName}</h3><p>{securityText.profileDescription}</p></div><span class="security-state">{securityText.profileState}</span></div>
+              <form class="account-form security-form" data-account-form="profile-details">
                 <label>{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
                 <input name="bio" type="hidden" value="" />
                 <input type="hidden" name="avatar_background" value="midnight" />
@@ -338,7 +346,7 @@ const accountUrl = (path: string) => accountBase + path;
           <div class="account-lifecycle-dialog-panel">
             <button class="account-lifecycle-dialog-close" type="button" data-lifecycle-close aria-label="Close verification">×</button>
             <h2 id="lifecycle-dialog-title">Verify your identity</h2>
-            <p data-lifecycle-dialog-help>Choose a sign-in method already registered to this account. A deletion request starts a seven-day recovery period; no data is permanently deleted in this phase.</p>
+            <p data-lifecycle-dialog-help>Choose a sign-in method already registered to this account. If an authenticator is enrolled, its current code is also required.</p>
             <form class="account-form" data-lifecycle-password-form hidden>
               <label>Email address<input type="email" data-lifecycle-email readonly autocomplete="username" /></label>
               <label>Account password<input type="password" data-lifecycle-password autocomplete="current-password" required /></label>
