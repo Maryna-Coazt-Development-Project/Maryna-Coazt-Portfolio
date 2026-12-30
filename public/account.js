@@ -128,19 +128,33 @@ function initializeAccountWidget() {
     window.location.assign(basePath + (root.lang === 'en' ? '' : root.lang + '/'));
   });
 }
-function setDisabledAccountView(disabled) {
+function setLifecycleAccountView(statusValue, deletionDeadline = null) {
+  const disabled = statusValue === 'disabled';
+  const pending = statusValue === 'pending_deletion';
   const status = $('[data-lifecycle-status]');
   const disableButton = $('[data-lifecycle-disable]');
   const restoreButton = $('[data-lifecycle-restore]');
-  const notice = $('[data-lifecycle-disabled-notice]');
+  const disabledNotice = $('[data-lifecycle-disabled-notice]');
+  const deleteButton = $('[data-lifecycle-delete-request]');
+  const cancelDeleteButton = $('[data-lifecycle-cancel-deletion]');
+  const pendingNotice = $('[data-lifecycle-pending-notice]');
   if (status) {
-    status.textContent = disabled ? 'Disabled' : 'Active';
-    status.dataset.lifecycleStatus = disabled ? 'disabled' : 'active';
-    status.classList.toggle('security-state-active', !disabled);
+    status.textContent = disabled ? 'Disabled' : pending ? 'Deletion pending' : 'Active';
+    status.dataset.lifecycleStatus = statusValue;
+    status.classList.toggle('security-state-active', statusValue === 'active');
   }
-  if (disableButton) disableButton.hidden = disabled;
+  if (disableButton) disableButton.hidden = disabled || pending;
   if (restoreButton) restoreButton.hidden = !disabled;
-  if (notice) notice.hidden = !disabled;
+  if (disabledNotice) disabledNotice.hidden = !disabled;
+  if (deleteButton) deleteButton.hidden = pending || disabled;
+  if (cancelDeleteButton) cancelDeleteButton.hidden = !pending;
+  if (pendingNotice) {
+    pendingNotice.hidden = !pending;
+    if (pending && deletionDeadline) {
+      const deadline = new Date(deletionDeadline);
+      pendingNotice.textContent = 'Deletion requested. You can cancel before ' + new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'short', timeZoneName: 'short' }).format(deadline) + '. Permanent deletion is not performed until the scheduled processing phase.';
+    }
+  }
   const cover = $('[data-profile-cover]');
   const actions = $('.account-profile-actions');
   const mainPanel = $('[data-account-panel="main"]');
@@ -163,13 +177,13 @@ async function loadManagementPage(session) {
   if (statusResponse.error || !statusResponse.data?.success) {
     throw statusResponse.error || new Error(statusResponse.data?.error || 'Account status could not be checked.');
   }
-  const isDisabled = statusResponse.data.status === 'disabled';
-  if (isDisabled) {
+  const lifecycleStatus = statusResponse.data.status || 'active';
+  if (lifecycleStatus === 'disabled') {
     if ($('[data-account-edit-page]')) { window.location.replace(accountUrl('')); return; }
-    setDisabledAccountView(true);
+    setLifecycleAccountView('disabled');
     return;
   }
-  setDisabledAccountView(false);
+  setLifecycleAccountView(lifecycleStatus, statusResponse.data.deletion_scheduled_for);
   const user = session.user;
   const profile = await getProfile(user);
   const nameInput = $('[data-account-form="profile"] [name="display_name"]');
@@ -283,8 +297,10 @@ function bindLifecycleVerification() {
   const trigger = $('[data-lifecycle-verify]');
   const disableTrigger = $('[data-lifecycle-disable]');
   const restoreTrigger = $('[data-lifecycle-restore]');
+  const deleteTrigger = $('[data-lifecycle-delete-request]');
+  const cancelDeleteTrigger = $('[data-lifecycle-cancel-deletion]');
   const dialog = $('[data-lifecycle-dialog]');
-  if ((!trigger && !disableTrigger && !restoreTrigger) || !dialog || dialog.dataset.ready === 'true') return;
+  if ((!trigger && !disableTrigger && !restoreTrigger && !deleteTrigger && !cancelDeleteTrigger) || !dialog || dialog.dataset.ready === 'true') return;
   dialog.dataset.ready = 'true';
   const closeButton = $('[data-lifecycle-close]', dialog);
   const passwordForm = $('[data-lifecycle-password-form]', dialog);
@@ -351,9 +367,10 @@ function bindLifecycleVerification() {
     const until = data.verified_until ? new Date(data.verified_until) : null;
     verifiedNote.textContent = 'Identity verified by the server' + (until && !Number.isNaN(until.getTime()) ? ' until ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(until) : '') + '. This verification expires after five minutes.';
     verifiedNote.hidden = false;
-    if (pendingAction === 'disable' || pendingAction === 'restore') {
+    if (['disable', 'restore', 'request_delete', 'cancel_delete'].includes(pendingAction)) {
       const action = pendingAction;
-      const confirmation = action === 'disable' ? 'DISABLE' : 'RESTORE';
+      const confirmations = { disable: 'DISABLE', restore: 'RESTORE', request_delete: 'DELETE', cancel_delete: 'CANCEL_DELETE' };
+      const confirmation = confirmations[action];
       const { data: result, error: actionError } = await supabase.functions.invoke('mcdp-account-lifecycle', {
         body: { action, confirmation },
       });
@@ -365,8 +382,14 @@ function bindLifecycleVerification() {
         window.location.assign(accountUrl('sign-in'));
         return;
       }
-      say('Your account has been restored. Reloading your profile…', true);
-      window.location.reload();
+      if (action === 'request_delete') {
+        const deadline = result.deletion_scheduled_for ? new Date(result.deletion_scheduled_for) : null;
+        say('Your seven-day deletion period has started' + (deadline ? '. Cancellation is available until ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZoneName: 'short' }).format(deadline) + '.' : '.'), true);
+        window.setTimeout(() => window.location.reload(), 1200);
+        return;
+      }
+      say(action === 'cancel_delete' ? 'Your deletion request has been cancelled. Reloading your account…' : 'Your account has been restored. Reloading your profile…', true);
+      window.setTimeout(() => window.location.reload(), 700);
       return;
     }
     say('Your identity has been verified by the server. This verification expires after five minutes.', true);
@@ -451,6 +474,12 @@ function bindLifecycleVerification() {
   trigger?.addEventListener('click', () => launchVerification(trigger, 'verify'));
   disableTrigger?.addEventListener('click', () => launchVerification(disableTrigger, 'disable'));
   restoreTrigger?.addEventListener('click', () => launchVerification(restoreTrigger, 'restore'));
+  deleteTrigger?.addEventListener('click', () => {
+    if (window.confirm('Request permanent account deletion? Your account will remain recoverable for exactly seven days. You can cancel before the deadline.')) launchVerification(deleteTrigger, 'request_delete');
+  });
+  cancelDeleteTrigger?.addEventListener('click', () => {
+    if (window.confirm('Cancel your pending account deletion request? Your account will remain active.')) launchVerification(cancelDeleteTrigger, 'cancel_delete');
+  });
   closeButton.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   document.addEventListener('keydown', event => { if (!dialog.hidden && event.key === 'Escape') close(); });
