@@ -237,3 +237,7 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .account-lifecycle-dialog-panel .account-form{margin-top:16px}
 .account-lifecycle-dialog-panel .account-message{min-height:20px}
 @media(max-width:560px){.account-lifecycle-dialog{padding:10px;align-items:end}.account-lifecycle-dialog-panel{border-radius:16px 16px 10px 10px;max-height:88vh}}
+
+.security-state[data-lifecycle-status="disabled"]{color:#d7a15b;border-color:rgba(215,161,91,.35);background:rgba(215,161,91,.09)}
+[data-lifecycle-disabled-notice]{margin:14px 0;padding:13px 15px;border:1px solid rgba(215,161,91,.28);border-radius:10px;background:rgba(215,161,91,.07);color:var(--text);line-height:1.55}
+[data-lifecycle-disabled-notice][hidden],[data-lifecycle-restore][hidden]{display:none}
