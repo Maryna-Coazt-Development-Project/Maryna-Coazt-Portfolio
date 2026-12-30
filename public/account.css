@@ -407,3 +407,71 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .account-palette-picker button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(15,23,42,.85)}
 .account-crop-panel button:focus-visible,.account-crop-panel input:focus-visible{outline:3px solid var(--gold,#e4c47b);outline-offset:3px}
 @media(max-width:420px){.account-palette-picker{right:8px;bottom:8px;gap:6px;padding:6px}.account-palette-picker button{width:26px;height:26px;flex-basis:26px}.account-avatar-palette button{width:24px;height:24px;flex-basis:24px}.account-crop-panel{padding:13px}.account-crop-panel footer{flex-wrap:wrap}}
+
+
+/* Device-wide Edit Profile layout */
+.account-edit-page{width:min(100%,920px);min-width:0}
+.account-edit-page,.account-edit-page *{box-sizing:border-box}
+.account-edit-nav{grid-template-columns:44px minmax(0,1fr) auto;min-height:68px;padding-inline:clamp(12px,2.4vw,24px)}
+.account-edit-close{width:44px;height:44px;font-size:30px;line-height:1}
+.account-edit-nav h1{min-width:0;font-size:clamp(18px,2.2vw,22px)}
+.account-edit-save{min-width:72px;min-height:44px;padding-inline:clamp(10px,2vw,16px)}
+.account-edit-stage{margin-bottom:clamp(58px,8vw,76px)}
+.account-edit-banner-preview{min-height:clamp(150px,25vw,260px)}
+.account-edit-identity{right:clamp(12px,2.5vw,24px);left:clamp(12px,2.5vw,24px);gap:clamp(10px,2vw,16px)}
+.account-edit-identity-copy{min-width:0;overflow-wrap:anywhere}
+.account-edit-details{min-width:0;padding-inline:clamp(14px,3vw,28px)}
+.account-edit-section{min-width:0}
+.account-edit-field,.account-edit-field>*{min-width:0;max-width:100%}
+.account-edit-field input,.account-edit-field textarea,.account-edit-field select{box-sizing:border-box;max-width:100%}
+.account-edit-section-heading{flex-wrap:wrap}
+.account-name-swatches{row-gap:12px}
+.account-edit-page button,.account-edit-page a,.account-edit-page input,.account-edit-page select,.account-edit-page textarea{touch-action:manipulation}
+.account-edit-page :focus-visible{outline-offset:3px}
+@media(max-width:760px){
+ .account-page:has(.account-edit-page){width:100%;max-width:none;padding:0}
+ .account-page:has(.account-edit-page) .account-panel{width:100%;max-width:none;padding:0;border-radius:0;overflow:visible}
+ .account-edit-page{border-radius:0;border-inline:0}
+ .account-edit-banner-preview{min-height:clamp(145px,31vw,205px)}
+ .account-edit-identity{bottom:-43px}
+ .account-edit-details{padding-inline:clamp(14px,4vw,22px)}
+}
+@media(max-width:480px){
+ .account-edit-nav{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;min-height:60px;padding:7px 10px}
+ .account-edit-close{width:40px;height:40px;font-size:28px}
+ .account-edit-nav h1{font-size:18px}
+ .account-edit-save{min-width:66px;min-height:42px;padding:7px 9px;font-size:12px}
+ .account-edit-banner-preview{min-height:150px}
+ .account-edit-identity{right:12px;left:12px;bottom:-40px;gap:10px}
+ .account-edit-avatar-preview{flex-basis:82px;width:82px;height:82px}
+ .account-edit-avatar-preview>span[data-edit-avatar-fallback]{font-size:26px}
+ .account-edit-identity-copy h2{font-size:clamp(15px,4.5vw,19px);overflow-wrap:anywhere}
+ .account-edit-identity-copy p{font-size:12px;overflow-wrap:anywhere}
+ .account-edit-details{padding:0 13px 18px}
+ .account-edit-section{gap:11px;padding:17px 0}
+ .account-edit-field>input,.account-edit-field textarea,.account-edit-field select{min-height:46px;font-size:16px}
+ .account-edit-field textarea{min-height:108px}
+ .account-name-style-preview{padding:14px;min-height:86px}
+ .account-decoration-preview{gap:12px;padding:12px}
+ .account-edit-option-preview{padding-right:40px}
+ .account-palette-picker{gap:5px;padding:5px}
+}
+@media(max-width:360px){
+ .account-edit-nav{grid-template-columns:36px minmax(0,1fr) auto;gap:5px;padding-inline:7px}
+ .account-edit-close{width:36px;height:38px}
+ .account-edit-save{min-width:58px;padding-inline:6px;font-size:11px}
+ .account-edit-banner-preview{min-height:138px}
+ .account-edit-identity{bottom:-36px}
+ .account-edit-avatar-preview{flex-basis:74px;width:74px;height:74px}
+ .account-edit-details{padding-inline:10px}
+ .account-name-swatches{gap:8px}
+ .account-name-swatch{width:29px;height:29px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .account-edit-banner-preview{min-height:125px}
+ .account-edit-stage{margin-bottom:54px}
+ .account-crop-panel canvas{max-height:38vh}
+}
+@media(prefers-reduced-motion:reduce){
+ .account-edit-page *{scroll-behavior:auto!important;transition:none!important}
+}
