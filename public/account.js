@@ -337,7 +337,7 @@ function bindLifecycleVerification() {
       factorSelect.hidden = verifiedFactors.length < 2;
       factorSelect.addEventListener('change', () => {
         selectedFactor = verifiedFactors.find(factor => factor.id === factorSelect.value) || verifiedFactors[0];
-      }, { once: true });
+      });
       passwordForm.hidden = true;
       passkeyButton.hidden = true;
       totpPanel.hidden = false;
