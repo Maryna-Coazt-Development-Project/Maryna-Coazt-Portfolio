@@ -128,6 +128,29 @@ function initializeAccountWidget() {
     window.location.assign(basePath + (root.lang === 'en' ? '' : root.lang + '/'));
   });
 }
+function setDisabledAccountView(disabled) {
+  const status = $('[data-lifecycle-status]');
+  const disableButton = $('[data-lifecycle-disable]');
+  const restoreButton = $('[data-lifecycle-restore]');
+  const notice = $('[data-lifecycle-disabled-notice]');
+  if (status) {
+    status.textContent = disabled ? 'Disabled' : 'Active';
+    status.dataset.lifecycleStatus = disabled ? 'disabled' : 'active';
+    status.classList.toggle('security-state-active', !disabled);
+  }
+  if (disableButton) disableButton.hidden = disabled;
+  if (restoreButton) restoreButton.hidden = !disabled;
+  if (notice) notice.hidden = !disabled;
+  const cover = $('[data-profile-cover]');
+  const actions = $('.account-profile-actions');
+  const mainPanel = $('[data-account-panel="main"]');
+  if (cover) cover.hidden = disabled;
+  if (actions) actions.hidden = disabled;
+  if (mainPanel) mainPanel.hidden = disabled;
+  document.querySelectorAll('.security-group').forEach((group, index) => { group.hidden = disabled && index < 2; });
+  if (disabled) $('[data-account-tab="security"]')?.click();
+}
+
 async function loadManagementPage(session) {
   const panel = $('[data-account-management]') || $('[data-account-edit-page]');
   if (!panel) return;
@@ -136,6 +159,17 @@ async function loadManagementPage(session) {
     return;
   }
   panel.hidden = false;
+  const statusResponse = await supabase.functions.invoke('mcdp-account-lifecycle', { body: { action: 'status' } });
+  if (statusResponse.error || !statusResponse.data?.success) {
+    throw statusResponse.error || new Error(statusResponse.data?.error || 'Account status could not be checked.');
+  }
+  const isDisabled = statusResponse.data.status === 'disabled';
+  if (isDisabled) {
+    if ($('[data-account-edit-page]')) { window.location.replace(accountUrl('')); return; }
+    setDisabledAccountView(true);
+    return;
+  }
+  setDisabledAccountView(false);
   const user = session.user;
   const profile = await getProfile(user);
   const nameInput = $('[data-account-form="profile"] [name="display_name"]');
@@ -247,9 +281,11 @@ function lifecycleVerificationMessage(error) {
 }
 function bindLifecycleVerification() {
   const trigger = $('[data-lifecycle-verify]');
+  const disableTrigger = $('[data-lifecycle-disable]');
+  const restoreTrigger = $('[data-lifecycle-restore]');
   const dialog = $('[data-lifecycle-dialog]');
-  if (!trigger || !dialog || trigger.dataset.ready === 'true') return;
-  trigger.dataset.ready = 'true';
+  if ((!trigger && !disableTrigger && !restoreTrigger) || !dialog || dialog.dataset.ready === 'true') return;
+  dialog.dataset.ready = 'true';
   const closeButton = $('[data-lifecycle-close]', dialog);
   const passwordForm = $('[data-lifecycle-password-form]', dialog);
   const emailInput = $('[data-lifecycle-email]', dialog);
@@ -262,6 +298,7 @@ function bindLifecycleVerification() {
   const message = $('[data-lifecycle-dialog-message]', dialog);
   const verifiedNote = $('[data-lifecycle-verified]', dialog);
   let expectedUserId = null;
+  let pendingAction = 'verify';
   let verifiedFactors = [];
   let selectedFactor = null;
   let previousFocus = null;
@@ -276,7 +313,8 @@ function bindLifecycleVerification() {
     say('');
     previousFocus?.focus();
   };
-  const open = async () => {
+  const open = async (action = 'verify') => {
+    pendingAction = action;
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw new Error('Sign in again before verifying your identity.');
     expectedUserId = data.session.user.id;
@@ -313,7 +351,25 @@ function bindLifecycleVerification() {
     const until = data.verified_until ? new Date(data.verified_until) : null;
     verifiedNote.textContent = 'Identity verified by the server' + (until && !Number.isNaN(until.getTime()) ? ' until ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(until) : '') + '. This verification expires after five minutes.';
     verifiedNote.hidden = false;
-    say('Your identity has been verified. Account actions are still disabled until the remaining Phase 7 work is completed.', true);
+    if (pendingAction === 'disable' || pendingAction === 'restore') {
+      const action = pendingAction;
+      const confirmation = action === 'disable' ? 'DISABLE' : 'RESTORE';
+      const { data: result, error: actionError } = await supabase.functions.invoke('mcdp-account-lifecycle', {
+        body: { action, confirmation },
+      });
+      if (actionError) throw actionError;
+      if (!result?.success) throw new Error(result?.error || 'The account status could not be changed.');
+      if (action === 'disable') {
+        say('Your account is disabled. You will be signed out now. Sign in again to restore it.', true);
+        await supabase.auth.signOut({ scope: 'local' });
+        window.location.assign(accountUrl('sign-in'));
+        return;
+      }
+      say('Your account has been restored. Reloading your profile…', true);
+      window.location.reload();
+      return;
+    }
+    say('Your identity has been verified by the server. This verification expires after five minutes.', true);
     passwordForm.hidden = true;
     passkeyButton.hidden = true;
     totpPanel.hidden = true;
@@ -384,13 +440,17 @@ function bindLifecycleVerification() {
     finally { totpButton.disabled = false; }
   });
   codeInput.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6); });
-  trigger.addEventListener('click', async () => {
-    trigger.disabled = true;
+  const launchVerification = async (button, action) => {
+    if (!button) return;
+    button.disabled = true;
     say('');
-    try { await open(); }
-    catch (error) { setPageMessage(lifecycleVerificationMessage(error)); }
-    finally { trigger.disabled = false; }
-  });
+    try { await open(action); }
+    catch (error) { say(lifecycleVerificationMessage(error)); }
+    finally { button.disabled = false; }
+  };
+  trigger?.addEventListener('click', () => launchVerification(trigger, 'verify'));
+  disableTrigger?.addEventListener('click', () => launchVerification(disableTrigger, 'disable'));
+  restoreTrigger?.addEventListener('click', () => launchVerification(restoreTrigger, 'restore'));
   closeButton.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   document.addEventListener('keydown', event => { if (!dialog.hidden && event.key === 'Escape') close(); });
