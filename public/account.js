@@ -134,32 +134,10 @@ function applyProfilePalettes(profile = {}) {
   bannerFields.forEach(field => { field.value = banner; });
   if (Object.hasOwn(profile, 'avatar_background')) {
     document.querySelectorAll('[data-avatar-background]').forEach(node => { node.dataset.avatarBackground = avatar; });
-    document.querySelectorAll('[data-palette-picker="avatar"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === avatar)));
   }
   if (Object.hasOwn(profile, 'banner_background')) {
     document.querySelectorAll('[data-banner-background]').forEach(node => { node.dataset.bannerBackground = banner; });
-    document.querySelectorAll('[data-palette-picker="banner"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === banner)));
   }
-}
-function bindProfilePalettes() {
-  document.querySelectorAll('[data-palette-picker]').forEach(picker => {
-    if (picker.dataset.ready === 'true') return;
-    picker.dataset.ready = 'true';
-    picker.addEventListener('click', async event => {
-      const button = event.target.closest('[data-palette]');
-      if (!button) return;
-      const type = picker.dataset.palettePicker;
-      const value = button.dataset.palette;
-      if (!PROFILE_PALETTES.includes(value)) return;
-      const { data } = await supabase.auth.getSession();
-      const user = data.session?.user;
-      if (!user) return;
-      const field = type === 'avatar' ? 'avatar_background' : 'banner_background';
-      const { error } = await supabase.from('profiles').update({ [field]: value }).eq('id', user.id);
-      if (error) { setMessage(picker.closest('form') || $('[data-account-form="profile-details"]'), error.message, false); return; }
-      applyProfilePalettes(type === 'avatar' ? { avatar_background: value } : { banner_background: value });
-    });
-  });
 }
 function bindImageCropper() {
   const forms = [...document.querySelectorAll('form[data-account-form="avatar"],form[data-account-form="banner"]')];
@@ -1221,7 +1199,6 @@ async function initializeAccount() {
   bindProfileEditor();
   bindDisplayNameStylePreview();
   bindProfileDecorationPreview();
-  bindProfilePalettes();
   bindImageCropper();
   bindForms();
   bindPasskeyControls();
