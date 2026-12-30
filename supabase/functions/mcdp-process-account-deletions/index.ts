@@ -61,21 +61,14 @@ Deno.serve(async (req: Request) => {
         .maybeSingle();
       if (profileError) throw new Error("Profile data could not be read.");
 
-      const ownedObjects: Array<{ bucket_id: string; name: string }> = [];
-      for (let offset = 0; ; offset += 500) {
-        const { data, error } = await admin
-          .schema("storage")
-          .from("objects")
-          .select("bucket_id, name")
-          .or(`owner_id.eq.${userId},owner.eq.${userId}`)
-          .range(offset, offset + 499);
-        if (error) throw new Error("Owned storage objects could not be listed.");
-        ownedObjects.push(...(data || []));
-        if (!data || data.length < 500) break;
-      }
+      const { data: ownedObjects, error: objectsError } = await admin.rpc(
+        "list_user_storage_objects",
+        { p_user_id: userId },
+      );
+      if (objectsError) throw new Error("Owned storage objects could not be listed.");
 
       const objectsByBucket = new Map<string, Set<string>>();
-      for (const object of ownedObjects) {
+      for (const object of ownedObjects || []) {
         if (!object.bucket_id || !object.name) continue;
         if (!objectsByBucket.has(object.bucket_id)) objectsByBucket.set(object.bucket_id, new Set());
         objectsByBucket.get(object.bucket_id)!.add(object.name);
@@ -94,16 +87,14 @@ Deno.serve(async (req: Request) => {
           const { error } = await admin.storage.from(bucket).remove(paths.slice(index, index + 100));
           if (error) throw new Error("Storage cleanup failed for bucket " + bucket + ".");
         }
-        const { data: remaining, error: remainingError } = await admin
-          .schema("storage")
-          .from("objects")
-          .select("id")
-          .eq("bucket_id", bucket)
-          .in("name", paths)
-          .limit(1);
-        if (remainingError || (remaining || []).length) {
-          throw new Error("Storage cleanup could not be verified for bucket " + bucket + ".");
-        }
+      }
+
+      const { data: remainingObjects, error: remainingError } = await admin.rpc(
+        "list_user_storage_objects",
+        { p_user_id: userId },
+      );
+      if (remainingError || (remainingObjects || []).length) {
+        throw new Error("Storage cleanup could not be verified.");
       }
 
       const { error: profileDeleteError } = await admin.from("profiles").delete().eq("id", userId);
@@ -150,11 +141,5 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  return json(200, {
-    success: true,
-    claimed: (jobs || []).length,
-    deleted,
-    retried,
-    failures,
-  });
+  return json(200, { success: true, claimed: (jobs || []).length, deleted, retried, failures });
 });
