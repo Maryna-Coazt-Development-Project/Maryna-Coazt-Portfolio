@@ -303,13 +303,19 @@ function bindForms() {
           const displayName = values.display_name.trim();
           const username = values.username.trim().toLowerCase();
           const bio = values.bio.trim();
+          if (!displayName || displayName.length > 50) throw new Error('Display name must be between 1 and 50 characters.');
           if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Username must be 3–24 characters, start with a lowercase letter, and contain only lowercase letters, numbers or underscores.');
           if (bio.length > 500) throw new Error('Biography must be 500 characters or fewer.');
-          const { error } = await supabase.from('profiles').update({ display_name: displayName, username, bio: bio || null }).eq('id', user.id);
+          const { data: updatedProfile, error } = await supabase.from('profiles')
+            .update({ display_name: displayName, username, bio: bio || null })
+            .eq('id', user.id)
+            .select('id, display_name, username, bio')
+            .single();
           if (error) {
             if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
             throw error;
           }
+          if (!updatedProfile?.id || updatedProfile.id !== user.id) throw new Error('Your profile could not be verified after saving. Refresh and try again.');
           await loadManagementPage(sessionData.session);
           await renderHeader(sessionData.session);
           setMessage(form, t.saved, true);
@@ -334,21 +340,38 @@ function bindForms() {
           const { data: sessionData } = await supabase.auth.getSession();
           const user = sessionData.session?.user;
           if (!user?.email) throw new Error('Please sign in again.');
-          const { error: reauthError } = await supabase.auth.signInWithPassword({
-            email: user.email,
-            password: values.current_password,
-          });
-          if (reauthError) throw new Error('Your current password is incorrect.');
+          if (!values.current_password) throw new Error('Enter your current password to confirm this change.');
           if (kind === 'email') {
-            const { error } = await supabase.auth.updateUser({ email: values.email });
-            if (error) throw error;
+            const email = values.email.trim().toLowerCase();
+            if (!email || email.length > 254) throw new Error('Enter a valid email address.');
+            if (email === (user.email || '').toLowerCase()) throw new Error('This is already your current email address.');
+            const { data, error } = await supabase.auth.updateUser({
+              email,
+              current_password: values.current_password,
+            });
+            if (error) {
+              if (error.message?.toLowerCase().includes('password')) throw new Error('Your current password is incorrect.');
+              throw error;
+            }
+            if (!data?.user?.id || data.user.id !== user.id) throw new Error('The email change request could not be verified. Please try again.');
+            form.reset();
+            const emailInput = $('[name="email"]', form);
+            if (emailInput) emailInput.value = user.email || '';
             setMessage(form, t.emailSent, true);
             return;
           }
           if (values.password !== values.confirm_password) throw new Error(t.passwordMismatch);
           if (values.password.length < 8) throw new Error(t.passwordShort);
-          const { error } = await supabase.auth.updateUser({ password: values.password });
-          if (error) throw error;
+          if (values.password === values.current_password) throw new Error('Your new password must be different from your current password.');
+          const { data, error } = await supabase.auth.updateUser({
+            password: values.password,
+            current_password: values.current_password,
+          });
+          if (error) {
+            if (error.message?.toLowerCase().includes('password')) throw new Error('Your current password is incorrect or the new password does not meet the security requirements.');
+            throw error;
+          }
+          if (!data?.user?.id || data.user.id !== user.id) throw new Error('The password change could not be verified. Please try again.');
           form.reset();
           setMessage(form, t.saved, true);
           return;
