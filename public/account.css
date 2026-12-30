@@ -114,34 +114,86 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
  .account-info-card{padding:16px}
 }
 
-/* Dedicated profile editor */
-.account-editor-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 18px}
-.account-back-link{color:var(--muted);font-size:13px;text-decoration:none}
-.account-back-link:hover{color:var(--gold-light)}
-.account-editor-top>p{margin:0;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em}
-.account-edit-card{padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.account-edit-previews{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:18px;margin:18px 0 24px}
-.account-edit-avatar-preview{position:relative;display:grid;place-items:center;width:100px;height:100px;border:5px solid var(--panel);border-radius:50%;background:var(--panel2);box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.account-edit-avatar-preview img{width:100%;height:100%;object-fit:cover}
-.account-edit-avatar-preview img[hidden]{display:none}
-.account-edit-avatar-preview span{font-size:32px;font-weight:800;color:var(--gold-light)}
-.account-edit-banner-preview{position:relative;display:grid;place-items:center;min-height:100px;border-radius:12px;background:linear-gradient(120deg,#173d5d,#275d79,#182e4b);overflow:hidden}
-.account-edit-banner-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.account-edit-banner-preview img[hidden]{display:none}
-.account-edit-banner-preview span{position:relative;color:#fff;font-size:10px;font-weight:800;letter-spacing:.15em;text-shadow:0 1px 4px #000}
-.account-edit-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.account-edit-details{padding-top:22px}
-.account-input-prefix{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
-.account-input-prefix>span{padding:0 0 0 13px;color:var(--muted);font-weight:700}
-.account-input-prefix input{border:0!important;background:transparent!important}
-.account-username-help,.account-bio-footer{color:var(--muted);font-size:12px}
-.account-bio-footer{display:flex;justify-content:space-between;gap:12px;margin-top:-7px}
-.account-edit-details textarea{width:100%;min-height:105px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;resize:vertical}
-.account-edit-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
-.account-edit-actions a{text-decoration:none;display:inline-flex;align-items:center}
-@media(max-width:600px){.account-editor-top>p{display:none}.account-edit-upload-grid{grid-template-columns:1fr}.account-edit-previews{grid-template-columns:82px minmax(0,1fr);gap:12px}.account-edit-avatar-preview{width:82px;height:82px}.account-edit-banner-preview{min-height:82px}}
-
-
+/* Discord-inspired dedicated profile editor */
+.account-edit-page{width:min(100%,760px);margin:0 auto;gap:0;padding:0 0 40px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.account-edit-nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;min-height:68px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px)}
+.account-edit-nav h1{margin:0;font:800 21px 'Manrope',sans-serif;color:var(--text)}
+.account-edit-close{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;color:var(--muted);font:400 32px/1 'DM Sans',sans-serif;text-decoration:none}
+.account-edit-close:hover{background:var(--bg);color:var(--text)}
+.account-edit-save{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:transparent;color:var(--gold-light);font:700 14px 'Manrope',sans-serif;cursor:pointer}
+.account-edit-save:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.account-edit-tabs{display:grid;grid-template-columns:1fr 1fr;min-height:54px;background:var(--panel);border-bottom:1px solid var(--line)}
+.account-edit-tab{position:relative;display:grid;place-items:center;padding:13px 8px;color:var(--gold-light);font:700 13px 'Manrope',sans-serif}
+.account-edit-tab.is-active:after{position:absolute;right:10%;bottom:0;left:10%;height:3px;border-radius:4px 4px 0 0;background:var(--gold);content:""}
+.account-edit-tab-muted{color:var(--muted)}
+.account-edit-stage{position:relative;margin-bottom:65px}
+.account-edit-banner-preview{position:relative;min-height:230px;margin:0;border-radius:0;background:linear-gradient(120deg,#173d5d 0%,#275d79 52%,#182e4b 100%);background-size:cover;background-position:center;overflow:visible}
+.account-edit-banner-preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.account-edit-banner-preview>img[hidden]{display:none}
+.account-edit-banner-fallback{position:absolute;inset:0;background:inherit;pointer-events:none}
+.account-edit-banner-preview>img:not([hidden])~.account-edit-banner-fallback{display:none}
+.account-edit-media-form{position:absolute;top:16px;right:16px;z-index:2;margin:0}
+.account-edit-media-button{position:relative;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(9,13,19,.78);color:#fff;font:700 22px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.account-edit-media-button:hover{background:rgba(9,13,19,.95);transform:translateY(-1px)}
+.account-edit-media-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.account-edit-media-form>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.account-edit-media-form .account-message{position:absolute;top:45px;right:0;width:190px;padding:6px;border-radius:6px;background:var(--panel);font-size:11px}
+.account-edit-identity{position:absolute;right:22px;bottom:-45px;left:22px;display:flex;align-items:flex-end;gap:15px}
+.account-edit-avatar-preview{position:relative;display:grid;place-items:center;flex:0 0 112px;width:112px;height:112px;border:7px solid var(--bg2);border-radius:50%;background:var(--panel2);box-shadow:0 0 0 1px var(--line);overflow:visible}
+.account-edit-avatar-preview>img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.account-edit-avatar-preview>img[hidden]{display:none}
+.account-edit-avatar-preview>span[data-edit-avatar-fallback]{position:absolute;inset:7px;display:grid;place-items:center;border-radius:50%;font:800 36px 'Manrope',sans-serif;color:var(--gold-light)}
+.account-edit-avatar-preview>img:not([hidden])~span{display:none}
+.account-edit-avatar-form{position:absolute;top:2px;right:-4px;margin:0}
+.account-edit-avatar-form .account-edit-media-button{width:34px;height:34px;font-size:18px}
+.account-edit-avatar-form>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.account-edit-avatar-form .account-message{position:absolute;top:34px;left:0;width:180px;padding:5px;border-radius:6px;background:var(--panel);font-size:10px}
+.account-edit-identity-copy{min-width:0;padding-bottom:8px}
+.account-edit-identity-copy h2{margin:0;color:var(--text);font:800 clamp(21px,4vw,29px)/1.15 'Manrope',sans-serif;overflow-wrap:anywhere}
+.account-edit-identity-copy p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.account-edit-details{display:grid;gap:0;margin:0;padding:0 20px 22px}
+.account-edit-section{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.account-edit-section:first-child{padding-top:10px}
+.account-edit-field{display:grid;gap:9px;color:var(--text);font-size:13px;font-weight:700}
+.account-edit-field>input,.account-edit-field textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:500 15px 'DM Sans',sans-serif;outline:none}
+.account-edit-field>input:focus,.account-edit-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 15%,transparent)}
+.account-edit-field>input:disabled{opacity:.65;cursor:not-allowed}
+.account-edit-field textarea{min-height:112px;resize:vertical;line-height:1.55}
+.account-edit-details .account-input-prefix{min-height:50px;border-radius:11px}
+.account-edit-details .account-input-prefix input{min-height:48px}
+.account-edit-details .account-username-help,.account-edit-section>small{color:var(--muted);font-size:11px;line-height:1.5}
+.account-edit-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-edit-section-heading h2{margin:0;color:var(--text);font:800 15px 'Manrope',sans-serif}
+.account-edit-section-heading>span{color:var(--muted);font-size:10px;font-weight:700}
+.account-edit-option-preview{position:relative;display:grid;gap:7px;width:100%;min-height:86px;padding:15px 48px 15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:left}
+.account-edit-option-preview:disabled{opacity:1;color:var(--text);cursor:default}
+.account-edit-option-sample{color:var(--text);font:800 20px 'Manrope',sans-serif}
+.account-edit-option-meta{color:var(--muted);font-size:11px}
+.account-edit-chevron{position:absolute;top:50%;right:17px;transform:translateY(-50%);color:var(--muted);font-size:28px}
+.account-edit-details .account-bio-footer{margin-top:-4px}
+.account-edit-form-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:20px}
+.account-edit-form-footer .button{min-height:44px}
+.account-edit-form-footer .account-message{flex:1}
+.account-edit-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){
+ .account-edit-page{width:100%;border-right:0;border-left:0;border-radius:0}
+ .account-edit-nav{min-height:62px;padding:8px 13px}
+ .account-edit-nav h1{font-size:19px}
+ .account-edit-banner-preview{min-height:190px}
+ .account-edit-identity{right:15px;left:15px;gap:11px}
+ .account-edit-avatar-preview{flex-basis:96px;width:96px;height:96px;border-width:6px}
+ .account-edit-avatar-preview>span[data-edit-avatar-fallback]{font-size:30px}
+ .account-edit-details{padding-right:15px;padding-left:15px}
+ .account-edit-section{padding:19px 0}
+ .account-edit-form-footer{align-items:stretch;flex-direction:column-reverse}
+ .account-edit-form-footer .button{width:100%}
+}
+@media(min-width:761px){
+ .account-page:has(.account-edit-page){width:min(100% - 36px,900px);padding-top:42px}
+ .account-page:has(.account-edit-page) .account-panel{max-width:860px;padding:0;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.account-edit-media-button{transition:none}}
+ 
 /* Discord-inspired Security tab */
 .account-security-panel{display:grid;gap:28px}
 .security-page-intro{padding:2px 3px 0}
