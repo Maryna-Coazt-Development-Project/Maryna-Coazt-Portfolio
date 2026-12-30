@@ -200,11 +200,11 @@ function getAvatarUrl(path) {
 }
 async function getProfile(user) {
   const { data, error } = await supabase.from('profiles')
-    .select('display_name, username, bio, pronouns, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
+    .select('display_name, username, username_changed_at, bio, pronouns, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
     .eq('id', user.id)
     .maybeSingle();
   if (error) throw error;
-  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, pronouns: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none', avatar_background: 'midnight', banner_background: 'midnight' };
+  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, username_changed_at: null, bio: null, pronouns: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none', avatar_background: 'midnight', banner_background: 'midnight' };
 }
 async function renderHeader(session) {
   const widget = $('[data-account-widget]');
@@ -339,13 +339,23 @@ async function loadManagementPage(session) {
   const emailInput = $('[data-account-form="email"] [name="email"]');
   if (emailInput) emailInput.value = user.email || '';
   const editName = $('[data-account-form="profile-details"] [name="display_name"]');
-  const editUsername = $('[data-account-form="profile-details"] [name="username"]');
+  const usernameInput = $('[data-username-change-form] [name="username"]');
+  const usernameCooldown = $('[data-username-cooldown]');
   const editBio = $('[data-account-form="profile-details"] [name="bio"]');
   const editPronouns = $('[data-account-form="profile-details"] [name="pronouns"]');
   const customPronounsField = $('[data-account-form="profile-details"] [name="pronouns_custom"]');
   const customPronounsLabel = $('[data-pronouns-custom-field]');
   if (editName) editName.value = profile.display_name || '';
-  if (editUsername) editUsername.value = profile.username || '';
+  if (usernameInput) usernameInput.value = profile.username || '';
+  if (usernameCooldown) {
+    if (profile.username_changed_at) {
+      const availableAt = new Date(new Date(profile.username_changed_at).getTime() + 7 * 24 * 60 * 60 * 1000);
+      const locked = availableAt.getTime() > Date.now();
+      usernameCooldown.textContent = locked ? 'Username changes are available again ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(availableAt) + '.' : 'Your seven-day username change waiting period has ended.';
+      const trigger = $('[data-username-change-trigger]');
+      if (trigger) trigger.disabled = locked;
+    } else usernameCooldown.textContent = 'You can change your username. A seven-day waiting period begins after the change.';
+  }
   if (editBio) editBio.value = profile.bio || '';
   const standardPronouns = ['He/Him','She/Her','They/Them','He/They','She/They','He/She','They/He','They/She'];
   const isStandardPronoun = standardPronouns.includes(profile.pronouns);
@@ -496,6 +506,9 @@ function bindLifecycleVerification() {
   const totpButton = $('[data-lifecycle-totp-submit]', dialog);
   const message = $('[data-lifecycle-dialog-message]', dialog);
   const verifiedNote = $('[data-lifecycle-verified]', dialog);
+  const usernameTrigger = $('[data-username-change-trigger]');
+  const usernameInput = $('[data-username-change-form] [name="username"]');
+  const usernameMessage = $('[data-username-change-message]');
   let expectedUserId = null;
   let pendingAction = 'verify';
   let verifiedFactors = [];
@@ -573,6 +586,22 @@ function bindLifecycleVerification() {
       }
       say(action === 'cancel_delete' ? 'Your deletion request has been cancelled. Reloading your account…' : 'Your account has been restored. Reloading your profile…', true);
       window.setTimeout(() => window.location.reload(), 700);
+      return;
+    }
+    if (pendingAction === 'change_username') {
+      const username = (usernameInput?.value || '').trim();
+      if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Enter a valid username: 3–24 lowercase letters, numbers or underscores, starting with a letter.');
+      const { data: result, error: changeError } = await supabase.functions.invoke('mcdp-account-lifecycle', { body: { action: 'change_username', username } });
+      if (changeError) throw changeError;
+      if (!result?.success) {
+        const error = new Error(result?.message || 'The username could not be changed.');
+        error.status = result?.status;
+        throw error;
+      }
+      if (usernameMessage) { usernameMessage.textContent = 'Username updated successfully. You can change it again after ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(result.available_at)) + '.'; usernameMessage.dataset.state = 'success'; }
+      say('Your username has been changed to @' + result.username + '.', true);
+      usernameInput.value = result.username;
+      window.setTimeout(() => window.location.reload(), 1000);
       return;
     }
     say('Your identity has been verified by the server. This verification expires after five minutes.', true);
@@ -655,6 +684,16 @@ function bindLifecycleVerification() {
     finally { button.disabled = false; }
   };
   trigger?.addEventListener('click', () => launchVerification(trigger, 'verify'));
+  usernameTrigger?.addEventListener('click', () => {
+    const username = (usernameInput?.value || '').trim();
+    if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) {
+      if (usernameMessage) { usernameMessage.textContent = 'Enter a valid username: 3–24 lowercase letters, numbers or underscores, starting with a letter.'; usernameMessage.dataset.state = 'error'; }
+      usernameInput?.focus();
+      return;
+    }
+    if (usernameMessage) { usernameMessage.textContent = ''; usernameMessage.dataset.state = ''; }
+    launchVerification(usernameTrigger, 'change_username');
+  });
   disableTrigger?.addEventListener('click', () => launchVerification(disableTrigger, 'disable'));
   restoreTrigger?.addEventListener('click', () => launchVerification(restoreTrigger, 'restore'));
   deleteTrigger?.addEventListener('click', () => {
