@@ -1012,9 +1012,11 @@ function bindForms() {
     form.dataset.ready = 'true';
     if (form.dataset.accountForm === 'avatar' || form.dataset.accountForm === 'banner') {
       const imageInput = form.querySelector('input[type="file"]');
-      imageInput?.addEventListener('change', () => {
-        if (imageInput.files?.length) form.requestSubmit();
-      });
+      if (imageInput && imageInput.dataset.cropReady !== 'true') {
+        imageInput.addEventListener('change', () => {
+          if (imageInput.files?.length) form.requestSubmit();
+        });
+      }
     }
     form.addEventListener('submit', async event => {
       event.preventDefault();
