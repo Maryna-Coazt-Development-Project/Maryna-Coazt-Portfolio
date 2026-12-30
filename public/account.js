@@ -126,13 +126,12 @@ function bindProfileDecorationPreview() {
 }
 const PROFILE_PALETTES = ['midnight','daylight','evergreen','amethyst'];
 function applyProfilePalettes(profile = {}) {
-  const form = $('[data-account-form="profile-details"]');
-  const avatarField = $('[name="avatar_background"]', form || document);
-  const bannerField = $('[name="banner_background"]', form || document);
-  const avatar = PROFILE_PALETTES.includes(profile.avatar_background) ? profile.avatar_background : (avatarField?.value || 'midnight');
-  const banner = PROFILE_PALETTES.includes(profile.banner_background) ? profile.banner_background : (bannerField?.value || 'midnight');
-  if (avatarField) avatarField.value = avatar;
-  if (bannerField) bannerField.value = banner;
+  const avatarFields = [...document.querySelectorAll('[data-account-form="profile-details"] [name="avatar_background"]')];
+  const bannerFields = [...document.querySelectorAll('[data-account-form="profile-details"] [name="banner_background"]')];
+  const avatar = PROFILE_PALETTES.includes(profile.avatar_background) ? profile.avatar_background : (avatarFields[0]?.value || 'midnight');
+  const banner = PROFILE_PALETTES.includes(profile.banner_background) ? profile.banner_background : (bannerFields[0]?.value || 'midnight');
+  avatarFields.forEach(field => { field.value = avatar; });
+  bannerFields.forEach(field => { field.value = banner; });
   if (Object.hasOwn(profile, 'avatar_background')) {
     document.querySelectorAll('[data-avatar-background]').forEach(node => { node.dataset.avatarBackground = avatar; });
     document.querySelectorAll('[data-palette-picker="avatar"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === avatar)));
@@ -182,7 +181,8 @@ function bindImageCropper() {
         const width = 600, height = Math.round(width / ratio);
         const dialog = document.createElement('dialog');
         dialog.className = 'account-crop-dialog';
-        dialog.innerHTML = '<form method="dialog" class="account-crop-panel"><header><h2>Crop '+(banner?'banner':'profile picture')+'</h2><button value="cancel" aria-label="Cancel">×</button></header><canvas width="'+width+'" height="'+height+'"></canvas><label>Zoom <input type="range" min="1" max="3" step=".01" value="1" data-crop-zoom></label><footer><button value="cancel">Cancel</button><button value="confirm" class="button button-primary">Use cropped image</button></footer></form>';
+        dialog.innerHTML = '<form method="dialog" class="account-crop-panel"><header><h2 id="account-crop-title">Crop '+(banner?'banner':'profile picture')+'</h2><button value="cancel" aria-label="Cancel">×</button></header><canvas width="'+width+'" height="'+height+'"></canvas><label>Zoom <input type="range" min="1" max="3" step=".01" value="1" data-crop-zoom></label><footer><button value="cancel">Cancel</button><button value="confirm" class="button button-primary">Use cropped image</button></footer></form>';
+        dialog.setAttribute('aria-labelledby', 'account-crop-title');
         document.body.append(dialog);
         const canvas = dialog.querySelector('canvas'), ctx = canvas.getContext('2d'), zoom = dialog.querySelector('[data-crop-zoom]');
         const draw = () => {
