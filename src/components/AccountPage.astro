@@ -83,9 +83,6 @@ const accountUrl = (path: string) => accountBase + path;
           <div class="account-edit-banner-preview" data-profile-effect="none" data-banner-background="midnight">
             <img data-edit-banner-preview alt="" hidden />
             <span class="account-edit-banner-fallback" aria-hidden="true"></span>
-            <div class="account-palette-picker" data-palette-picker="banner" aria-label="Banner background">
-              <button type="button" data-palette="midnight" aria-label="Midnight background" aria-pressed="true"></button><button type="button" data-palette="daylight" aria-label="Daylight background" aria-pressed="false"></button><button type="button" data-palette="evergreen" aria-label="Evergreen background" aria-pressed="false"></button><button type="button" data-palette="amethyst" aria-label="Amethyst background" aria-pressed="false"></button>
-            </div>
             <form class="account-edit-media-form" data-account-form="banner">
               <label class="account-edit-media-button" title="Edit banner">
                 <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">{copy.uploadBanner}</span>
@@ -100,9 +97,6 @@ const accountUrl = (path: string) => accountBase + path;
             <div class="account-edit-avatar-preview" data-profile-frame="none" data-avatar-background="midnight">
               <img data-edit-avatar-preview alt={copy.profilePicture} hidden />
               <span data-edit-avatar-fallback aria-hidden="true">M</span>
-              <div class="account-palette-picker account-avatar-palette" data-palette-picker="avatar" aria-label="Profile picture background">
-                <button type="button" data-palette="midnight" aria-label="Midnight background" aria-pressed="true"></button><button type="button" data-palette="daylight" aria-label="Daylight background" aria-pressed="false"></button><button type="button" data-palette="evergreen" aria-label="Evergreen background" aria-pressed="false"></button><button type="button" data-palette="amethyst" aria-label="Amethyst background" aria-pressed="false"></button>
-              </div>
               <form class="account-edit-avatar-form" data-account-form="avatar">
                 <label class="account-edit-media-button" title="Edit profile picture">
                   <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">{copy.uploadPicture}</span>
