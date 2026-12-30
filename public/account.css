@@ -181,3 +181,11 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
  .security-method-row .button,.security-lifecycle-row .button{margin-left:51px}
  html[dir="rtl"] .security-method-row .button,html[dir="rtl"] .security-lifecycle-row .button{margin-left:0;margin-right:51px}
 }
+
+.security-registered-list{margin:13px 0 0 51px;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+.security-registered-list>strong{font-size:11px;color:var(--text)}
+.security-registered-list p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.security-action-row{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0 51px;padding-top:12px;border-top:1px solid var(--line)}
+.security-text-action{padding:3px 0;border:0;background:transparent;color:var(--gold-light);font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.security-text-action:disabled{opacity:.45;cursor:not-allowed}
+.security-text-danger{color:#df8585}
