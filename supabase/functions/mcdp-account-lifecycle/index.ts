@@ -84,7 +84,7 @@ Deno.serve(async (req: Request) => {
   if (action === "status") {
     const { data: lifecycle, error: lifecycleError } = await admin
       .from("account_lifecycle")
-      .select("status, disabled_at, deletion_requested_at, deletion_scheduled_for")
+      .select("status, disabled_at, deletion_requested_at, deletion_scheduled_for, deletion_processing_started_at")
       .eq("user_id", userId)
       .maybeSingle();
     if (lifecycleError) return json(500, { success: false, error: "Account status could not be checked." });
@@ -94,6 +94,7 @@ Deno.serve(async (req: Request) => {
       disabled_at: lifecycle?.disabled_at || null,
       deletion_requested_at: lifecycle?.deletion_requested_at || null,
       deletion_scheduled_for: lifecycle?.deletion_scheduled_for || null,
+      deletion_processing_started_at: lifecycle?.deletion_processing_started_at || null,
     });
   }
 
@@ -119,6 +120,9 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "disable") {
+    const { data: current, error: currentError } = await admin.from("account_lifecycle").select("status").eq("user_id", userId).maybeSingle();
+    if (currentError) return json(500, { success: false, error: "The current account status could not be checked." });
+    if ((current?.status || "active") !== "active") return json(409, { success: false, error: "This account cannot be disabled in its current state." });
     const { error: lifecycleError } = await admin.from("account_lifecycle").upsert({
       user_id: userId,
       status: "disabled",
@@ -143,6 +147,9 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "restore") {
+    const { data: current, error: currentError } = await admin.from("account_lifecycle").select("status").eq("user_id", userId).maybeSingle();
+    if (currentError) return json(500, { success: false, error: "The current account status could not be checked." });
+    if (current?.status !== "disabled") return json(409, { success: false, error: "Only a disabled account can be restored." });
     const { error: restoreError } = await admin.from("account_lifecycle").upsert({
       user_id: userId,
       status: "active",
@@ -168,6 +175,9 @@ Deno.serve(async (req: Request) => {
     if (current?.status === "disabled") {
       return json(409, { success: false, error: "Restore your disabled account before requesting deletion." });
     }
+    if (current?.status === "deletion_processing" || current?.status === "deleted") {
+      return json(409, { success: false, error: "This account is already being permanently deleted." });
+    }
     const requestedAt = new Date();
     const scheduledFor = new Date(requestedAt.getTime() + 7 * 24 * 60 * 60 * 1000);
     const { error: requestError } = await admin.from("account_lifecycle").upsert({
@@ -191,7 +201,7 @@ Deno.serve(async (req: Request) => {
   if (action === "cancel_delete") {
     const { data: current, error: currentError } = await admin
       .from("account_lifecycle")
-      .select("status, deletion_scheduled_for")
+      .select("status, deletion_scheduled_for, deletion_processing_started_at")
       .eq("user_id", userId)
       .maybeSingle();
     if (currentError) return json(500, { success: false, error: "The deletion request could not be checked." });
@@ -201,14 +211,24 @@ Deno.serve(async (req: Request) => {
     if (new Date(current.deletion_scheduled_for).getTime() <= Date.now()) {
       return json(410, { success: false, error: "The seven-day cancellation period has ended. The deletion is awaiting processing." });
     }
-    const { error: cancelError } = await admin.from("account_lifecycle").update({
+    const { data: cancelled, error: cancelError } = await admin.from("account_lifecycle").update({
       status: "active",
       disabled_at: null,
       deletion_requested_at: null,
       deletion_scheduled_for: null,
+      deletion_processing_started_at: null,
+      deletion_next_attempt_at: null,
+      deletion_last_error: null,
       updated_at: new Date().toISOString(),
-    }).eq("user_id", userId).eq("status", "pending_deletion");
+    })
+      .eq("user_id", userId)
+      .eq("status", "pending_deletion")
+      .is("deletion_processing_started_at", null)
+      .gt("deletion_scheduled_for", new Date().toISOString())
+      .select("user_id")
+      .maybeSingle();
     if (cancelError) return json(500, { success: false, error: "The deletion request could not be cancelled. Try again." });
+    if (!cancelled) return json(409, { success: false, error: "The cancellation period has ended or deletion processing has already started." });
     return json(200, { success: true, status: "active", message: "Your account deletion request has been cancelled." });
   }
 
