@@ -124,6 +124,78 @@ function bindProfileDecorationPreview() {
   effect?.addEventListener('change', update);
   update();
 }
+const PROFILE_PALETTES = ['midnight','daylight','evergreen','amethyst'];
+function applyProfilePalettes(profile = {}) {
+  const avatar = PROFILE_PALETTES.includes(profile.avatar_background) ? profile.avatar_background : 'midnight';
+  const banner = PROFILE_PALETTES.includes(profile.banner_background) ? profile.banner_background : 'midnight';
+  document.querySelectorAll('[data-avatar-background]').forEach(node => { node.dataset.avatarBackground = avatar; });
+  document.querySelectorAll('[data-banner-background]').forEach(node => { node.dataset.bannerBackground = banner; });
+  document.querySelectorAll('[data-palette-picker="avatar"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === avatar)));
+  document.querySelectorAll('[data-palette-picker="banner"] [data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === banner)));
+}
+function bindProfilePalettes() {
+  document.querySelectorAll('[data-palette-picker]').forEach(picker => {
+    if (picker.dataset.ready === 'true') return;
+    picker.dataset.ready = 'true';
+    picker.addEventListener('click', async event => {
+      const button = event.target.closest('[data-palette]');
+      if (!button) return;
+      const type = picker.dataset.palettePicker;
+      const value = button.dataset.palette;
+      if (!PROFILE_PALETTES.includes(value)) return;
+      const { data } = await supabase.auth.getSession();
+      const user = data.session?.user;
+      if (!user) return;
+      const field = type === 'avatar' ? 'avatar_background' : 'banner_background';
+      const { error } = await supabase.from('profiles').update({ [field]: value }).eq('id', user.id);
+      if (error) { setMessage(picker.closest('form') || $('[data-account-form="profile-details"]'), error.message, false); return; }
+      applyProfilePalettes(type === 'avatar' ? { avatar_background: value } : { banner_background: value });
+    });
+  });
+}
+function bindImageCropper() {
+  const forms = [...document.querySelectorAll('form[data-account-form="avatar"],form[data-account-form="banner"]')];
+  forms.forEach(form => {
+    const input = form.querySelector('input[type="file"]');
+    if (!input || input.dataset.cropReady === 'true') return;
+    input.dataset.cropReady = 'true';
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 12 * 1024 * 1024) {
+        setMessage(form, 'Choose a PNG, JPG or WebP image under 12 MB.', false); input.value = ''; return;
+      }
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        const banner = form.dataset.accountForm === 'banner';
+        const ratio = banner ? 3 : 1;
+        const width = 600, height = Math.round(width / ratio);
+        const dialog = document.createElement('dialog');
+        dialog.className = 'account-crop-dialog';
+        dialog.innerHTML = '<form method="dialog" class="account-crop-panel"><header><h2>Crop '+(banner?'banner':'profile picture')+'</h2><button value="cancel" aria-label="Cancel">×</button></header><canvas width="'+width+'" height="'+height+'"></canvas><label>Zoom <input type="range" min="1" max="3" step=".01" value="1" data-crop-zoom></label><footer><button value="cancel">Cancel</button><button value="confirm" class="button button-primary">Use cropped image</button></footer></form>';
+        document.body.append(dialog);
+        const canvas = dialog.querySelector('canvas'), ctx = canvas.getContext('2d'), zoom = dialog.querySelector('[data-crop-zoom]');
+        const draw = () => {
+          const scale = Math.max(width/image.width,height/image.height)*Number(zoom.value);
+          const w=image.width*scale,h=image.height*scale;
+          ctx.clearRect(0,0,width,height);ctx.drawImage(image,(width-w)/2,(height-h)/2,w,h);
+        };
+        zoom.addEventListener('input',draw);draw();
+        dialog.addEventListener('close',async()=>{
+          if(dialog.returnValue==='confirm'){
+            const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.9));
+            if(blob){const cropped=new File([blob],(banner?'banner':'avatar')+'.webp',{type:'image/webp'});const transfer=new DataTransfer();transfer.items.add(cropped);input.files=transfer.files;form.requestSubmit();}
+          } else input.value='';
+          URL.revokeObjectURL(url);dialog.remove();
+        },{once:true});
+        dialog.showModal();
+      };
+      image.onerror=()=>{URL.revokeObjectURL(url);setMessage(form,'That image could not be opened.',false);};
+      image.src=url;
+    });
+  });
+}
 function getFormValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
@@ -141,11 +213,11 @@ function getAvatarUrl(path) {
 }
 async function getProfile(user) {
   const { data, error } = await supabase.from('profiles')
-    .select('display_name, username, bio, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect')
+    .select('display_name, username, bio, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
     .eq('id', user.id)
     .maybeSingle();
   if (error) throw error;
-  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none' };
+  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none', avatar_background: 'midnight', banner_background: 'midnight' };
 }
 async function renderHeader(session) {
   const widget = $('[data-account-widget]');
@@ -325,6 +397,7 @@ async function loadManagementPage(session) {
       memberSince.textContent = new Intl.DateTimeFormat(locale, { day:'numeric', month:'short', year:'numeric' }).format(date);
     }
   }
+  applyProfilePalettes(profile);
   const avatarUrl = await getAvatarUrl(profile.avatar_path);
   document.querySelectorAll('[data-profile-avatar], [data-profile-avatar-preview]').forEach(avatar => {
     if (avatarUrl) { avatar.src = avatarUrl; avatar.hidden = false; }
@@ -1004,20 +1077,24 @@ function bindForms() {
           const secondaryColor = values.display_name_secondary_color || '#8b8fff';
           const profileFrame = values.profile_frame || 'none';
           const profileEffect = values.profile_effect || 'none';
+          const avatarBackground = values.avatar_background || 'midnight';
+          const bannerBackground = values.banner_background || 'midnight';
           const allowedFonts = Object.keys(DISPLAY_NAME_FONTS);
           const allowedEffects = ['solid','gradient','neon','toon','pop','gummy','prism'];
           const allowedFrames = ['none','orbit','halo','laurel','circuit','floral','crown','celestial'];
           const allowedProfileEffects = ['none','aurora','stardust','ember','ocean','sakura','electric','eclipse'];
+          const allowedPalettes = ['midnight','daylight','evergreen','amethyst'];
           if (!displayName || displayName.length > 50) throw new Error('Display name must be between 1 and 50 characters.');
           if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Username must be 3–24 characters, start with a lowercase letter, and contain only lowercase letters, numbers or underscores.');
           if (bio.length > 500) throw new Error('Biography must be 500 characters or fewer.');
           if (!allowedFonts.includes(font) || !allowedEffects.includes(effect)) throw new Error('Choose a valid display name font and effect.');
           if (!allowedFrames.includes(profileFrame) || !allowedProfileEffects.includes(profileEffect)) throw new Error('Choose a valid profile frame and effect.');
+          if (!allowedPalettes.includes(avatarBackground) || !allowedPalettes.includes(bannerBackground)) throw new Error('Choose a valid background palette.');
           if (!/^#[0-9a-f]{6}$/i.test(color) || !/^#[0-9a-f]{6}$/i.test(secondaryColor)) throw new Error('Choose valid display name colours.');
           const { data: updatedProfile, error } = await supabase.from('profiles')
-            .update({ display_name: displayName, username, bio: bio || null, display_name_font: font, display_name_effect: effect, display_name_color: color, display_name_secondary_color: secondaryColor, profile_frame: profileFrame, profile_effect: profileEffect })
+            .update({ display_name: displayName, username, bio: bio || null, display_name_font: font, display_name_effect: effect, display_name_color: color, display_name_secondary_color: secondaryColor, profile_frame: profileFrame, profile_effect: profileEffect, avatar_background: avatarBackground, banner_background: bannerBackground })
             .eq('id', user.id)
-            .select('id, display_name, username, bio, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect')
+            .select('id, display_name, username, bio, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
             .single();
           if (error) {
             if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
@@ -1133,6 +1210,8 @@ async function initializeAccount() {
   bindProfileEditor();
   bindDisplayNameStylePreview();
   bindProfileDecorationPreview();
+  bindProfilePalettes();
+  bindImageCropper();
   bindForms();
   bindPasskeyControls();
   bindMfaControls();
