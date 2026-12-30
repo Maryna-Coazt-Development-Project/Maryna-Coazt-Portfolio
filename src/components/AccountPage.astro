@@ -186,10 +186,22 @@ const accountUrl = (path: string) => accountBase + path;
               <div class="security-registered-list"><strong>{securityText.passkeyList}</strong><p data-passkey-empty>{securityText.noPasskeys}</p><div class="security-passkey-list" data-passkey-list aria-live="polite"></div></div>
             </div>
             <div class="security-card security-method-card">
-              <div class="security-card-heading"><div><h3>{securityText.authenticator}</h3><p>{securityText.authenticatorDescription}</p></div><span class="security-state security-state-pending">{securityText.pendingIntegration}</span></div>
-              <div class="security-method-row"><span class="security-method-icon" aria-hidden="true">▦</span><div><strong>{securityText.authenticatorApp}</strong><small>{securityText.authenticatorHint}</small></div><button class="button button-quiet" type="button" disabled aria-describedby="authenticator-phase-note">{securityText.setupAuthenticator}</button></div>
-              <div class="security-action-row"><button class="security-text-action" type="button" disabled>{securityText.verifyAuthenticator}</button><button class="security-text-action" type="button" disabled>{securityText.viewRecoveryCodes}</button><button class="security-text-action security-text-danger" type="button" disabled>{securityText.removeAuthenticator}</button></div>
-              <p class="security-phase-note" id="authenticator-phase-note">{securityText.authenticatorPhase}</p>
+              <div class="security-card-heading"><div><h3>{securityText.authenticator}</h3><p>{securityText.authenticatorDescription}</p></div><span class="security-state" data-mfa-state>Checking status…</span></div>
+              <div class="security-method-row"><span class="security-method-icon" aria-hidden="true">▦</span><div><strong>{securityText.authenticatorApp}</strong><small>Use an authenticator app that supports time-based one-time passwords (TOTP).</small></div><button class="button button-primary" type="button" data-mfa-enroll>{securityText.setupAuthenticator}</button></div>
+              <div class="security-mfa-setup" data-mfa-setup hidden>
+                <h4>Connect your authenticator</h4>
+                <p>Scan this QR code with your authenticator app. If scanning is unavailable, enter the setup key manually.</p>
+                <img class="security-mfa-qr" data-mfa-qr alt="Authenticator setup QR code" />
+                <label class="security-mfa-secret-label">Manual setup key</label>
+                <code class="security-mfa-secret" data-mfa-secret></code>
+                <label class="security-mfa-label" for="mfa-friendly-name">Device name</label>
+                <input id="mfa-friendly-name" class="security-mfa-input" data-mfa-friendly-name type="text" maxlength="80" placeholder="e.g. Personal phone" />
+                <label class="security-mfa-label" for="mfa-enroll-code">Six-digit verification code</label>
+                <input id="mfa-enroll-code" class="security-mfa-input" data-mfa-code type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" />
+                <div class="security-mfa-actions"><button class="button button-primary" type="button" data-mfa-verify>Verify and enable</button><button class="button button-quiet" type="button" data-mfa-cancel>Cancel</button></div>
+              </div>
+              <div class="security-registered-list"><strong>Registered authenticator apps</strong><p data-mfa-factor-empty>No authenticator apps are registered.</p><div class="security-mfa-factor-list" data-mfa-factor-list aria-live="polite"></div></div>
+              <p class="security-phase-note">Register a second authenticator on another device as a backup. Supabase Auth does not provide recovery codes through its JavaScript MFA API.</p>
             </div>
           </section>
 
