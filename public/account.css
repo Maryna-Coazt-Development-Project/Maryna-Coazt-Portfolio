@@ -144,8 +144,10 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .account-edit-avatar-preview>img[hidden]{display:none}
 .account-edit-avatar-preview>span[data-edit-avatar-fallback]{position:absolute;inset:7px;display:grid;place-items:center;border-radius:50%;font:800 36px 'Manrope',sans-serif;color:var(--gold-light)}
 .account-edit-avatar-preview>img:not([hidden])~span{display:none}
-.account-edit-avatar-form{position:absolute;top:2px;right:-4px;margin:0}
-.account-edit-avatar-form .account-edit-media-button{width:34px;height:34px;font-size:18px}
+.account-edit-avatar-form{position:absolute;top:2px;right:-4px;z-index:6;margin:0}
+.account-edit-avatar-form .account-edit-media-button{position:relative;z-index:7;width:34px;height:34px;font-size:18px;flex-shrink:0}
+.account-edit-avatar-form .account-edit-media-button:focus-within{outline:2px solid var(--gold-light);outline-offset:3px}
+.account-edit-avatar-preview>img:not([hidden]){z-index:1}
 .account-edit-avatar-form>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .account-edit-avatar-form .account-message{position:absolute;top:34px;left:0;width:180px;padding:5px;border-radius:6px;background:var(--panel);font-size:10px}
 .account-edit-identity-copy{min-width:0;padding-bottom:8px}
