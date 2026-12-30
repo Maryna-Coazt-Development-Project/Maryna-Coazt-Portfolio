@@ -364,11 +364,215 @@ function bindPasskeyControls() {
         const { data, error } = await supabase.auth.signInWithPasskey();
         if (error) throw error;
         if (!data?.session || !data?.user) throw new Error('Passkey sign-in did not return an authenticated session.');
-        window.location.assign(accountUrl());
+        const needsMfa = await completePasswordSignInMfa(form);
+        if (!needsMfa) window.location.assign(accountUrl());
       } catch (error) { setMessage(form, passkeyErrorMessage(error), false); }
       finally { signIn.disabled = false; }
     });
   }
+}
+
+
+function mfaErrorMessage(error) {
+  const name = error?.name || '';
+  if (name === 'AbortError' || name === 'NotAllowedError') return 'The verification was cancelled. Try again.';
+  if (/invalid|expired|incorrect|verification code/i.test(error?.message || '')) return 'That six-digit code is invalid or expired. Check your authenticator app and try again.';
+  return error?.message || t.generic;
+}
+async function listTotpFactors() {
+  const { data, error } = await supabase.auth.mfa.listFactors();
+  if (error) throw error;
+  return data?.totp || [];
+}
+async function loadMfaFactors() {
+  const list = $('[data-mfa-factor-list]');
+  const empty = $('[data-mfa-factor-empty]');
+  if (!list) return;
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return;
+  const factors = await listTotpFactors();
+  list.replaceChildren();
+  const verified = factors.filter(factor => factor.status === 'verified');
+  if (empty) empty.hidden = factors.length > 0;
+  factors.forEach(factor => {
+    const row = document.createElement('article');
+    row.className = 'security-mfa-factor';
+    const details = document.createElement('div');
+    const name = document.createElement('strong');
+    name.textContent = factor.friendly_name || 'Authenticator app';
+    const meta = document.createElement('small');
+    meta.textContent = factor.status === 'verified' ? 'Active · TOTP authenticator' : 'Setup not completed';
+    details.append(name, meta);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'security-text-action security-text-danger';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', async () => {
+      if (!window.confirm('Remove this authenticator from your account? Sign-in will no longer require codes from this authenticator.')) return;
+      remove.disabled = true;
+      try {
+        const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (aalError) throw aalError;
+        if (factor.status === 'verified' && aal?.currentLevel !== 'aal2') {
+          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
+          if (challengeError) throw challengeError;
+          const code = window.prompt('Enter the current six-digit code from this authenticator to confirm removal:');
+          if (code === null) return;
+          if (!/^\d{6}$/.test(code.trim())) throw new Error('Enter exactly six digits.');
+          const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: challenge.id, code: code.trim() });
+          if (verifyError) throw verifyError;
+        }
+        const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+        if (removeError) throw removeError;
+        await supabase.auth.refreshSession();
+        setPageMessage('Authenticator removed.', true);
+        await loadMfaFactors();
+      } catch (error) {
+        setPageMessage(mfaErrorMessage(error), false);
+      } finally {
+        remove.disabled = false;
+      }
+    });
+    row.append(details, remove);
+    list.append(row);
+  });
+  const state = $('[data-mfa-state]');
+  if (state) state.textContent = verified.length ? 'Enabled' : 'Not enabled';
+}
+function bindMfaControls() {
+  const setup = $('[data-mfa-enroll]');
+  const panel = $('[data-mfa-setup]');
+  const qr = $('[data-mfa-qr]');
+  const secret = $('[data-mfa-secret]');
+  const codeInput = $('[data-mfa-code]');
+  const verify = $('[data-mfa-verify]');
+  const cancel = $('[data-mfa-cancel]');
+  if (!setup || setup.dataset.ready === 'true') return;
+  setup.dataset.ready = 'true';
+  let pendingFactorId = null;
+  const closeSetup = () => {
+    panel.hidden = true;
+    if (qr) qr.removeAttribute('src');
+    if (secret) secret.textContent = '';
+    if (codeInput) codeInput.value = '';
+    pendingFactorId = null;
+  };
+  setup.addEventListener('click', async () => {
+    setup.disabled = true;
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) throw new Error('Sign in again before setting up an authenticator.');
+      const enteredName = window.prompt('Name this authenticator:', 'Authenticator app');
+      if (enteredName === null) return;
+      const friendlyName = enteredName.trim();
+      if (!friendlyName || friendlyName.length > 80) throw new Error('Enter a name between 1 and 80 characters.');
+      const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName });
+      if (error) throw error;
+      pendingFactorId = data.id;
+      if (qr) qr.src = data.totp.qr_code;
+      if (secret) secret.textContent = data.totp.secret;
+      if (panel) panel.hidden = false;
+      setPageMessage('Scan the QR code or enter the setup key, then verify the six-digit code.', true);
+      codeInput?.focus();
+    } catch (error) {
+      setPageMessage(mfaErrorMessage(error), false);
+    } finally {
+      setup.disabled = false;
+    }
+  });
+  cancel?.addEventListener('click', async () => {
+    if (pendingFactorId && window.confirm('Cancel this authenticator setup?')) {
+      try {
+        await supabase.auth.mfa.unenroll({ factorId: pendingFactorId });
+      } catch {}
+    }
+    closeSetup();
+    setPageMessage('', true);
+    loadMfaFactors().catch(error => setPageMessage(mfaErrorMessage(error), false));
+  });
+  verify?.addEventListener('click', async () => {
+    const code = (codeInput?.value || '').trim();
+    if (!pendingFactorId) { setPageMessage('Start authenticator setup first.', false); return; }
+    if (!/^\d{6}$/.test(code)) { setPageMessage('Enter exactly six digits from your authenticator app.', false); codeInput?.focus(); return; }
+    verify.disabled = true;
+    try {
+      const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: pendingFactorId });
+      if (challengeError) throw challengeError;
+      const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: pendingFactorId, challengeId: challenge.id, code });
+      if (verifyError) throw verifyError;
+      await supabase.auth.refreshSession();
+      closeSetup();
+      setPageMessage('Authenticator enabled. Your account now has two-factor authentication.', true);
+      await loadMfaFactors();
+    } catch (error) {
+      setPageMessage(mfaErrorMessage(error), false);
+      codeInput?.select();
+    } finally {
+      verify.disabled = false;
+    }
+  });
+  codeInput?.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6); });
+}
+async function showSignInMfaChallenge(form, factors) {
+  const challengeHost = document.createElement('section');
+  challengeHost.className = 'account-mfa-challenge';
+  challengeHost.setAttribute('aria-label', 'Two-factor authentication');
+  const heading = document.createElement('h2');
+  heading.textContent = 'Two-factor authentication';
+  const help = document.createElement('p');
+  help.textContent = 'Enter the six-digit code from your authenticator app to finish signing in.';
+  let selectedFactor = factors[0];
+  let factorPicker = null;
+  if (factors.length > 1) {
+    factorPicker = document.createElement('select');
+    factorPicker.setAttribute('aria-label', 'Choose authenticator');
+    factors.forEach(factor => {
+      const option = document.createElement('option');
+      option.value = factor.id;
+      option.textContent = factor.friendly_name || 'Authenticator app';
+      factorPicker.append(option);
+    });
+    factorPicker.addEventListener('change', () => { selectedFactor = factors.find(factor => factor.id === factorPicker.value) || factors[0]; });
+  }
+  const input = document.createElement('input');
+  input.type = 'text'; input.inputMode = 'numeric'; input.autocomplete = 'one-time-code';
+  input.pattern = '[0-9]{6}'; input.maxLength = 6; input.required = true;
+  input.setAttribute('aria-label', 'Six-digit authenticator code');
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'button button-primary'; button.textContent = 'Verify and sign in';
+  const message = document.createElement('p');
+  message.className = 'account-message'; message.setAttribute('role', 'status'); message.setAttribute('aria-live', 'polite');
+  if (factorPicker) challengeHost.append(factorPicker);
+  challengeHost.append(heading, help, input, button, message);
+  form.append(challengeHost);
+  input.focus();
+  input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 6); });
+  button.addEventListener('click', async () => {
+    const code = input.value.trim();
+    if (!/^\d{6}$/.test(code)) { message.textContent = 'Enter exactly six digits.'; input.focus(); return; }
+    button.disabled = true;
+    try {
+      const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: selectedFactor.id });
+      if (challengeError) throw challengeError;
+      const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: selectedFactor.id, challengeId: challenge.id, code });
+      if (verifyError) throw verifyError;
+      window.location.assign(accountUrl());
+    } catch (error) {
+      message.textContent = mfaErrorMessage(error);
+      input.select();
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+async function completePasswordSignInMfa(form) {
+  const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (assuranceError) throw assuranceError;
+  if (assurance?.nextLevel !== 'aal2' || assurance?.currentLevel === 'aal2') return false;
+  const factors = (await listTotpFactors()).filter(factor => factor.status === 'verified');
+  if (!factors.length) throw new Error('Your account requires an additional verification factor that this sign-in page cannot currently process. Contact support or use another registered authenticator method.');
+  await showSignInMfaChallenge(form, factors);
+  return true;
 }
 
 function bindForms() {
@@ -385,7 +589,8 @@ function bindForms() {
         if (kind === 'sign-in') {
           const { error } = await supabase.auth.signInWithPassword({ email: values.email, password: values.password });
           if (error) throw error;
-          window.location.assign(accountUrl());
+          const needsMfa = await completePasswordSignInMfa(form);
+          if (!needsMfa) window.location.assign(accountUrl());
           return;
         }
         if (kind === 'sign-up') {
@@ -548,16 +753,19 @@ async function initializeAccount() {
   bindProfileEditor();
   bindForms();
   bindPasskeyControls();
+  bindMfaControls();
   const bioField = $('[data-account-form="profile-details"] [name="bio"]');
   bioField?.addEventListener('input', () => { const count = $('[data-bio-count]'); if (count) count.textContent = String(bioField.value.length); });
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
   await loadManagementPage(data.session);
   if (data.session && $('[data-passkey-list]')) { try { await loadPasskeys(); } catch (error) { setPageMessage(passkeyErrorMessage(error), false); } }
+  if (data.session && $('[data-mfa-factor-list]')) { try { await loadMfaFactors(); } catch (error) { setPageMessage(mfaErrorMessage(error), false); } }
   if (!authListenerBound) {
     supabase.auth.onAuthStateChange((_event, session) => {
       renderHeader(session);
       if (session && $('[data-passkey-list]')) loadPasskeys().catch(error => setPageMessage(passkeyErrorMessage(error), false));
+      if (session && $('[data-mfa-factor-list]')) loadMfaFactors().catch(error => setPageMessage(mfaErrorMessage(error), false));
       if (!session && $('[data-account-management]')) {
         window.location.replace(accountUrl('sign-in'));
       }
