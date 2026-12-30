@@ -31,11 +31,11 @@ const accountUrl = (path: string) => accountBase + path;
 <SiteLayout title={title + ' | MCDP'} description={copy.intro}>
   <main class="account-page" data-account-view={view}>
     <section class="account-panel">
-      <div class="account-heading">
+      {view !== 'manage' && view !== 'edit-profile' && <div class="account-heading">
         <span class="eyebrow">MCDP / ACCOUNT</span>
         <h1>{title}</h1>
-        <p>{view === 'manage' ? copy.intro : view === 'reset-password' ? copy.passwordNote : copy.signedOut}</p>
-      </div>
+        <p>{view === 'reset-password' ? copy.passwordNote : copy.signedOut}</p>
+      </div>}
       <p class="account-message" data-account-page-message role="status" aria-live="polite" hidden></p>
 
       {view === 'sign-in' && <form class="account-form" data-account-form="sign-in">
