@@ -84,7 +84,7 @@ const accountUrl = (path: string) => accountBase + path;
           <span class="account-edit-tab account-edit-tab-muted" aria-disabled="true">Per-server Profiles</span>
         </nav>
         <section class="account-edit-stage" aria-label="Profile preview">
-          <div class="account-edit-banner-preview">
+          <div class="account-edit-banner-preview" data-profile-effect="none">
             <img data-edit-banner-preview alt="" hidden />
             <span class="account-edit-banner-fallback" aria-hidden="true"></span>
             <form class="account-edit-media-form" data-account-form="banner">
@@ -98,7 +98,7 @@ const accountUrl = (path: string) => accountBase + path;
             </form>
           </div>
           <div class="account-edit-identity">
-            <div class="account-edit-avatar-preview">
+            <div class="account-edit-avatar-preview" data-profile-frame="none">
               <img data-edit-avatar-preview alt={copy.profilePicture} hidden />
               <span data-edit-avatar-fallback aria-hidden="true">M</span>
               <form class="account-edit-avatar-form" data-account-form="avatar">
@@ -167,13 +167,30 @@ const accountUrl = (path: string) => accountBase + path;
             <label class="account-edit-field">{copy.aboutMe}<textarea name="bio" rows="4" maxlength="500" placeholder={copy.bioPlaceholder}></textarea></label>
             <div class="account-bio-footer"><small>{copy.bioLimit}</small><small><span data-bio-count>0</span>/500</small></div>
           </section>
-          <section class="account-edit-section">
-            <div class="account-edit-section-heading"><h2>Profile Frame</h2><span>Coming in Phase 3</span></div>
-            <button class="account-edit-option-preview" type="button" disabled><span class="account-edit-option-sample">No frame selected</span><span class="account-edit-option-meta">Choose a decorative profile frame</span><span class="account-edit-chevron" aria-hidden="true">›</span></button>
+          <section class="account-edit-section account-decoration-section" data-profile-decoration-editor>
+            <div class="account-edit-section-heading"><h2>Profile Frame</h2><span>7 styles</span></div>
+            <div class="account-decoration-preview">
+              <div class="account-decoration-avatar" data-decoration-frame-preview data-profile-frame="none"><span>MC</span></div>
+              <div><strong data-frame-preview-label>Default frame</strong><small>Preview your frame around the profile picture.</small></div>
+            </div>
+            <label class="account-edit-field">Choose a frame
+              <select name="profile_frame" data-profile-frame-select>
+                <option value="none">None · Default</option><option value="orbit">Orbit</option><option value="halo">Halo</option><option value="laurel">Laurel</option><option value="circuit">Circuit</option><option value="floral">Floral</option><option value="crown">Crown</option><option value="celestial">Celestial</option>
+              </select>
+            </label>
           </section>
-          <section class="account-edit-section">
-            <div class="account-edit-section-heading"><h2>Profile Effect</h2><span>Coming in Phase 3</span></div>
-            <button class="account-edit-option-preview" type="button" disabled><span class="account-edit-option-sample">No effect selected</span><span class="account-edit-option-meta">Choose an animated profile effect</span><span class="account-edit-chevron" aria-hidden="true">›</span></button>
+          <section class="account-edit-section account-decoration-section" data-profile-decoration-editor>
+            <div class="account-edit-section-heading"><h2>Profile Effect</h2><span>7 effects</span></div>
+            <div class="account-decoration-effect-preview" data-decoration-effect-preview data-profile-effect="none">
+              <span class="account-decoration-effect-orb" aria-hidden="true"></span>
+              <strong data-effect-preview-label>Default effect</strong>
+              <small>Subtle animated atmosphere on your profile banner.</small>
+            </div>
+            <label class="account-edit-field">Choose an effect
+              <select name="profile_effect" data-profile-effect-select>
+                <option value="none">None · Default</option><option value="aurora">Aurora</option><option value="stardust">Stardust</option><option value="ember">Ember</option><option value="ocean">Ocean</option><option value="sakura">Sakura</option><option value="electric">Electric</option><option value="eclipse">Eclipse</option>
+              </select>
+            </label>
           </section>
           <div class="account-edit-form-footer">
             <p class="account-message" data-account-message role="status" aria-live="polite"></p>
@@ -182,10 +199,10 @@ const accountUrl = (path: string) => accountBase + path;
         </form>
       </div>}
       {view === 'manage' && <div class="account-management" data-account-management hidden>
-        <div class="account-profile-cover" data-profile-cover>
+        <div class="account-profile-cover" data-profile-cover data-profile-effect="none">
           <img data-profile-banner alt="" hidden />
           <div class="account-profile-identity">
-            <div class="account-profile-avatar"><img data-profile-avatar alt="Profile picture" /><span data-profile-avatar-fallback>M</span></div>
+            <div class="account-profile-avatar" data-profile-frame="none"><img data-profile-avatar alt="Profile picture" /><span data-profile-avatar-fallback>M</span></div>
             <div class="account-profile-names">
               <h2 data-profile-name>Member</h2>
               <p data-profile-username>{copy.usernameNotSet}</p>
