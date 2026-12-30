@@ -298,9 +298,9 @@ async function loadManagementPage(session) {
     if (colorField) colorField.value = profile.display_name_color || '#f1f1f1';
     if (secondaryField) secondaryField.value = profile.display_name_secondary_color || '#8b8fff';
     const frameField = $('[name="profile_frame"]', styleForm);
-    const effectField = $('[name="profile_effect"]', styleForm);
+    const profileEffectField = $('[name="profile_effect"]', styleForm);
     if (frameField) frameField.value = profile.profile_frame || 'none';
-    if (effectField) effectField.value = profile.profile_effect || 'none';
+    if (profileEffectField) profileEffectField.value = profile.profile_effect || 'none';
   }
   applyDisplayNameStyle(profile);
   applyProfileDecoration(profile);
