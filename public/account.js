@@ -256,6 +256,8 @@ async function loadManagementPage(session) {
   if (editBio) editBio.value = profile.bio || '';
   const styleForm = $('[data-account-form="profile-details"]');
   if (styleForm) {
+    const stylePreview = $('[data-edit-name-style-preview]');
+    if (stylePreview) stylePreview.textContent = profile.display_name || 'Your Display Name';
     const fontField = $('[name="display_name_font"]', styleForm);
     const effectField = $('[name="display_name_effect"]', styleForm);
     const colorField = $('[name="display_name_color"]', styleForm);
