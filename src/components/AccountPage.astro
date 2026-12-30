@@ -251,6 +251,8 @@ const accountUrl = (path: string) => accountBase + path;
                 <small class="account-username-help">{copy.usernameHelp}</small>
                 <label>{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
                 <input name="bio" type="hidden" value="" />
+                <input type="hidden" name="avatar_background" value="midnight" />
+                <input type="hidden" name="banner_background" value="midnight" />
                 <button class="button button-primary" type="submit">{copy.save}</button>
                 <p class="account-message" data-account-message role="status" aria-live="polite"></p>
               </form>
