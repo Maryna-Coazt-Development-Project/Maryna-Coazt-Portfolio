@@ -200,11 +200,11 @@ function getAvatarUrl(path) {
 }
 async function getProfile(user) {
   const { data, error } = await supabase.from('profiles')
-    .select('display_name, username, bio, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
+    .select('display_name, username, bio, pronouns, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
     .eq('id', user.id)
     .maybeSingle();
   if (error) throw error;
-  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none', avatar_background: 'midnight', banner_background: 'midnight' };
+  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, pronouns: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none', avatar_background: 'midnight', banner_background: 'midnight' };
 }
 async function renderHeader(session) {
   const widget = $('[data-account-widget]');
@@ -341,9 +341,17 @@ async function loadManagementPage(session) {
   const editName = $('[data-account-form="profile-details"] [name="display_name"]');
   const editUsername = $('[data-account-form="profile-details"] [name="username"]');
   const editBio = $('[data-account-form="profile-details"] [name="bio"]');
+  const editPronouns = $('[data-account-form="profile-details"] [name="pronouns"]');
+  const customPronounsField = $('[data-account-form="profile-details"] [name="pronouns_custom"]');
+  const customPronounsLabel = $('[data-pronouns-custom-field]');
   if (editName) editName.value = profile.display_name || '';
   if (editUsername) editUsername.value = profile.username || '';
   if (editBio) editBio.value = profile.bio || '';
+  const standardPronouns = ['He/Him','She/Her','They/Them','He/They','She/They','He/She','They/He','They/She'];
+  const isStandardPronoun = standardPronouns.includes(profile.pronouns);
+  if (editPronouns) editPronouns.value = !profile.pronouns ? '' : isStandardPronoun ? profile.pronouns : '__custom';
+  if (customPronounsField) customPronounsField.value = profile.pronouns && !isStandardPronoun ? profile.pronouns : '';
+  if (customPronounsLabel) customPronounsLabel.hidden = editPronouns?.value !== '__custom';
   const styleForm = $('[data-account-form="profile-details"]');
   if (styleForm) {
     const stylePreview = $('[data-edit-name-style-preview]');
@@ -375,6 +383,11 @@ async function loadManagementPage(session) {
   if (editorHandle) editorHandle.textContent = profile.username ? '@' + profile.username : '@username';
   if (profileEmail) profileEmail.textContent = user.email || '';
   if (username) username.textContent = profile.username ? '@' + profile.username : '@username not set';
+  const profilePronouns = $('[data-profile-pronouns]');
+  if (profilePronouns) {
+    profilePronouns.textContent = profile.pronouns || '';
+    profilePronouns.hidden = !profile.pronouns;
+  }
   if (bio) bio.textContent = profile.bio || 'No biography added yet.';
   if (memberSince) {
     const joined = profile.created_at || user.created_at;
@@ -1060,6 +1073,10 @@ function bindForms() {
           const displayName = values.display_name.trim();
           const username = values.username.trim().toLowerCase();
           const bio = values.bio.trim();
+          const pronounChoice = values.pronouns || '';
+          const customPronouns = (values.pronouns_custom || '').trim();
+          const allowedPronouns = ['He/Him','She/Her','They/Them','He/They','She/They','He/She','They/He','They/She'];
+          const pronouns = pronounChoice === '__custom' ? customPronouns : pronounChoice || null;
           const font = values.display_name_font || 'gg-sans';
           const effect = values.display_name_effect || 'solid';
           const color = values.display_name_color || '#f1f1f1';
@@ -1076,20 +1093,23 @@ function bindForms() {
           if (!displayName || displayName.length > 50) throw new Error('Display name must be between 1 and 50 characters.');
           if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Username must be 3–24 characters, start with a lowercase letter, and contain only lowercase letters, numbers or underscores.');
           if (bio.length > 500) throw new Error('Biography must be 500 characters or fewer.');
+          if (pronounChoice && pronounChoice !== '__custom' && !allowedPronouns.includes(pronounChoice)) throw new Error('Choose a valid pronoun option.');
+          if (pronounChoice === '__custom' && (!customPronouns || customPronouns.length > 40)) throw new Error('Enter custom pronouns using 1–40 characters.');
           if (!allowedFonts.includes(font) || !allowedEffects.includes(effect)) throw new Error('Choose a valid display name font and effect.');
           if (!allowedFrames.includes(profileFrame) || !allowedProfileEffects.includes(profileEffect)) throw new Error('Choose a valid profile frame and effect.');
           if (!allowedPalettes.includes(avatarBackground) || !allowedPalettes.includes(bannerBackground)) throw new Error('Choose a valid background palette.');
           if (!/^#[0-9a-f]{6}$/i.test(color) || !/^#[0-9a-f]{6}$/i.test(secondaryColor)) throw new Error('Choose valid display name colours.');
           const { data: updatedProfile, error } = await supabase.from('profiles')
-            .update({ display_name: displayName, username, bio: bio || null, display_name_font: font, display_name_effect: effect, display_name_color: color, display_name_secondary_color: secondaryColor, profile_frame: profileFrame, profile_effect: profileEffect, avatar_background: avatarBackground, banner_background: bannerBackground })
+            .update({ display_name: displayName, username, bio: bio || null, pronouns, display_name_font: font, display_name_effect: effect, display_name_color: color, display_name_secondary_color: secondaryColor, profile_frame: profileFrame, profile_effect: profileEffect, avatar_background: avatarBackground, banner_background: bannerBackground })
             .eq('id', user.id)
-            .select('id, display_name, username, bio, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
+            .select('id, display_name, username, bio, pronouns, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect, avatar_background, banner_background')
             .single();
           if (error) {
             if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
             throw error;
           }
           if (!updatedProfile?.id || updatedProfile.id !== user.id) throw new Error('Your profile could not be verified after saving. Refresh and try again.');
+          if (updatedProfile.pronouns !== pronouns) throw new Error('Pronoun changes could not be verified. Refresh and try again.');
           await loadManagementPage(sessionData.session);
           await renderHeader(sessionData.session);
           setMessage(form, t.saved, true);
@@ -1203,6 +1223,12 @@ async function initializeAccount() {
   bindForms();
   bindPasskeyControls();
   bindMfaControls();
+  const pronounsSelect = $('[data-account-form="profile-details"] [name="pronouns"]');
+  const customPronounsLabel = $('[data-pronouns-custom-field]');
+  pronounsSelect?.addEventListener('change', () => {
+    if (customPronounsLabel) customPronounsLabel.hidden = pronounsSelect.value !== '__custom';
+    if (pronounsSelect.value === '__custom') $('[name="pronouns_custom"]')?.focus();
+  });
   const bioField = $('[data-account-form="profile-details"] [name="bio"]');
   bioField?.addEventListener('input', () => { const count = $('[data-bio-count]'); if (count) count.textContent = String(bioField.value.length); });
   const { data } = await supabase.auth.getSession();
