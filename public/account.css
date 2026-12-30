@@ -241,3 +241,7 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .security-state[data-lifecycle-status="disabled"]{color:#d7a15b;border-color:rgba(215,161,91,.35);background:rgba(215,161,91,.09)}
 [data-lifecycle-disabled-notice]{margin:14px 0;padding:13px 15px;border:1px solid rgba(215,161,91,.28);border-radius:10px;background:rgba(215,161,91,.07);color:var(--text);line-height:1.55}
 [data-lifecycle-disabled-notice][hidden],[data-lifecycle-restore][hidden]{display:none}
+
+.security-state[data-lifecycle-status="pending_deletion"]{color:#d7a15b;border-color:rgba(215,161,91,.35);background:rgba(215,161,91,.09)}
+[data-lifecycle-pending-notice]{margin:14px 0;padding:13px 15px;border:1px solid rgba(215,161,91,.28);border-radius:10px;background:rgba(215,161,91,.07);color:var(--text);line-height:1.55}
+[data-lifecycle-pending-notice][hidden],[data-lifecycle-delete-request][hidden],[data-lifecycle-cancel-deletion][hidden]{display:none}
