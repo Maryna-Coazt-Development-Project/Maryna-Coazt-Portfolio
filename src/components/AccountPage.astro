@@ -75,7 +75,7 @@ const accountUrl = (path: string) => accountBase + path;
 
       {view === 'edit-profile' && <div class="account-management account-edit-page" data-account-edit-page hidden>
         <header class="account-edit-nav">
-          <a class="account-edit-close" href={accountUrl('')} aria-label={copy.backToProfile}>×</a>
+          <a class="account-edit-close" href={accountUrl('')} aria-label={copy.backToProfile}>×<span class="account-edit-visually-hidden">{copy.backToProfile}</span></a>
           <h1>{copy.profile}</h1>
           <button class="account-edit-save" type="submit" form="account-edit-profile-details">{copy.save}</button>
         </header>
@@ -89,7 +89,7 @@ const accountUrl = (path: string) => accountBase + path;
             <span class="account-edit-banner-fallback" aria-hidden="true"></span>
             <form class="account-edit-media-form" data-account-form="banner">
               <label class="account-edit-media-button" title="Edit banner">
-                <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">Choose banner image</span>
+                <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">{copy.uploadBanner}</span>
                 <input name="banner" type="file" accept="image/png,image/jpeg,image/webp" required />
               </label>
               <small>PNG, JPG or WebP · maximum 2 MB</small>
@@ -103,7 +103,7 @@ const accountUrl = (path: string) => accountBase + path;
               <span data-edit-avatar-fallback aria-hidden="true">M</span>
               <form class="account-edit-avatar-form" data-account-form="avatar">
                 <label class="account-edit-media-button" title="Edit profile picture">
-                  <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">Choose profile picture</span>
+                  <span aria-hidden="true">✎</span><span class="account-edit-visually-hidden">{copy.uploadPicture}</span>
                   <input name="avatar" type="file" accept="image/png,image/jpeg,image/webp" required />
                 </label>
                 <small>PNG, JPG or WebP · maximum 2 MB</small>
