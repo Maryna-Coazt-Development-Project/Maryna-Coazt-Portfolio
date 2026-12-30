@@ -373,15 +373,6 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 @media(prefers-reduced-motion:reduce){[data-profile-frame=orbit]:before,[data-profile-effect]:after{animation:none!important}}
 
 /* Phase 4 — image cropper and profile background palettes */
-.account-palette-picker{position:absolute;z-index:4;right:14px;bottom:14px;display:flex;gap:7px;padding:7px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(10,13,20,.76);backdrop-filter:blur(12px)}
-.account-palette-picker button{width:23px;height:23px;padding:0;border:2px solid rgba(255,255,255,.45);border-radius:50%;cursor:pointer}
-.account-palette-picker button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
-.account-palette-picker [data-palette=midnight]{background:linear-gradient(135deg,#111827,#344563)}
-.account-palette-picker [data-palette=daylight]{background:linear-gradient(135deg,#fff1c7,#f6ad55)}
-.account-palette-picker [data-palette=evergreen]{background:linear-gradient(135deg,#123b32,#4e9b70)}
-.account-palette-picker [data-palette=amethyst]{background:linear-gradient(135deg,#35204f,#a77be5)}
-.account-avatar-palette{right:-4px;bottom:-20px;gap:5px;padding:5px}
-.account-avatar-palette button{width:18px;height:18px}
 [data-avatar-background=midnight]{background:linear-gradient(145deg,#111827,#344563)!important}
 [data-avatar-background=daylight]{background:linear-gradient(145deg,#fff1c7,#f6ad55)!important}
 [data-avatar-background=evergreen]{background:linear-gradient(145deg,#123b32,#4e9b70)!important}
@@ -402,11 +393,8 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 @media(prefers-reduced-motion:reduce){.account-crop-dialog *{scroll-behavior:auto}}
 
 /* Phase 5 — accessible palette controls and crop dialog */
-.account-palette-picker button{width:28px;height:28px;flex:0 0 28px}
-.account-avatar-palette button{width:24px;height:24px;flex-basis:24px}
-.account-palette-picker button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(15,23,42,.85)}
 .account-crop-panel button:focus-visible,.account-crop-panel input:focus-visible{outline:3px solid var(--gold,#e4c47b);outline-offset:3px}
-@media(max-width:420px){.account-palette-picker{right:8px;bottom:8px;gap:6px;padding:6px}.account-palette-picker button{width:26px;height:26px;flex-basis:26px}.account-avatar-palette button{width:24px;height:24px;flex-basis:24px}.account-crop-panel{padding:13px}.account-crop-panel footer{flex-wrap:wrap}}
+@media(max-width:420px){.account-crop-panel{padding:13px}.account-crop-panel footer{flex-wrap:wrap}}
 
 
 /* Device-wide Edit Profile layout */
