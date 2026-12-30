@@ -206,24 +206,22 @@ const accountUrl = (path: string) => accountBase + path;
           <section class="security-group" aria-labelledby="security-lifecycle-heading">
             <h2 id="security-lifecycle-heading">{securityText.accountManagement}</h2>
             <div class="security-card">
-              <div class="security-card-heading"><div><h3>{securityText.accountStatus}</h3><p>{securityText.accountStatusDescription}</p></div><span class="security-state security-state-active">{securityText.active}</span></div>
+              <div class="security-card-heading"><div><h3>{securityText.accountStatus}</h3><p>{securityText.accountStatusDescription}</p></div><span class="security-state security-state-active" data-lifecycle-status>Active</span></div>
               <div class="security-lifecycle-row">
                 <div><strong>{securityText.disableAccount}</strong><small>{securityText.disableDescription}</small></div>
-                <button class="button button-quiet" type="button" disabled aria-describedby="lifecycle-phase-note">{securityText.disableAction}</button>
+                <button class="button button-quiet" type="button" data-lifecycle-disable aria-describedby="lifecycle-phase-note">{securityText.disableAction}</button>
+                <button class="button button-primary" type="button" data-lifecycle-restore hidden aria-describedby="lifecycle-phase-note">{securityText.reactivateAction}</button>
               </div>
-              <div class="security-lifecycle-row">
-                <div><strong>{securityText.reactivateAccount}</strong><small>{securityText.reactivateDescription}</small></div>
-                <button class="button button-quiet" type="button" disabled aria-describedby="lifecycle-phase-note">{securityText.reactivateAction}</button>
-              </div>
+              <p class="security-phase-note" data-lifecycle-disabled-notice hidden>Your account is temporarily disabled. Your profile remains saved, and you can restore access after verifying your registered sign-in method and authenticator.</p>
               <div class="security-lifecycle-row security-danger-row">
                 <div><strong>{securityText.deleteAccount}</strong><small>{securityText.deleteDescription}</small></div>
                 <button class="button button-danger" type="button" disabled aria-describedby="lifecycle-phase-note">{securityText.deleteAction}</button>
               </div>
               <div class="security-lifecycle-row">
-                <div><strong>Verify your identity</strong><small>Test your sign-in method and authenticator before account lifecycle actions are enabled.</small></div>
-                <button class="button button-primary" type="button" data-lifecycle-verify>Verify identity</button>
+                <div><strong>Identity verification</strong><small>Account changes require your registered password or passkey and, when enrolled, an authenticator code.</small></div>
+                <button class="button button-quiet" type="button" data-lifecycle-verify>Test verification</button>
               </div>
-              <p class="security-phase-note" id="lifecycle-phase-note">{securityText.lifecyclePhase}</p>
+              <p class="security-phase-note" id="lifecycle-phase-note">Disabling signs out all sessions and blocks profile access. You can sign in again and restore your account at any time.</p>
             </div>
           </section>
         </section>
