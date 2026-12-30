@@ -31,9 +31,15 @@ Deno.serve(async (req: Request) => {
     return json(400, { success: false, error: "Invalid request body." });
   }
   const action = body.action;
+  const confirmations: Record<string, string> = {
+    disable: "DISABLE",
+    restore: "RESTORE",
+    request_delete: "DELETE",
+    cancel_delete: "CANCEL_DELETE",
+  };
   if (
-    !["status", "verify", "disable", "restore", "delete"].includes(String(action)) ||
-    (action !== "verify" && action !== "status" && body.confirmation !== (action === "disable" ? "DISABLE" : action === "restore" ? "RESTORE" : "DELETE"))
+    !["status", "verify", ...Object.keys(confirmations)].includes(String(action)) ||
+    (action !== "verify" && action !== "status" && body.confirmation !== confirmations[String(action)])
   ) {
     return json(400, { success: false, error: "The requested confirmation is invalid." });
   }
@@ -78,14 +84,16 @@ Deno.serve(async (req: Request) => {
   if (action === "status") {
     const { data: lifecycle, error: lifecycleError } = await admin
       .from("account_lifecycle")
-      .select("status, disabled_at")
+      .select("status, disabled_at, deletion_requested_at, deletion_scheduled_for")
       .eq("user_id", userId)
       .maybeSingle();
     if (lifecycleError) return json(500, { success: false, error: "Account status could not be checked." });
     return json(200, {
       success: true,
-      status: lifecycle?.status === "disabled" ? "disabled" : "active",
+      status: lifecycle?.status || "active",
       disabled_at: lifecycle?.disabled_at || null,
+      deletion_requested_at: lifecycle?.deletion_requested_at || null,
+      deletion_scheduled_for: lifecycle?.deletion_scheduled_for || null,
     });
   }
 
@@ -115,13 +123,15 @@ Deno.serve(async (req: Request) => {
       user_id: userId,
       status: "disabled",
       disabled_at: new Date().toISOString(),
+      deletion_requested_at: null,
+      deletion_scheduled_for: null,
       updated_at: new Date().toISOString(),
     });
     if (lifecycleError) return json(500, { success: false, error: "The account could not be disabled." });
     const { error: revokeError } = await admin.auth.admin.signOut(token, "global");
     if (revokeError) {
       await admin.from("account_lifecycle").upsert({
-        user_id: userId, status: "active", disabled_at: null, updated_at: new Date().toISOString(),
+        user_id: userId, status: "active", disabled_at: null, deletion_requested_at: null, deletion_scheduled_for: null, updated_at: new Date().toISOString(),
       });
       return json(500, { success: false, error: "Session revocation failed. The account was returned to active status; try again." });
     }
@@ -137,38 +147,70 @@ Deno.serve(async (req: Request) => {
       user_id: userId,
       status: "active",
       disabled_at: null,
+      deletion_requested_at: null,
+      deletion_scheduled_for: null,
       updated_at: new Date().toISOString(),
     });
     if (restoreError) return json(500, { success: false, error: "The account could not be restored. Try again." });
     return json(200, { success: true, status: "active", message: "Your account has been restored." });
   }
 
-  const { data: profile, error: profileError } = await admin
-    .from("profiles")
-    .select("avatar_path")
-    .eq("id", userId)
-    .maybeSingle();
-  if (profileError) return json(500, { success: false, error: "The account profile could not be prepared for deletion." });
-  if (profile?.avatar_path) {
-    const { error: storageError } = await admin.storage.from("avatars").remove([profile.avatar_path]);
-    if (storageError) return json(500, { success: false, error: "The account avatar could not be deleted. No account deletion was performed." });
-  }
-
-  const { error: revokeError } = await admin.auth.admin.signOut(token, "global");
-  if (revokeError) return json(500, { success: false, error: "Account sessions could not be revoked. No account deletion was performed." });
-
-  const { error: deleteError } = await admin.auth.admin.deleteUser(userId, false);
-  if (deleteError) return json(500, { success: false, error: "The account could not be deleted. Please contact an administrator." });
-
-  // profiles.id is not backed by an ON DELETE CASCADE foreign key in this project.
-  // Remove the profile explicitly only after Auth confirms the user was deleted.
-  const { error: profileDeleteError } = await admin.from("profiles").delete().eq("id", userId);
-  if (profileDeleteError) {
-    return json(500, {
-      success: false,
-      error: "The Auth account was deleted, but its profile cleanup needs administrator attention.",
+  if (action === "request_delete") {
+    const { data: current, error: currentError } = await admin
+      .from("account_lifecycle")
+      .select("status")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (currentError) return json(500, { success: false, error: "The current account status could not be checked." });
+    if (current?.status === "pending_deletion") {
+      return json(409, { success: false, error: "A deletion request is already pending." });
+    }
+    if (current?.status === "disabled") {
+      return json(409, { success: false, error: "Restore your disabled account before requesting deletion." });
+    }
+    const requestedAt = new Date();
+    const scheduledFor = new Date(requestedAt.getTime() + 7 * 24 * 60 * 60 * 1000);
+    const { error: requestError } = await admin.from("account_lifecycle").upsert({
+      user_id: userId,
+      status: "pending_deletion",
+      disabled_at: null,
+      deletion_requested_at: requestedAt.toISOString(),
+      deletion_scheduled_for: scheduledFor.toISOString(),
+      updated_at: requestedAt.toISOString(),
+    });
+    if (requestError) return json(500, { success: false, error: "The deletion request could not be saved. No deletion was scheduled." });
+    return json(200, {
+      success: true,
+      status: "pending_deletion",
+      deletion_requested_at: requestedAt.toISOString(),
+      deletion_scheduled_for: scheduledFor.toISOString(),
+      message: "Your account deletion request is recorded. You can cancel it before the deadline.",
     });
   }
 
-  return json(200, { success: true, status: "deleted", message: "Account permanently deleted." });
+  if (action === "cancel_delete") {
+    const { data: current, error: currentError } = await admin
+      .from("account_lifecycle")
+      .select("status, deletion_scheduled_for")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (currentError) return json(500, { success: false, error: "The deletion request could not be checked." });
+    if (current?.status !== "pending_deletion" || !current.deletion_scheduled_for) {
+      return json(409, { success: false, error: "There is no pending deletion request to cancel." });
+    }
+    if (new Date(current.deletion_scheduled_for).getTime() <= Date.now()) {
+      return json(410, { success: false, error: "The seven-day cancellation period has ended. The deletion is awaiting processing." });
+    }
+    const { error: cancelError } = await admin.from("account_lifecycle").update({
+      status: "active",
+      disabled_at: null,
+      deletion_requested_at: null,
+      deletion_scheduled_for: null,
+      updated_at: new Date().toISOString(),
+    }).eq("user_id", userId).eq("status", "pending_deletion");
+    if (cancelError) return json(500, { success: false, error: "The deletion request could not be cancelled. Try again." });
+    return json(200, { success: true, status: "active", message: "Your account deletion request has been cancelled." });
+  }
+
+  return json(400, { success: false, error: "Unsupported account lifecycle action." });
 });
