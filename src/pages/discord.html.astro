@@ -168,33 +168,39 @@ const discordTranslations = {
     <h2>{tr('p5')}.</h2>
     <p class="discord-section-description">{tr('p6')}</p>
   </div>
-  <div class="discord-content-grid discord-content-grid--two">
-    <article class="discord-content-card discord-department-structure-card">
+  <div class="discord-content-grid discord-content-grid--three discord-organization-grid">
+    <article class="discord-content-card discord-department-card">
       <span>01 / DEPARTMENT</span>
-      <h3>{tr('dept')}</h3>
-      <div class="discord-department-groups">
-        <section class="discord-department-group">
-          <h4>{tr('management')}</h4>
-          <ol>
-            <li>Founder</li>
-            <li>Owner</li>
-            <li>Co Owner</li>
-            <li>Supervisor</li>
-            <li>HR Manager</li>
-          </ol>
-        </section>
-        <section class="discord-department-group">
-          <h4>{tr('moderation')}</h4>
-          <ol>
-            <li>Head Mod</li>
-            <li>Senior Mod</li>
-            <li>Junior Mod</li>
-            <li>Trial Mod</li>
-          </ol>
-        </section>
-      </div>
+      <h3>{tr('management')}</h3>
+      <ol class="discord-role-list">
+        <li data-role-id="1578437494897250497"><strong>Founder</strong><p>Establishes the organization's vision, foundation, and long-term direction.</p></li>
+        <li data-role-id="1471848795384971416"><strong>Owner</strong><p>Holds overall authority and oversees the organization's management and operations.</p></li>
+        <li data-role-id="1472052299768529058"><strong>Co-Owner</strong><p>Assists the Owner in leadership and shares responsibilities in overseeing the organization.</p></li>
+        <li data-role-id="1536157964107382915"><strong>Supervisor</strong><p>Monitors departmental performance and ensures responsibilities are properly carried out.</p></li>
+        <li data-role-id="1587813895928684585"><strong>Council</strong><p>Provides strategic guidance, reviews major decisions, and oversees organizational governance.</p></li>
+        <li data-role-id="1578633299096510534"><strong>HR Manager</strong><p>Manages staff recruitment, applications, personnel matters, and staff development.</p></li>
+      </ol>
     </article>
-    <article class="discord-content-card"><span>02</span><h3>{tr('development')}</h3></article>
+    <article class="discord-content-card discord-department-card">
+      <span>02 / DEPARTMENT</span>
+      <h3>{tr('moderation')}</h3>
+      <ol class="discord-role-list">
+        <li data-role-id="1587814984723861524"><strong>Head Moderator</strong><p>Leads the moderation team and oversees overall moderation activities.</p></li>
+        <li data-role-id="1587815070140727446"><strong>Senior Moderator</strong><p>Assists the Head Moderator and supervises junior moderation staff.</p></li>
+        <li data-role-id="1587815151313354927"><strong>Junior Moderator</strong><p>Handles daily moderation duties and enforces server regulations.</p></li>
+        <li data-role-id="1587815230023536741"><strong>Trial Moderator</strong><p>Undergoes moderation training and assists with basic moderation tasks under supervision.</p></li>
+      </ol>
+    </article>
+    <article class="discord-content-card discord-department-card">
+      <span>03 / DEPARTMENT</span>
+      <h3>Entertainment</h3>
+      <ol class="discord-role-list">
+        <li data-role-id="1587817860837933106"><strong>Head Entertainer</strong><p>Leads the entertainment team and oversees events, activities, and programmes.</p></li>
+        <li data-role-id="1587817921395294260"><strong>Senior Entertainer</strong><p>Assists the Head Entertainer and coordinates upcoming events and activities.</p></li>
+        <li data-role-id="1587817982132756583"><strong>Junior Entertainer</strong><p>Organizes and manages community activities while encouraging member participation.</p></li>
+        <li data-role-id="1587818039364157441"><strong>Trial Entertainer</strong><p>Undergoes training and assists with basic event preparations and activities under supervision.</p></li>
+      </ol>
+    </article>
   </div>
 </section>
 </main>
@@ -416,8 +422,15 @@ main,.section,.page-hero{min-width:0}
 @media(max-width:620px) { .discord-page .discord-guideline-groups { grid-template-columns:1fr; } .discord-page .discord-guideline-group { padding:14px; } }
 
 
-/* Department hierarchy cards. */
-.discord-page .discord-department-structure-card { grid-column:1 / -1; justify-content:flex-start; }
+/* Organization departments and role responsibilities. */
+.discord-page .discord-department-card { justify-content:flex-start; min-height:100%; }
+.discord-page .discord-role-list { display:grid; gap:13px; margin:18px 0 0; padding-left:22px; color:var(--muted); font-size:12px; line-height:1.65; }
+.discord-page .discord-role-list li { padding-left:3px; }
+.discord-page .discord-role-list li::marker { color:var(--gold-light); font-weight:800; }
+.discord-page .discord-role-list strong { display:block; color:var(--text); font-size:13px; line-height:1.45; }
+.discord-page .discord-role-list p { margin:4px 0 0; color:var(--muted); font-size:11.5px; line-height:1.65; }
+@media(max-width:760px) { .discord-page .discord-organization-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .discord-page .discord-organization-grid { grid-template-columns:minmax(0,1fr); } }
 .discord-page .discord-department-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
 .discord-page .discord-department-group { min-width:0; padding:17px; border:1px solid rgba(218,188,119,.16); border-radius:13px; background:rgba(5,13,24,.28); }
 .discord-page .discord-department-group h4 { margin:0 0 11px; color:var(--gold-light); font:750 14px/1.45 'Manrope',sans-serif; }
