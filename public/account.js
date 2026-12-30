@@ -414,7 +414,7 @@ async function loadMfaFactors() {
         const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
         if (aalError) throw aalError;
         if (factor.status === 'verified' && aal?.currentLevel !== 'aal2') {
-          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: selectedFactor.id });
+          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
           if (challengeError) throw challengeError;
           const code = window.prompt('Enter the current six-digit code from this authenticator to confirm removal:');
           if (code === null) return;
@@ -552,7 +552,7 @@ async function showSignInMfaChallenge(form, factors) {
     if (!/^\d{6}$/.test(code)) { message.textContent = 'Enter exactly six digits.'; input.focus(); return; }
     button.disabled = true;
     try {
-      const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
+      const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: selectedFactor.id });
       if (challengeError) throw challengeError;
       const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: selectedFactor.id, challengeId: challenge.id, code });
       if (verifyError) throw verifyError;
