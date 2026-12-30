@@ -442,7 +442,6 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
  .account-name-style-preview{padding:14px;min-height:86px}
  .account-decoration-preview{gap:12px;padding:12px}
  .account-edit-option-preview{padding-right:40px}
- .account-palette-picker{gap:5px;padding:5px}
 }
 @media(max-width:360px){
  .account-edit-nav{grid-template-columns:36px minmax(0,1fr) auto;gap:5px;padding-inline:7px}
