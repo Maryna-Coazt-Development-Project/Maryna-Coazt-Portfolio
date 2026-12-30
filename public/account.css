@@ -189,3 +189,14 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .security-text-action{padding:3px 0;border:0;background:transparent;color:var(--gold-light);font:700 11px 'DM Sans',sans-serif;cursor:pointer}
 .security-text-action:disabled{opacity:.45;cursor:not-allowed}
 .security-text-danger{color:#df8585}
+
+
+/* Passkey and WebAuthn controls */
+.account-passkey-signin { width: 100%; margin-top: .65rem; }
+.security-passkey-support { color: var(--muted, #777); font-size: .82rem; line-height: 1.55; margin: .75rem 0; }
+.security-passkey-list { display: grid; gap: .65rem; margin-top: .65rem; }
+.security-passkey-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line, rgba(127,127,127,.22)); }
+.security-passkey-item > div:first-child { display: grid; gap: .25rem; min-width: 0; }
+.security-passkey-item small { color: var(--muted, #777); }
+.security-passkey-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+@media (max-width: 560px) { .security-passkey-item { align-items: flex-start; flex-direction: column; } }
