@@ -42,6 +42,7 @@ const accountUrl = (path: string) => accountBase + path;
         <label>{copy.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
         <label>{copy.password}<input name="password" type="password" autocomplete="current-password" required /></label>
         <button class="button button-primary" type="submit">{copy.signIn}</button>
+        <button class="button button-quiet account-passkey-signin" type="button" data-passkey-signin>Sign in with a passkey</button>
         <p><a href={accountUrl('forgot-password/')}>{copy.forgotLink}</a></p>
         <p><a href={accountUrl('sign-up/')}>{copy.createLink}</a></p>
         <p class="account-message" data-account-message role="status" aria-live="polite"></p>
@@ -179,10 +180,10 @@ const accountUrl = (path: string) => accountBase + path;
               </form>
             </div>
             <div class="security-card security-method-card">
-              <div class="security-card-heading"><div><h3>{securityText.passkeys}</h3><p>{securityText.passkeyDescription}</p></div><span class="security-state security-state-pending">{securityText.pendingIntegration}</span></div>
-              <div class="security-method-row"><span class="security-method-icon" aria-hidden="true">⌁</span><div><strong>{securityText.securityKeys}</strong><small>{securityText.passkeyHint}</small></div><button class="button button-quiet" type="button" disabled aria-describedby="passkey-phase-note">{securityText.addPasskey}</button></div>
-              <div class="security-registered-list"><strong>{securityText.passkeyList}</strong><p>{securityText.noPasskeys}</p><button class="security-text-action" type="button" disabled>{securityText.removePasskey}</button></div>
-              <p class="security-phase-note" id="passkey-phase-note">{securityText.passkeyPhase}</p>
+              <div class="security-card-heading"><div><h3>{securityText.passkeys}</h3><p>{securityText.passkeyDescription}</p></div><span class="security-state security-state-active">Available</span></div>
+              <div class="security-method-row"><span class="security-method-icon" aria-hidden="true">⌁</span><div><strong>{securityText.securityKeys}</strong><small>{securityText.passkeyHint}</small></div><button class="button button-primary" type="button" data-passkey-register>{securityText.addPasskey}</button></div>
+              <p class="security-passkey-support" data-passkey-support>Checking browser support…</p>
+              <div class="security-registered-list"><strong>{securityText.passkeyList}</strong><p data-passkey-empty>{securityText.noPasskeys}</p><div class="security-passkey-list" data-passkey-list aria-live="polite"></div></div>
             </div>
             <div class="security-card security-method-card">
               <div class="security-card-heading"><div><h3>{securityText.authenticator}</h3><p>{securityText.authenticatorDescription}</p></div><span class="security-state security-state-pending">{securityText.pendingIntegration}</span></div>
