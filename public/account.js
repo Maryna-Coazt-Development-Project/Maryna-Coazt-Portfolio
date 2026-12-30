@@ -1071,7 +1071,8 @@ function bindForms() {
           const user = sessionData.session?.user;
           if (!user) throw new Error('Please sign in again.');
           const displayName = values.display_name.trim();
-          const username = values.username.trim().toLowerCase();
+          const currentProfile = await getProfile(user);
+          const username = currentProfile.username;
           const bio = values.bio.trim();
           const pronounChoice = values.pronouns || '';
           const customPronouns = (values.pronouns_custom || '').trim();
@@ -1091,7 +1092,6 @@ function bindForms() {
           const allowedProfileEffects = ['none','aurora','stardust','ember','ocean','sakura','electric','eclipse'];
           const allowedPalettes = ['midnight','daylight','evergreen','amethyst'];
           if (!displayName || displayName.length > 50) throw new Error('Display name must be between 1 and 50 characters.');
-          if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Username must be 3–24 characters, start with a lowercase letter, and contain only lowercase letters, numbers or underscores.');
           if (bio.length > 500) throw new Error('Biography must be 500 characters or fewer.');
           if (pronounChoice && pronounChoice !== '__custom' && !allowedPronouns.includes(pronounChoice)) throw new Error('Choose a valid pronoun option.');
           if (pronounChoice === '__custom' && (!customPronouns || customPronouns.length > 40)) throw new Error('Enter custom pronouns using 1–40 characters.');
