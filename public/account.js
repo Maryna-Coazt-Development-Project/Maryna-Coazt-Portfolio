@@ -206,12 +206,14 @@ async function loadManagementPage(session) {
   if (editBio) editBio.value = profile.bio || '';
   const profileName = $('[data-profile-name]');
   const editorName = $('[data-profile-editor-name]');
+  const editorHandle = $('[data-profile-editor-handle]');
   const profileEmail = $('[data-profile-email]');
   const username = $('[data-profile-username]');
   const bio = $('[data-profile-bio]');
   const memberSince = $('[data-profile-member-since]');
   if (profileName) profileName.textContent = profile.display_name || 'Member';
   if (editorName) editorName.textContent = profile.display_name || 'Member';
+  if (editorHandle) editorHandle.textContent = profile.username ? '@' + profile.username : '@username';
   if (profileEmail) profileEmail.textContent = user.email || '';
   if (username) username.textContent = profile.username ? '@' + profile.username : '@username not set';
   if (bio) bio.textContent = profile.bio || 'No biography added yet.';
@@ -835,6 +837,12 @@ function bindForms() {
   document.querySelectorAll('form[data-account-form]').forEach(form => {
     if (form.dataset.ready === 'true') return;
     form.dataset.ready = 'true';
+    if (form.dataset.accountForm === 'avatar' || form.dataset.accountForm === 'banner') {
+      const imageInput = form.querySelector('input[type="file"]');
+      imageInput?.addEventListener('change', () => {
+        if (imageInput.files?.length) form.requestSubmit();
+      });
+    }
     form.addEventListener('submit', async event => {
       event.preventDefault();
       setMessage(form, '');
@@ -920,6 +928,8 @@ function bindForms() {
           const editorName = $('[data-profile-editor-name]');
           if (profileName) profileName.textContent = displayName;
           if (editorName) editorName.textContent = displayName;
+          const liveName = $('[data-edit-name-style-preview]');
+          if (liveName) liveName.textContent = displayName;
           setMessage(form, t.saved, true);
           return;
         }
