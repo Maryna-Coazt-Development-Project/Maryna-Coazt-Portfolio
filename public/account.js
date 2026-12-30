@@ -93,6 +93,37 @@ function bindDisplayNameStylePreview() {
   }));
   update();
 }
+const PROFILE_FRAMES = ['none','orbit','halo','laurel','circuit','floral','crown','celestial'];
+const PROFILE_EFFECTS = ['none','aurora','stardust','ember','ocean','sakura','electric','eclipse'];
+function applyProfileDecoration(profile = {}) {
+  const frame = PROFILE_FRAMES.includes(profile.profile_frame) ? profile.profile_frame : 'none';
+  const effect = PROFILE_EFFECTS.includes(profile.profile_effect) ? profile.profile_effect : 'none';
+  document.querySelectorAll('.account-profile-avatar, .account-edit-avatar-preview, [data-decoration-frame-preview]').forEach(node => {
+    node.dataset.profileFrame = frame;
+  });
+  document.querySelectorAll('[data-profile-cover], .account-edit-banner-preview, [data-decoration-effect-preview]').forEach(node => {
+    node.dataset.profileEffect = effect;
+  });
+  const frameSelect = $('[data-profile-frame-select]');
+  const effectSelect = $('[data-profile-effect-select]');
+  const frameLabel = $('[data-frame-preview-label]');
+  const effectLabel = $('[data-effect-preview-label]');
+  if (frameSelect && frameSelect.value !== frame) frameSelect.value = frame;
+  if (effectSelect && effectSelect.value !== effect) effectSelect.value = effect;
+  if (frameLabel) frameLabel.textContent = frame === 'none' ? 'Default frame' : frame.charAt(0).toUpperCase() + frame.slice(1) + ' frame';
+  if (effectLabel) effectLabel.textContent = effect === 'none' ? 'Default effect' : effect.charAt(0).toUpperCase() + effect.slice(1) + ' effect';
+}
+function bindProfileDecorationPreview() {
+  const form = $('[data-account-form="profile-details"]');
+  if (!form || form.dataset.decorationReady === 'true') return;
+  form.dataset.decorationReady = 'true';
+  const frame = $('[name="profile_frame"]', form);
+  const effect = $('[name="profile_effect"]', form);
+  const update = () => applyProfileDecoration({ profile_frame: frame?.value, profile_effect: effect?.value });
+  frame?.addEventListener('change', update);
+  effect?.addEventListener('change', update);
+  update();
+}
 function getFormValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
@@ -110,11 +141,11 @@ function getAvatarUrl(path) {
 }
 async function getProfile(user) {
   const { data, error } = await supabase.from('profiles')
-    .select('display_name, username, bio, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color')
+    .select('display_name, username, bio, avatar_path, banner_path, created_at, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect')
     .eq('id', user.id)
     .maybeSingle();
   if (error) throw error;
-  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff' };
+  return data || { display_name: user.user_metadata?.display_name || 'Member', username: null, bio: null, avatar_path: null, banner_path: null, created_at: user.created_at, display_name_font: 'gg-sans', display_name_effect: 'solid', display_name_color: '#f1f1f1', display_name_secondary_color: '#8b8fff', profile_frame: 'none', profile_effect: 'none' };
 }
 async function renderHeader(session) {
   const widget = $('[data-account-widget]');
@@ -266,8 +297,13 @@ async function loadManagementPage(session) {
     if (effectField) effectField.value = profile.display_name_effect || 'solid';
     if (colorField) colorField.value = profile.display_name_color || '#f1f1f1';
     if (secondaryField) secondaryField.value = profile.display_name_secondary_color || '#8b8fff';
+    const frameField = $('[name="profile_frame"]', styleForm);
+    const effectField = $('[name="profile_effect"]', styleForm);
+    if (frameField) frameField.value = profile.profile_frame || 'none';
+    if (effectField) effectField.value = profile.profile_effect || 'none';
   }
   applyDisplayNameStyle(profile);
+  applyProfileDecoration(profile);
   const profileName = $('[data-profile-name]');
   const editorName = $('[data-profile-editor-name]');
   const editorHandle = $('[data-profile-editor-handle]');
@@ -966,17 +1002,22 @@ function bindForms() {
           const effect = values.display_name_effect || 'solid';
           const color = values.display_name_color || '#f1f1f1';
           const secondaryColor = values.display_name_secondary_color || '#8b8fff';
+          const profileFrame = values.profile_frame || 'none';
+          const profileEffect = values.profile_effect || 'none';
           const allowedFonts = Object.keys(DISPLAY_NAME_FONTS);
           const allowedEffects = ['solid','gradient','neon','toon','pop','gummy','prism'];
+          const allowedFrames = ['none','orbit','halo','laurel','circuit','floral','crown','celestial'];
+          const allowedProfileEffects = ['none','aurora','stardust','ember','ocean','sakura','electric','eclipse'];
           if (!displayName || displayName.length > 50) throw new Error('Display name must be between 1 and 50 characters.');
           if (!/^[a-z][a-z0-9_]{2,23}$/.test(username)) throw new Error('Username must be 3–24 characters, start with a lowercase letter, and contain only lowercase letters, numbers or underscores.');
           if (bio.length > 500) throw new Error('Biography must be 500 characters or fewer.');
           if (!allowedFonts.includes(font) || !allowedEffects.includes(effect)) throw new Error('Choose a valid display name font and effect.');
+          if (!allowedFrames.includes(profileFrame) || !allowedProfileEffects.includes(profileEffect)) throw new Error('Choose a valid profile frame and effect.');
           if (!/^#[0-9a-f]{6}$/i.test(color) || !/^#[0-9a-f]{6}$/i.test(secondaryColor)) throw new Error('Choose valid display name colours.');
           const { data: updatedProfile, error } = await supabase.from('profiles')
-            .update({ display_name: displayName, username, bio: bio || null, display_name_font: font, display_name_effect: effect, display_name_color: color, display_name_secondary_color: secondaryColor })
+            .update({ display_name: displayName, username, bio: bio || null, display_name_font: font, display_name_effect: effect, display_name_color: color, display_name_secondary_color: secondaryColor, profile_frame: profileFrame, profile_effect: profileEffect })
             .eq('id', user.id)
-            .select('id, display_name, username, bio, display_name_font, display_name_effect, display_name_color, display_name_secondary_color')
+            .select('id, display_name, username, bio, display_name_font, display_name_effect, display_name_color, display_name_secondary_color, profile_frame, profile_effect')
             .single();
           if (error) {
             if (error.code === '23505') throw new Error('That username is already taken. Choose another one.');
@@ -1091,6 +1132,7 @@ async function initializeAccount() {
   bindAccountTabs();
   bindProfileEditor();
   bindDisplayNameStylePreview();
+  bindProfileDecorationPreview();
   bindForms();
   bindPasskeyControls();
   bindMfaControls();
