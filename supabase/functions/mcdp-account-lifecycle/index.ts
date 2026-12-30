@@ -32,8 +32,8 @@ Deno.serve(async (req: Request) => {
   }
   const action = body.action;
   if (
-    !["verify", "disable", "delete"].includes(String(action)) ||
-    (action !== "verify" && body.confirmation !== (action === "disable" ? "DISABLE" : "DELETE"))
+    !["status", "verify", "disable", "restore", "delete"].includes(String(action)) ||
+    (action !== "verify" && action !== "status" && body.confirmation !== (action === "disable" ? "DISABLE" : action === "restore" ? "RESTORE" : "DELETE"))
   ) {
     return json(400, { success: false, error: "The requested confirmation is invalid." });
   }
@@ -73,6 +73,22 @@ Deno.serve(async (req: Request) => {
     return json(401, { success: false, error: "Your session could not be verified." });
   }
   const claims = claimsData.claims as Record<string, unknown>;
+  const userId = userData.user.id;
+
+  if (action === "status") {
+    const { data: lifecycle, error: lifecycleError } = await admin
+      .from("account_lifecycle")
+      .select("status, disabled_at")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (lifecycleError) return json(500, { success: false, error: "Account status could not be checked." });
+    return json(200, {
+      success: true,
+      status: lifecycle?.status === "disabled" ? "disabled" : "active",
+      disabled_at: lifecycle?.disabled_at || null,
+    });
+  }
+
   const authTime = Number(claims.auth_time);
   const now = Math.floor(Date.now() / 1000);
   if (!Number.isFinite(authTime) || now - authTime > 300 || authTime > now + 30) {
@@ -94,21 +110,37 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  const userId = userData.user.id;
   if (action === "disable") {
-    const { error: banError } = await admin.auth.admin.updateUserById(userId, {
-      ban_duration: "876000h",
+    const { error: lifecycleError } = await admin.from("account_lifecycle").upsert({
+      user_id: userId,
+      status: "disabled",
+      disabled_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
     });
-    if (banError) return json(500, { success: false, error: "The account could not be disabled. Please contact an administrator." });
+    if (lifecycleError) return json(500, { success: false, error: "The account could not be disabled." });
     const { error: revokeError } = await admin.auth.admin.signOut(token, "global");
     if (revokeError) {
-      return json(500, { success: false, error: "The account is suspended, but session revocation did not complete. Contact an administrator." });
+      await admin.from("account_lifecycle").upsert({
+        user_id: userId, status: "active", disabled_at: null, updated_at: new Date().toISOString(),
+      });
+      return json(500, { success: false, error: "Session revocation failed. The account was returned to active status; try again." });
     }
     return json(200, {
       success: true,
       status: "disabled",
-      message: "Account suspended. An administrator must remove the ban to restore access.",
+      message: "Your account is disabled. Sign in again whenever you are ready to restore it.",
     });
+  }
+
+  if (action === "restore") {
+    const { error: restoreError } = await admin.from("account_lifecycle").upsert({
+      user_id: userId,
+      status: "active",
+      disabled_at: null,
+      updated_at: new Date().toISOString(),
+    });
+    if (restoreError) return json(500, { success: false, error: "The account could not be restored. Try again." });
+    return json(200, { success: true, status: "active", message: "Your account has been restored." });
   }
 
   const { data: profile, error: profileError } = await admin
