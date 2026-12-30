@@ -194,8 +194,6 @@ const accountUrl = (path: string) => accountBase + path;
                 <img class="security-mfa-qr" data-mfa-qr alt="Authenticator setup QR code" />
                 <label class="security-mfa-secret-label">Manual setup key</label>
                 <code class="security-mfa-secret" data-mfa-secret></code>
-                <label class="security-mfa-label" for="mfa-friendly-name">Device name</label>
-                <input id="mfa-friendly-name" class="security-mfa-input" data-mfa-friendly-name type="text" maxlength="80" placeholder="e.g. Personal phone" />
                 <label class="security-mfa-label" for="mfa-enroll-code">Six-digit verification code</label>
                 <input id="mfa-enroll-code" class="security-mfa-input" data-mfa-code type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" />
                 <div class="security-mfa-actions"><button class="button button-primary" type="button" data-mfa-verify>Verify and enable</button><button class="button button-quiet" type="button" data-mfa-cancel>Cancel</button></div>
