@@ -179,12 +179,14 @@ const isChinese = locale === 'zh';
           <div class="member-flag-art" aria-hidden="true">
             <svg class="member-flag-svg" viewBox="0 0 160 80" role="presentation" focusable="false">
               <defs>
-                <linearGradient id="dark-in-saffron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9933"/><stop offset="1" stop-color="#E98220"/></linearGradient>
+                <linearGradient id="dark-in-saffron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#E87516"/></linearGradient>
                 <linearGradient id="dark-in-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E7E7E2"/></linearGradient>
                 <linearGradient id="dark-in-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#229B62"/><stop offset="1" stop-color="#087344"/></linearGradient>
+                <linearGradient id="dark-in-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".2"/><stop offset=".5" stop-color="#FFF" stop-opacity="0"/><stop offset="1" stop-color="#071326" stop-opacity=".2"/></linearGradient>
                 <clipPath id="dark-in-clip"><rect width="160" height="80" rx="1.5"/></clipPath>
+                <filter id="dark-in-wave" x="-8%" y="-14%" width="116%" height="128%"><feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="2" seed="23" result="fabric"/><feDisplacementMap in="SourceGraphic" in2="fabric" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
               </defs>
-              <g clip-path="url(#dark-in-clip)">
+              <g clip-path="url(#dark-in-clip)" filter="url(#dark-in-wave)">
                 <rect width="160" height="26.667" fill="url(#dark-in-saffron)"/>
                 <rect y="26.667" width="160" height="26.666" fill="url(#dark-in-white)"/>
                 <rect y="53.333" width="160" height="26.667" fill="url(#dark-in-green)"/>
@@ -193,12 +195,14 @@ const isChinese = locale === 'zh';
                 <g stroke="#174A86" stroke-width=".72" stroke-linecap="round">
                   <path d="M80 30.8 V32.1" transform="rotate(0 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(15 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(30 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(45 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(60 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(75 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(90 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(105 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(120 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(135 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(150 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(165 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(180 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(195 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(210 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(225 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(240 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(255 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(270 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(285 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(300 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(315 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(330 80 40)"/><path d="M80 30.8 V32.1" transform="rotate(345 80 40)"/>
                 </g>
-                <rect width="160" height="80" fill="#FFF" opacity=".08"/>
+                <rect width="160" height="80" fill="url(#dark-in-sheen)"/>
+                <path d="M0 3 C34 9 52 -1 82 5 S130 12 160 3" fill="none" stroke="#FFF" stroke-opacity=".15" stroke-width="1.4"/>
+                <path d="M0 76 C38 67 58 82 94 73 S132 68 160 76" fill="none" stroke="#071326" stroke-opacity=".2" stroke-width="2"/>
               </g>
             </svg>
           </div>
           <img src={`${import.meta.env.BASE_URL}assets/profiles/dark.webp`} alt={isMalay ? "Gambar profil Dark" : isHindi ? "Dark की प्रोफ़ाइल तस्वीर" : isArabic ? "الصورة الشخصية لـ Dark" : isChinese ? "Dark 的头像" : "Dark profile picture"} width="76" height="76" loading="lazy" decoding="async" />
-          <div class="member-identity"><h3>Dark</h3><div class="member-badges" aria-label="Board of Director and Council"><span class="member-badge board">BOARD OF DIRECTOR</span><button type="button" class="member-badge council" data-role="council">COUNCIL</button></div></div>
+          <div class="member-identity"><h3>Dark</h3><div class="member-badges" aria-label="Board of Director and Council"><button type="button" class="member-badge board" data-role="board">BOARD OF DIRECTOR</button><button type="button" class="member-badge council" data-role="council">COUNCIL</button></div></div>
           <p>dark_gotscammed</p>
         </article>
       </div>
@@ -222,6 +226,7 @@ const isChinese = locale === 'zh';
       const roleDetails = {
         founder: { title: 'Founder', text: 'Alti is the sole founder of Maryna Coazt Development Project, including its Discord server and GitHub organization.' },
         owner: { title: 'Owner', text: 'Unbreakilo is the current owner, responsible for overseeing operations and management both within and beyond the Maryna Coazt Discord server.' },
+        board: { title: 'Board of Director', text: 'Provides strategic guidance, reviews major decisions, and oversees organizational governance.' },
         supervisor: { title: 'Supervisor', text: 'Sameer is responsible for supervising and overseeing operations carried out within the Maryna Coazt Discord server.' },
         hr: { title: 'HR Manager', text: 'RayGaming manages staff interviews, role assignments, performance reviews, and reports within the designated department of the Maryna Coazt Discord server.' },
         council: { title: 'Council', text: 'Council membership grants the right to participate in and contribute to all matters discussed within the Council.' },
