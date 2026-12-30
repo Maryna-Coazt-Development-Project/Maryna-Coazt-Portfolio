@@ -131,6 +131,8 @@ function initializeAccountWidget() {
 function setLifecycleAccountView(statusValue, deletionDeadline = null) {
   const disabled = statusValue === 'disabled';
   const pending = statusValue === 'pending_deletion';
+  const processing = statusValue === 'deletion_processing';
+  const deleted = statusValue === 'deleted';
   const status = $('[data-lifecycle-status]');
   const disableButton = $('[data-lifecycle-disable]');
   const restoreButton = $('[data-lifecycle-restore]');
@@ -139,28 +141,30 @@ function setLifecycleAccountView(statusValue, deletionDeadline = null) {
   const cancelDeleteButton = $('[data-lifecycle-cancel-deletion]');
   const pendingNotice = $('[data-lifecycle-pending-notice]');
   if (status) {
-    status.textContent = disabled ? 'Disabled' : pending ? 'Deletion pending' : 'Active';
+    status.textContent = disabled ? 'Disabled' : pending ? 'Deletion pending' : processing ? 'Deletion processing' : deleted ? 'Deleted' : 'Active';
     status.dataset.lifecycleStatus = statusValue;
     status.classList.toggle('security-state-active', statusValue === 'active');
   }
-  if (disableButton) disableButton.hidden = disabled || pending;
+  if (disableButton) disableButton.hidden = disabled || pending || processing || deleted;
   if (restoreButton) restoreButton.hidden = !disabled;
   if (disabledNotice) disabledNotice.hidden = !disabled;
-  if (deleteButton) deleteButton.hidden = pending || disabled;
+  if (deleteButton) deleteButton.hidden = pending || disabled || processing || deleted;
   if (cancelDeleteButton) cancelDeleteButton.hidden = !pending;
   if (pendingNotice) {
-    pendingNotice.hidden = !pending;
+    pendingNotice.hidden = !pending && !processing;
     if (pending && deletionDeadline) {
       const deadline = new Date(deletionDeadline);
-      pendingNotice.textContent = 'Deletion requested. You can cancel before ' + new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'short', timeZoneName: 'short' }).format(deadline) + '. Permanent deletion is not performed until the scheduled processing phase.';
+      pendingNotice.textContent = 'Deletion requested. You can cancel before ' + new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'short', timeZoneName: 'short' }).format(deadline) + '. If you do not cancel before the deadline, permanent deletion will begin.';
+    } else if (processing) {
+      pendingNotice.textContent = 'Permanent deletion is being processed. This account can no longer be restored or cancelled.';
     }
   }
   const cover = $('[data-profile-cover]');
   const actions = $('.account-profile-actions');
   const mainPanel = $('[data-account-panel="main"]');
-  if (cover) cover.hidden = disabled;
-  if (actions) actions.hidden = disabled;
-  if (mainPanel) mainPanel.hidden = disabled;
+  if (cover) cover.hidden = disabled || processing || deleted;
+  if (actions) actions.hidden = disabled || processing || deleted;
+  if (mainPanel) mainPanel.hidden = disabled || processing || deleted;
   document.querySelectorAll('.security-group').forEach((group, index) => { group.hidden = disabled && index < 2; });
   if (disabled) $('[data-account-tab="security"]')?.click();
 }
@@ -181,6 +185,10 @@ async function loadManagementPage(session) {
   if (lifecycleStatus === 'disabled') {
     if ($('[data-account-edit-page]')) { window.location.replace(accountUrl('')); return; }
     setLifecycleAccountView('disabled');
+    return;
+  }
+  if (lifecycleStatus === 'deletion_processing' || lifecycleStatus === 'deleted') {
+    setLifecycleAccountView(lifecycleStatus);
     return;
   }
   setLifecycleAccountView(lifecycleStatus, statusResponse.data.deletion_scheduled_for);
