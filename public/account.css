@@ -400,3 +400,10 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .account-crop-panel input{width:100%}
 .account-crop-panel footer{justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){.account-crop-dialog *{scroll-behavior:auto}}
+
+/* Phase 5 — accessible palette controls and crop dialog */
+.account-palette-picker button{width:28px;height:28px;flex:0 0 28px}
+.account-avatar-palette button{width:24px;height:24px;flex-basis:24px}
+.account-palette-picker button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(15,23,42,.85)}
+.account-crop-panel button:focus-visible,.account-crop-panel input:focus-visible{outline:3px solid var(--gold,#e4c47b);outline-offset:3px}
+@media(max-width:420px){.account-palette-picker{right:8px;bottom:8px;gap:6px;padding:6px}.account-palette-picker button{width:26px;height:26px;flex-basis:26px}.account-avatar-palette button{width:24px;height:24px;flex-basis:24px}.account-crop-panel{padding:13px}.account-crop-panel footer{flex-wrap:wrap}}
