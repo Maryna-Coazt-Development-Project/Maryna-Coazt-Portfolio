@@ -27,13 +27,15 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 
-  const cronToken = req.headers.get("x-cron-token") || "";
-  if (!cronToken || cronToken.length < 32) {
+  const timestampHeader = req.headers.get("x-cron-timestamp") || "";
+  const signature = req.headers.get("x-cron-signature") || "";
+  const requestTimestamp = Number(timestampHeader);
+  if (!/^\\d{10,}$/.test(timestampHeader) || !Number.isSafeInteger(requestTimestamp) || !/^[a-f0-9]{64}$/i.test(signature)) {
     return json(401, { success: false, error: "Unauthorized." });
   }
   const { data: authorized, error: authorizationError } = await admin.rpc(
-    "verify_account_deletion_cron_token",
-    { p_token: cronToken },
+    "verify_account_deletion_cron_signature",
+    { p_timestamp: requestTimestamp, p_signature: signature },
   );
   if (authorizationError || authorized !== true) {
     return json(401, { success: false, error: "Unauthorized." });
