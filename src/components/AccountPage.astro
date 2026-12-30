@@ -123,13 +123,41 @@ const accountUrl = (path: string) => accountBase + path;
             <label class="account-edit-field">{copy.username}<span class="account-input-prefix"><span>@</span><input name="username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" /></span></label>
             <small class="account-username-help">{copy.usernameHelp}</small>
           </section>
-          <section class="account-edit-section">
-            <div class="account-edit-section-heading"><h2>Display Name Styles</h2><span>Coming in Phase 2</span></div>
-            <button class="account-edit-option-preview" type="button" disabled>
-              <span class="account-edit-option-sample" data-edit-name-style-preview>Your Display Name</span>
-              <span class="account-edit-option-meta">Font · Effect · Colour</span>
-              <span class="account-edit-chevron" aria-hidden="true">›</span>
-            </button>
+          <section class="account-edit-section account-name-style-section" data-name-style-editor>
+            <div class="account-edit-section-heading"><h2>Display Name Styles</h2><span>Live preview</span></div>
+            <div class="account-name-style-preview" aria-live="polite">
+              <span class="account-name-style-sample" data-edit-name-style-preview>Your Display Name</span>
+              <small>Preview updates as you customize</small>
+            </div>
+            <label class="account-edit-field">Font
+              <select name="display_name_font" data-name-font>
+                <option value="gg-sans">gg sans · Default</option><option value="tempo">Tempo</option><option value="sakura">Sakura</option><option value="jellybean">Jellybean</option><option value="modern">Modern</option><option value="medieval">Medieval</option><option value="8bit">8Bit</option><option value="vampyre">Vampyre</option><option value="monkey-bars">Monkey Bars</option><option value="mainframe">Mainframe</option><option value="headbang">Headbang</option><option value="journal">Journal</option>
+              </select>
+            </label>
+            <label class="account-edit-field">Effect
+              <select name="display_name_effect" data-name-effect>
+                <option value="solid">Solid</option><option value="gradient">Gradient</option><option value="neon">Neon</option><option value="toon">Toon</option><option value="pop">Pop</option><option value="gummy">Gummy</option><option value="prism">Prism</option>
+              </select>
+            </label>
+            <div class="account-name-color-group">
+              <span class="account-name-color-label">Primary colour</span>
+              <div class="account-name-swatches" role="group" aria-label="Preset display name colours">
+                <button type="button" class="account-name-swatch" data-name-color="#f1f1f1" style="--swatch:#f1f1f1" aria-label="Snow" title="Snow"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#8b8fff" style="--swatch:#8b8fff" aria-label="Amethyst" title="Amethyst"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#69c9ff" style="--swatch:#69c9ff" aria-label="Daylight" title="Daylight"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#55c99a" style="--swatch:#55c99a" aria-label="Evergreen" title="Evergreen"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#9da8bd" style="--swatch:#9da8bd" aria-label="Silver" title="Silver"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#ff9a70" style="--swatch:#ff9a70" aria-label="Coral" title="Coral"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#f4c96b" style="--swatch:#f4c96b" aria-label="Gold" title="Gold"></button>
+                <button type="button" class="account-name-swatch" data-name-color="#e88bc4" style="--swatch:#e88bc4" aria-label="Rose" title="Rose"></button>
+              </div>
+              <label class="account-name-custom-color">Custom <input type="color" name="display_name_color" value="#f1f1f1" data-name-primary-color aria-label="Choose primary display name colour" /></label>
+            </div>
+            <div class="account-name-color-group" data-name-secondary-group>
+              <span class="account-name-color-label">Secondary colour</span>
+              <label class="account-name-custom-color">Gradient colour <input type="color" name="display_name_secondary_color" value="#8b8fff" data-name-secondary-color aria-label="Choose secondary display name colour" /></label>
+            </div>
+            <p class="account-edit-option-meta">Choose a font, visual effect and colours. Your selection is saved to your profile.</p>
           </section>
           <section class="account-edit-section">
             <label class="account-edit-field">Pronouns<input name="pronouns" type="text" placeholder="e.g. they/them" disabled /></label>
