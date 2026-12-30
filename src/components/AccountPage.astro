@@ -219,11 +219,36 @@ const accountUrl = (path: string) => accountBase + path;
                 <div><strong>{securityText.deleteAccount}</strong><small>{securityText.deleteDescription}</small></div>
                 <button class="button button-danger" type="button" disabled aria-describedby="lifecycle-phase-note">{securityText.deleteAction}</button>
               </div>
+              <div class="security-lifecycle-row">
+                <div><strong>Verify your identity</strong><small>Test your sign-in method and authenticator before account lifecycle actions are enabled.</small></div>
+                <button class="button button-primary" type="button" data-lifecycle-verify>Verify identity</button>
+              </div>
               <p class="security-phase-note" id="lifecycle-phase-note">{securityText.lifecyclePhase}</p>
             </div>
           </section>
         </section>
         <button class="button button-quiet account-signout" type="button" data-account-page-signout>{copy.signOut}</button>
+        <div class="account-lifecycle-dialog" data-lifecycle-dialog role="dialog" aria-modal="true" aria-labelledby="lifecycle-dialog-title" hidden>
+          <div class="account-lifecycle-dialog-panel">
+            <button class="account-lifecycle-dialog-close" type="button" data-lifecycle-close aria-label="Close verification">×</button>
+            <h2 id="lifecycle-dialog-title">Verify your identity</h2>
+            <p data-lifecycle-dialog-help>Choose a sign-in method already registered to this account.</p>
+            <form class="account-form" data-lifecycle-password-form hidden>
+              <label>Email address<input type="email" data-lifecycle-email readonly autocomplete="username" /></label>
+              <label>Account password<input type="password" data-lifecycle-password autocomplete="current-password" required /></label>
+              <button class="button button-primary" type="submit">Verify with password</button>
+            </form>
+            <button class="button button-quiet account-lifecycle-passkey" type="button" data-lifecycle-passkey hidden>Verify with a passkey</button>
+            <section class="account-lifecycle-totp" data-lifecycle-totp hidden>
+              <label for="lifecycle-totp-code">Authenticator code</label>
+              <select data-lifecycle-factor aria-label="Choose authenticator" hidden></select>
+              <input id="lifecycle-totp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" data-lifecycle-code />
+              <button class="button button-primary" type="button" data-lifecycle-totp-submit>Verify authenticator</button>
+            </section>
+            <p class="account-message" data-lifecycle-dialog-message role="status" aria-live="polite"></p>
+            <p class="security-phase-note" data-lifecycle-verified hidden></p>
+          </div>
+        </div>
       </div>}
     </section>
   </main>
