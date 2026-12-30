@@ -30,7 +30,7 @@ Deno.serve(async (req: Request) => {
   const timestampHeader = req.headers.get("x-cron-timestamp") || "";
   const signature = req.headers.get("x-cron-signature") || "";
   const requestTimestamp = Number(timestampHeader);
-  if (!/^\\d{10,}$/.test(timestampHeader) || !Number.isSafeInteger(requestTimestamp) || !/^[a-f0-9]{64}$/i.test(signature)) {
+  if (!/^\d{10,}$/.test(timestampHeader) || !Number.isSafeInteger(requestTimestamp) || !/^[a-f0-9]{64}$/i.test(signature)) {
     return json(401, { success: false, error: "Unauthorized." });
   }
   const { data: authorized, error: authorizationError } = await admin.rpc(
