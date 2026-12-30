@@ -264,8 +264,8 @@ async function loadManagementPage(session) {
     if (effectField) effectField.value = profile.display_name_effect || 'solid';
     if (colorField) colorField.value = profile.display_name_color || '#f1f1f1';
     if (secondaryField) secondaryField.value = profile.display_name_secondary_color || '#8b8fff';
-    applyDisplayNameStyle(profile);
   }
+  applyDisplayNameStyle(profile);
   const profileName = $('[data-profile-name]');
   const editorName = $('[data-profile-editor-name]');
   const editorHandle = $('[data-profile-editor-handle]');
