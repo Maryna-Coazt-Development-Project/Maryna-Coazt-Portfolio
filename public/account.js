@@ -252,6 +252,125 @@ function bindPageSignOut() {
     window.location.assign(basePath + (root.lang === 'en' ? '' : root.lang + '/'));
   });
 }
+
+function passkeySupportMessage() {
+  if (!window.isSecureContext) return 'Passkeys require a secure HTTPS connection.';
+  if (!window.PublicKeyCredential || !navigator.credentials) return 'This browser or device does not support WebAuthn passkeys.';
+  return '';
+}
+function passkeyErrorMessage(error) {
+  const name = error?.name || '';
+  const code = error?.code || error?.error_code || '';
+  if (name === 'NotAllowedError' || name === 'AbortError' || code === 'ERROR_CEREMONY_ABORTED') return 'Passkey request cancelled or timed out. Try again when ready.';
+  if (code === 'webauthn_credential_exists') return 'This passkey is already registered to your account.';
+  if (code === 'too_many_passkeys') return 'Your account has reached its passkey limit.';
+  if (code === 'passkey_disabled') return 'Passkey authentication is not enabled for this project.';
+  if (code === 'webauthn_credential_not_found') return 'No matching passkey was found for this account.';
+  return error?.message || t.generic;
+}
+async function loadPasskeys() {
+  const list = $('[data-passkey-list]');
+  const empty = $('[data-passkey-empty]');
+  const support = $('[data-passkey-support]');
+  if (!list) return;
+  const unsupported = passkeySupportMessage();
+  if (support) support.textContent = unsupported || 'Use a supported browser on HTTPS. You can use device biometrics, a device PIN, a password manager or a compatible hardware security key.';
+  if (unsupported) {
+    list.replaceChildren();
+    if (empty) { empty.hidden = false; empty.textContent = unsupported; }
+    return;
+  }
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return;
+  const { data, error } = await supabase.auth.passkey.list();
+  if (error) throw error;
+  list.replaceChildren();
+  const passkeys = Array.isArray(data) ? data : [];
+  if (empty) empty.hidden = passkeys.length > 0;
+  passkeys.forEach(passkey => {
+    const item = document.createElement('article');
+    item.className = 'security-passkey-item';
+    const details = document.createElement('div');
+    const name = document.createElement('strong');
+    name.textContent = passkey.friendly_name || 'Passkey';
+    const meta = document.createElement('small');
+    const created = passkey.created_at ? new Date(passkey.created_at) : null;
+    meta.textContent = created && !Number.isNaN(created.getTime()) ? 'Added ' + new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(created) : 'Registered passkey';
+    details.append(name, meta);
+    const actions = document.createElement('div');
+    actions.className = 'security-passkey-actions';
+    const rename = document.createElement('button');
+    rename.type = 'button'; rename.className = 'security-text-action'; rename.textContent = 'Rename';
+    rename.addEventListener('click', async () => {
+      const nextName = window.prompt('Name this passkey (up to 120 characters):', passkey.friendly_name || '');
+      if (nextName === null) return;
+      const friendlyName = nextName.trim();
+      if (!friendlyName || friendlyName.length > 120) { setPageMessage('Enter a name between 1 and 120 characters.', false); return; }
+      rename.disabled = true;
+      try {
+        const { error: updateError } = await supabase.auth.passkey.update({ passkeyId: passkey.id, friendlyName });
+        if (updateError) throw updateError;
+        setPageMessage('Passkey renamed.', true);
+        await loadPasskeys();
+      } catch (err) { setPageMessage(passkeyErrorMessage(err), false); }
+      finally { rename.disabled = false; }
+    });
+    const remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'security-text-action security-text-danger'; remove.textContent = 'Remove';
+    remove.addEventListener('click', async () => {
+      if (!window.confirm('Remove this passkey from your account? This device will no longer be able to use it to sign in.')) return;
+      remove.disabled = true;
+      try {
+        const { error: deleteError } = await supabase.auth.passkey.delete({ passkeyId: passkey.id });
+        if (deleteError) throw deleteError;
+        setPageMessage('Passkey removed.', true);
+        await loadPasskeys();
+      } catch (err) { setPageMessage(passkeyErrorMessage(err), false); }
+      finally { remove.disabled = false; }
+    });
+    actions.append(rename, remove);
+    item.append(details, actions);
+    list.append(item);
+  });
+}
+function bindPasskeyControls() {
+  const register = $('[data-passkey-register]');
+  if (register && register.dataset.ready !== 'true') {
+    register.dataset.ready = 'true';
+    register.addEventListener('click', async () => {
+      const support = passkeySupportMessage();
+      if (support) { setPageMessage(support, false); return; }
+      register.disabled = true;
+      setPageMessage('Follow your browser or device prompt to create a passkey.', true);
+      try {
+        const { data, error } = await supabase.auth.registerPasskey();
+        if (error) throw error;
+        setPageMessage('Passkey registered successfully.', true);
+        await loadPasskeys();
+      } catch (error) { setPageMessage(passkeyErrorMessage(error), false); }
+      finally { register.disabled = false; }
+    });
+  }
+  const signIn = $('[data-passkey-signin]');
+  if (signIn && signIn.dataset.ready !== 'true') {
+    signIn.dataset.ready = 'true';
+    signIn.addEventListener('click', async () => {
+      const support = passkeySupportMessage();
+      const form = signIn.closest('form');
+      if (support) { setMessage(form, support, false); return; }
+      signIn.disabled = true;
+      setMessage(form, 'Follow your browser or device prompt to sign in.', true);
+      try {
+        const { data, error } = await supabase.auth.signInWithPasskey();
+        if (error) throw error;
+        if (!data?.session || !data?.user) throw new Error('Passkey sign-in did not return an authenticated session.');
+        window.location.assign(accountUrl());
+      } catch (error) { setMessage(form, passkeyErrorMessage(error), false); }
+      finally { signIn.disabled = false; }
+    });
+  }
+}
+
 function bindForms() {
   document.querySelectorAll('form[data-account-form]').forEach(form => {
     if (form.dataset.ready === 'true') return;
@@ -428,14 +547,17 @@ async function initializeAccount() {
   bindAccountTabs();
   bindProfileEditor();
   bindForms();
+  bindPasskeyControls();
   const bioField = $('[data-account-form="profile-details"] [name="bio"]');
   bioField?.addEventListener('input', () => { const count = $('[data-bio-count]'); if (count) count.textContent = String(bioField.value.length); });
   const { data } = await supabase.auth.getSession();
   await renderHeader(data.session);
   await loadManagementPage(data.session);
+  if (data.session && $('[data-passkey-list]')) { try { await loadPasskeys(); } catch (error) { setPageMessage(passkeyErrorMessage(error), false); } }
   if (!authListenerBound) {
     supabase.auth.onAuthStateChange((_event, session) => {
       renderHeader(session);
+      if (session && $('[data-passkey-list]')) loadPasskeys().catch(error => setPageMessage(passkeyErrorMessage(error), false));
       if (!session && $('[data-account-management]')) {
         window.location.replace(accountUrl('sign-in'));
       }
