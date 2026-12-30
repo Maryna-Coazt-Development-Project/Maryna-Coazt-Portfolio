@@ -124,6 +124,8 @@ const accountUrl = (path: string) => accountBase + path;
           </div>
         </section>
         <form class="account-edit-details" id="account-edit-profile-details" data-account-form="profile-details">
+          <input type="hidden" name="avatar_background" value="midnight" />
+          <input type="hidden" name="banner_background" value="midnight" />
           <section class="account-edit-section">
             <label class="account-edit-field">{copy.displayName}<input name="display_name" type="text" autocomplete="nickname" required minlength="1" maxlength="50" /></label>
             <label class="account-edit-field">{copy.username}<span class="account-input-prefix"><span>@</span><input name="username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-z][a-z0-9_]{2,23}" /></span></label>
