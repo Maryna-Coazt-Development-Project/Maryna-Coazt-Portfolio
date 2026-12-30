@@ -140,3 +140,44 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 .account-edit-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
 .account-edit-actions a{text-decoration:none;display:inline-flex;align-items:center}
 @media(max-width:600px){.account-editor-top>p{display:none}.account-edit-upload-grid{grid-template-columns:1fr}.account-edit-previews{grid-template-columns:82px minmax(0,1fr);gap:12px}.account-edit-avatar-preview{width:82px;height:82px}.account-edit-banner-preview{min-height:82px}}
+
+
+/* Discord-inspired Security tab */
+.account-security-panel{display:grid;gap:28px}
+.security-page-intro{padding:2px 3px 0}
+.security-page-intro p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.security-group{display:grid;gap:12px}
+.security-group>h2{margin:0;padding:0 3px;color:var(--muted);font:700 13px 'Manrope',sans-serif;letter-spacing:.045em}
+.security-card{padding:19px 20px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--bg2) 76%,transparent)}
+.security-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:13px}
+.security-card-heading h3{margin:0;color:var(--text);font:800 16px 'Manrope',sans-serif}
+.security-card-heading p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.security-state{flex:0 0 auto;display:inline-flex;align-items:center;min-height:25px;padding:4px 9px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}
+.security-state-active{border-color:rgba(85,190,139,.3);background:rgba(85,190,139,.09);color:#7bc99f}
+.security-state-pending{border-color:color-mix(in srgb,var(--gold) 35%,var(--line));color:var(--gold-light)}
+.security-form{max-width:560px;gap:12px;margin-top:15px}
+.security-form .button{margin-top:3px}
+.security-method-row,.security-lifecycle-row{display:flex;align-items:center;gap:13px;padding:13px 0 2px;border-top:1px solid var(--line)}
+.security-method-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:10px;background:var(--panel2);color:var(--gold-light);font-size:21px}
+.security-method-row>div,.security-lifecycle-row>div{display:grid;gap:3px;min-width:0;flex:1}
+.security-method-row strong,.security-lifecycle-row strong{color:var(--text);font-size:13px;font-weight:700}
+.security-method-row small,.security-lifecycle-row small{color:var(--muted);font-size:11px;line-height:1.5}
+.security-method-row .button,.security-lifecycle-row .button{flex:0 0 auto;min-height:38px;padding:8px 12px;font-size:11px}
+.security-phase-note{margin:10px 0 0;color:var(--dim);font-size:11px;line-height:1.55}
+.security-lifecycle-row{padding:15px 0}
+.security-danger-row strong{color:#df8585}
+.button-danger{border:1px solid rgba(220,105,105,.4);background:rgba(180,65,65,.1);color:#e28b8b}
+.button-danger:disabled,.security-card button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.security-card button:disabled:hover{filter:none}
+.security-card .account-message{margin-top:2px}
+.security-form input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:600px){
+ .account-security-panel{gap:23px}
+ .security-card{padding:16px}
+ .security-card-heading{flex-direction:column;gap:8px}
+ .security-state{align-self:flex-start}
+ .security-method-row,.security-lifecycle-row{align-items:flex-start;flex-wrap:wrap}
+ .security-method-row>div,.security-lifecycle-row>div{flex-basis:calc(100% - 52px)}
+ .security-method-row .button,.security-lifecycle-row .button{margin-left:51px}
+ html[dir="rtl"] .security-method-row .button,html[dir="rtl"] .security-lifecycle-row .button{margin-left:0;margin-right:51px}
+}
