@@ -371,3 +371,32 @@ html[dir="rtl"] .account-menu a,html[dir="rtl"] .account-menu button[data-accoun
 @keyframes mcdp-effect-fall{to{background-position:0 180px,35px 240px}}
 @keyframes mcdp-effect-flash{0%,70%,100%{background-position:-100% 0}85%{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){[data-profile-frame=orbit]:before,[data-profile-effect]:after{animation:none!important}}
+
+/* Phase 4 — image cropper and profile background palettes */
+.account-palette-picker{position:absolute;z-index:4;right:14px;bottom:14px;display:flex;gap:7px;padding:7px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(10,13,20,.76);backdrop-filter:blur(12px)}
+.account-palette-picker button{width:23px;height:23px;padding:0;border:2px solid rgba(255,255,255,.45);border-radius:50%;cursor:pointer}
+.account-palette-picker button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+.account-palette-picker [data-palette=midnight]{background:linear-gradient(135deg,#111827,#344563)}
+.account-palette-picker [data-palette=daylight]{background:linear-gradient(135deg,#fff1c7,#f6ad55)}
+.account-palette-picker [data-palette=evergreen]{background:linear-gradient(135deg,#123b32,#4e9b70)}
+.account-palette-picker [data-palette=amethyst]{background:linear-gradient(135deg,#35204f,#a77be5)}
+.account-avatar-palette{right:-4px;bottom:-20px;gap:5px;padding:5px}
+.account-avatar-palette button{width:18px;height:18px}
+[data-avatar-background=midnight]{background:linear-gradient(145deg,#111827,#344563)!important}
+[data-avatar-background=daylight]{background:linear-gradient(145deg,#fff1c7,#f6ad55)!important}
+[data-avatar-background=evergreen]{background:linear-gradient(145deg,#123b32,#4e9b70)!important}
+[data-avatar-background=amethyst]{background:linear-gradient(145deg,#35204f,#a77be5)!important}
+[data-banner-background=midnight]{background:linear-gradient(120deg,#111827,#344563)!important}
+[data-banner-background=daylight]{background:linear-gradient(120deg,#fff1c7,#f6ad55)!important}
+[data-banner-background=evergreen]{background:linear-gradient(120deg,#123b32,#4e9b70)!important}
+[data-banner-background=amethyst]{background:linear-gradient(120deg,#35204f,#a77be5)!important}
+.account-crop-dialog{width:min(92vw,620px);max-width:none;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 24px 90px rgba(0,0,0,.5)}
+.account-crop-dialog::backdrop{background:rgba(3,6,12,.78);backdrop-filter:blur(5px)}
+.account-crop-panel{display:grid;gap:16px;padding:18px}
+.account-crop-panel header,.account-crop-panel footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.account-crop-panel h2{margin:0;font-size:18px}
+.account-crop-panel canvas{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:10px;background:repeating-conic-gradient(#777 0 25%,#999 0 50%) 0/18px 18px}
+.account-crop-panel label{display:grid;gap:8px;font-size:13px}
+.account-crop-panel input{width:100%}
+.account-crop-panel footer{justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.account-crop-dialog *{scroll-behavior:auto}}
