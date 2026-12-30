@@ -214,9 +214,11 @@ const accountUrl = (path: string) => accountBase + path;
               </div>
               <p class="security-phase-note" data-lifecycle-disabled-notice hidden>Your account is temporarily disabled. Your profile remains saved, and you can restore access after verifying your registered sign-in method and authenticator.</p>
               <div class="security-lifecycle-row security-danger-row">
-                <div><strong>{securityText.deleteAccount}</strong><small>{securityText.deleteDescription}</small></div>
-                <button class="button button-danger" type="button" disabled aria-describedby="lifecycle-phase-note">{securityText.deleteAction}</button>
+                <div><strong>{securityText.deleteAccount}</strong><small>Request permanent deletion. Your account remains recoverable for seven days.</small></div>
+                <button class="button button-danger" type="button" data-lifecycle-delete-request aria-describedby="lifecycle-phase-note">Request account deletion</button>
+                <button class="button button-primary" type="button" data-lifecycle-cancel-deletion hidden aria-describedby="lifecycle-phase-note">Cancel deletion request</button>
               </div>
+              <p class="security-phase-note" data-lifecycle-pending-notice hidden></p>
               <div class="security-lifecycle-row">
                 <div><strong>Identity verification</strong><small>Account changes require your registered password or passkey and, when enrolled, an authenticator code.</small></div>
                 <button class="button button-quiet" type="button" data-lifecycle-verify>Test verification</button>
@@ -230,7 +232,7 @@ const accountUrl = (path: string) => accountBase + path;
           <div class="account-lifecycle-dialog-panel">
             <button class="account-lifecycle-dialog-close" type="button" data-lifecycle-close aria-label="Close verification">×</button>
             <h2 id="lifecycle-dialog-title">Verify your identity</h2>
-            <p data-lifecycle-dialog-help>Choose a sign-in method already registered to this account.</p>
+            <p data-lifecycle-dialog-help>Choose a sign-in method already registered to this account. A deletion request starts a seven-day recovery period; no data is permanently deleted in this phase.</p>
             <form class="account-form" data-lifecycle-password-form hidden>
               <label>Email address<input type="email" data-lifecycle-email readonly autocomplete="username" /></label>
               <label>Account password<input type="password" data-lifecycle-password autocomplete="current-password" required /></label>
